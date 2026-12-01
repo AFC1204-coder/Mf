@@ -2134,11 +2134,11 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
       <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
     </button>
     <div class="tts-info">
-      <span class="tts-label">Escuchar lección</span>
+      <span class="tts-label" id="tts-label">${ttsRotuloLeccion()}</span>
       <span class="tts-engine" id="tts-engine">${ttsRotuloGrabado()}</span>
     </div>
     <span class="tts-status" id="tts-status"></span>
-    <button class="tts-btn${ttsAudiolibro?' active':''}" id="tts-book-btn" onclick="ttsToggleAudiolibro()" title="Modo audiolibro: encadena las lecciones del libro">
+    <button class="tts-btn${ttsAudiolibro?' active':''}" id="tts-book-btn" onclick="ttsToggleAudiolibro()" title="Seguir con la siguiente lección al acabar (activado) o parar al final de cada una">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     </button>
     <button class="tts-btn" id="tts-download-btn" onclick="ttsDownload()" title="Descargar MP3" style="display:none">
@@ -2384,15 +2384,19 @@ let ttsAudioBlob=null;
 let ttsMode=null;
 let ttsLeccionId=null, ttsSilencioUrl=null;
 let ttsGrabada=false;   // lo que suena es el audio grabado (no la voz generada al momento)
-let ttsAudiolibro=localStorage.getItem('mf_audiolibro')==='1';
+let ttsAudiolibro=(()=>{ try{ return localStorage.getItem('mf_audiolibro')!=='0'; }catch(e){ return true; } })();  // por defecto, sigue con la siguiente lección
 
 function ttsToggleAudiolibro(){
   ttsAudiolibro=!ttsAudiolibro;
   try{ localStorage.setItem('mf_audiolibro',ttsAudiolibro?'1':'0'); }catch(e){}
   const btn=document.getElementById('tts-book-btn');
   if(btn) btn.classList.toggle('active',ttsAudiolibro);
-  toast(ttsAudiolibro?'Modo audiolibro activado: seguirá con la siguiente lección':'Modo audiolibro desactivado');
+  const rot=document.getElementById('tts-label');
+  if(rot) rot.textContent=ttsRotuloLeccion();
+  toast(ttsAudiolibro?'Seguirá con la siguiente lección hasta el final del libro':'Se detendrá al acabar cada lección');
 }
+
+function ttsRotuloLeccion(){ return ttsAudiolibro?'Escuchar el libro seguido':'Escuchar lección'; }
 
 function ttsLeccionVecina(delta){
   if(!lecActual||!Array.isArray(lecs)) return null;
