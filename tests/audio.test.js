@@ -34,7 +34,8 @@ describe('AudioLeccion', () => {
     it('la huella es la misma cuenta que hace tools/audio (FNV-1a sobre UTF-16)', () => {
       expect(A.huella(lec)).toBe('f5bf28c3');
       expect(A.huella({})).toBe(A.huella({ titulo: '', cuerpo: null }));
-      expect(A.huella({ ...lec, cuerpo: lec.cuerpo + ' ' })).not.toBe(A.huella(lec));
+      expect(A.huella({ ...lec, cuerpo: lec.cuerpo + ' ' })).toBe(A.huella(lec));   // un espacio suelto al final no es otro texto
+      expect(A.huella({ ...lec, cuerpo: lec.cuerpo + ' más' })).not.toBe(A.huella(lec));
     });
     it('solo vale si el texto no ha cambiado desde que se grabó', () => {
       const idx = { v: 1, base: 'audio/', lecciones: { [lec.id]: { s: 181, h: A.huella(lec), r: 'ab12cd' } } };
