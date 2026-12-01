@@ -50,12 +50,12 @@ MAX_CARACTERES = 2500  # por locución; un párrafo más largo se parte por fras
 
 
 def huella_texto(titulo: str | None, cuerpo: str | None, matiz: str | None) -> str:
-    """FNV-1a de 32 bits sobre las unidades UTF-16 de los tres campos tal cual están en el corpus.
+    """FNV-1a de 32 bits sobre las unidades UTF-16 de los tres campos tal cual están en el corpus (salvo los espacios sueltos del borde).
 
     Es la misma cuenta que `AudioLeccion.huella` en `lib/audio.js`: la app la usa para saber si el audio grabado
     sigue correspondiendo al texto que muestra.
     """
-    s = f"{titulo or ''}\n{cuerpo or ''}\n{matiz or ''}"
+    s = "\n".join((x or "").strip() for x in (titulo, cuerpo, matiz))
     h = 0x811C9DC5
     datos = s.encode("utf-16-le")
     for i in range(0, len(datos), 2):
