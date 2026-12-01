@@ -2134,11 +2134,11 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
       <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
     </button>
     <div class="tts-info">
-      <span class="tts-label">Escuchar lección</span>
+      <span class="tts-label" id="tts-label">${ttsRotuloLeccion()}</span>
       <span class="tts-engine" id="tts-engine">${ttsRotuloGrabado()}</span>
     </div>
     <span class="tts-status" id="tts-status"></span>
-    <button class="tts-btn${ttsAudiolibro?' active':''}" id="tts-book-btn" onclick="ttsToggleAudiolibro()" title="Modo audiolibro: encadena las lecciones del libro">
+    <button class="tts-btn${ttsAudiolibro?' active':''}" id="tts-book-btn" onclick="ttsToggleAudiolibro()" title="Seguir con la siguiente lección al acabar (activado) o parar al final de cada una">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     </button>
     <button class="tts-btn" id="tts-download-btn" onclick="ttsDownload()" title="Descargar MP3" style="display:none">
@@ -2384,15 +2384,19 @@ let ttsAudioBlob=null;
 let ttsMode=null;
 let ttsLeccionId=null, ttsSilencioUrl=null;
 let ttsGrabada=false;   // lo que suena es el audio grabado (no la voz generada al momento)
-let ttsAudiolibro=localStorage.getItem('mf_audiolibro')==='1';
+let ttsAudiolibro=(()=>{ try{ return localStorage.getItem('mf_audiolibro')!=='0'; }catch(e){ return true; } })();  // por defecto, sigue con la siguiente lección
 
 function ttsToggleAudiolibro(){
   ttsAudiolibro=!ttsAudiolibro;
   try{ localStorage.setItem('mf_audiolibro',ttsAudiolibro?'1':'0'); }catch(e){}
   const btn=document.getElementById('tts-book-btn');
   if(btn) btn.classList.toggle('active',ttsAudiolibro);
-  toast(ttsAudiolibro?'Modo audiolibro activado: seguirá con la siguiente lección':'Modo audiolibro desactivado');
+  const rot=document.getElementById('tts-label');
+  if(rot) rot.textContent=ttsRotuloLeccion();
+  toast(ttsAudiolibro?'Seguirá con la siguiente lección hasta el final del libro':'Se detendrá al acabar cada lección');
 }
+
+function ttsRotuloLeccion(){ return ttsAudiolibro?'Escuchar el libro seguido':'Escuchar lección'; }
 
 function ttsLeccionVecina(delta){
   if(!lecActual||!Array.isArray(lecs)) return null;
@@ -2402,11 +2406,46 @@ function ttsLeccionVecina(delta){
   return delLibro[idx+delta]||null;
 }
 
-function ttsAvanzarAudiolibro(){
+/** El audio grabado de una lección (de la caché del dispositivo o de la red); null si no lo tiene. */
+async function ttsBlobGrabado(lec){
+  const g=ttsGrabado(lec);
+  if(!g) return null;
+  let b=await ttsCacheGet(g.clave);
+  if(!b){ b=await ttsFetchGrabado(g); if(b) await ttsCachePut(g.clave,b); }
+  return b||null;
+}
+
+let ttsSiguiente=null;   // {id, blob}: el audio de la lección que viene, ya descargado para que el cambio no se note
+/** Mientras suena una lección, deja descargada la siguiente: así el cambio ocurre en el mismo instante en que acaba. */
+function ttsPrecargarSiguiente(){
+  if(!ttsAudiolibro) return;
   const sig=ttsLeccionVecina(1);
-  if(!sig){ toast('Fin del libro'); return; }
+  if(!sig||(ttsSiguiente&&ttsSiguiente.id===sig.id)) return;
+  const marca={id:sig.id,blob:null};
+  ttsSiguiente=marca;
+  ttsBlobGrabado(sig).then(b=>{ marca.blob=b; }).catch(()=>{});
+}
+
+/** Sigue con la siguiente lección del libro sin parar: reutiliza el mismo elemento de audio, que el móvil ya dejó sonar
+ *  (uno nuevo, creado sin tocar la pantalla, lo bloquearía) y no suelta la sesión multimedia de la pantalla de bloqueo. */
+async function ttsAvanzarAudiolibro(){
+  const sig=ttsLeccionVecina(1);
+  if(!sig){ toast('Fin del libro'); ttsMediaLimpiar(); return; }
+  const a=ttsAudio;
+  const listo=ttsSiguiente&&ttsSiguiente.id===sig.id?ttsSiguiente.blob:null;
+  ttsSiguiente=null;
+  ttsLeccionId=null;                       // verLeccion no debe parar el audio que va a seguir
   verLeccion(sig.id);
-  setTimeout(()=>{ if(lecActual&&lecActual.id===sig.id) ttsTogglePlay(); },120);
+  if(!lecActual||lecActual.id!==sig.id) return;
+  try{ window.scrollTo(0,0); }catch(e){}
+  const blob=listo||await ttsBlobGrabado(sig);
+  if(lecActual.id!==sig.id||ttsLeccionId) return;      // mientras llegaba, cambiaste de lección o pulsaste play
+  if(blob&&a){
+    ttsLeccionId=sig.id; ttsMode='cloud'; ttsGrabada=true; ttsAudioBlob=blob; ttsAudio=a;
+    ttsPlayCloud(blob);
+  }else{
+    setTimeout(()=>{ if(lecActual&&lecActual.id===sig.id) ttsTogglePlay(); },120);   // sin audio grabado: voz generada al momento
+  }
 }
 
 function ttsGetText(){
@@ -2656,6 +2695,7 @@ function ttsMediaSession(){
     set('play',()=>{ if(ttsAudio&&ttsAudio.paused) ttsAudio.play().catch(()=>{}); });
     set('pause',()=>{ if(ttsAudio&&!ttsAudio.paused) ttsAudio.pause(); });
     set('stop',()=>ttsStop());
+    set('nexttrack',ttsAudiolibro?()=>ttsAvanzarAudiolibro():null);
     set('seekbackward',d=>{ if(ttsAudio) ttsAudio.currentTime=AudioLeccion.saltar(ttsAudio.currentTime,ttsAudio.duration,-((d&&d.seekOffset)||AudioLeccion.SALTO_S)); });
     set('seekforward',d=>{ if(ttsAudio) ttsAudio.currentTime=AudioLeccion.saltar(ttsAudio.currentTime,ttsAudio.duration,(d&&d.seekOffset)||AudioLeccion.SALTO_S); });
     set('seekto',d=>{ if(ttsAudio&&d&&isFinite(d.seekTime)) ttsAudio.currentTime=AudioLeccion.saltar(0,ttsAudio.duration,d.seekTime); });
@@ -2676,7 +2716,7 @@ function ttsMediaLimpiar(){
   try{
     navigator.mediaSession.playbackState='none';
     navigator.mediaSession.metadata=null;
-    ['play','pause','stop','seekbackward','seekforward','seekto'].forEach(k=>{ try{ navigator.mediaSession.setActionHandler(k,null); }catch(e){} });
+    ['play','pause','stop','seekbackward','seekforward','seekto','nexttrack'].forEach(k=>{ try{ navigator.mediaSession.setActionHandler(k,null); }catch(e){} });
   }catch(e){}
 }
 
@@ -2688,7 +2728,7 @@ function ttsPlayCloud(blob){
   let ultimaPos=0;
   a.onplay=()=>{ if(Ambiente.bed) Ambiente.bed(0.2); ttsUpdateUI('playing'); ttsMediaEstado('playing'); };
   a.onpause=()=>{ if(!a.ended){ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('paused'); ttsMediaEstado('paused'); } };
-  a.onended=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); ttsMediaLimpiar(); if(ttsAudiolibro) ttsAvanzarAudiolibro(); };
+  a.onended=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); if(ttsAudiolibro) ttsAvanzarAudiolibro(); else ttsMediaLimpiar(); };
   a.onloadedmetadata=()=>ttsMediaEstado(a.paused?'paused':'playing');
   a.ontimeupdate=()=>{ const t=Date.now(); if(t-ultimaPos>5000){ ultimaPos=t; ttsMediaEstado(a.paused?'paused':'playing'); } };
   a.onerror=()=>{
@@ -2697,6 +2737,7 @@ function ttsPlayCloud(blob){
   };
   ttsMediaSession();
   a.play().catch(()=>ttsPlayWebSpeech(ttsGetText()));
+  ttsPrecargarSiguiente();
 }
 
 /** Tras repintar la lección: que el reproductor refleje lo que de verdad está sonando. */
