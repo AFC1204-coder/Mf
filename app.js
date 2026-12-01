@@ -2111,24 +2111,6 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
     <span class="lec-min">${mins} min</span>
     ${done?`<span class="lec-done">Completada</span>`:''}
   </div>`;
-  if(lecsL.length>1){
-    html+=`<nav class="lec-pasos" aria-label="Lecciones del tomo">`+lecsL.map((l,i)=>
-      `<button type="button" class="lec-paso${comp.has(l.id)?' done':''}${l.id===id?' on':''}" onclick="verLeccion('${l.id}');window.scrollTo(0,0)" title="${i+1}. ${esc(l.titulo)}" aria-label="Lección ${i+1}: ${esc(l.titulo)}"${l.id===id?' aria-current="step"':''}></button>`
-    ).join('')+`</nav>`;
-  }
-  if(lecActual.idea_clave){
-    html+=`<aside class="idea-clave"><div class="idea-label">Idea clave</div><p>${esc(lecActual.idea_clave)}</p><button type="button" class="idea-share" onclick="TarjetaUI.abrir('${lecActual.id}')">Compartir idea</button></aside>`;
-  }
-  const mapa = esquemaDeLibro(libro);
-  if (mapa) {
-    html+=`<p class="folio-mapa"><button type="button" class="folio-mapa-btn" onclick="abrirEsquema('${mapa.key}','leccion')">Ver el mapa · ${esc(mapa.titulo)}</button></p>`;
-  }
-  if (mapaUri(libro) || infografiaAprobada(libro)) {
-    html+=`<p class="folio-mapa"><button type="button" class="folio-mapa-btn" onclick="abrirMapaLibro('${libro.id}')">Ver el mapa visual del libro</button></p>`;
-  }
-
-  html+=`<div class="lec-body fmt">${cuerpoConFigura(lecActual.cuerpo,figuras)}</div>`;
-
   html+=`<div class="tts-player" id="tts-player">
     <button class="tts-btn tts-play" id="tts-play-btn" onclick="ttsTogglePlay()" title="Reproducir">
       <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
@@ -2148,6 +2130,24 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
       <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
     </button>
   </div>`;
+  if(lecsL.length>1){
+    html+=`<nav class="lec-pasos" aria-label="Lecciones del tomo">`+lecsL.map((l,i)=>
+      `<button type="button" class="lec-paso${comp.has(l.id)?' done':''}${l.id===id?' on':''}" onclick="verLeccion('${l.id}');window.scrollTo(0,0)" title="${i+1}. ${esc(l.titulo)}" aria-label="Lección ${i+1}: ${esc(l.titulo)}"${l.id===id?' aria-current="step"':''}></button>`
+    ).join('')+`</nav>`;
+  }
+  if(lecActual.idea_clave){
+    html+=`<aside class="idea-clave"><div class="idea-label">Idea clave</div><p>${esc(lecActual.idea_clave)}</p><button type="button" class="idea-share" onclick="TarjetaUI.abrir('${lecActual.id}')">Compartir idea</button></aside>`;
+  }
+  const mapa = esquemaDeLibro(libro);
+  if (mapa) {
+    html+=`<p class="folio-mapa"><button type="button" class="folio-mapa-btn" onclick="abrirEsquema('${mapa.key}','leccion')">Ver el mapa · ${esc(mapa.titulo)}</button></p>`;
+  }
+  if (mapaUri(libro) || infografiaAprobada(libro)) {
+    html+=`<p class="folio-mapa"><button type="button" class="folio-mapa-btn" onclick="abrirMapaLibro('${libro.id}')">Ver el mapa visual del libro</button></p>`;
+  }
+
+  html+=`<div class="lec-body fmt">${cuerpoConFigura(lecActual.cuerpo,figuras)}</div>`;
+
 
   html+=videoBloqueHtml(typeof VideoLeccion!=='undefined'?VideoLeccion.deLeccion(videosIdx,lecActual.id):[]);
 
