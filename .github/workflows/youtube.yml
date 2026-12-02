@@ -66,16 +66,21 @@ jobs:
       - name: Qué toca hoy
         id: cola
         run: |
-          python -m tools.video.cola_youtube --max "$CUANTAS" --solo-libros > libros.txt
+          python -m tools.video.cola_youtube --max "$CUANTAS" --plan > libros.txt
           cat libros.txt
           echo "hay=$([ -s libros.txt ] && echo si || echo no)" >> "$GITHUB_OUTPUT"
       - name: Renderizar
         if: steps.cola.outputs.hay == 'si' && env.SIMULAR != 'true'
         run: |
           # Presentación o pieza del libro en vertical; las piezas largas, en horizontal (no son Shorts).
-          while IFS= read -r libro; do
-            python -m tools.video.cli libro "$libro" --format compartir --seleccionadas --piezas presentacion,libro,recorrido --engine edge
-            python -m tools.video.cli libro "$libro" --format compartir --seleccionadas --piezas fondo --aspecto 16:9 --engine edge
+          # Solo lo que falta: si la presentación ya está subida, no se vuelve a generar.
+          while IFS=$'\t' read -r libro vertical fondo; do
+            if [ "$vertical" = "1" ]; then
+              python -m tools.video.cli libro "$libro" --format compartir --seleccionadas --piezas presentacion,libro,recorrido --engine edge
+            fi
+            if [ "$fondo" = "1" ]; then
+              python -m tools.video.cli libro "$libro" --format compartir --seleccionadas --piezas fondo --aspecto 16:9 --engine edge
+            fi
           done < libros.txt
       - name: Subir
         if: steps.cola.outputs.hay == 'si'

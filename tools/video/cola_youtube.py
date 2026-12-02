@@ -48,9 +48,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.video.cola_youtube", description=__doc__.split("\n")[0])
     ap.add_argument("--max", type=int, default=2, help="Cuántas piezas como mucho (por defecto 2).")
     ap.add_argument("--solo-libros", action="store_true", help="Imprime solo el título de cada libro, una línea por libro.")
+    ap.add_argument("--plan", action="store_true", help="Una línea por libro, «título<TAB>vertical<TAB>fondo» con 1 o 0 según haya que generar esa clase de pieza.")
     args = ap.parse_args(argv)
     for titulo, claves in pendientes(args.max):
-        print(titulo if args.solo_libros else f"{titulo}: {', '.join(claves)}")
+        if args.plan:
+            print(f"{titulo}\t{int(any(not c.startswith('fondo') for c in claves))}\t{int(any(c.startswith('fondo') for c in claves))}")
+        else:
+            print(titulo if args.solo_libros else f"{titulo}: {', '.join(claves)}")
     return 0
 
 
