@@ -9,7 +9,8 @@ name: Subir a YouTube
 # Voz: Edge TTS (gratis, sin clave).
 #
 # A mano: Actions → «Subir a YouTube» → Run workflow (elige la rama donde está el código de vídeo).
-# El horario solo se activa cuando este archivo está en la rama principal del repositorio.
+# Por ahora solo se lanza a mano. Para que aparezca en la pestaña Actions, este archivo tiene que estar también en la rama principal;
+# al lanzarlo se elige la rama con el código de vídeo (claude/video-compartible).
 
 on:
   workflow_dispatch:
@@ -27,8 +28,9 @@ on:
         description: 'Solo mostrar qué haría (no renderiza ni sube)'
         type: boolean
         default: false
-  schedule:
-    - cron: '17 9 * * *'   # una vez al día, después de que Google renueve el cupo
+  # Para que corra solo cada día, añade aquí (cuando el código de vídeo esté en la rama principal):
+  # schedule:
+  #   - cron: '17 9 * * *'   # una vez al día, después de que Google renueve el cupo
 
 permissions:
   contents: write
