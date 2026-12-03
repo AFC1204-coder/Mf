@@ -9,7 +9,7 @@ Los ficheros de este directorio son una copia de /tmp/claude-0/libros2/ (que no 
 |---|---|---|
 | El sueño de un hombre ridículo (`sueno`) | 0f75b823-1e0f-4a47-819e-7fd13627adc5 | verificado; huellas 0 filas; **listo para publicar** |
 | Memorias del subsuelo (`subsuelo`) | 71dc1025-cb7e-4554-8462-aa4ad3919221 | verificado; huellas 0 filas; **listo para publicar** |
-| A Theory of Everything (`wilber`) | ca914b06-9fa9-4f9f-8c1a-b24b2a81c22e | 2 verificaciones sin ERROR; cargado; tras corregir 1 coma en la lección 1 (update ya hecho y comprobado por md5 del cuerpo) **falta repetir la comprobación completa de huellas (debe dar 0 filas)** y publicar |
+| A Theory of Everything (`wilber`) | ca914b06-9fa9-4f9f-8c1a-b24b2a81c22e | 2 verificaciones sin ERROR; cargado; tras corregir 1 coma en la lección 1 (update ya hecho y comprobado por md5 del cuerpo) huellas repetidas el 2026-12-03: 0 filas; **listo para publicar** |
 
 ## Corregidos, lint OK, SQL listo; falta cargar, comprobar huellas y publicar
 `cptsd` (Complex PTSD), `fuller` (Foundations of the Science of War), `livewired` (Livewired).
