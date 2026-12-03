@@ -209,7 +209,7 @@ def al_dia(entrada: Any, h: str, r: str, mp3: Path, fuera: bool = False) -> bool
 # ───────────────────────── orden ─────────────────────────
 
 
-def generar_libro(book: C.Book, tts: Any, voz: str, indice: dict[str, Any], *, con_matiz: bool = True, merge: bool = False, salida: Path = SALIDA) -> dict[str, int]:
+def generar_libro(book: C.Book, tts: Any, voz: str, indice: dict[str, Any], *, con_matiz: bool = True, merge: bool = False, salida: Path = SALIDA, solo: set[str] | None = None) -> dict[str, int]:
     out_dir = AUDIO_DIR / "output" / book.slug
     out_dir.mkdir(parents=True, exist_ok=True)
     r = huella_receta(voz, getattr(tts, "ajustes", lambda: "")(), con_matiz)
@@ -220,7 +220,13 @@ def generar_libro(book: C.Book, tts: Any, voz: str, indice: dict[str, Any], *, c
         mp3 = salida / f"{lec.id}.mp3"
         h = huella_texto(lec.titulo, lec.cuerpo, lec.autocorreccion)
         previa = indice["lecciones"].get(lec.id)
-        if al_dia(previa, h, r, mp3, fuera=str(indice.get("base") or "").startswith("https://")):
+        if solo is not None and lec.id.lower() not in solo:
+            # Regrabación de lecciones sueltas: las demás se dejan como están, con la voz con que se grabaron.
+            if not isinstance(previa, dict):
+                continue
+            cuenta["sin_cambios"] += 1
+            dur = float(previa.get("s") or 0)
+        elif al_dia(previa, h, r, mp3, fuera=str(indice.get("base") or "").startswith("https://")):
             cuenta["sin_cambios"] += 1
             dur = float(previa.get("s") or 0)
             print(f"  ↷ {n:02d} {lec.titulo[:60]} — sin cambios", flush=True)
@@ -273,11 +279,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--engine", choices=["edge", "azure", "auto", "gemini", "kokoro", "mudo"], default="edge")
     parser.add_argument("--voice", default=VOZ, help=f"Voz (por defecto la de los vídeos: {VOZ}).")
     parser.add_argument("--sin-matiz", action="store_true", help="No decir el matiz (la autocorrección) al final de cada lección.")
+    parser.add_argument("--lecciones", help="Regraba solo estas lecciones (ids separados por comas), aunque ya tengan audio; las demás del libro no se tocan.")
     parser.add_argument("--merge", action="store_true", help="Además, el libro entero en un solo MP3 (en tools/audio/output/).")
     args = parser.parse_args(argv)
 
     tts = get_tts_engine(engine=args.engine, voice=args.voice)
     indice = leer_indice()
+    solo = {x.strip().lower() for x in args.lecciones.split(",") if x.strip()} if args.lecciones else None
     total = {"nuevos": 0, "sin_cambios": 0, "fallidos": 0}
     for q in args.libros:
         try:
@@ -286,7 +294,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"\n✗ {q}: {exc}", flush=True)
             total["fallidos"] += 1
             continue
-        cuenta = generar_libro(book, tts, args.voice, indice, con_matiz=not args.sin_matiz, merge=args.merge)
+        cuenta = generar_libro(book, tts, args.voice, indice, con_matiz=not args.sin_matiz, merge=args.merge, solo=solo)
         for k, v in cuenta.items():
             total[k] += v
         indice = leer_indice()  # lo que hayan apuntado mientras tanto otras tandas
