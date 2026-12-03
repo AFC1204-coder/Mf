@@ -1,0 +1,78 @@
+{
+ "veredicto": "corregir",
+ "resumen": "Las atribuciones a la obra (irracionalidad del deseo frente al egoísmo racional, hiperconciencia y parálisis, goce de la humillación, autoengaño, rechazo del Palacio de Cristal) están en el texto. La distinción narrador/autor es correcta y se mantiene. La segunda parte solo se resume en términos genéricos y fieles (cena con Zverkov y excompañeros, Liza), sin inventar escenas. Sin ERROR; hay DUDA que conviene suavizar. Corpus: Kahneman, Haidt, Camus, Frankl, Becker (Ernest), Scott y Jacobs (Jane) existen en la tabla libros.",
+ "hallazgos": [
+  {
+   "donde": "lección 1 · autocorreccion y pregunta 3 (y opción correcta/explicación)",
+   "severidad": "DUDA",
+   "problema": "Se afirma que «el autor lo construye como caricatura deliberada» y se pregunta con eso como clave. Es una interpretación: Dostoievski, en la nota al encabezado, dice que el autor de las Notas y las Notas son ficticios pero que personajes así «deben existir» en la sociedad de su tiempo, es decir, lo presenta como tipo representativo, no como mera caricatura (no pude confirmar la redacción literal de la nota). Lo que sí es sólido: narrador distinto del autor y poco fiable.",
+   "propuesta": "Sustituir «el autor lo construye como caricatura deliberada» por «el autor lo construye como un personaje ficticio, exagerado y poco fiable, que presenta como un tipo representativo de su época». En la pregunta 3, cambiar la opción correcta a «Que habla un personaje ficticio y poco fiable, así que no debe atribuirse al autor sin más la tesis de que la gente actúa contra su interés». Lo mismo en lecciones 2, 3 y 5 donde se dice «caricatura» como hecho (preguntas 2.3 y 5 de autocorrección): usar «personaje exagerado» o «según una lectura frecuente».",
+   "evidencia": "Wikipedia/Britannica/Brians sobre Notes from Underground; nota del autor al inicio de la parte I (comprobar en edición crítica; Gutenberg pg600)."
+  },
+  {
+   "donde": "lección 3 · autores_relacionados",
+   "severidad": "DUDA",
+   "problema": "Se lista a Becker en autores_relacionados pero el texto de conexion_cruzada solo menciona a Haidt y Frankl. Inconsistencia: el vínculo declarado en metadatos no está explicado.",
+   "propuesta": "Eliminar «Becker» de autores_relacionados de la lección 3 (o añadir una frase que lo justifique, p. ej. «y con Becker, para quien buena parte de la conducta humana es defensa frente a la amenaza a la propia valía»).",
+   "evidencia": "Revisión interna del paquete; Becker, The Denial of Death, está en el corpus."
+  },
+  {
+   "donde": "lección 3 · conexion_cruzada (Haidt)",
+   "severidad": "DUDA",
+   "problema": "«Haidt estudia cómo la reputación y la moral operan como defensa del yo»: es una formulación vaga. Haidt (The Righteous Mind) trata de la gestión de la reputación y de la moral como pegamento grupal, no de «defensa del yo» como tal.",
+   "propuesta": "Reemplazar por «puede leerse junto a Haidt, que estudia cómo la preocupación por la reputación y la justificación moral influyen en la conducta».",
+   "evidencia": "Conocimiento sólido de The Righteous Mind (cap. 4, «Reputation»; corpus: libros de Haidt presentes)."
+  },
+  {
+   "donde": "lección 2 · conexion_cruzada (Frankl)",
+   "severidad": "DUDA",
+   "problema": "«Para Frankl el sentido se encuentra en la acción y la responsabilidad más que en la introspección sin fin» simplifica: Frankl sitúa el sentido en crear/hacer, en vivenciar valores (amor, naturaleza) y en la actitud ante el sufrimiento inevitable. Sí critica la hiperreflexión en su logoterapia, pero eso no está en El hombre en busca de sentido de forma central.",
+   "propuesta": "Reemplazar por «También con Frankl, que sitúa el sentido en la tarea, en el vínculo con otros y en la actitud ante el sufrimiento, más que en el examen de uno mismo».",
+   "evidencia": "Conocimiento sólido de El hombre en busca de sentido (tres vías de sentido)."
+  },
+  {
+   "donde": "lección 5 · cuerpo y autocorrección (contexto histórico)",
+   "severidad": "DUDA",
+   "problema": "Omisión relevante, no error: la parte I polemiza explícitamente con el racionalismo utópico de Chernyshevsky (¿Qué hacer?, el Palacio de Cristal) y la censura mutiló el capítulo final donde Dostoievski deducía la necesidad de la fe en Cristo (carta a su hermano Mijaíl). Afirmar que «no ofrece una alternativa cumplida» es compatible con ello, pero sin ese dato puede leerse como que el autor no tenía alternativa.",
+   "propuesta": "Añadir a la lección 5: «La polémica se dirige sobre todo contra el racionalismo de Chernyshevsky y su Palacio de Cristal; además, el propio Dostoievski dijo que la censura suprimió los pasajes en que el texto apuntaba a la fe cristiana como salida, por lo que la versión publicada queda sin alternativa». Alternativamente, eliminar solo si se prefiere no entrar en ello.",
+   "evidencia": "https://en.wikipedia.org/wiki/Notes_from_Underground ; https://www.britannica.com/topic/Notes-from-the-Underground ; carta a Mijaíl Dostoievski, 26 mar 1864."
+  },
+  {
+   "donde": "lección 5 · cuerpo («Lo que le molesta no es que sea injusta, sino que cierra el espacio de lo imprevisible»)",
+   "severidad": "DUDA",
+   "problema": "Formulación demasiado categórica: el narrador también objeta que el Palacio de Cristal es una construcción de la que «no se puede sacar la lengua» y que reduce al hombre a una tecla; la objeción de «injusticia» simplemente no es la suya. «Ahogar lo imprevisible» es la lectura dominante, pero «no es que sea injusta» es una negación que el texto no formula.",
+   "propuesta": "Reemplazar por «Lo que parece molestarle es sobre todo que cierre el espacio de lo imprevisible».",
+   "evidencia": "Parte I, caps. VII-IX (Gutenberg pg600); Brians, resúmenes."
+  },
+  {
+   "donde": "lección 5 · pregunta 3 / explicación",
+   "severidad": "DUDA",
+   "problema": "La explicación menciona a Scott y Jacobs como «críticas de la planificación desde arriba», pero Jacobs critica el urbanismo planificado, no la «planificación centralizada» en general; la opción correcta usa «planificación centralizada», que encaja mejor con Scott. Sin riesgo de clave errónea (única correcta).",
+   "propuesta": "Opción correcta: «Con críticas de la planificación desde arriba que ignora el conocimiento práctico y la singularidad de las personas.»",
+   "evidencia": "Seeing Like a State (Scott) y The Death and Life of Great American Cities (Jacobs), ambos en el corpus."
+  },
+  {
+   "donde": "lecciones 1-5 · atribuciones generales",
+   "severidad": "OK",
+   "problema": "Comprobado contra el texto y resúmenes: narrador funcionario retirado (asesor colegiado), resentido, que discute con interlocutores imaginarios; tecla de piano; rechazo de 2x2=4 y del Palacio de Cristal; hiperconciencia como enfermedad y desprecio/envidia del hombre de acción; goce en la propia humillación y en el despecho impotente; admisión de que no cree todo lo que escribe; parte II: recuerdos a los 24 años, cena con Zverkov y excompañeros, Liza. Nada inventado.",
+   "propuesta": "mantener",
+   "evidencia": "https://www.gutenberg.org/cache/epub/600/pg600-images.html ; https://www.gradesaver.com/notes-from-underground/study-guide/summary ; https://www.litcharts.com/lit/notes-from-underground/summary"
+  },
+  {
+   "donde": "conexiones cruzadas (Kahneman, Haidt, Camus, Becker, Scott, Jacobs)",
+   "severidad": "OK",
+   "problema": "Los autores existen en el corpus (Thinking, Fast and Slow y Noise; The Righteous Mind, The Happiness Hypothesis; El mito de Sísifo; The Denial of Death de Ernest Becker; Seeing Like a State; The Death and Life of Great American Cities de Jane Jacobs; El hombre en busca de sentido). Se declaran lecturas propias y no se atribuyen comentarios sobre la novela. Cuidado con homónimos en la tabla: Gavin de Becker, Max Jacobson, Scott H. Young no son los autores aludidos.",
+   "propuesta": "mantener",
+   "evidencia": "execute_sql sobre libros (proyecto aduizdiiacrvpoavjmab)."
+  },
+  {
+   "donde": "preguntas (15)",
+   "severidad": "OK",
+   "problema": "En todas hay una sola correcta defendible; los distractores son claramente falsos respecto al texto o a la lección y son contestables solo con la lección. Claves revisadas: 1.1=1, 1.2=1, 1.3=2, 2.1=0, 2.2=3, 2.3=0, 3.1=2, 3.2=0, 3.3=1, 4.1=3, 4.2=1, 4.3=0, 5.1=2, 5.2=2, 5.3=3. Sujeto a la corrección de la DUDA sobre «caricatura» en 1.3.",
+   "propuesta": "mantener",
+   "evidencia": "revisión lógica de opciones"
+  }
+ ],
+ "cifras_no_verificadas": [],
+ "notas": "cifras: solo 1864 (correcto: publicada en Epokha, 1864). citas_literales vacías; las cita_memorable no se presentan como del autor. ERROR: 0; DUDA: 7."
+}

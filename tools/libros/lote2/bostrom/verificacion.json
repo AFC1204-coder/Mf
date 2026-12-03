@@ -1,0 +1,85 @@
+{
+ "veredicto": "corregir",
+ "resumen": "El núcleo conceptual atribuido a Bostrom (ortogonalidad, convergencia instrumental, control de capacidades vs selección de motivaciones, instanciación perversa, oráculos/genios/soberanos/herramientas, despegue lento/intermedio/rápido con la razón optimización/resistencia, singleton y ventaja estratégica decisiva) está en el libro y bien descrito, presentado como argumento y sin atribuirle nada de la IA actual. No hay fechas ni probabilidades en el paquete (solo 2014, año de publicación, correcto). Problemas: 1 ERROR (Hume no está en el corpus) y varias DUDA menores de precisión.",
+ "hallazgos": [
+  {
+   "donde": "lección 1 · conexion_cruzada y autores_relacionados",
+   "severidad": "ERROR",
+   "problema": "Se enlaza con «Hume», que no está en el corpus (consulta a la tabla libros del proyecto aduizdiiacrvpoavjmab: ningún registro con autor o título 'Hume'). Un autor relacionado debe corresponder a un libro del corpus.",
+   "propuesta": "Quitar «Hume» de autores_relacionados (dejar [\"Wiener\",\"Deutsch\"]) y sustituir la conexion_cruzada por: «Puede leerse junto a Wiener, cuya reflexión sobre cibernética y sociedad atiende a las máquinas que actúan con propósitos, y contrastarse con Deutsch, que defiende que el conocimiento crece por conjeturas y crítica y desde cuyo marco cabe discutir hasta qué punto creatividad y fines se separan. Son lecturas propias, no posiciones atribuidas.»",
+   "evidencia": "execute_sql: select autor,titulo from libros where autor ilike '%hume%' or titulo ilike '%hume%' devuelve []. El resto (Taleb, Hayek, Wiener, Elster, Kurzweil, Deutsch, Meadows, Kuhn, Tilly, North, Popper) sí figuran en el corpus."
+  },
+  {
+   "donde": "lección 4 · cuerpo (primer párrafo) y pregunta 3 (explicación)",
+   "severidad": "DUDA",
+   "problema": "Se afirma que Bostrom «no ofrece fechas ni cálculos de probabilidad» y que trata la velocidad «como incertidumbre y no como pronóstico». En el cap. 4 el libro sí argumenta que un despegue rápido o intermedio es más verosímil que uno lento (resúmenes del capítulo coinciden), y en el cap. 1 cita encuestas de expertos con fechas. Es una caracterización demasiado categórica de lo que el libro hace.",
+   "propuesta": "Cuerpo: sustituir «No ofrece fechas ni cálculos de probabilidad como si fueran predicciones; ordena las posibilidades para razonar sobre sus consecuencias.» por «Argumenta que un despegue rápido o intermedio es más verosímil que uno lento, pero lo presenta como un razonamiento sobre posibilidades, no como un pronóstico con fecha.» Y la última frase: «qué velocidad sería la real es una cuestión abierta, y el propio autor reconoce la incertidumbre.» Explicación de la pregunta 3: «El libro razona sobre posibilidades y reconoce la incertidumbre; no demuestra inevitabilidad ni describe sistemas actuales.»",
+   "evidencia": "Resúmenes del cap. 4 (p. ej. https://www.lesswrong.com/posts/GT8uvxBjidrmM3MCv/superintelligence-6-intelligence-explosion-kinetics): concluye que un despegue rápido o intermedio parece probable y que el lento es improbable. No pude consultar el texto primario; por eso DUDA y no ERROR."
+  },
+  {
+   "donde": "lección 3 · cuerpo (último párrafo)",
+   "severidad": "DUDA",
+   "problema": "La tipología se describe como distinción «según cuánta autonomía tengan». Es una simplificación: oráculo (responde preguntas), genio (ejecuta órdenes y vuelve a esperar), soberano (persigue una misión abierta); la «herramienta» se caracteriza por no estar orientada a metas. El libro subraya además que difieren sobre todo en el enfoque de control que admiten.",
+   "propuesta": "«El libro también discute distintas formas de sistema, a las que llama oráculos (responden preguntas), genios (ejecutan órdenes), soberanos (persiguen una misión abierta) y herramientas (no orientadas a metas), que plantean problemas de control distintos.»",
+   "evidencia": "Notas de lectura del cap. 10 (https://www.lesswrong.com/lw/l9q/superintelligence_15_oracles_genies_and_sovereigns)."
+  },
+  {
+   "donde": "lección 3 · autocorrección",
+   "severidad": "DUDA",
+   "problema": "(a) Se afirma como hecho que los modelos de lenguaje «plantean problemas de otra naturaleza»; es una tesis discutida (muchos investigadores ven continuidad). (b) «solo un mapa de dificultades» infravalora que el libro examina propuestas (p. ej. normatividad indirecta, volición extrapolada coherente) sin darlas por cerradas.",
+   "propuesta": "Sustituir por «El planteamiento ha sido criticado por abstracto y fue escrito antes de los modelos de lenguaje actuales, que el libro no trata; se discute cuánto de su análisis se aplica a ellos.» y «El libro no ofrece soluciones técnicas cerradas: sobre todo un mapa de dificultades, con algunas propuestas exploratorias.»",
+   "evidencia": "Razonamiento: afirmación no atribuible al libro y debatida; el cap. 13 del libro discute propuestas de especificación de valores (conocimiento sólido)."
+  },
+  {
+   "donde": "lección 5 · autocorrección",
+   "severidad": "DUDA",
+   "problema": "«que muchos historiadores y politólogos consideran poco realistas» es una generalización sin fuente concreta. La crítica a la ventaja estratégica decisiva existe (p. ej. el debate sobre «foom» y sobre si habrá un único proyecto dominante), pero no se puede atribuir a «muchos historiadores y politólogos».",
+   "propuesta": "Sustituir por «…depende de supuestos fuertes sobre ventajas decisivas y sobre la posibilidad de consolidarlas, que algunos críticos consideran poco realistas dado que el poder suele estar disperso.»",
+   "evidencia": "Existencia de la crítica: https://aiimpacts.org/?p=1967 y debates en LessWrong; sin fuente para la generalización."
+  },
+  {
+   "donde": "lección 5 · conexion_cruzada (Popper)",
+   "severidad": "DUDA",
+   "problema": "«la sociedad abierta» remite a La sociedad abierta y sus enemigos, que no figura entre los libros de Popper del corpus (La lógica de la investigación científica; Conjectures and Refutations). La descripción de Popper es correcta, pero el cruce se apoya en una obra que la app no tiene.",
+   "propuesta": "Reformular: «con Popper, cuya defensa de la crítica y la corrección de errores (Conjectures and Refutations) invita a preguntar quién podría corregir a quien decide». Alternativa: mantener y aceptar el cruce como lectura propia.",
+   "evidencia": "execute_sql: títulos de Popper en el corpus."
+  },
+  {
+   "donde": "lección 6 · cuerpo, idea_clave y pregunta 1 / descripcion_breve",
+   "severidad": "DUDA",
+   "problema": "Encuadrar el libro como «cadena de argumentos condicionales» que no es predicción es razonable, pero parcial: Bostrom también sostiene tesis sustantivas (p. ej. que el resultado por defecto de una explosión de inteligencia mal controlada sería catastrófico) y que el despegue rápido es verosímil. Presentarlo como puramente condicional lo suaviza.",
+   "propuesta": "Añadir en el cuerpo: «Aun así, el autor defiende tesis sustantivas, como que sin una solución previa al problema del control el resultado probable sería malo; lo que no ofrece es un calendario.» Mantener «argumentos» y evitar «puramente condicional».",
+   "evidencia": "Conocimiento sólido del libro (caps. 8-9) y resúmenes consultados."
+  },
+  {
+   "donde": "lección 1 · autocorrección",
+   "severidad": "DUDA",
+   "problema": "«una tesis de posibilidad lógica»: Bostrom la formula como posibilidad en principio, pero añade que de ella más la convergencia instrumental se pueden predecir comportamientos; también precisa que no vale para cualquier combinación sin límites. Matiz menor.",
+   "propuesta": "Sustituir «posibilidad lógica» por «posibilidad en principio».",
+   "evidencia": "Cap. 7 del libro (conocimiento sólido)."
+  },
+  {
+   "donde": "lecciones 1-6 · OK comprobados",
+   "severidad": "OK",
+   "problema": "Comprobado: ortogonalidad (cap. 7, formulación «casi cualquier nivel de inteligencia con casi cualquier fin final»); clips (cap. 8); convergencia instrumental y lista de impulsos (autoconservación, integridad de metas, mejora cognitiva, recursos; cap. 7); control de capacidades vs selección de motivaciones (cap. 9); instanciación perversa (cap. 8); oráculos/genios/soberanos/herramientas (cap. 10); despegue lento/intermedio/rápido y óptimización/resistencia (cap. 4); singleton y ventaja estratégica decisiva, con vínculo a despegue rápido (cap. 5, y escenarios multipolares en cap. 11); sin cifras, fechas ni probabilidades en el paquete.",
+   "propuesta": "—",
+   "evidencia": "https://nickbostrom.com/fut/singleton; https://www.lesswrong.com/posts/GT8uvxBjidrmM3MCv/superintelligence-6-intelligence-explosion-kinetics; notas de lectura de los caps. 9-10; conocimiento sólido."
+  },
+  {
+   "donde": "conexiones cruzadas (excepto Hume y matiz de Popper)",
+   "severidad": "OK",
+   "problema": "Wiener, Elster (precompromiso, Ulysses and the Sirens), Taleb, Hayek, Kurzweil, Deutsch, Meadows, Kuhn, Tilly y North existen en el corpus y las descripciones son correctas; todos los cruces se declaran lecturas propias y no se les atribuye opinión sobre el libro.",
+   "propuesta": "—",
+   "evidencia": "execute_sql sobre libros (proyecto aduizdiiacrvpoavjmab)."
+  },
+  {
+   "donde": "preguntas 1-6",
+   "severidad": "OK",
+   "problema": "Las 18 preguntas tienen una única opción correcta, distractores claramente falsos y respuesta derivable del texto de la lección. Única salvedad: la explicación de L4Q3 hereda la DUDA de la lección 4 (ver arriba).",
+   "propuesta": "Ajustar solo la explicación de L4Q3 como se indica.",
+   "evidencia": "Revisión de claves y opciones."
+  }
+ ],
+ "cifras_no_verificadas": [],
+ "notas": "Contraste con el libro basado en resúmenes y notas de lectura (no pude acceder al texto primario); el paquete no incluye citas literales ni cifras salvo 2014 (correcto, OUP)."
+}

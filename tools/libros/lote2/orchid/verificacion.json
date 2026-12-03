@@ -1,0 +1,83 @@
+{
+ "veredicto": "corregir",
+ "resumen": "Paquete en general prudente y bien calibrado (epigenetica con cautela, leccion 5 declarada como lectura de la app, conexiones cruzadas sin atribuir la tesis a nadie). Dos ERROR puntuales y varias DUDA menores. 0 de 5 lecciones con error grave de fondo; no procede rechazar.",
+ "corpus": "Consulta a tabla libros (proyecto aduizdiiacrvpoavjmab): estan Sapolsky (Why Zebras Don't Get Ulcers, Comportate), van der Kolk (The Body Keeps the Score), Damasio (Descartes' Error), Barrett (How Emotions Are Made, Seven and a Half Lessons), Haidt (Righteous Mind, Happiness Hypothesis, Coddling, Anxious Generation), Kandel (Principles of Neural Science), Dweck (Mindset), Gopnik (The Gardener and the Carpenter). Los ocho autores existen en el corpus. Boyce aun no esta (correcto, es libro nuevo).",
+ "hallazgos": [
+  {
+   "donde": "leccion 2 · cuerpo (2.º parrafo) y idea implicita; tension con leccion 3",
+   "severidad": "ERROR",
+   "problema": "Presenta la calibracion como lineal: entorno peligroso => reactividad alta; entorno estable => respuesta mesurada. La teoria de Boyce y Ellis (2005, Development and Psychopathology 17:271-301) predice una relacion en U: la reactividad alta aparece de forma desproporcionada tanto en entornos muy estresantes como en entornos muy protegidos/de bajo estres, y la minima en entornos moderadamente estresantes. Omitirlo da una idea falsa del mecanismo central del libro y contradice el ejemplo de la leccion 3 (nino muy reactivo criado con cuidado atento).",
+   "propuesta": "Sustituir la frase «un entorno percibido como peligroso o impredecible podria empujar a una respuesta mas intensa, pensada para estar alerta, mientras que un entorno estable permitiria una respuesta mas mesurada» por: «Segun la hipotesis de Boyce y Ellis, la relacion no seria lineal sino en forma de U: tanto los entornos muy adversos como los muy protectores tenderian a producir mas ninos de alta reactividad, mientras que los entornos moderadamente estresantes producirian la reactividad mas baja. En el primer caso la alta reactividad prepararia para el peligro; en el segundo, permitiria aprovechar mejor el apoyo.» Anadir a la autocorreccion: «La forma en U ha recibido apoyo parcial y no esta establecida de modo concluyente.»",
+   "evidencia": "Resumen del articulo de 2005 y de su estudio companero (Ellis, Essex y Boyce) en Cambridge/PubMed: https://pubmed.ncbi.nlm.nih.gov/16761546/ ; https://experts.arizona.edu/en/publications/biological-sensitivity-to-context-i-an-evolutionary-developmental/ (solo se leyeron resumenes; el texto completo no estaba accesible)."
+  },
+  {
+   "donde": "leccion 3 · cuerpo (parrafos 2 y 4)",
+   "severidad": "ERROR",
+   "problema": "Dice «De ahi el titulo del libro, que habla de por que unos ninos luchan y de como todos pueden prosperar» y «el titulo del libro termina en un mensaje de esperanza». El titulo es «The Orchid and the Dandelion»; lo citado es el subtitulo («Why Some Children Struggle and How All Can Thrive»).",
+   "propuesta": "Cambiar por «De ahi el subtitulo del libro, que habla de por que unos ninos luchan y de como todos pueden prosperar» y «Por eso insiste en que el subtitulo del libro apunta a un mensaje de esperanza».",
+   "evidencia": "Ficha editorial: https://www.penguinrandomhouse.com/books/530005/the-orchid-and-the-dandelion-by-w-thomas-boyce/9781101970218/ ; NPR 2019: https://www.npr.org/sections/health-shots/2019/03/04/699979387/"
+  },
+  {
+   "donde": "leccion 1 · cuerpo (1.º parrafo)",
+   "severidad": "DUDA",
+   "problema": "«Otros, menos numerosos» es correcto en sentido cualitativo (Boyce habla de una minoria, en torno a 1 de cada 5 segun sus entrevistas), pero no se pudo confirmar la cifra concreta; ademas la metafora de la orquidea es de Boyce, pero el termino «diente de leon» (ninos resilientes) procede de la tradicion sueca y de la literatura previa; atribuir todo a Boyce como «su metafora» es algo impreciso.",
+   "propuesta": "Mantener «menos numerosos» sin cifra. Opcional: «Boyce propone, con una metafora que toma de la tradicion popular, ...».",
+   "evidencia": "NPR: una minoria de ninos son «orchid children» (https://www.npr.org/sections/health-shots/2019/03/04/699979387/). La cifra 20 % no se pudo confirmar en busqueda."
+  },
+  {
+   "donde": "leccion 1 · cuerpo (3.er parrafo) y leccion 5 · cuerpo",
+   "severidad": "DUDA",
+   "problema": "«el libro propone» que la diferencia entre hermanos esta en la reactividad del organismo, y (leccion 5) «el libro presenta la sensibilidad como un rasgo con grados y con varias dimensiones». La primera es coherente con la tesis (NPR: respuestas de lucha/huida y cortisol mayores), pero el ejemplo de los dos hermanos es ilustracion de la app, no un caso verificado del libro; la segunda no se pudo confirmar (Boyce tambien usa la dicotomia 20/80 en el libro).",
+   "propuesta": "Leccion 1: «Un ejemplo ilustrativo: ... Segun la tesis de Boyce, parte de la diferencia podria estar en...». Leccion 5: sustituir «Aunque el libro presenta la sensibilidad como un rasgo con grados y con varias dimensiones» por «Aunque la investigacion sobre sensibilidad suele describirla como un rasgo graduado,».",
+   "evidencia": "No se pudo acceder al texto del libro; solo entrevistas (NPR, Psychology Today, Scientific American)."
+  },
+  {
+   "donde": "leccion 1 y 4 · conexion_cruzada / autores_relacionados",
+   "severidad": "DUDA",
+   "problema": "Barrett figura en autores_relacionados de la leccion 1 sin que la conexion la mencione; Damasio figura en la leccion 4 con «Puede leerse junto a Damasio» sin contenido. Lista de autores sin justificacion. El resto es defendible: Sapolsky (interaccion biologia-entorno, estres cronico; Why Zebras, Comportate), van der Kolk (adversidad temprana en el cuerpo; The Body Keeps the Score), Kandel (la experiencia modifica sinapsis; Principles of Neural Science), Haidt (Coddling/Anxious Generation tratan crianza y entorno), Dweck (Mindset, efecto de etiquetas y creencias), Gopnik (Gardener and Carpenter, critica del modelo carpintero), Barrett (rechazo de categorias rigidas, How Emotions Are Made).",
+   "propuesta": "Leccion 1: quitar «Barrett» de autores_relacionados o anadir una frase que lo justifique. Leccion 4: quitar «Damasio» de autores_relacionados y de la frase «Puede leerse junto a Damasio». Leccion 3: la frase sobre Haidt es vaga; reformular como «Haidt, que en Coddling y The Anxious Generation discute como la crianza y el entorno moldean a los jovenes».",
+   "evidencia": "Consulta SQL a libros (titulos presentes) y conocimiento solido de las obras."
+  },
+  {
+   "donde": "leccion 3 · autocorreccion",
+   "severidad": "DUDA",
+   "problema": "Correcta en sustancia (debate diatesis-estres vs susceptibilidad diferencial, analisis estadistico, replicas desiguales), pero imprecisa: no nombra la objecion metodologica principal (necesidad de distinguir crossover genuino de interaccion ordinal, p. ej. criterios de Roisman et al. 2012) ni que parte del apoyo a genes candidatos (5-HTTLPR, DRD4) no se ha replicado bien.",
+   "propuesta": "Anadir: «Los criterios para distinguir un cruce genuino (susceptibilidad diferencial) de un simple efecto de vulnerabilidad dependen del analisis estadistico, y varios hallazgos con genes candidatos no se han replicado de forma consistente.»",
+   "evidencia": "Literatura de revision: https://pmc.ncbi.nlm.nih.gov/articles/PMC10720674/ ; https://arxiv.org/pdf/1712.04058 (solo contexto; no se verifico cada afirmacion)."
+  },
+  {
+   "donde": "leccion 4 · cuerpo (ejemplo final)",
+   "severidad": "DUDA",
+   "problema": "«inclinar a uno hacia la ansiedad y al otro hacia una gran capacidad de respuesta y empatia»: la empatia como resultado favorable no es algo que se pueda atribuir al libro; es ejemplo de la app.",
+   "propuesta": "Reescribir: «inclinar a uno hacia la ansiedad y al otro hacia un buen ajuste y bienestar». O indicar «como ejemplo ilustrativo».",
+   "evidencia": "Sin respaldo en las fuentes consultadas."
+  },
+  {
+   "donde": "leccion 4 · cuerpo (epigenetica)",
+   "severidad": "DUDA",
+   "problema": "«el libro discute que la experiencia temprana puede dejar marcas en como se regulan los genes»: coherente con las entrevistas (Psychology Today recoge la epigenetica como mecanismo probable), pero no se pudo verificar en el texto. Tratamiento de la epigenetica en el paquete es correcto y cauto (sin cambiar la secuencia de ADN; evidencia animal; asociacion no es causa; replicas desiguales de variantes genicas); sin afirmaciones falsas.",
+   "propuesta": "Mantener, suavizando a «segun el autor, el entorno podria influir...» (ya redactado con condicional). Nada que eliminar.",
+   "evidencia": "https://www.psychologytoday.com/us/articles/201901/why-some-children-are-orchids-and-others-are-dandelions"
+  },
+  {
+   "donde": "leccion 5 · conjunto",
+   "severidad": "DUDA",
+   "problema": "La leccion esta correctamente declarada como lectura propia («no una tesis de Boyce»; idea_clave «Esta leccion propone»; autocorreccion «no hay pruebas de que el libro promueva etiquetar»). Unica reserva: «las expectativas influyen en la conducta» se presenta de forma general; los efectos de expectativa (Pygmalion) tienen evidencia desigual, aunque la propia autocorreccion lo trata como analogia.",
+   "propuesta": "Cambiar «y las expectativas influyen en la conducta» por «y las expectativas pueden influir en como se trata a alguien».",
+   "evidencia": "Conocimiento solido; la leccion ya marca el limite en la autocorreccion."
+  }
+ ],
+ "ok": [
+  {"donde": "cifras · 2019", "estado": "OK", "como": "Libro publicado en 2019 (Knopf/Penguin Random House; entrevista NPR de marzo de 2019)."},
+  {"donde": "lecciones 1-3 · tesis central", "estado": "OK", "como": "Metafora orquidea/diente de leon, minoria mas sensible y reactiva, mayor respuesta de lucha-huida y cortisol con efectos sobre inmunidad: NPR 2019 y Psychology Today."},
+  {"donde": "leccion 3 · susceptibilidad diferencial y BSC", "estado": "OK", "como": "Boyce y Ellis 2005 (biological sensitivity to context) y Ellis, Boyce, Belsky et al. 2011 convergen con susceptibilidad diferencial: https://pmc.ncbi.nlm.nih.gov/articles/PMC2834322/"},
+  {"donde": "preguntas (20)", "estado": "OK", "como": "Cada correcta es unica y se responde con el texto. Sin clave mala. Las preguntas de leccion 2 (reactividad alta como preparacion) heredan el problema del ERROR 1 solo por omision; la clave sigue siendo correcta."},
+  {"donde": "citas", "estado": "OK", "como": "citas_literales vacio; cita_memorable no atribuida ni entrecomillada como de Boyce."}
+ ],
+ "cifras_no_verificadas": [
+  "Proporcion de ninos «orquidea» (~20 %, no declarada en el paquete; no confirmada)",
+  "Que el libro trate la epigenetica en el detalle que sugiere la leccion 4 (solo confirmada via entrevistas)",
+  "Que el libro presente la sensibilidad como rasgo graduado (leccion 5)"
+ ],
+ "limites": "No se pudo acceder al texto del libro; la verificacion se apoya en entrevistas (NPR, Psychology Today, Scientific American) y resumenes de los articulos de Boyce y Ellis."
+}

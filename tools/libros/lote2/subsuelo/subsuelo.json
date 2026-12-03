@@ -1,0 +1,306 @@
+{
+ "confianza": "media",
+ "libro": {
+  "autor": "Fiódor Dostoievski",
+  "titulo": "Memorias del subsuelo",
+  "año": 1864,
+  "eje": "Filosofía",
+  "eje_principal": "Pensamiento y Civilización",
+  "sub_eje": "Filosofía",
+  "descripcion_breve": "Novela corta en dos partes: un monólogo de ideas de un narrador resentido contra el racionalismo de su época y un relato de episodios de su vida que muestra sus contradicciones."
+ },
+ "cifras": [
+  {
+   "valor": "1864",
+   "fuente": "Año de publicación de la obra",
+   "estado": "verificada"
+  }
+ ],
+ "citas_literales": [],
+ "lecciones": [
+  {
+   "orden": 1,
+   "titulo": "El deseo no obedece a la cuenta del interés propio",
+   "cuerpo": "En la primera parte de la novela corta, el narrador, un funcionario retirado, resentido y solitario que habla desde su rincón, discute con un lector imaginario. Su blanco es una idea muy extendida en su época: que el ser humano, si se le explica con claridad dónde está su verdadero provecho, actuará siempre conforme a él, como quien resuelve una operación aritmética. Contra esa imagen, el narrador sostiene que las personas a veces eligen lo que les perjudica, precisamente para afirmar que no son una pieza de un mecanismo ni una tecla de piano que alguien pueda tocar a voluntad.\n\nEl mecanismo que describe es sencillo de enunciar. Un modelo del egoísmo racional supone que el deseo sigue al cálculo: primero se conoce el interés, después se quiere. El narrador invierte la relación: lo que se quiere es poder querer a capricho, y esa libertad le parece más valiosa que cualquier ventaja concreta. Por eso, cuando alguien demuestra con lógica que una conducta conviene, el narrador puede responder con una conducta absurda, solo para conservar su margen de arbitrariedad.\n\nConviene leer esto con cuidado. Quien habla es un personaje, no el autor, y el relato lo muestra como alguien amargado cuya argumentación sirve también para justificar su propia ineptitud. Lo que esta lección propone es una lectura general: la novela pone en escena un límite de los modelos que reducen la conducta a utilidad calculable, porque el deseo humano incluye el orgullo, la contradicción y la necesidad de sentirse libre. Esa intuición dialoga con la psicología moderna de la decisión, que ha mostrado que las personas no se comportan como calculadoras perfectas.\n\nLa implicación práctica no es elogiar lo irracional, sino desconfiar de cualquier explicación de la conducta, propia o ajena, que se presente como cerrada y sin residuo.",
+   "idea_clave": "El narrador sostiene que el deseo humano no se reduce al interés calculado: la persona puede querer su propia libertad de capricho incluso a costa de su beneficio.",
+   "cita_memorable": "Un modelo que explica toda conducta por el provecho calculado olvida que la gente también quiere sentirse libre de ser calculada.",
+   "conexion_cruzada": "Esto conecta con Kahneman, cuyo trabajo sobre los sesgos de la decisión cuestiona la imagen del agente puramente racional, aunque por un camino empírico muy distinto del literario. Puede leerse junto a Haidt, que insiste en que la razón suele ir detrás de impulsos y emociones. Y con Camus, cuyo ensayo sobre el absurdo también parte de una tensión entre lo que la razón exige y lo que la vida ofrece. Son lecturas propias de esta biblioteca, no afirmaciones de esos autores sobre la novela.",
+   "autocorreccion": "Es una lectura interpretativa: el texto no ofrece una teoría del deseo, sino la voz de un personaje que polemiza y se contradice, y el autor lo construye como un personaje ficticio, exagerado y poco fiable. Atribuir al autor la tesis de que la gente actúa contra su interés sería un error; la novela más bien explora lo que ocurre cuando alguien lleva esa idea hasta el final. Además, el narrador exagera: que el deseo no se reduzca al cálculo no significa que el cálculo no importe en absoluto.",
+   "aplicacion_practica": "Cuando alguien te presente un argumento «obviamente racional» para que cambies de hábito, fíjate en si deja espacio a lo que tú quieres decidir por ti. Ejemplo: al diseñar un plan de ahorro con un familiar, ofrécele elegir entre dos opciones en vez de imponer la óptima.",
+   "autores_relacionados": [
+    "Kahneman",
+    "Haidt",
+    "Camus"
+   ],
+   "dominio_aplicacion": [
+    "decisiones",
+    "psicología cotidiana"
+   ],
+   "preguntas": [
+    {
+     "texto": "¿Qué idea de su época combate el narrador en la primera parte de la novela?",
+     "opciones": [
+      "Que el ser humano, educado en la compasión, puede superar el orgullo y vivir en armonía con quienes le rodean y le dan afecto.",
+      "Que el ser humano, informado de su verdadero provecho, actuará siempre conforme a él como si resolviera una operación aritmética.",
+      "Que el ser humano, dejado a su arbitrio, tiende a la violencia, de modo que la sociedad necesita un poder que limite sus pasiones.",
+      "Que el ser humano, sometido a una autoridad religiosa, encuentra en la obediencia la única forma de libertad que merece ese nombre."
+     ],
+     "correcta": 1,
+     "explicacion": "El blanco es el modelo del egoísmo racional: conocer el interés y actuar en consecuencia. Las demás opciones describen tesis sobre la violencia, la compasión o la obediencia que no son el objeto de su polémica.",
+     "dificultad": 2
+    },
+    {
+     "texto": "Según la lectura de esta lección, ¿por qué el narrador puede preferir una conducta absurda a una conveniente?",
+     "opciones": [
+      "Porque busca el aplauso de quienes le rodean y adapta su comportamiento a lo que el grupo espera de una persona inteligente.",
+      "Porque quiere conservar la libertad de capricho, que valora más que cualquier ventaja concreta que se le demuestre con lógica.",
+      "Porque cree que el sufrimiento es un deber moral y acepta el perjuicio como pago de una culpa que reconoce en sí mismo.",
+      "Porque ignora cuál es su interés y actúa por error de cálculo, de modo que una mejor información le haría cambiar de conducta."
+     ],
+     "correcta": 1,
+     "explicacion": "El argumento es que querer a capricho es en sí un bien. Una conducta por error de cálculo, por aplauso o por culpa no es lo que el narrador defiende en esa discusión.",
+     "dificultad": 2
+    },
+    {
+     "texto": "¿Qué advertencia hace la lección sobre cómo leer esta tesis?",
+     "opciones": [
+      "Que habla el propio autor sin intermediarios, así que la tesis debe tomarse como un tratado de psicología aplicable a cualquier persona.",
+      "Que habla un personaje secundario, así que sus ideas importan poco y la novela solo adquiere sentido en su segunda parte narrativa.",
+      "Que habla un personaje ficticio y poco fiable, así que no debe atribuirse al autor sin más la tesis de que la gente actúa contra su interés.",
+      "Que habla un personaje fiable, así que sus afirmaciones sobre el deseo son verificables y coinciden con los datos de la psicología moderna."
+     ],
+     "correcta": 2,
+     "explicacion": "La lección distingue narrador y autor y lo presenta como personaje ficticio, exagerado y poco fiable. Las otras opciones lo convierten en voz del autor, en fuente fiable o en personaje irrelevante.",
+     "dificultad": 3
+    }
+   ]
+  },
+  {
+   "orden": 2,
+   "titulo": "Pensar de más: la conciencia lúcida que paraliza",
+   "cuerpo": "Un hilo central del monólogo es la idea de que el narrador piensa demasiado para actuar. Se describe a sí mismo como alguien de conciencia excesivamente despierta, que ve todas las razones, todas las objeciones y todas las posibles lecturas de un acto antes de darlo. Frente a él coloca a la persona de acción, a quien imagina limitada, sólida y capaz de apoyarse en una causa que le parece evidente. El narrador envidia y desprecia a la vez esa tranquilidad.\n\nEl mecanismo es una regresión sin fondo. Cada motivo para actuar invita a buscar el motivo del motivo, y cada intento de justificarse revela una duda nueva. La lucidez, que debería orientar, se convierte en un lugar donde no se puede salir: ver todo con claridad no produce decisión, sino inmovilidad. El narrador convierte, además, esa inmovilidad en identidad y casi en motivo de orgullo, lo que la hace aún más difícil de abandonar.\n\nEsta lección propone leerlo como una observación general sobre la rumiación: pensar no equivale a avanzar, y hay una forma de análisis que funciona como evitación. La novela no ofrece una receta; muestra el coste humano de vivir únicamente en la cabeza, con la voluntad atrofiada por la autovigilancia.\n\nConviene recordar que el narrador es un personaje poco fiable y deliberadamente exagerado. Su diagnóstico de sí mismo puede ser también una coartada: presentar la inacción como fruto de una inteligencia superior es más cómodo que reconocer miedo o comodidad. La implicación es doble: la conciencia es valiosa, pero sin contacto con la acción se vuelve estéril.",
+   "idea_clave": "El narrador se retrata como alguien cuya conciencia excesiva ve tantas razones que le impide actuar, y convierte esa parálisis en identidad.",
+   "cita_memorable": "Analizar sin límite puede ser una manera elegante de no hacer nada, y quien la practica acaba orgulloso de su inmovilidad.",
+   "conexion_cruzada": "Esto conecta con las discusiones del corpus sobre la rumiación y la sobrepensada, y puede leerse junto a Kahneman, que distingue modos de pensar lentos y rápidos, aunque no habla de esta novela. También con Frankl, que sitúa el sentido en la tarea, en el vínculo con otros y en la actitud ante el sufrimiento, más que en el examen de uno mismo. Son vínculos de lectura propia, no atribuciones a esos autores.",
+   "autocorreccion": "La lectura corre el riesgo de patologizar a un personaje literario como si fuera un caso clínico. El narrador es un personaje ficticio, exagerado y poco fiable, no un caso clínico, y el propio narrador presume de su lucidez de forma sospechosa. Tampoco sería justo concluir que la reflexión es mala: la novela apunta a la reflexión desconectada de la acción, no a pensar en sí.",
+   "aplicacion_practica": "Si notas que das vueltas a una decisión sin avanzar, fija un plazo corto y un paso reversible. Ejemplo: en vez de seguir sopesando si escribir a alguien, redacta el mensaje hoy y decide mañana si lo envías.",
+   "autores_relacionados": [
+    "Kahneman",
+    "Frankl",
+    "Camus"
+   ],
+   "dominio_aplicacion": [
+    "decisiones",
+    "hábitos mentales"
+   ],
+   "preguntas": [
+    {
+     "texto": "¿Cómo describe el narrador su relación con la acción?",
+     "opciones": [
+      "Piensa tanto, viendo todas las razones y objeciones, que no logra actuar, y envidia a la vez que desprecia a la persona de acción.",
+      "Admira sin reservas a la persona de acción y trata de imitarla, hasta que logra convertirse en alguien seguro de sus causas.",
+      "Actúa con rapidez ante cualquier dificultad y después se arrepiente, porque la prisa le impide reflexionar sobre las consecuencias.",
+      "Se siente a gusto con la acción y la prefiere a la reflexión, aunque el entorno le obliga a pasar la vida encerrado y aislado."
+     ],
+     "correcta": 0,
+     "explicacion": "El narrador se retrata como un exceso de conciencia que paraliza. Las otras opciones invierten la relación: acción impulsiva, preferencia por actuar o admiración sin ambivalencia.",
+     "dificultad": 1
+    },
+    {
+     "texto": "¿Qué mecanismo explica la parálisis según la lección?",
+     "opciones": [
+      "El miedo a la autoridad bloquea la voluntad, de modo que la parálisis desaparece en cuanto nadie observa ni juzga lo que se hace.",
+      "La falta de información impide calcular las consecuencias, de modo que basta con reunir más datos para que la decisión resulte evidente.",
+      "La pereza física debilita el cuerpo, de modo que la inacción es sobre todo una cuestión de energía y no de pensamiento.",
+      "Cada motivo invita a buscar el motivo del motivo, de modo que la lucidez no decide sino que remite una y otra vez a nuevas dudas."
+     ],
+     "correcta": 3,
+     "explicacion": "La lección habla de una regresión: justificar genera nuevas dudas. No se trata de falta de datos, de miedo a la autoridad ni de pereza corporal.",
+     "dificultad": 2
+    },
+    {
+     "texto": "¿Qué límite señala la lección a esta lectura?",
+     "opciones": [
+      "Que el narrador es un personaje exagerado, no un caso clínico, y que la novela critica la reflexión desconectada de la acción, no el pensar en sí.",
+      "Que el narrador es un paciente real descrito con rigor, y la novela condena toda reflexión por considerarla perjudicial para la voluntad.",
+      "Que el narrador es un modelo a imitar, y la novela recomienda cultivar la conciencia lúcida aunque implique renunciar a actuar.",
+      "Que el narrador es un testigo imparcial, y la novela solo registra hechos sin juzgar el efecto de su forma de pensar."
+     ],
+     "correcta": 0,
+     "explicacion": "La autocorrección distingue personaje exagerado y diagnóstico y precisa que el problema es la reflexión sin acción. Las demás opciones la convierten en caso clínico, modelo o crónica neutral.",
+     "dificultad": 3
+    }
+   ]
+  },
+  {
+   "orden": 3,
+   "titulo": "El despecho y el goce de la propia humillación",
+   "cuerpo": "Una de las rarezas más llamativas del narrador es que parece encontrar una especie de placer en su propio malestar. En su monólogo habla de un goce sutil en sentirse humillado, en rumiar la ofensa y en no poder vengarse, y describe su resentimiento como algo que se saborea. El despecho no es aquí un simple enfado pasajero, sino un estado que se cultiva porque le da una identidad: la del ofendido que sabe más que quienes le ofenden.\n\nEl mecanismo tiene una lógica psicológica reconocible. Quien se siente inferior y no puede o no se atreve a devolver el golpe transforma la impotencia en superioridad moral o intelectual interior. La venganza imaginada sustituye a la acción real, y el rencor se alimenta de repetirse. Cuanto más se rumia, más se justifica el aislamiento, y cuanto más aislado, más material tiene el resentimiento.\n\nEn la segunda parte, el relato de episodios de su vida muestra, según cuenta el narrador, situaciones en las que busca la cercanía de otros y la estropea con su propia susceptibilidad y su necesidad de mostrarse superior o herido. Esta lección propone leerlo como una escena general: el despecho que se disfraza de lucidez acaba dañando a quien lo siente y a quienes se le acercan.\n\nNo hay que olvidar que lo narra el propio personaje, con sus exageraciones y su gusto por la autoflagelación teatral. Tomarlo como retrato exacto de la psicología humana sería excesivo; es una figura extrema que permite ver, ampliada, una tendencia ordinaria: convertir el daño recibido en un hogar.",
+   "idea_clave": "El narrador convierte el rencor y la humillación en una identidad que saborea y cultiva, lo que lo aísla y daña también a quienes se le acercan.",
+   "cita_memorable": "El despecho cultivado ofrece una superioridad barata: sustituye la acción por la memoria de la ofensa y hace del daño recibido un refugio.",
+   "conexion_cruzada": "Esto conecta con las lecturas del corpus sobre la rumiación y la identidad construida en torno a la herida, y puede leerse junto a Haidt, que estudia cómo la preocupación por la reputación y la justificación moral influyen en la conducta. También con Frankl, que trata de cómo el sufrimiento puede cobrar o perder sentido según la actitud. Son lecturas propias, no afirmaciones de esos autores sobre la novela.",
+   "autocorreccion": "Es una lectura interpretativa que corre el riesgo de moralizar: el narrador es un personaje ficticio, exagerado y poco fiable, no un tipo psicológico demostrado, y su gusto por la humillación está exagerado a propósito. Además, el relato de los episodios está filtrado por él mismo, de modo que no hay forma segura de saber cuánto de lo que cuenta ocurrió así. Conviene no extraer de la novela una regla universal sobre el resentimiento.",
+   "aplicacion_practica": "Si notas que repasas una ofensa con cierta satisfacción amarga, anota qué haría de verdad una persona sin rencor en tu lugar y haz un gesto pequeño en esa dirección. Ejemplo: responder con calma a un mensaje que te molestó en vez de ensayarlo mentalmente.",
+   "autores_relacionados": [
+    "Haidt",
+    "Frankl"
+   ],
+   "dominio_aplicacion": [
+    "emociones",
+    "relaciones"
+   ],
+   "preguntas": [
+    {
+     "texto": "¿Qué función cumple el despecho en el retrato del narrador?",
+     "opciones": [
+      "Le conduce a la reconciliación, pues la humillación lo hace más humilde y lo acerca a quienes antes consideraba inferiores.",
+      "Le ayuda a perdonar con rapidez, pues sentir despecho es un paso breve que se resuelve en cuanto se expresa ante los demás.",
+      "Le da una identidad: la del ofendido que se siente más lúcido que quienes le ofenden, y que por eso cultiva el rencor en vez de superarlo.",
+      "Le sirve de motor para cambiar su situación, pues cada ofensa recibida lo empuja a actuar y a vengarse de forma directa y eficaz."
+     ],
+     "correcta": 2,
+     "explicacion": "El despecho se cultiva como identidad. No lo impulsa a la venganza real, no se disuelve con rapidez ni lo lleva a reconciliarse.",
+     "dificultad": 2
+    },
+    {
+     "texto": "¿Qué mecanismo psicológico describe la lección?",
+     "opciones": [
+      "La impotencia se convierte en superioridad interior, y la venganza imaginada sustituye a la acción real, de modo que el rencor se alimenta de repetirse.",
+      "La culpa se convierte en generosidad, y la reparación sustituye al castigo, de modo que el rencor se disuelve al compartirse con otros.",
+      "La envidia se convierte en admiración, y la imitación sustituye a la crítica, de modo que el rencor se transforma en aprendizaje.",
+      "El miedo se convierte en valentía, y la agresión sustituye al silencio, de modo que el rencor se resuelve en un enfrentamiento abierto."
+     ],
+     "correcta": 0,
+     "explicacion": "La lección habla de impotencia transformada en superioridad imaginada. Las otras opciones describen transformaciones que no aparecen en ella.",
+     "dificultad": 2
+    },
+    {
+     "texto": "¿Qué cautela se recomienda al leer los episodios que cuenta el narrador?",
+     "opciones": [
+      "Ignorarlos por ser inventados, de modo que solo importa la primera parte y la segunda carece de valor para la lectura.",
+      "Recordar que están filtrados por él, un personaje poco fiable, de modo que no se sabe cuánto ocurrió así ni debe extraerse una regla universal.",
+      "Tomarlos como crónica objetiva del autor, de modo que cada episodio ilustra con exactitud un tipo humano fácil de reconocer.",
+      "Tratarlos como una confesión sincera y completa, de modo que el narrador es en ellos más fiable que en su monólogo."
+     ],
+     "correcta": 1,
+     "explicacion": "La autocorrección insiste en la falta de fiabilidad del narrador. No son crónica objetiva, confesión plenamente fiable ni material despreciable.",
+     "dificultad": 3
+    }
+   ]
+  },
+  {
+   "orden": 4,
+   "titulo": "Autoengaño: un narrador que se justifica a sí mismo",
+   "cuerpo": "La novela corta tiene una peculiaridad de forma que es también una lección de contenido: todo lo que sabemos llega por boca de alguien que se justifica. El narrador se dirige a un público imaginario, anticipa sus reproches y los responde de antemano, corrige lo que acaba de decir y se contradice. Esa voz defensiva es la clave para leer la obra, porque obliga al lector a desconfiar de las explicaciones que el personaje da de sí mismo.\n\nEl mecanismo del autoengaño es reconocible. Quien ha actuado mal o ha eludido actuar busca una narración que le permita conservar una imagen aceptable de sí: dice que es demasiado inteligente, o que lo desprecian por su sensibilidad, o que prefiere la verdad incómoda. Al contarse la historia de esa manera, queda protegido de la pregunta más incómoda, que es qué parte de lo ocurrido depende de él.\n\nEn la segunda parte, el narrador cuenta episodios de su juventud en los que se comporta de forma torpe o cruel con antiguos compañeros y con una joven que le ofrece afecto. Esta lección propone leerlos como un ejemplo general: el relato muestra a la vez los hechos y la maniobra con que el personaje intenta absolverse, y a veces fracasa, porque admite que no consigue convencerse del todo.\n\nSegún esta lectura, la novela distingue entre el narrador y el autor: este construye a aquel como un personaje poco fiable, y el interés está en la distancia entre lo que se dice y lo que se deja ver. La implicación práctica es aplicar esa distancia a uno mismo y preguntarse qué historia se cuenta para quedar bien.",
+   "idea_clave": "El narrador cuenta su vida defendiéndose de reproches imaginarios, y esa voz justificativa revela el autoengaño: el lector debe leer entre lo que dice y lo que muestra.",
+   "cita_memorable": "Quien se explica demasiado suele estar defendiéndose: la distancia entre lo que alguien cuenta y lo que deja ver es donde habita el autoengaño.",
+   "conexion_cruzada": "Esto conecta con Kahneman, que estudia cómo construimos historias coherentes que nos tranquilizan, y puede leerse junto a Haidt, para quien la razón suele actuar como abogada de decisiones ya tomadas. También con Becker, que trata de las defensas con que el yo evita lo que le amenaza. Son lecturas propias, no afirmaciones de esos autores sobre esta novela.",
+   "autocorreccion": "Una objeción razonable es que leer toda la obra como autoengaño puede restar peso a lo que el narrador acierta a ver, que no es poco: sus críticas a ciertas ideas de su época tienen contenido propio. Además, el relato es ficción y no un caso real, así que hablar de psicología humana a partir de él es una extrapolación. Hay que evitar reducir el texto a una moraleja sobre la honestidad personal.",
+   "aplicacion_practica": "Cuando te expliques una decisión incómoda, escribe la versión que contarías y la versión que contaría un observador neutral, y compáralas. Ejemplo: tras una discusión, anota qué hiciste tú sin justificar y qué hizo la otra persona.",
+   "autores_relacionados": [
+    "Kahneman",
+    "Haidt",
+    "Becker"
+   ],
+   "dominio_aplicacion": [
+    "autoconocimiento",
+    "relaciones"
+   ],
+   "preguntas": [
+    {
+     "texto": "¿Por qué la forma de narrar es clave para leer la novela?",
+     "opciones": [
+      "Porque todo llega por boca de varios narradores que se contradicen, lo que obliga al lector a elegir cuál de ellos dice la verdad.",
+      "Porque todo llega por boca de un narrador omnisciente que juzga a los personajes, lo que permite al lector conocer la moraleja del autor.",
+      "Porque todo llega por boca de un testigo neutral que registra los hechos, lo que permite al lector confiar en su descripción de los demás.",
+      "Porque todo llega por boca de alguien que se justifica ante un público imaginario, lo que obliga al lector a desconfiar de sus explicaciones."
+     ],
+     "correcta": 3,
+     "explicacion": "La voz es la de un único personaje defensivo y poco fiable. No hay testigo neutral, narrador omnisciente ni varios narradores.",
+     "dificultad": 1
+    },
+    {
+     "texto": "¿En qué consiste el mecanismo del autoengaño que describe la lección?",
+     "opciones": [
+      "En olvidar por completo los hechos desagradables y recordar solo los agradables, de modo que no queda nada que justificar ante los demás.",
+      "En buscar una narración que conserve una imagen aceptable de uno mismo y evite la pregunta de qué parte de lo ocurrido depende de uno.",
+      "En reconocer abiertamente cada error y pedir perdón, de modo que la imagen de uno mismo se repara gracias al juicio de los otros.",
+      "En culpar siempre a una sola persona concreta, de modo que el relato se apoya en un enemigo claro y deja de requerir otras explicaciones."
+     ],
+     "correcta": 1,
+     "explicacion": "El autoengaño es una historia protectora que evita la responsabilidad. No es amnesia, ni reconocimiento sincero, ni culpar a una única persona.",
+     "dificultad": 2
+    },
+    {
+     "texto": "¿Qué límite reconoce la lección al leer la obra como autoengaño?",
+     "opciones": [
+      "Que puede restar peso a lo que el narrador acierta a ver, y que extrapolar de una ficción a la psicología humana es un salto.",
+      "Que la obra no tiene ninguna dimensión psicológica, y que cualquier lectura de este tipo es un anacronismo sin base alguna en el texto.",
+      "Que el narrador siempre dice la verdad, y que cualquier sospecha sobre su relato procede de prejuicios del lector moderno.",
+      "Que el autor coincide con su personaje, y que la novela es una autobiografía cuyos episodios deben tomarse como hechos probados."
+     ],
+     "correcta": 0,
+     "explicacion": "La autocorrección matiza que el narrador también acierta y que se trata de ficción. Las otras opciones niegan la dimensión psicológica, su falta de fiabilidad o lo hacen autobiografía.",
+     "dificultad": 3
+    }
+   ]
+  },
+  {
+   "orden": 5,
+   "titulo": "Contra la utopía racionalista: el miedo a una vida sin sorpresa",
+   "cuerpo": "La primera parte de la novela es también una polémica con el racionalismo utópico de su época, la creencia en que una sociedad organizada según principios científicos y razonables haría desaparecer el conflicto y dejaría a cada persona en armonía con su interés. El narrador la imagina bajo la figura de un edificio perfecto y transparente, y la rechaza. Lo que parece molestarle es sobre todo que cierre el espacio de lo imprevisible. La polémica se dirige sobre todo contra el racionalismo de Chernyshevsky y su Palacio de Cristal.\n\nEl mecanismo de la objeción es este: si todo comportamiento pudiera tabularse y predecirse, la persona dejaría de ser un agente y pasaría a ser una pieza de un sistema. Para el narrador, la sola posibilidad de una vida resuelta de antemano provoca una rebeldía casi perversa, la de hacer algo irracional para demostrar que aún se puede. Esta lección propone leerlo como una crítica a los proyectos que pretenden resolver la vida humana con un cálculo previo.\n\nConviene evitar dos malentendidos. El primero es leer que el autor defiende el caos o el sufrimiento: la novela presenta la postura del narrador como atractiva y a la vez patética, y la versión publicada no ofrece una alternativa cumplida; el propio Dostoievski dijo, en una carta a su hermano Mijaíl (1864), que la censura mutiló el pasaje en que el texto apuntaba a la fe cristiana como salida. El segundo es tomarla por un tratado político: es una obra literaria que plantea una pregunta, no una refutación sistemática del racionalismo.\n\nEl interés general es duradero: cualquier planificación que ignore la libertad, la terquedad y la singularidad de las personas se arriesga a fracasar o a producir resistencias imprevistas. De ahí que pueda leerse junto a críticas posteriores de la planificación desde arriba.",
+   "idea_clave": "El narrador rechaza la utopía racionalista porque una vida enteramente calculada dejaría de ser humana; la novela convierte esa objeción en pregunta, no en programa.",
+   "cita_memorable": "Una sociedad perfectamente calculada amenaza con borrar lo que la hace humana: la imprevisibilidad, la terquedad y el derecho a equivocarse.",
+   "conexion_cruzada": "Esto puede leerse junto a Scott, cuyo libro sobre la planificación estatal discute cómo los esquemas que simplifican la vida local fracasan al ignorar el conocimiento práctico. También junto a Jacobs, que critica el urbanismo planificado desde arriba. Son lecturas propias de esta biblioteca, y no hay que suponer que esos autores comentan la novela. Camus ofrece otra vía de contraste, con su análisis del absurdo.",
+   "autocorreccion": "La lectura tiene límites claros. El narrador es un personaje ficticio, exagerado y poco fiable, y su rechazo de la utopía se mezcla con su resentimiento, de modo que no es un argumento neutral. Además, la novela no demuestra que la planificación racional sea imposible ni mala: solo muestra una objeción moral y psicológica. Atribuir al autor una tesis política cerrada sería una simplificación.",
+   "aplicacion_practica": "Al diseñar un sistema para otras personas, deja un margen de elección real y comprueba con ellas si las reglas les resultan asfixiantes. Ejemplo: en una organización de turnos, permite intercambios voluntarios en vez de fijar un horario inamovible.",
+   "autores_relacionados": [
+    "Scott",
+    "Jacobs",
+    "Camus"
+   ],
+   "dominio_aplicacion": [
+    "política",
+    "organización"
+   ],
+   "preguntas": [
+    {
+     "texto": "¿Qué rechaza el narrador de la utopía racionalista?",
+     "opciones": [
+      "Que sería contraria a la religión y reduciría la autoridad de quienes interpretan los textos sagrados de la comunidad.",
+      "Que sería injusta con los más pobres y reduciría los recursos de que disponen las personas con menos medios materiales.",
+      "Que cerraría el espacio de lo imprevisible y reduciría a la persona a una pieza de un sistema calculable.",
+      "Que sería inalcanzable en la práctica y reduciría la esperanza de quienes confían en un progreso técnico continuo."
+     ],
+     "correcta": 2,
+     "explicacion": "Su objeción es de fondo: una vida calculada de antemano dejaría de ser libre. No es una crítica de justicia, de viabilidad ni religiosa.",
+     "dificultad": 2
+    },
+    {
+     "texto": "¿Qué malentendido evita la lección?",
+     "opciones": [
+      "Pensar que el autor defiende el aislamiento, cuando la novela presenta la vida social como una fuente segura de felicidad y bienestar.",
+      "Pensar que el autor defiende la ciencia, cuando la novela presenta los descubrimientos de su época como el origen de todos los males.",
+      "Pensar que el autor defiende el caos o el sufrimiento, cuando la novela presenta la postura del narrador como atractiva y patética a la vez.",
+      "Pensar que el autor defiende el orden racional, cuando la novela presenta la utopía como un ideal admirable y sin objeciones de peso."
+     ],
+     "correcta": 2,
+     "explicacion": "La lección advierte contra atribuir al autor el elogio del caos. Las otras opciones invierten o inventan posiciones que no aparecen en ella.",
+     "dificultad": 3
+    },
+    {
+     "texto": "¿Con qué tipo de crítica posterior propone la lección leer esta objeción?",
+     "opciones": [
+      "Con filosofías del ascetismo que ignoran la vida social y la conveniencia de compartir bienes entre los miembros de la comunidad.",
+      "Con defensas del mercado sin regulación que ignoran las desigualdades y la necesidad de proteger a los más vulnerables.",
+      "Con teorías del progreso técnico que ignoran el medio ambiente y los límites de los recursos naturales disponibles.",
+      "Con críticas de la planificación desde arriba que ignora el conocimiento práctico y la singularidad de las personas."
+     ],
+     "correcta": 3,
+     "explicacion": "Se propone un diálogo con críticas de la planificación desde arriba, como la de Scott o Jacobs. Las demás opciones no se mencionan.",
+     "dificultad": 2
+    }
+   ]
+  }
+ ]
+}
