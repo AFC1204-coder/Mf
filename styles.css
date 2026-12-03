@@ -3329,3 +3329,16 @@ body.tj-abierta { overflow: hidden; }
 .idea-share { margin-top: 0.5rem; background: none; border: 1px solid var(--border); color: var(--text2); border-radius: 999px; padding: 0 0.9rem; min-height: 34px; font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
 .idea-share:hover { color: var(--accent); border-color: var(--accent); }
 @media (min-width: 700px) { .tj-overlay { align-items: center; } .tj-hoja { border-radius: 18px; } }
+
+
+/* Listas de libros y lecciones */
+.lst-nueva { display:flex; gap:var(--sp-3); align-items:center; margin:0 0 var(--sp-5); }
+.lst-nueva input, .lst-titulo { flex:1; min-width:0; box-sizing:border-box; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font:inherit; font-size:0.95rem; }
+.lst-titulo { width:100%; font-family:var(--font-display); font-size:var(--text-lg); color:var(--accent); margin:0.4rem 0 var(--sp-3); }
+.lst-items { margin:var(--sp-4) 0; }
+.lst-item { display:flex; align-items:center; gap:var(--sp-3); border-bottom:1px solid var(--border); padding:var(--sp-3) 0; }
+.lst-main { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:2px; background:none; border:0; padding:0; text-align:left; color:var(--text); font-family:var(--font-ui); cursor:pointer; }
+.lst-btns { display:flex; gap:4px; }
+.lst-b { width:36px; height:36px; border-radius:999px; border:1px solid var(--border); background:none; color:var(--text2); cursor:pointer; font-size:0.9rem; }
+.lst-b:disabled { opacity:0.3; cursor:default; }
+.lst-b:not(:disabled):hover { color:var(--accent); border-color:var(--accent-dim); }

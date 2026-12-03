@@ -1878,6 +1878,7 @@ function renderLibroHero(){
           ${esquemaDeLibro(l)?`<button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="event.stopPropagation();abrirEsquema('${esquemaDeLibro(l).key}')">Mapa</button>`:''}
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="testDelLibro('${l.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg> Test</button>
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="abrirPdfModal()">⬇ PDF</button>
+          <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="ListasUI.abrirAnadir('libro','${l.id}')">＋ Lista</button>
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="compartirLibro()">🔗 Compartir</button>
         </div>
       </div>
@@ -2213,6 +2214,7 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
       ?`<button class="act-btn" id="btn-marcar-leida" onclick="marcarCompletada('${id}')">Marcar leída</button>`
       :`<button class="act-btn done-mark" disabled>Leída</button>`}
     <button class="act-btn" id="btn-fav-lec" onclick="toggleFavLecDetalle('${id}',this)">${fav?'Guardada':'Guardar'}</button>
+    <button class="act-btn" onclick="ListasUI.abrirAnadir('leccion','${id}')">Añadir a lista</button>
     <button class="act-btn share carta-ok" onclick="compartirLeccion()">Enviar</button>
     <button class="act-btn" onclick="Reportar.abrir('leccion','${id}')">¿Algo no cuadra?</button>
     ${prev?`<button class="act-btn carta-ok" onclick="verLeccion('${prev.id}');window.scrollTo(0,0)">Anterior</button>`:''}
@@ -3442,7 +3444,7 @@ function showView(name, skipPush=false, replace=false){
   document.body.classList.toggle('noche', name==='cuaderno');
   document.body.classList.toggle('en-sesion', name==='sesion'||name==='onboarding');
   Lectura.apply(name);
-  if (modoCarta() && (name==='home' || name==='favoritos' || name==='esquemas' || name==='ensayos' || name==='repaso-srs' || name==='test' || name==='busqueda' || name==='consulta' || name==='ruta')) {
+  if (modoCarta() && (name==='home' || name==='favoritos' || name==='esquemas' || name==='ensayos' || name==='repaso-srs' || name==='test' || name==='busqueda' || name==='consulta' || name==='ruta' || name==='listas')) {
     if (lecActual) { verLeccion(lecActual.id); return; }
     if (libroActual) { verLibro(libroActual.id); return; }
   }
@@ -3452,7 +3454,7 @@ function showView(name, skipPush=false, replace=false){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   // Cinco secciones: Hoy · Biblioteca · Repaso · Tú · Buscar
   const secMap={home:'home',sesion:'home',onboarding:'home',ruta:'home',biblioteca:'biblioteca',lecciones:'biblioteca',quotes:'biblioteca',esquemas:'biblioteca','esquema-viewer':'biblioteca',ensayos:'biblioteca','ensayo-detalle':'biblioteca',autor:'biblioteca',
-    'repaso-srs':'repaso-srs',test:'repaso-srs',resultados:'repaso-srs',repaso:'repaso-srs',tu:'tu',favoritos:'tu',busqueda:'busqueda',consulta:'consulta'};
+    'repaso-srs':'repaso-srs',test:'repaso-srs',resultados:'repaso-srs',repaso:'repaso-srs',tu:'tu',favoritos:'tu',listas:'biblioteca',busqueda:'busqueda',consulta:'consulta'};
   const sec=secMap[name];
   document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
   if(sec){ document.getElementById(`nav-${sec}`)?.classList.add('active'); document.getElementById(`bnav-${sec}`)?.classList.add('active'); }
@@ -3478,6 +3480,7 @@ function showView(name, skipPush=false, replace=false){
   if(name==='tu')renderTu();
   if(name==='consulta')renderConsulta();
   if(name==='favoritos')renderFavoritos();
+  if(name==='listas'&&typeof renderListas==='function')renderListas();
   if(name==='ensayos')renderEnsayos();
   if(name==='busqueda'){ setTimeout(()=>{ const i=document.getElementById('corpus-search-input'); if(i)i.focus(); },100); }
   if(name==='repaso-srs')initSRS();
