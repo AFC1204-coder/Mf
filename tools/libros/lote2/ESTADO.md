@@ -4,23 +4,18 @@ Flujo: skill `nuevo-libro`. Proyecto Supabase `aduizdiiacrvpoavjmab`. Prioridad 
 Cada carpeta tiene el paquete `<slug>.json`, los informes del verificador y, si procede, `<slug>.alta.sql`.
 Los ficheros de este directorio son una copia de /tmp/claude-0/libros2/ (que no sobrevive al contenedor).
 
-## Ya cargados en borrador (publico=false), pendientes de comprobar y publicar
-| Libro | id | Estado |
-|---|---|---|
-| El sueño de un hombre ridículo (`sueno`) | 0f75b823-1e0f-4a47-819e-7fd13627adc5 | verificado; huellas 0 filas; **listo para publicar** |
-| Memorias del subsuelo (`subsuelo`) | 71dc1025-cb7e-4554-8462-aa4ad3919221 | verificado; huellas 0 filas; **listo para publicar** |
-| A Theory of Everything (`wilber`) | ca914b06-9fa9-4f9f-8c1a-b24b2a81c22e | 2 verificaciones sin ERROR; cargado; tras corregir 1 coma en la lección 1 (update ya hecho y comprobado por md5 del cuerpo) huellas repetidas el 2026-12-03: 0 filas; **listo para publicar** |
+## Publicados (2026-12-03, visto bueno del usuario)
+`sueno`, `subsuelo`, `wilber`, `cptsd`, `fuller`, `livewired`, `orchid` (huellas 0 filas comprobadas; candidatos marcados 'publicado').
+Aún sin visuales (diagramas/mapas), sin nota en docs/libros-nuevos.md y sin subir caché de sw.js.
 
-## Corregidos, lint OK, SQL listo; falta cargar, comprobar huellas y publicar
-`cptsd` (Complex PTSD), `fuller` (Foundations of the Science of War), `livewired` (Livewired).
-Su verificador independiente no encontró ERROR; las DUDA ya están aplicadas.
+## Con segunda verificación sin ERROR, DUDA aplicadas; cargando/comprobando (ids en el .alta.sql)
+`blueprint` (73a8234c…), `sartre` (318e1ff2…), `bostrom` (da9342a3…): cargar, huellas, publicar.
 
-## Corregidos tras ERROR; falta SEGUNDA verificación independiente (verificador nuevo, que no lea el informe anterior) antes de cargar
-`orchid`, `blueprint`, `notbrain` (You Are Not Your Brain), `bostrom` (Superintelligence), `sartre`.
-Guardar el informe nuevo como `verificacion2.json`. Si sale sin ERROR: aplicar DUDA, `a-sql.js ... alta`, cargar, huellas, publicar.
+## notbrain
+Segunda verificación con ERROR (Sabio Defensor en el paso equivocado); corregido. Falta `verificacion3.json` (tercer verificador) antes de cargar.
 
-## Verificado con veredicto «corregir»; falta aplicar el informe
-`lifton` (Thought Reform): ver `lifton/verificacion.json`. Si hay ERROR, tras corregir hace falta segunda verificación.
+## lifton
+Falta aplicar `lifton/verificacion.json` y, si hay ERROR, segunda verificación.
 
 ## Pasos comunes
 1. Cargar `*.alta.sql` SIN cambiar nada (por partes) con `execute_sql` (Supabase). Ignorar begin/commit.
