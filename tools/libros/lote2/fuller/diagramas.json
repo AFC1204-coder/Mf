@@ -1,0 +1,165 @@
+{
+ "a5199070-abd6-4a8f-8908-714f100deadd": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "De la experiencia a los principios",
+   "pie": "Según la lección: el programa de Fuller; el valor está en la disciplina del análisis.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Observar muchos casos",
+      "d": "En lugar de memorizar batallas famosas"
+     },
+     {
+      "t": "Buscar regularidades",
+      "d": "Qué se repite cuando una acción triunfa o fracasa"
+     },
+     {
+      "t": "Formular principios generales",
+      "d": "Orientan la decisión futura",
+      "tono": "info"
+     },
+     {
+      "t": "Juzgar el caso concreto",
+      "d": "El conocimiento general no sustituye el examen",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ ],
+ "5d0b1ac4-84f5-4f89-8f54-69d84557e877": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Principios: ley o guía",
+   "pie": "Lectura de esta lección, no de Fuller, que aspiraba a un valor casi legal.",
+   "datos": {
+    "izq": {
+     "t": "Ley de la naturaleza",
+     "tono": "mute",
+     "items": [
+      "No cambia porque alguien la conozca",
+      "Dicta lo que ocurre"
+     ]
+    },
+    "der": {
+     "t": "Guía de análisis",
+     "tono": "ok",
+     "items": [
+      "Lista de preguntas antes de un plan",
+      "El adversario piensa y reacciona",
+      "Aplicada siempre igual, es explotable",
+      "Requiere juicio"
+     ]
+    }
+   }
+  }
+ ],
+ "b598c021-07c4-4f17-8f95-cf53a539e412": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "capas",
+   "titulo": "Tres esferas de una misma guerra",
+   "pie": "Lectura de esta lección; las definiciones no son una formulación del libro.",
+   "datos": {
+    "capas": [
+     {
+      "t": "Esfera mental",
+      "d": "Comprensión, cálculo y decisión"
+     },
+     {
+      "t": "Esfera moral",
+      "d": "Voluntad, cohesión y ánimo"
+     },
+     {
+      "t": "Esfera física",
+      "d": "Cuerpos, armas y recursos"
+     }
+    ]
+   }
+  }
+ ],
+ "b7f0c9ab-a1c5-4810-81b5-e2e7120e50f3": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "iceberg",
+   "titulo": "Lo material y lo que decide",
+   "pie": "Según una lectura habitual que desarrolla la lección; énfasis, no negación del plano físico.",
+   "datos": {
+    "etiquetaVisible": "Lo material",
+    "etiquetaOculto": "Lo mental",
+    "tonoOculto": "psi",
+    "visibles": [
+     {
+      "t": "Daño y coste de la acción"
+     }
+    ],
+    "ocultos": [
+     {
+      "t": "Qué hace creer",
+      "d": "Expectativa de perder"
+     },
+     {
+      "t": "Qué hace sentir",
+      "d": "Pérdida de confianza"
+     },
+     {
+      "t": "Qué hace decidir",
+      "d": "Seguir o ceder"
+     }
+    ]
+   }
+  }
+ ],
+ "2913b4d4-7265-4ac0-85a0-e7bad075b3b2": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "jerarquia",
+   "titulo": "Leer a Fuller hoy",
+   "pie": "Según la lección; libro publicado en 1926.",
+   "datos": {
+    "raiz": "The Foundations of the Science of War",
+    "ramas": [
+     {
+      "t": "Envejece",
+      "hijos": [
+       {
+        "t": "Expectativas sobre mecanización",
+        "d": "Documento de época, no pronóstico"
+       }
+      ]
+     },
+     {
+      "t": "Se discute",
+      "hijos": [
+       {
+        "t": "Pretensión de ciencia",
+        "d": "Pocos casos, sin repetición, datos filtrados"
+       },
+       {
+        "t": "Posiciones políticas posteriores",
+        "d": "Evaluar argumentos y contexto"
+       }
+      ]
+     },
+     {
+      "t": "Se conserva",
+      "hijos": [
+       {
+        "t": "Ordenar la experiencia"
+       },
+       {
+        "t": "Distinguir planos"
+       },
+       {
+        "t": "Pensar con principios, sin dogma"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

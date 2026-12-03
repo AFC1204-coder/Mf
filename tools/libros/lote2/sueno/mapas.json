@@ -1,0 +1,31 @@
+{
+ "0f75b823-1e0f-4a47-819e-7fd13627adc5": {
+  "titulo": "El sueño de un hombre ridículo",
+  "autor": "Fiódor Dostoievski",
+  "eje": "Pensamiento y Civilización",
+  "subeje": "Filosofía",
+  "nodos": [
+   {
+    "icono": "pregunta",
+    "etiqueta": "Nada importa",
+    "texto": "La indiferencia total como problema de sentido"
+   },
+   {
+    "icono": "ojo",
+    "etiqueta": "Convicción vivida",
+    "texto": "El giro nace de un sueño, no de un argumento"
+   },
+   {
+    "icono": "escudo",
+    "etiqueta": "La armonía es frágil",
+    "texto": "Un mundo inocente se corrompe y él se siente responsable"
+   },
+   {
+    "icono": "grupo",
+    "etiqueta": "Amar al prójimo",
+    "texto": "Respuesta práctica al vacío con que empieza el relato"
+   }
+  ],
+  "cierre": "Una experiencia, y no un razonamiento, devuelve el sentido a quien creía que nada importaba."
+ }
+}

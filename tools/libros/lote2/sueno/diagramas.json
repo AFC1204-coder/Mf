@@ -1,0 +1,119 @@
+{
+ "7288fe4f-65b0-4b2f-8277-c8dd7dd0cba2": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "De «nada importa» a pensar en acabar con la vida",
+   "pie": "Según la lección: lectura del comienzo del cuento como problema de sentido; el narrador no lo resuelve con un argumento.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Se siente ridículo",
+      "d": "Los demás se ríen de él"
+     },
+     {
+      "t": "Nada le importa",
+      "d": "Una conclusión, no simple pereza"
+     },
+     {
+      "t": "Ninguna razón para actuar",
+      "d": "Todo da igual, nada empuja a hacer algo antes que otra cosa"
+     },
+     {
+      "t": "Vacío y falta de vínculos",
+      "d": "La idea que parecía liberadora lo vacía por dentro",
+      "tono": "mal"
+     },
+     {
+      "t": "Piensa en poner fin a su vida",
+      "d": "Si nada vale, seguir viviendo tampoco",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ ],
+ "1763318a-a220-48ab-8d2f-7ac00d3dee78": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Saber una razón y haberlo vivido",
+   "pie": "Según la lección: la distinción es una categoría de esta lectura, no una que el narrador formule.",
+   "datos": {
+    "izq": {
+     "t": "Saber como proposición",
+     "tono": "info",
+     "items": [
+      "Razones y objeciones",
+      "Tenía todas para la indiferencia",
+      "Ninguna lo hizo cambiar"
+     ]
+    },
+    "der": {
+     "t": "Conocer por experiencia",
+     "tono": "ok",
+     "items": [
+      "Vivir en sueños un mundo distinto",
+      "Reorganiza lo que importa",
+      "Le parece más cierto que cualquier objeción"
+     ]
+    }
+   }
+  }
+ ],
+ "810a80eb-4dd8-4667-8e47-a7b98ae2ad86": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Cómo se corrompe un mundo inocente en el sueño",
+   "pie": "Según la lección: lectura del relato; el cuento es breve y su fuerza está en la imagen general.",
+   "datos": {
+    "centro": "Corrupción del mundo",
+    "nodos": [
+     {
+      "t": "Inocencia y armonía"
+     },
+     {
+      "t": "Llega desde un mundo contaminado"
+     },
+     {
+      "t": "Se extiende como un contagio"
+     },
+     {
+      "t": "El narrador asume su parte"
+     }
+    ]
+   }
+  }
+ ],
+ "a1465e23-6534-475d-8496-05244591eeae": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Del sueño a la convicción de amar al prójimo",
+   "pie": "Según la lección: es una tesis moral presentada con entusiasmo, no una demostración.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Despierta con una convicción",
+      "d": "Lo esencial es amar al prójimo como a uno mismo"
+     },
+     {
+      "t": "Lo que daba igual importa",
+      "d": "La decisión de acabar con su vida queda atrás",
+      "tono": "ok"
+     },
+     {
+      "t": "El vínculo da razones para vivir",
+      "d": "El amor es una actitud práctica, no una teoría"
+     },
+     {
+      "t": "Quiere comunicarlo",
+      "d": "Aunque los demás sigan tomándolo por ridículo",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ ]
+}
