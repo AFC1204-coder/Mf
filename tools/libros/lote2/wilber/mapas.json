@@ -1,0 +1,36 @@
+{
+ "ca914b06-9fa9-4f9f-8c1a-b24b2a81c22e": {
+  "titulo": "A Theory of Everything",
+  "autor": "Ken Wilber",
+  "eje": "Pensamiento y Civilización",
+  "subeje": "Filosofía",
+  "nodos": [
+   {
+    "icono": "lupa",
+    "etiqueta": "Lente, no teoría",
+    "texto": "Ordena preguntas pero no se puede refutar"
+   },
+   {
+    "icono": "brujula",
+    "etiqueta": "Los cuatro cuadrantes",
+    "texto": "Interior o exterior, individual o colectivo"
+   },
+   {
+    "icono": "camino",
+    "etiqueta": "Niveles de desarrollo",
+    "texto": "Cada etapa incluye y amplía la anterior"
+   },
+   {
+    "icono": "grafico",
+    "etiqueta": "Líneas, estados y tipos",
+    "texto": "Capacidades desiguales; vivencia no es madurez"
+   },
+   {
+    "icono": "balanza",
+    "etiqueta": "Contra el reduccionismo",
+    "texto": "Útil como crítica, no probado como teoría"
+   }
+  ],
+  "cierre": "Una lente para preguntar qué perspectiva falta, no una teoría comprobada: amplía la mirada sin demostrar lo que clasifica."
+ }
+}

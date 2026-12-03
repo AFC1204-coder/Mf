@@ -1,0 +1,158 @@
+{
+ "35ed7281-7d22-4980-872e-8d95893dccd9": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Del cortapapeles al ser humano",
+   "pie": "Según la lección: contraste de Sartre, que presupone un existencialismo ateo.",
+   "datos": {
+    "izq": {
+     "t": "Objeto fabricado",
+     "tono": "info",
+     "items": [
+      "El artesano concibe antes su concepto",
+      "La esencia precede a la existencia",
+      "Existe para un fin previsto"
+     ]
+    },
+    "der": {
+     "t": "Ser humano",
+     "tono": "ok",
+     "items": [
+      "Sin creador, no hay naturaleza previa",
+      "Primero existe y se encuentra en el mundo",
+      "Después se define por lo que hace"
+     ]
+    }
+   }
+  }
+ ],
+ "15cd6f9c-b1b5-4f94-8b68-777b98a0e5f0": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "circulos",
+   "titulo": "Elegir para mí es elegir para todos",
+   "pie": "Según la lección: tesis de Sartre sobre la responsabilidad; el caso del alumno lo cuenta él mismo.",
+   "datos": {
+    "anillos": [
+     {
+      "t": "Yo elijo",
+      "d": "Soy responsable de lo que hago"
+     },
+     {
+      "t": "Con otros delante",
+      "d": "Lo que decido vale como ejemplo"
+     },
+     {
+      "t": "Imagen del ser humano",
+      "d": "Cada decisión se parece a legislar"
+     }
+    ]
+   }
+  }
+ ],
+ "ec003775-9b80-4fb6-8325-bfd0caea4b0a": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "jerarquia",
+   "titulo": "Tres nombres de la libertad sin garantías",
+   "pie": "Según la lección, que resume el vocabulario de la conferencia; no describe estados clínicos.",
+   "datos": {
+    "raiz": "Libertad sin garantías",
+    "ramas": [
+     {
+      "t": "Angustia",
+      "hijos": [
+       {
+        "t": "Sentir la responsabilidad",
+        "d": "Elijo a la vez por todos"
+       }
+      ]
+     },
+     {
+      "t": "Desamparo",
+      "hijos": [
+       {
+        "t": "Sin valores dados",
+        "d": "Si Dios no existe, hay que inventarlos"
+       }
+      ]
+     },
+     {
+      "t": "Desesperación",
+      "hijos": [
+       {
+        "t": "Contar con lo que depende de mí",
+        "d": "No esperar que los demás o la historia lo garanticen"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "2e14af71-62c7-4ade-857e-77e09d9b325c": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "flujo",
+   "titulo": "Ante la excusa: ¿pude hacer otra cosa?",
+   "pie": "Lectura de la lección sobre la conferencia; la mala fe se desarrolla sobre todo en otra obra de Sartre.",
+   "datos": {
+    "inicio": "Debo explicar algo que hice",
+    "decisiones": [
+     {
+      "p": "¿Reconozco que pude elegir de otro modo?",
+      "no": "Culpo a la pasión, al carácter o a las circunstancias",
+      "tonoNo": "mal"
+     }
+    ],
+    "final": {
+     "t": "Asumo lo que hice",
+     "d": "Los hechos condicionan, pero no deciden por mí",
+     "tono": "ok"
+    }
+   }
+  }
+ ],
+ "8aac5af6-631b-48ef-8fc4-b0bc2c4b6331": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "red",
+   "titulo": "Del cogito a los demás",
+   "pie": "Según la lección: así responde Sartre a la acusación de subjetivismo; la valoración de si convence es otra cuestión.",
+   "datos": {
+    "nodos": [
+     {
+      "t": "Certeza de uno mismo"
+     },
+     {
+      "t": "Los demás"
+     },
+     {
+      "t": "Intersubjetividad"
+     },
+     {
+      "t": "Condición humana común"
+     }
+    ],
+    "relaciones": [
+     {
+      "de": 0,
+      "a": 1,
+      "t": "descubre"
+     },
+     {
+      "de": 1,
+      "a": 2,
+      "t": "hace posible"
+     },
+     {
+      "de": 2,
+      "a": 3,
+      "t": "fija límites"
+     }
+    ]
+   }
+  }
+ ]
+}
