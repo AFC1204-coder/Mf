@@ -623,7 +623,7 @@ def build_parser() -> argparse.ArgumentParser:
     comun.add_argument("--max-seg", type=float, default=None, help="(compartir) No genera las piezas que duren (estimado) más de estos segundos; quedan anotadas en el manifiesto.")
     comun.add_argument("--excluir", default=None, help="(compartir) Temas que no deben salir, separados por comas (p. ej. «trading,inversión»): se omite la pieza cuya locución los nombre.")
     comun.add_argument("--seguir", default=None, help="(compartir) Texto del rótulo del cierre: la cuenta o dónde seguir (p. ej. «Sigue a @mentefria»). No se lee en voz alta.")
-    comun.add_argument("--engine", choices=["edge", "kokoro", "mudo", "gemini", "auto"], default=None, help="Motor de voz. edge (por defecto): gratis, sin clave. kokoro: local y gratis. mudo: previsualización sin voz. gemini/auto: de pago, con clave.")
+    comun.add_argument("--engine", choices=["edge", "azure", "kokoro", "mudo", "gemini", "auto"], default=None, help="Motor de voz. edge (por defecto): gratis, sin clave. azure: las mismas voces desde el servicio oficial (clave AZURE_SPEECH_KEY). kokoro: local y gratis. mudo: previsualización sin voz. gemini/auto: de pago, con clave.")
     comun.add_argument("--voice", default=None, help="Voz (Aoede, Charon… en Gemini; es-ES-AlvaroNeural… en Edge).")
     comun.add_argument("--ritmo", default=None, help="(edge) Velocidad de la voz: -8%% (por defecto), +0%%, +5%%…")
     comun.add_argument("--tono", default=None, help="(edge) Tono de la voz: -2Hz (por defecto), +0Hz…")
@@ -691,7 +691,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if not args.engine:  # sin --engine: TTS_ENGINE o el motor gratuito por defecto
         args.engine = (os.getenv("TTS_ENGINE") or DEFAULT_ENGINE).strip().lower()
-    if getattr(args, "format", "") == "compartir" and args.engine == "edge":
+    if getattr(args, "format", "") == "compartir" and args.engine in ("edge", "azure"):
         # Las piezas compartibles tienen su voz: elegida de oído entre once gratuitas, a su ritmo y tono naturales.
         args.voice = args.voice or os.getenv("EDGE_VOICE") or K.VOZ_EDGE
         args.ritmo = args.ritmo or os.getenv("EDGE_RATE") or K.RITMO_EDGE

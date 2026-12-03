@@ -65,6 +65,10 @@ def get_tts_engine(
         return GeminiTTSEngine(model=gemini_model, voice=voice)
     if mode == "edge":
         return EdgeTTSEngine(voice=voice)
+    if mode == "azure":
+        from .azure_tts import AzureTTSEngine  # la misma familia de voces que Edge, desde el servicio oficial (pide clave)
+
+        return AzureTTSEngine(voice=voice)
     if mode == "kokoro":
         from .kokoro_tts import KokoroTTSEngine  # import tardío: es opcional
 

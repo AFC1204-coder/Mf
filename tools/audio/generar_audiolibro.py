@@ -270,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Genera el audio de las lecciones de uno o varios libros y actualiza datos/audios.json.",
     )
     parser.add_argument("libros", nargs="+", help="Título (exacto o parcial) o id de cada libro.")
-    parser.add_argument("--engine", choices=["edge", "auto", "gemini", "kokoro", "mudo"], default="edge")
+    parser.add_argument("--engine", choices=["edge", "azure", "auto", "gemini", "kokoro", "mudo"], default="edge")
     parser.add_argument("--voice", default=VOZ, help=f"Voz (por defecto la de los vídeos: {VOZ}).")
     parser.add_argument("--sin-matiz", action="store_true", help="No decir el matiz (la autocorrección) al final de cada lección.")
     parser.add_argument("--merge", action="store_true", help="Además, el libro entero en un solo MP3 (en tools/audio/output/).")

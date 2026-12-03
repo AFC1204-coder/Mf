@@ -134,3 +134,20 @@ Al subir, cada vídeo lleva además:
 - **Lista de reproducción** del libro (se crea la primera vez; su id queda en `tools/video/listas_youtube.json`).
 
 Los subtítulos y las listas piden un permiso más amplio que el de solo subir: al autorizar en el OAuth Playground, escribe los dos permisos separados por un espacio: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`. El segundo permite gestionar los vídeos y listas del canal, no solo subir. Sin él, el vídeo se sube igual y esos dos extras quedan anotados como aviso.
+
+## La voz desde Azure
+
+En diciembre de 2026 Edge TTS dejó de dar la voz de los vídeos y del audiolibro (`fr-FR-RemyMultilingualNeural`): la quitó de su lista y lo que devuelve lee el español con fonética francesa. El generador lo detecta y se para. Esa misma voz sigue en **Azure AI Speech**, el servicio oficial, que tiene un nivel gratuito mensual (comprueba la cifra en su página de precios) y pide una clave.
+
+1. Entra en `portal.azure.com` con una cuenta de Microsoft (crear la cuenta de Azure puede pedir una tarjeta aunque no cobre).
+2. «Crear un recurso» → busca **Speech** (Voz) → Crear. Elige una región cercana (por ejemplo *West Europe*) y el plan de precios **Free F0**.
+3. Abre el recurso → «Claves y punto de conexión». Ahí están la **clave** (KEY 1) y la **región** (por ejemplo `westeurope`).
+4. En GitHub → Settings → Secrets and variables → Actions, crea `AZURE_SPEECH_KEY` (la clave) y `AZURE_SPEECH_REGION` (la región). Nunca pegues la clave en un chat ni en un archivo.
+
+Con esos dos secretos, el flujo «Subir a YouTube» usa Azure solo; sin ellos, Edge TTS. En tu ordenador:
+
+```bash
+AZURE_SPEECH_KEY=… AZURE_SPEECH_REGION=westeurope tools/video/.venv/bin/python -m tools.video.cli libro "Decisive" --format compartir --seleccionadas --engine azure
+```
+
+Para que el texto en pantalla vaya al compás exacto de la voz, instala también `pip install azure-cognitiveservices-speech` (sin él funciona, con los tiempos estimados).
