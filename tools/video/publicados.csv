@@ -1,6 +1,6 @@
 libro,pieza,tipo,titulo,youtube,guion
 attached-the-new-science-of-adult-attachment-and-how-it-can,libro,libro,Attached en 6 ideas,,
-attached-the-new-science-of-adult-attachment-and-how-it-can,presentacion,presentacion,Idea a idea: Attached,Hu5XtmJA9CI,Hu5XtmJA9CI:1794d34420a911ea
+attached-the-new-science-of-adult-attachment-and-how-it-can,presentacion,presentacion,Idea a idea: Attached,,
 attached-the-new-science-of-adult-attachment-and-how-it-can,recorrido,recorrido,Idea a idea: Attached,,
 attached-the-new-science-of-adult-attachment-and-how-it-can,idea-01-tres-maneras-de-vincularse-seguro-ansioso-y,idea,"Tres maneras de vincularse: seguro, ansioso y evitativo",,
 attached-the-new-science-of-adult-attachment-and-how-it-can,pregunta-01-tres-maneras-de-vincularse-seguro-ansioso-y,pregunta,"Según el libro, ¿qué distingue a una persona evitativa de una ansiosa en la manera de vivir la…",,
@@ -23,7 +23,7 @@ attached-the-new-science-of-adult-attachment-and-how-it-can,pregunta-05-elegir-p
 attached-the-new-science-of-adult-attachment-and-how-it-can,practica-05-elegir-pareja-y-comunicar-el-estilo-no-es-de,practica,Pruébalo: Elegir pareja y comunicar,,
 attached-the-new-science-of-adult-attachment-and-how-it-can,fondo-05-elegir-pareja-y-comunicar-el-estilo-no-es-de,fondo,A fondo: Elegir pareja y comunicar,,
 decisive,libro,libro,Decisive en 5 ideas,,
-decisive,presentacion,presentacion,Idea a idea: Decisive,BevycN-wXDU,BevycN-wXDU:7bc7d0a066753020
+decisive,presentacion,presentacion,Idea a idea: Decisive,,
 decisive,recorrido,recorrido,Idea a idea: Decisive,,
 decisive,idea-01-los-cuatro-villanos-de-la-decision,idea,Los cuatro villanos de la decisión,,
 decisive,pregunta-01-los-cuatro-villanos-de-la-decision,pregunta,¿Por qué no basta con conocer los sesgos?,,
@@ -84,6 +84,7 @@ el-hombre-en-busca-de-sentido,fondo-01-llegada-shock-ilusion-del-indulto-y-humor
 el-hombre-en-busca-de-sentido,idea-02-apatia-y-vida-interior-la-coraza-y-el-refugi,idea,Apatía y vida interior: la coraza y el refugio,,
 el-hombre-en-busca-de-sentido,pregunta-02-apatia-y-vida-interior-la-coraza-y-el-refugi,pregunta,¿Por qué considera Frankl funcional la apatía en el campo?,,
 el-hombre-en-busca-de-sentido,practica-02-apatia-y-vida-interior-la-coraza-y-el-refugi,practica,Pruébalo: Apatía y vida interior,,
+el-hombre-en-busca-de-sentido,caso-02-apatia-y-vida-interior-la-coraza-y-el-refugi,caso,Un caso: Apatía y vida interior,,
 el-hombre-en-busca-de-sentido,fondo-02-apatia-y-vida-interior-la-coraza-y-el-refugi,fondo,A fondo: Apatía y vida interior,,
 el-hombre-en-busca-de-sentido,idea-03-la-ultima-libertad-elegir-la-actitud,idea,La última libertad: elegir la actitud,,
 el-hombre-en-busca-de-sentido,pregunta-03-la-ultima-libertad-elegir-la-actitud,pregunta,¿Cómo evita Frankl el esencialismo moral?,,
@@ -200,6 +201,7 @@ range,idea-01-dominios-amables-vs-dominios-perversos-cuand,idea,Dominios Amables
 range,practica-01-dominios-amables-vs-dominios-perversos-cuand,practica,Pruébalo: Dominios Amables vs. Dominios Perversos,,
 range,fondo-01-dominios-amables-vs-dominios-perversos-cuand,fondo,A fondo: Dominios Amables vs. Dominios Perversos,,
 range,idea-02-el-mito-de-tiger-woods-la-trampa-de-la-espec,idea,El Mito de Tiger Woods: La Trampa de la Especialización Temprana,,
+range,caso-02-el-mito-de-tiger-woods-la-trampa-de-la-espec,caso,Un caso: El Mito de Tiger Woods,,
 range,fondo-02-el-mito-de-tiger-woods-la-trampa-de-la-espec,fondo,A fondo: El Mito de Tiger Woods,,
 range,idea-03-la-transferencia-de-aprendizaje-por-que-el-c,idea,La Transferencia de Aprendizaje: Por Qué el Conocimiento Profundo no Viaja,,
 range,pregunta-03-la-transferencia-de-aprendizaje-por-que-el-c,pregunta,¿Qué es la transferencia de aprendizaje y por qué es difícil?,,
