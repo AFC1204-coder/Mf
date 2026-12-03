@@ -577,3 +577,8 @@ Publicados (todos con proceso completo: generador → verificador independiente 
 
 ## Visuales del lote de 12 (Lector/Grok)
 Añadidos 66 diagramas (uno por lección) y 12 mapas para: Wilber, The Blueprint, Complex PTSD, *El sueño de un hombre ridículo*, Existentialism and Human Emotions, Livewired, *Memorias del subsuelo*, Superintelligence, Foundations of the Science of War, The Orchid and the Dandelion, Thought Reform, You Are Not Your Brain. Generados solo a partir del texto de las lecciones (sin fuentes externas), con lint sin rechazos. Los pies conservan los matices («según el autor», «hipótesis»). Revisión pendiente de ojo humano: la matriz de ortogonalidad de Superintelligence (celdas «Menos capaz» deducidas de «casi cualquier grado de inteligencia»).
+
+## Lote 3 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- La tabla rasa (Pinker), Un mundo feliz (Huxley), Las moléculas de la emoción (Pert), El efecto ganador (Robertson), La respuesta de relajación (Benson), El poder de los hábitos (Duhigg).
+- Los hallazgos del verificador (atribuciones, afirmaciones científicas suavizadas, datos de la novela) se corrigieron antes de publicar.
