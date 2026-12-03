@@ -137,6 +137,8 @@ Los subtítulos y las listas piden un permiso más amplio que el de solo subir: 
 
 ## La voz desde Azure
 
+> Desde diciembre de 2026 los vídeos usan `en-AU-WilliamMultilingualNeural` (Edge TTS, gratis), elegida de oído al desaparecer la anterior. Lo que sigue solo hace falta si se quiere recuperar la voz antigua.
+
 En diciembre de 2026 Edge TTS dejó de dar la voz de los vídeos y del audiolibro (`fr-FR-RemyMultilingualNeural`): la quitó de su lista y lo que devuelve lee el español con fonética francesa. El generador lo detecta y se para. Esa misma voz sigue en **Azure AI Speech**, el servicio oficial, que tiene un nivel gratuito mensual (comprueba la cifra en su página de precios) y pide una clave.
 
 1. Entra en `portal.azure.com` con una cuenta de Microsoft (crear la cuenta de Azure puede pedir una tarjeta aunque no cobre).

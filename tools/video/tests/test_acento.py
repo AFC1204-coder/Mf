@@ -19,6 +19,9 @@ class NecesitaApoyoTest(unittest.TestCase):
         self.assertTrue(E.necesita_apoyo("Señal. Los hábitos se disparan por señales.", VOZ))
         self.assertFalse(E.necesita_apoyo("Las decisiones planteadas como sí o no fracasan más.", VOZ))
         self.assertFalse(E.necesita_apoyo("La respuesta: Porque conocerlos no impide caer en ellos.", VOZ))
+        # una locución breve con un título o un nombre dentro arrastra a la voz al inglés: también lo necesita
+        self.assertTrue(E.necesita_apoyo("Del libro The War of Art, de Steven Pressfield.", VOZ))
+        self.assertFalse(E.necesita_apoyo("Del libro The War of Art, de Steven Pressfield.", "es-ES-AlvaroNeural"))
         self.assertFalse(E.necesita_apoyo("Antojo.", "es-ES-AlvaroNeural"))
         self.assertFalse(E.necesita_apoyo("", VOZ))
 

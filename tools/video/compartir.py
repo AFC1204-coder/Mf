@@ -43,7 +43,7 @@ ASPECTOS = {"9:16": (1080, 1920), "1:1": (1080, 1080), "16:9": (1920, 1080)}
 
 # La voz de las piezas (motor Edge, gratuito): la que el dueño del proyecto eligió de oído entre once, sin tocarle
 # ritmo ni tono. Es multilingüe: pronuncia bien los títulos en inglés; su acento en español no es peninsular.
-VOZ_EDGE = "fr-FR-RemyMultilingualNeural"
+VOZ_EDGE = "en-AU-WilliamMultilingualNeural"  # elegida de oído en diciembre de 2026, cuando Edge TTS retiró fr-FR-RemyMultilingualNeural (la del audiolibro)
 RITMO_EDGE, TONO_EDGE = "+0%", "+0Hz"
 FACTOR_VOZ = 0.87  # lo que tarda esa voz respecto a la que sirvió para ajustar `segundos_locucion` (la misma locución: 34,5 s frente a 39,8 s)
 

@@ -80,6 +80,8 @@ RITMO, TONO = "-8%", "-2Hz"
 # son palabras que el reconocedor tampoco da por españolas con la voz nativa: «Zinc», «Ching», siglas, apellidos).
 APOYO_ES = "Lo que sigue se dice en español:"
 APOYO_HASTA = 3  # palabras de la primera frase a partir de las cuales ya no hace falta
+APOYO_CORTA = 16  # palabras: una locución así de breve con nombres propios dentro también lo necesita
+_NOMBRE_PROPIO = re.compile(r"(?<=[a-záéíóúñ,;]\s)[A-Z][A-Za-z]+")  # una mayúscula a mitad de frase: un título o un nombre
 APOYO_MARGEN_S = 0.04  # el corte cae en la pausa tras los dos puntos, un poco antes de la primera palabra
 _PRIMERA_FRASE = re.compile(r"^(.*?[.!?…])(?:\s|$)", re.S)
 
@@ -91,7 +93,11 @@ def necesita_apoyo(texto: str, voz: str) -> bool:
     t = " ".join((texto or "").split())
     m = _PRIMERA_FRASE.match(t)
     primera = m.group(1) if m else t
-    return 0 < len(primera.split()) <= APOYO_HASTA
+    if 0 < len(primera.split()) <= APOYO_HASTA:
+        return True
+    # Una locución breve con un título o un nombre en inglés («Del libro The War of Art, de Steven Pressfield.») arrastra
+    # a la voz al inglés entera: medido con William, «Del libro Range, de David Epstein.» sonaba «The libro Range…».
+    return len(t.split()) <= APOYO_CORTA and bool(_NOMBRE_PROPIO.search(t))
 # El servicio corta a veces una locución antes del final sin dar error: el archivo llega, suena bien y le falta la
 # última frase. Se vio al comprobar los audiolibros con un reconocedor de voz (2 de 74 lecciones, una frase del matiz
 # sin decir). Dos señales lo delatan: llegan marcas para menos palabras de las que tiene el texto, o el audio dura
