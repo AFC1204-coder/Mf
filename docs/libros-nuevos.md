@@ -584,6 +584,6 @@ Proceso: generador → verificador independiente con web → corrector → segun
 - **Errores (ERROR) corregidos antes de publicar:** conexiones cruzadas atribuidas a un libro del corpus que no trata el tema (Goffman, Fromm, Huxley en Lifton); el Sabio Defensor situado en el paso equivocado del método de Schwartz; la aplicación de los ocho temas de Lifton a otros grupos presentada como ajena al libro, cuando él mismo la propuso.
 - **Tratamiento editorial:** todo se expone como «según el autor»; cada lección lleva su crítica o límite. Agrupaciones didácticas (pares de temas de Lifton) rotuladas como de la lección.
 - **Límite:** ningún verificador pudo leer el texto íntegro; lo no confirmado se suavizó o eliminó. Confianza media.
-- **Aparte:** la base de datos registra *The Lucifer Effect* con año 1971 (es de 2007); pendiente de corregir por separado.
+- **Aparte:** la base de datos registraba *The Lucifer Effect* con año 1971 (el del experimento de Stanford); corregido a 2007 (año del libro).
 
 **Visuales (2026-12-03):** 12 libros, 66 lecciones con su diagrama y 12 mapas en `datos/diagramas.json` y `datos/mapas.json`; caché del service worker v142.
