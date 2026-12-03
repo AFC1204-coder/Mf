@@ -266,6 +266,22 @@ tools/video/.venv/bin/python -m unittest discover -s tools/video/tests -t .
 
 ---
 
+## Cómo lee la voz lo que no son palabras
+
+En pantalla se ve el texto de la lección tal cual. A la voz se le da el mismo texto con los signos que lee mal ya dichos (`text.for_speech`), sin añadir ni quitar contenido. Cada regla sale de una medida con la voz real:
+
+| Escrito | La voz decía | Se le da |
+|---|---|---|
+| `zorro/erizo`, `sí/no` | «zorro barra diagonal erizo» | «zorro, erizo» |
+| `60/40`, `24/7` | «sesenta diagonal cuarenta» | «60 40» |
+| `11/36`, `1/11` | «noviembre de 36», «uno coma once» | «11 entre 36» |
+| `10/10/10` | «diez de octubre del diez» | «10, 10, 10» |
+| `mg/día`, `km/s` | ininteligible | «mg por día», «km por segundo» |
+| `$16.50`, `$7 millones` | «16 pesos con 50 centavos» | «16.50 dólares», «7 millones de dólares» |
+| `300–500 mg` | una lista («300, 500») | «300 a 500 mg» |
+
+Las fracciones sencillas (`2/3`, `1/4`) las dice bien y no se tocan. Sin resolver: una cifra seguida de «ha» («50 ha sido») la lee como hectáreas, y las fórmulas con exponentes o símbolos sueltos.
+
 ## Límites conocidos
 
 - **Piezas compartibles: lo que no se ha podido comprobar.** Se han renderizado y medido con la voz real de Edge (duración, silencios, sincronía, volumen: ver `DISEÑO-COMPARTIBLE.md`), y la voz se eligió de oído sobre una muestra corta. Sigue sin juzgarse la naturalidad de las fórmulas y la pronunciación de títulos en inglés. Tampoco el comportamiento de cada plataforma (recortes, zona tapada por su interfaz, compresión). Hay ocho piezas con voz en `ejemplos-compartir/con-voz/`.
