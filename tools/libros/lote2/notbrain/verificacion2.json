@@ -1,0 +1,55 @@
+{
+ "veredicto": "corregir",
+ "hallazgos": [
+  {
+   "donde": "lección 4 · cuerpo (Sabio Defensor / Wise Advocate asignado a Revalorar)",
+   "severidad": "ERROR",
+   "problema": "El paquete sitúa el Sabio Defensor y la mirada de testigo como herramienta del paso 4 (Revalorar). En el libro la figura del Wise Advocate se vincula a la atención plena del paso 2 (Reencuadrar), el momento de decidir cómo responder al falso mensaje; Revalorar es el paso en que, tras practicar los tres primeros, los mensajes pierden peso casi de forma automática.",
+   "propuesta": "Mover la mención: en la lección 2 añadir «Para sostener ese reencuadre el libro recurre a la atención plena y a una figura que llama el Sabio Defensor (Wise Advocate), la perspectiva interna sensata y compasiva»; en la lección 4 sustituir el párrafo del Sabio Defensor por «Según los autores, tras practicar los tres primeros pasos este cuarto paso tiende a producirse casi solo: los mensajes se ven cada vez más como simples sensaciones sin valor y pierden su capacidad de captar la atención.»",
+   "evidencia": "Resúmenes del método (Biola CCT, UCLA Health) sitúan el wise advocate en Reframe y Revalue como efecto acumulado de la práctica de los tres primeros pasos. Fuentes secundarias; no se pudo abrir el texto del libro (hosts bloqueados)."
+  },
+  {
+   "donde": "lección 2 vs lección 4 · definición de Reencuadrar y Revalorar",
+   "severidad": "DUDA",
+   "problema": "La formulación del libro de Reframe es «cambiar la percepción de la importancia de los mensajes engañosos y decir por qué siguen molestando: son falsos mensajes cerebrales». El paquete reparte esto distinto: reencuadrar = atribuir a actividad cerebral (correcto en parte) y revalorar = 'restar importancia'. La idea de restar importancia pertenece en parte al paso 2. La lección 4 sigue siendo defendible como 'el valor del mensaje baja', pero la división de funciones entre pasos es más nítida en el paquete que en el libro; la pregunta 1 de la lección 4 y su clave dependen de ella.",
+   "propuesta": "Suavizar: «Revalorar es el paso en que, con la práctica, el mensaje se ve de forma estable como algo de poco valor»; y en la lección 2 añadir que reencuadrar incluye cambiar la percepción de su importancia.",
+   "evidencia": "Cita de Goodreads del libro (vía buscador): «Step 2: Reframe—Change your perception of the importance of the deceptive brain messages; say why these thoughts... keep bothering you: they are false brain messages»."
+  },
+  {
+   "donde": "lección 4 · cuerpo («el cuarto paso es el que los autores consideran más profundo»)",
+   "severidad": "DUDA",
+   "problema": "No pude confirmar que los autores lo califiquen literalmente de 'más profundo'.",
+   "propuesta": "Sustituir por «El cuarto paso es, en la presentación del libro, la culminación de los tres anteriores.»",
+   "evidencia": "Fuentes secundarias lo describen como resultado de la práctica de los tres primeros; sin cita textual de 'más profundo'."
+  },
+  {
+   "donde": "lección 5 · cuerpo («los cuatro pasos como tales no se han comparado en ensayos controlados»)",
+   "severidad": "DUDA",
+   "problema": "Afirmación negativa de alcance amplio que no pude comprobar con una revisión sistemática.",
+   "propuesta": "«hasta donde se sabe, el libro no aporta ensayos controlados que comparen los cuatro pasos como tales»",
+   "evidencia": "Sin fuente que lo confirme o refute; coherente con el carácter clínico de la evidencia citada (Baxter/Schwartz, PET en TOC, muestras de 9-18 pacientes)."
+  },
+  {
+   "donde": "lección 5 · cuerpo y autocorrección («estudio con PET de los años noventa… pequeños y sin grupo de control»)",
+   "severidad": "DUDA",
+   "problema": "Correcto en lo esencial (Baxter et al. 1992; Schwartz et al. 1996, 9 pacientes con TOC, sin grupo control de tratamiento), pero se habla de 'estudios' y de 'un estudio' en la misma lección.",
+   "propuesta": "Unificar: «los estudios de neuroimagen con PET de Schwartz y colegas en los años noventa eran pequeños y sin grupo de control».",
+   "evidencia": "Conocimiento sólido sobre Baxter 1992 (Arch Gen Psychiatry) y Schwartz 1996; no reverificado en línea."
+  }
+ ],
+ "ok": [
+  "Libro, autores y año (2011), cuatro pasos Relabel/Reframe/Refocus/Revalue: búsqueda web, concordante.",
+  "«Reatribuir» en obras anteriores (Brain Lock, 1996): conocimiento sólido y búsqueda.",
+  "Mente y cerebro / The Mind and the Brain (Schwartz y Begley, 2002) como desarrollo de la tesis y su carácter controvertido: conocimiento sólido.",
+  "Doidge, The Brain That Changes Itself, dedica un capítulo (el 6) al trabajo de Schwartz con el TOC: conocimiento sólido.",
+  "Siegel, The Whole-Brain Child, 'name it to tame it': conocimiento sólido.",
+  "Corpus (Supabase): el libro no está duplicado; existen libros de Wright (Why Buddhism Is True), Lembke, Damasio, Haidt, Burkeman, Siegel, Clear, Csikszentmihalyi, Kandel, Doidge y Sapolsky.",
+  "Preguntas: clave única y defendible en las 13 preguntas; distractores no defendibles; respondibles con la lección (salvo las que dependen de lo señalado arriba en lección 4).",
+  "cita_memorable no está atribuida al autor ni entrecomillada: sin problema."
+ ],
+ "cifras_no_verificadas": [
+  "Ausencia de ensayos controlados de los cuatro pasos (lección 5)",
+  "Calificación de 'más profundo' para el paso 4 (lección 4)"
+ ],
+ "limitaciones": "WebFetch no pudo abrir goodreads.com ni uclahealth.org (hosts no permitidos); la ubicación del Wise Advocate se apoya en resultados de búsqueda y no en el texto del libro."
+}
