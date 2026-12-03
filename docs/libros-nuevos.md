@@ -574,3 +574,27 @@ Publicados (todos con proceso completo: generador → verificador independiente 
 - **Errores (ERROR) encontrados por los verificadores y corregidos antes de publicar:** cargo y política atribuidos a la persona equivocada (Berry), autor homónimo (Karl/Michael Polanyi en Schumacher), escena de Feynman descrita al revés, tesis atribuida a Rovelli que él rechaza (universo de bloque), emboscado de Jünger presentado solo como pasivo, olfato clasificado como receptor de contacto (Hall). Los libros con ERROR pasaron una segunda verificación sobre el texto corregido.
 - **Aprendido:** el generador falla sobre todo en nombres, cargos, capítulos y anécdotas de memoria, y en homónimos; el prompt (`tools/libros/prompts/generador.md`) incluye ahora esas lecciones. La lista `tools/libros/autores-corpus.json` está algo desactualizada respecto a la tabla `libros`.
 - **Límite general:** ningún verificador pudo leer el texto íntegro de los libros (solo reseñas, fichas y búsqueda web); lo no confirmado se suavizó o se rotuló como lectura de la lección. Confianza media en todos.
+
+## Lote 2 (lista Lector/Grok, 12 libros) — diciembre 2026
+
+Pedido por el usuario. Publicados con su visto bueno en sesión: *El sueño de un hombre ridículo*, *Memorias del subsuelo* (Dostoievski), *A Theory of Everything* (Wilber), *Complex PTSD* (Walker), *The Foundations of the Science of War* (Fuller), *Livewired* (Eagleman), *The Orchid and the Dandelion* (Boyce), *Blueprint* (Plomin), *Existentialism and Human Emotions* (Sartre), *Superintelligence* (Bostrom), *You Are Not Your Brain* (Schwartz y Gladding) y *Thought Reform and the Psychology of Totalism* (Lifton).
+
+Proceso: generador → verificador independiente con web → corrector → segunda verificación con otro verificador cuando hubo ERROR (`notbrain` y `lifton` pasaron por tres y dos respectivamente; `orchid`, `blueprint`, `sartre`, `bostrom` por segunda) → carga oculta → huellas `md5` comprobadas por mí con 0 diferencias → publicación → un diagrama por lección y un mapa por libro.
+
+- **Errores (ERROR) corregidos antes de publicar:** conexiones cruzadas atribuidas a un libro del corpus que no trata el tema (Goffman, Fromm, Huxley en Lifton); el Sabio Defensor situado en el paso equivocado del método de Schwartz; la aplicación de los ocho temas de Lifton a otros grupos presentada como ajena al libro, cuando él mismo la propuso.
+- **Tratamiento editorial:** todo se expone como «según el autor»; cada lección lleva su crítica o límite. Agrupaciones didácticas (pares de temas de Lifton) rotuladas como de la lección.
+- **Límite:** ningún verificador pudo leer el texto íntegro; lo no confirmado se suavizó o eliminó. Confianza media.
+- **Aparte:** la base de datos registraba *The Lucifer Effect* con año 1971 (el del experimento de Stanford); corregido a 2007 (año del libro).
+
+**Visuales (2026-12-03):** 12 libros, 66 lecciones con su diagrama y 12 mapas en `datos/diagramas.json` y `datos/mapas.json`; caché del service worker v142.
+
+## Lote 3 (candidatos de prioridad 80, 5 libros) — diciembre 2026
+
+Publicados con el «publícalos» explícito del usuario: *The Civilizing Process* (Elias), *Imagined Communities* (Anderson), *Why We Cooperate* (Tomasello), *The Emotional Brain* (LeDoux) y *Philosophy as a Way of Life* (Hadot). 25 lecciones (Tomasello lleva 17 preguntas; el resto 15).
+
+Proceso: generador → verificador independiente con web → corrector → segunda verificación con otro verificador (Tomasello pasó por tres: el ERROR de la 2.ª, sobre la ayuda de los chimpancés cuando es costosa, se corrigió, y la 3.ª solo dio DUDA) → carga oculta → huellas `md5` comprobadas por mí con 0 diferencias → publicación → un diagrama por lección y un mapa por libro.
+
+- **Errores recurrentes corregidos:** conexiones cruzadas que atribuían una tesis a un autor del corpus cuyo libro no la sostiene (homónimos: Pinker, Henrich, Goffman, Hayek, North, Ostrom); fórmulas como «algunos críticos» sin fuente, sustituidas por críticas documentadas.
+- **Límite:** ningún verificador leyó el texto íntegro; la 3.ª verificación de Tomasello no pudo usar búsqueda web. Lo no confirmado se suavizó o se rotuló como lectura de la lección. Confianza media.
+
+**Visuales (2026-12-03):** 25 diagramas y 5 mapas en `datos/diagramas.json` y `datos/mapas.json`; caché del service worker v143.
