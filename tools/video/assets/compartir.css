@@ -320,7 +320,7 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-cover-tema { margin-top: 1.4em; font-size: 3.8em; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 
 /* ── 16:9: el esquema y su tarjeta, lado a lado ── */
-.ar-16x9 .cs-stage { font-size: 9.2px; }
+.ar-16x9 .cs-stage { font-size: 10.8px; }  /* en horizontal el contenido llenaba solo media pantalla */
 .ar-1x1 .cs-stage { font-size: 8.3px; }
 .ar-16x9 .cs-figrow { display: flex; align-items: center; gap: 5em; }
 .ar-16x9 .cs-figrow .cs-sil { flex: 0 0 42%; height: 52em; margin-bottom: 0; }
@@ -379,7 +379,7 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .con-comp .cs-kin.xl { font-size: 7.8em; }
 .con-comp .cs-pages { margin-top: 2.6em; }
 /* en horizontal y en cuadrado, el esquema a la izquierda y el texto a la derecha */
-.ar-16x9 .cs-stage.con-comp { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); column-gap: 6em; align-content: start; align-items: start; padding-top: 3em; }
+.ar-16x9 .cs-stage.con-comp { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.4fr); column-gap: 6em; align-content: start; align-items: start; padding-top: 3em; }
 .ar-16x9 .cs-comp ol { gap: 1em; }
 .ar-16x9 .cs-comp li { padding: 1.1em 1.8em; }
 .ar-16x9 .cs-comp li > b { font-size: 4.4em; }
