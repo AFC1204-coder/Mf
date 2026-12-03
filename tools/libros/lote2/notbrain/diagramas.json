@@ -1,0 +1,158 @@
+{
+ "24f9f27c-d866-427b-8a09-1199fbd80ee5": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Señal del cerebro y decisión propia",
+   "pie": "Según Schwartz y Gladding: entre la señal y la respuesta hay un hueco.",
+   "datos": {
+    "izq": {
+     "t": "Lo que el cerebro presenta",
+     "tono": "mal",
+     "items": [
+      "Pensamiento, impulso o alarma insistente",
+      "Llega con urgencia y aspecto de verdad",
+      "Falso mensaje: poco fiable"
+     ]
+    },
+    "der": {
+     "t": "Lo que tú decides",
+     "tono": "ok",
+     "items": [
+      "Tomar nota de que es un impulso",
+      "Ampliar el hueco antes de responder",
+      "Elegir otra conducta"
+     ]
+    }
+   }
+  }
+ ],
+ "1999f5b8-2774-40e0-8ec2-305e2863a040": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Nombrar y explicar el mensaje",
+   "pie": "Según la lección: los dos primeros pasos del método de Schwartz y Gladding.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Llega la señal",
+      "d": "Un pensamiento o impulso intrusivo, incómodo",
+      "tono": "mal"
+     },
+     {
+      "t": "Reetiquetar: qué es",
+      "d": "Llamarlo mensaje cerebral falso, no un hecho sobre uno"
+     },
+     {
+      "t": "Reencuadrar: de dónde viene",
+      "d": "De la actividad cerebral, no de un defecto de carácter"
+     },
+     {
+      "t": "Deja de gobernar la respuesta",
+      "d": "La señal no desaparece necesariamente",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ ],
+ "cce65661-7c89-4e9a-8f88-1fea948f478b": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "bucle",
+   "titulo": "Repetir otra conducta cambia el hábito",
+   "pie": "Lectura nuestra de la tesis de los autores sobre la neuroplasticidad aplicada a la atención.",
+   "datos": {
+    "nodos": [
+     {
+      "t": "Llega el falso mensaje",
+      "d": "Ya nombrado y reencuadrado"
+     },
+     {
+      "t": "Atención a otra actividad",
+      "d": "Productiva y saludable"
+     },
+     {
+      "t": "Otra conducta, repetida"
+     },
+     {
+      "t": "Hábito antiguo más débil"
+     }
+    ],
+    "signos": [
+     "+",
+     "+",
+     "+",
+     "+"
+    ],
+    "nombre": "Reenfocar con práctica"
+   }
+  }
+ ],
+ "a14bab79-4a8d-4c63-8fb9-7114325a2b02": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "escalera",
+   "titulo": "Del primer paso al cuarto",
+   "pie": "Según la lección: revalorar culmina los tres pasos anteriores con la práctica repetida.",
+   "datos": {
+    "escalones": [
+     {
+      "t": "Reetiquetar",
+      "d": "Nombrar la señal"
+     },
+     {
+      "t": "Reencuadrar",
+      "d": "Atribuirla a la actividad cerebral"
+     },
+     {
+      "t": "Reenfocar",
+      "d": "Dirigir la conducta a otra parte"
+     },
+     {
+      "t": "Revalorar",
+      "d": "Verla como mensaje de poca importancia",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ ],
+ "9d5f1cad-018c-48d2-802b-f43466f7455c": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "espectro",
+   "titulo": "De lo más firme a lo más discutido",
+   "pie": "Lectura de la lección: colocación aproximada y cualitativa, no una medida.",
+   "datos": {
+    "polos": [
+     "Base más firme",
+     "Propuesta de los autores"
+    ],
+    "tonoA": "ok",
+    "tonoB": "a",
+    "marcas": [
+     {
+      "pos": 0.1,
+      "t": "Experiencia clínica con TOC",
+      "d": "La base más firme del método",
+      "tono": "ok"
+     },
+     {
+      "pos": 0.55,
+      "t": "Extensión a otros hábitos",
+      "d": "Generalización propuesta por los autores",
+      "tono": "info"
+     },
+     {
+      "pos": 0.92,
+      "t": "La mente dirige el cerebro",
+      "d": "Lejos de ser un consenso",
+      "tono": "a"
+     }
+    ]
+   }
+  }
+ ]
+}
