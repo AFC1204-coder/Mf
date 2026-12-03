@@ -39,3 +39,30 @@ class SubirYoutubeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CapitulosTest(unittest.TestCase):
+    MARCAS = [["Idea", 0.2], ["Libro", 9], ["Explicación", 13], ["Explicación", 40], ["Esquema", 95], ["Pregunta", 150], ["Respuesta", 158], ["Matiz", 190], ["Práctica", 210]]
+
+    def test_capitulos_validos_para_youtube(self):
+        from tools.video import subir_youtube as S
+
+        lineas = S.capitulos(self.MARCAS, 229).split("\n")
+        self.assertEqual(lineas[0], "0:00 Idea")  # el primero, en 0:00
+        self.assertIn("2:30 Pregunta", lineas)  # la pregunta corta se queda con su respuesta
+        self.assertNotIn("Libro", " ".join(lineas))
+        self.assertNotIn("Respuesta", " ".join(lineas))
+        self.assertEqual(len(lineas), len(set(lineas)))
+
+    def test_sin_tres_capitulos_no_hay_capitulos(self):
+        from tools.video import subir_youtube as S
+
+        self.assertEqual(S.capitulos([["Idea", 0], ["Matiz", 30]], 60), "")
+        self.assertEqual(S.capitulos([], 300), "")
+
+    def test_van_en_la_descripcion_solo_de_los_videos_largos(self):
+        from tools.video import subir_youtube as S
+
+        pub = {"youtube": {"titulo": "A fondo: X", "descripcion": "Texto. #Libros"}}
+        self.assertIn("0:00 Idea", S.metadatos(pub, 229, "private", self.MARCAS)["snippet"]["description"])
+        self.assertNotIn("0:00", S.metadatos(pub, 120, "private", self.MARCAS)["snippet"]["description"])

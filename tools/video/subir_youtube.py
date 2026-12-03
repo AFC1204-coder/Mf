@@ -4,10 +4,11 @@
     python -m tools.video.subir_youtube --libro decisive --max 4     # sube hasta 4 piezas de ese libro
 
 Credenciales (del dueño del canal; nunca en el repositorio): `YT_CLIENT_ID`, `YT_CLIENT_SECRET` y `YT_REFRESH_TOKEN`,
-con permiso `youtube.upload`. En GitHub Actions van como secretos del repositorio.
+con permiso `youtube.upload` (y `youtube.force-ssl` para subtítulos y listas). En GitHub Actions van como secretos del repositorio.
 
 Por defecto los vídeos quedan **privados**: se revisan en YouTube Studio y se publican allí, o se pide otra cosa con
 `--privacidad`. El título y la descripción son los de `publicacion.json` de cada pieza (texto literal del corpus).
+Con cada vídeo van sus capítulos (en la descripción, si es largo), su miniatura, sus subtítulos y la lista de su libro.
 Cada subida se apunta al momento, así que un corte a mitad no repite las ya hechas. Después:
 `python -m tools.video.cli publicados` lleva los enlaces al índice que lee la web.
 """
@@ -34,9 +35,53 @@ CATEGORIA_EDUCACION = "27"
 CORTO_MAX_S = 180  # hasta aquí YouTube lo trata como Short (vertical); más largo, es un vídeo normal
 TITULO_MAX = 100  # límite de YouTube
 PRIVACIDADES = ("private", "unlisted", "public")
+API = "https://www.googleapis.com/youtube/v3"
+SUBIDA = "https://www.googleapis.com/upload/youtube/v3"
+LISTAS = RAIZ / "listas_youtube.json"  # libro → id de su lista de reproducción (se crea la primera vez)
+CAPITULO_MIN_S = 10  # YouTube exige capítulos de al menos 10 s, tres como mínimo y el primero en 0:00
+CAPITULOS_MIN = 3
 
 
-def metadatos(publicacion: dict[str, Any], duracion_s: float, privacidad: str) -> dict[str, Any]:
+def _reloj(s: float) -> str:
+    s = int(s)
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+
+
+def capitulos(marcas: list[Any], duracion_s: float) -> str:
+    """Las líneas «0:00 Sección» para la descripción, o "" si no dan para capítulos de YouTube.
+
+    `marcas` son las secciones del guion con su segundo de inicio (`pieza.json`). Las seguidas con el mismo nombre
+    se juntan; la que duraría menos de 10 s se queda con el tramo siguiente (la pregunta con su respuesta). No añade texto: solo los nombres de sección."""
+    juntas: list[tuple[str, float]] = []
+    for m in marcas or []:
+        try:
+            nombre, t = str(m[0]).strip(), float(m[1])
+        except (TypeError, ValueError, IndexError):
+            continue
+        if not nombre or (juntas and juntas[-1][0] == nombre):
+            continue
+        juntas.append((nombre, t))
+    if not juntas:
+        return ""
+    juntas = [j for i, j in enumerate(juntas) if i == 0 or j[0] != "Libro"]  # el crédito del libro queda dentro del capítulo anterior
+    juntas[0] = (juntas[0][0], 0.0)
+    salida: list[tuple[str, float]] = []
+    absorbe = False  # el capítulo anterior era corto: se queda con el tramo de este (la pregunta con su respuesta)
+    for i, (nombre, t) in enumerate(juntas):
+        fin = juntas[i + 1][1] if i + 1 < len(juntas) else duracion_s
+        if absorbe:
+            absorbe = fin - salida[-1][1] < CAPITULO_MIN_S
+            continue
+        if fin - t < CAPITULO_MIN_S and i + 1 == len(juntas) and salida:
+            continue  # el último, si es corto, queda dentro del anterior
+        salida.append((nombre, t))
+        absorbe = fin - t < CAPITULO_MIN_S
+    if len(salida) < CAPITULOS_MIN:
+        return ""
+    return "\n".join(f"{_reloj(t)} {nombre}" for nombre, t in salida)
+
+
+def metadatos(publicacion: dict[str, Any], duracion_s: float, privacidad: str, marcas: list[Any] | None = None) -> dict[str, Any]:
     """El cuerpo de la subida a partir de `publicacion.json`. Solo recoloca lo que ya está escrito."""
     yt = publicacion.get("youtube_shorts") or publicacion.get("youtube") or {}
     titulo = str(yt.get("titulo") or "").strip()
@@ -46,6 +91,9 @@ def metadatos(publicacion: dict[str, Any], duracion_s: float, privacidad: str) -
     if not titulo:
         raise ValueError("la pieza no tiene título de publicación")
     etiquetas = [t.lstrip("#") for t in descripcion.split() if t.startswith("#") and len(t) > 1]
+    caps = capitulos(marcas or [], duracion_s) if duracion_s > CORTO_MAX_S else ""  # los Shorts no tienen capítulos
+    if caps:
+        descripcion = f"{descripcion}\n\n{caps}"
     return {
         "snippet": {"title": titulo[:TITULO_MAX], "description": descripcion, "tags": etiquetas, "categoryId": CATEGORIA_EDUCACION, "defaultLanguage": "es", "defaultAudioLanguage": "es"},
         "status": {"privacyStatus": privacidad, "selfDeclaredMadeForKids": False},
@@ -83,6 +131,43 @@ def subir(video: Path, cuerpo: dict[str, Any], token: str) -> str:
     return vid
 
 
+def _aviso(que: str, r: requests.Response) -> str:
+    return f"{que}: {r.status_code} {r.text[:160].strip()}"
+
+
+def poner_miniatura(vid: str, imagen: Path, token: str) -> str | None:
+    """La miniatura propia de la pieza. Devuelve un aviso si YouTube no la acepta (canal sin verificar, por ejemplo)."""
+    if not imagen.is_file():
+        return None
+    r = requests.post(f"{SUBIDA}/thumbnails/set", params={"videoId": vid, "uploadType": "media"}, headers={"Authorization": f"Bearer {token}", "Content-Type": "image/png"}, data=imagen.read_bytes(), timeout=120)
+    return None if r.ok else _aviso("miniatura", r)
+
+
+def poner_subtitulos(vid: str, srt: Path, token: str) -> str | None:
+    """Los subtítulos de la pieza (su texto exacto), en español. Necesita el permiso `youtube.force-ssl`."""
+    if not srt.is_file():
+        return None
+    marca = "mentefria-subtitulos"
+    meta = json.dumps({"snippet": {"videoId": vid, "language": "es", "name": ""}})
+    cuerpo = (f"--{marca}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n--{marca}\r\nContent-Type: application/octet-stream\r\n\r\n").encode("utf-8") + srt.read_bytes() + f"\r\n--{marca}--\r\n".encode("utf-8")
+    r = requests.post(f"{SUBIDA}/captions", params={"uploadType": "multipart", "part": "snippet"}, headers={"Authorization": f"Bearer {token}", "Content-Type": f"multipart/related; boundary={marca}"}, data=cuerpo, timeout=120)
+    return None if r.ok else _aviso("subtítulos", r)
+
+
+def a_la_lista(vid: str, libro: str, titulo_lista: str, privacidad: str, token: str, ruta: Path = LISTAS) -> str | None:
+    """Mete el vídeo en la lista de reproducción de su libro (la crea la primera vez). Necesita `youtube.force-ssl`."""
+    cab = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}
+    listas = json.loads(ruta.read_text(encoding="utf-8")) if ruta.is_file() else {}
+    if libro not in listas:
+        r = requests.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=cab, data=json.dumps({"snippet": {"title": titulo_lista[:150], "defaultLanguage": "es"}, "status": {"privacyStatus": privacidad}}).encode("utf-8"), timeout=60)
+        if not r.ok:
+            return _aviso("lista", r)
+        listas[libro] = r.json()["id"]
+        ruta.write_text(json.dumps(listas, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=cab, data=json.dumps({"snippet": {"playlistId": listas[libro], "resourceId": {"kind": "youtube#video", "videoId": vid}}}).encode("utf-8"), timeout=60)
+    return None if r.ok else _aviso("lista", r)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.video.subir_youtube", description=__doc__.split("\n")[0])
     ap.add_argument("--libro", help="Solo las piezas de este libro (parte de su carpeta, p. ej. «decisive»).")
@@ -105,13 +190,28 @@ def main(argv: list[str] | None = None) -> int:
     for f in cola:
         base = OUTPUT / f["libro"] / "compartir" / hechas[(f["libro"], f["pieza"])].get("carpeta", carpeta) / f["pieza"]
         try:
-            cuerpo = metadatos(json.loads((base / "publicacion.json").read_text(encoding="utf-8")), hechas[(f["libro"], f["pieza"])]["duracion_s"], args.privacidad)
+            try:
+                estado = json.loads((base / "pieza.json").read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                estado = {}
+            cuerpo = metadatos(json.loads((base / "publicacion.json").read_text(encoding="utf-8")), hechas[(f["libro"], f["pieza"])]["duracion_s"], args.privacidad, estado.get("capitulos"))
             if args.simular:
                 print(f"  · {f['libro']}/{f['pieza']} → «{cuerpo['snippet']['title']}» ({args.privacidad})")
                 continue
             f["youtube"] = subir(base / "video.mp4", cuerpo, token)
             P.escribir_csv(CSV, filas)  # cada subida se apunta al momento
             print(f"  ✓ {f['libro']}/{f['pieza']} → https://youtu.be/{f['youtube']}", flush=True)
+            # Lo que acompaña al vídeo. Si YouTube rechaza algo (permiso, canal sin verificar), el vídeo ya está subido: se avisa y se sigue.
+            try:
+                guion = json.loads((base / "script.json").read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                guion = {}
+            lista = " — ".join(x for x in (str(guion.get("book_title") or "").strip(), str(guion.get("book_author") or "").strip()) if x)
+            extras = [poner_miniatura(f["youtube"], base / "miniatura.png", token), poner_subtitulos(f["youtube"], base / "video.srt", token)]
+            if lista:
+                extras.append(a_la_lista(f["youtube"], f["libro"], lista, args.privacidad, token))
+            for aviso in filter(None, extras):
+                print(f"      ! {aviso}", flush=True)
         except Exception as exc:  # noqa: BLE001 (una pieza que falla no detiene la tanda)
             fallos += 1
             print(f"  ✗ {f['libro']}/{f['pieza']}: {str(exc)[:300]}", flush=True)

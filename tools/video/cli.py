@@ -344,7 +344,7 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
     )
     (p_dir / "publicacion.txt").write_text(K.texto_publicacion(p, info.duration_s), encoding="utf-8")
     estado_path.write_text(
-        json.dumps({"huella": huella, "titulo": p.title, "tipo": p.tipo, "duracion_s": info.duration_s, "voces": info.voices, "avisos": [str(i) for i in issues]}, ensure_ascii=False, indent=2),
+        json.dumps({"huella": huella, "titulo": p.title, "tipo": p.tipo, "duracion_s": info.duration_s, "voces": info.voices, "avisos": [str(i) for i in issues], "capitulos": [[n, round(t, 2)] for n, t in info.chapters]}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     if not args.keep_work:

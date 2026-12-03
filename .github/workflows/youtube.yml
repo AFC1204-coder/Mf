@@ -101,6 +101,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/video/publicados.csv datos/videos.json
+          if [ -f tools/video/listas_youtube.json ]; then git add tools/video/listas_youtube.json; fi
           if git diff --cached --quiet; then echo "Nada nuevo que guardar."; exit 0; fi
           git commit -m "YouTube: vídeos subidos hoy"
           for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break || sleep 5; done

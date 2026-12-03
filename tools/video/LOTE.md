@@ -123,3 +123,14 @@ El flujo `.github/workflows/youtube.yml` («Subir a YouTube») renderiza las sig
 3. Los libros que entran en la cola están en `tools/video/cola_youtube.txt`, en orden; añade uno cuando su selección de lecciones esté revisada.
 
 Los vídeos quedan **privados**; los pasas a públicos en YouTube Studio. Cada ejecución sube como mucho las que pongas en «cuántas» (2 por defecto) y se para sola cuando Google dice que se acabó el cupo del día. El horario diario solo funciona cuando el archivo del flujo está en la rama principal; mientras no lo esté, se lanza a mano.
+
+### Lo que acompaña a cada vídeo
+
+Al subir, cada vídeo lleva además:
+
+- **Capítulos** (vídeos largos): las secciones del guion con su minuto, en la descripción. YouTube los convierte en capítulos.
+- **Miniatura** propia (`miniatura.png`). YouTube solo la acepta si el canal está verificado por teléfono.
+- **Subtítulos** con el texto exacto de la pieza (`video.srt`).
+- **Lista de reproducción** del libro (se crea la primera vez; su id queda en `tools/video/listas_youtube.json`).
+
+Los subtítulos y las listas piden un permiso más amplio que el de solo subir: al autorizar en el OAuth Playground, escribe los dos permisos separados por un espacio: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`. El segundo permite gestionar los vídeos y listas del canal, no solo subir. Sin él, el vídeo se sube igual y esos dos extras quedan anotados como aviso.
