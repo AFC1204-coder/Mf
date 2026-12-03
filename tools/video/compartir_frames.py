@@ -107,6 +107,13 @@ def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
     # El dato puntual: la cifra que la frase acaba de dar, en grande sobre el texto (aparece cuando la voz la dice).
     dato = dato_de_pagina(palabras, a, b) if v.get("style") != "pregunta" else None
     grande = f'<div class="cs-dato">{_e(dato[1])}</div>' if dato and dato[0] < visto else ""
+    hist = v.get("historia") or []
+    if hist:
+        # El hilo de la historia: los momentos ya contados, con sus primeras palabras; el que suena, encendido; los que faltan, solo su punto.
+        actual = max((j for j, h in enumerate(hist) if int(h.get("i") or 0) < max(visto, 1)), default=0)
+        hitos = "".join(f'<li class="{"act" if j == actual else "hecho" if j < actual else "falta"}"><i></i><b>{_e(h.get("t")) if j <= actual else ""}</b></li>' for j, h in enumerate(hist))
+        hilo = f'<div class="cs-comp cs-hist">{_kicker(rotulo, icono=str(v.get("style") or ""))}<ol>{hitos}</ol></div>'
+        return hilo + grande + f'<p class="cs-kin xl">{" ".join(trozos)}</p>' + puntos, "con-comp con-hist" + (" con-dato" if grande else "")
     comp = _companero(v)
     if comp:
         # Con el esquema delante, el texto baja un cuerpo y el rótulo del tema sobra: el esquema ya dice de qué va.
@@ -441,7 +448,9 @@ def palabras_en_pantalla(kind: str, view: dict[str, Any]) -> int:
         fig = v.get("fig") or {}
         rotulos = T.n_words(str(fig.get("title") or "")) + sum(T.n_words(str(p.get("t") or "")) for p in fig.get("pieces") or [])
         rotulos += T.n_words(str(fig.get("centro") or "")) + sum(T.n_words(str(x)) for x in fig.get("polos") or [])
-        return max(0, min(b, int(v.get("shown") or 0)) - a) + rotulos
+        visto = int(v.get("shown") or 0)
+        rotulos += sum(T.n_words(str(h.get("t") or "")) for h in v.get("historia") or [] if int(h.get("i") or 0) < a)  # los momentos ya contados (el actual está en el texto)
+        return max(0, min(b, visto) - a) + rotulos
     if kind == "c-pausa":
         return T.n_words(str(v.get("question") or ""))
     if kind == "c-figura":

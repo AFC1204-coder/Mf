@@ -97,6 +97,13 @@ def main(argv: list[str] | None = None) -> int:
         audio = np.frombuffer(pcm, dtype=np.float32)
         segmentos, info = modelo.transcribe(audio, language=None, beam_size=1)
         oido = palabras(" ".join(s.text for s in segmentos))
+        if info.language != "es":
+            # La voz tiene acento y a veces el reconocedor adivina otro idioma por el arranque: se escucha otra vez en español.
+            # Si de verdad no fuera español, saldría un texto que no se parece al esperado y fallaría igual.
+            segmentos, forzado = modelo.transcribe(audio, language="es", beam_size=5)
+            otra = palabras(" ".join(s.text for s in segmentos))
+            if parecido(esperado, otra) >= UMBRAL:
+                oido, info = otra, forzado
         r, huecos = parecido(esperado, oido), faltan(esperado, oido)
         avisos: list[str] = []
         if huecos and info.language == "es":

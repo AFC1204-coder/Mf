@@ -76,7 +76,7 @@ jobs:
           # Solo lo que falta: si la presentación ya está subida, no se vuelve a generar.
           while IFS=$'\t' read -r libro vertical fondo; do
             if [ "$vertical" = "1" ]; then
-              python -m tools.video.cli libro "$libro" --format compartir --seleccionadas --piezas presentacion,libro,recorrido --engine edge
+              python -m tools.video.cli libro "$libro" --format compartir --seleccionadas --piezas presentacion,libro,recorrido,caso --engine edge
             fi
             if [ "$fondo" = "1" ]; then
               python -m tools.video.cli libro "$libro" --format compartir --seleccionadas --piezas fondo --aspecto 16:9 --engine edge

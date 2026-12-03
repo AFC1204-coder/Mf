@@ -176,14 +176,15 @@ def _dir_compartir(slug: str, args: argparse.Namespace) -> Path:
     return Path(args.out_dir) if args.out_dir else OUTPUT / slug / "compartir" / args.aspecto.replace(":", "x")
 
 
-SELECCION_TIPOS = "presentacion,libro,recorrido,fondo"  # con --seleccionadas: la pieza del libro (la primera que haya) y la larga de cada lección elegida
+SELECCION_TIPOS = "presentacion,libro,recorrido,fondo,caso"  # con --seleccionadas: la pieza del libro (la primera que haya) y la larga de cada lección elegida
 PIEZA_DE_LIBRO = ("presentacion", "recorrido", "libro")  # por orden de preferencia
 
 
 def piezas_seleccionadas(book: Book, piezas: list[K.Pieza]) -> list[K.Pieza]:
     """Del plan, las del libro (un solo vídeo, el de la primera clase que haya) y las de sus lecciones elegidas."""
     quiero = SEL.elegidas(book) | {0}
-    piezas = [p for p in piezas if p.leccion_n in quiero]
+    # De «caso» solo entran las anécdotas elegidas a mano (anecdotas.csv), sean de la lección que sean.
+    piezas = [p for p in piezas if (p.lesson_id in K.anecdotas() if p.tipo == "caso" else p.leccion_n in quiero)]
     del_libro = [t for t in PIEZA_DE_LIBRO if any(p.tipo == t for p in piezas)][:1]
     return [p for p in piezas if p.leccion_n != 0 or p.tipo in del_libro]
 

@@ -182,7 +182,7 @@ OBJETIVO_S = 60.0
 PRACTICA_BREVE = 40
 
 # Duración razonable de cada tipo (segundos estimados): fuera de ahí, aviso.
-LIMITES = {"idea": (22, 210), "pregunta": (20, 90), "practica": (22, 90), "caso": (20, 90), "libro": (22, 90), "fondo": (75, 480), "recorrido": (40, 420), "presentacion": (45, 480)}
+LIMITES = {"idea": (22, 210), "pregunta": (20, 90), "practica": (22, 90), "caso": (20, 150), "libro": (22, 90), "fondo": (75, 480), "recorrido": (40, 420), "presentacion": (45, 480)}
 
 # Texto que solo tiene sentido dentro de la web (o delante de las opciones de un test).
 ANCLA_WEB = re.compile(
@@ -1380,28 +1380,94 @@ def _pieza_practica(book: Book, index: int, max_words: int, matiz_words: int = M
         gancho=gancho,
         gancho_origen="leccion.aplicacion_practica",
         titulo_pub=arranque_literal(f"Pruébalo: {titulo_corto(lesson.titulo)}", 16),
-        descripcion_pub=_descripcion(book, [partes[0].text, f"La idea detrás: {idea}", _matiz_pub(lesson)]),
+        descripcion_pub=_descripcion(book, [partes[0].text, f"La idea detrás: {idea}" if idea else "", _matiz_pub(lesson)]),
         etiquetas_pub=_etiquetas(book, lesson),
         portada={"tag": ROTULOS["practica"], "text": arranque_literal(gancho, PORTADA_PALABRAS), "tema": tema(lesson)},
     )
 
 
+# ───────────────────────── anécdotas: historias que el propio texto cuenta ─────────────────────────
+# Qué párrafo de una lección es una anécdota no se adivina con reglas: se elige a mano en `anecdotas.csv` y aquí solo
+# se lee. Lo que se cuenta es ese tramo del cuerpo, literal y entero; si el texto de la lección cambia, deja de valer.
+ANECDOTAS = Path(__file__).resolve().parent / "anecdotas.csv"
+ANECDOTA_PALABRAS = (30, 140)
+HISTORIA_MIN = 3  # frases que hacen falta para enseñar el hilo de la historia
+HISTORIA_ROTULO = 4  # palabras con las que se recuerda cada momento ya contado
+_anecdotas: dict[str, dict[str, str]] | None = None
+
+
+def anecdotas(recargar: bool = False) -> dict[str, dict[str, str]]:
+    """Las anécdotas aprobadas, por id de lección."""
+    global _anecdotas
+    if _anecdotas is None or recargar:
+        _anecdotas = {}
+        if ANECDOTAS.is_file():
+            import csv
+
+            with ANECDOTAS.open(encoding="utf-8", newline="") as fh:
+                _anecdotas = {r["leccion_id"]: r for r in csv.DictReader(fh) if (r.get("estado") or "").strip().lower() == "aprobada" and r.get("leccion_id")}
+    return _anecdotas
+
+
+def anecdota_partes(lesson: Lesson) -> list[Part]:
+    """El tramo del cuerpo aprobado como anécdota (un párrafo, o sus frases de la A a la B), literal. [] si no hay o ya no cuadra."""
+    r = anecdotas().get(lesson.id)
+    if not r:
+        return []
+    try:
+        parrafo = T.paragraphs(lesson.cuerpo)[int(r.get("parrafo") or 0) - 1]
+        frases = T.split_sentences(parrafo)
+        a, _, b = (r.get("frases") or "").strip().partition("-")
+        tramo = frases[int(a) - 1 : int(b or a)] if a else frases
+    except (ValueError, IndexError):
+        return []
+    texto = " ".join(tramo)
+    if int(r.get("parrafo") or 0) < 1 or not texto or not texto.startswith((r.get("empieza") or "").strip() or "\0"):
+        return []  # el texto de la lección ya no es el que se aprobó
+    if not (ANECDOTA_PALABRAS[0] <= T.n_words(texto) <= ANECDOTA_PALABRAS[1]):
+        return []
+    return [Part(texto, "leccion.cuerpo")]
+
+
+def con_historia(scene: Scene) -> Scene:
+    """El hilo de la historia: cada frase del relato es un momento, y los ya contados quedan a la vista con sus primeras
+    palabras (un prefijo literal). No pone nombre a los momentos: eso sería interpretar el relato."""
+    palabras = scene.view.get("words") or []
+    inicios, nuevo = [], True
+    for i, w in enumerate(palabras):
+        if nuevo:
+            inicios.append(i)
+        nuevo = _cierra(w, _FIN_FRASE)
+    if len(inicios) < HISTORIA_MIN:
+        return scene
+    hitos = []
+    for n, i in enumerate(inicios):
+        fin = inicios[n + 1] if n + 1 < len(inicios) else len(palabras)
+        corta = fin - i <= HISTORIA_ROTULO
+        hitos.append({"i": i, "t": " ".join(palabras[i:fin]) if corta else " ".join(palabras[i : i + HISTORIA_ROTULO]).rstrip(" ,;:—–(") + "…"})
+    scene.view["historia"] = hitos
+    return scene
+
+
 def pieza_caso(book: Book, index: int, breve: bool = False) -> Pieza | None:
     """Lo concreto antes que lo abstracto: el caso que cuenta la lección → la idea que hay detrás → el matiz."""
     lesson = book.lessons[index]
-    partes = caso_partes(lesson)
+    partes = anecdota_partes(lesson) or caso_partes(lesson)  # la anécdota elegida a mano manda sobre el caso detectado
     if not partes:
         return None
     k = index + 1
     idea, origen = hilo(lesson)
-    if origen in ("cuerpo", "titulo"):
+    es_anecdota = bool(anecdota_partes(lesson))
+    sin_idea = origen in ("cuerpo", "titulo")
+    if sin_idea and not es_anecdota:
         return None  # sin idea redactada, el caso se quedaría sin la idea que ilustra (y el arranque del cuerpo puede ser el propio caso)
+    if sin_idea:
+        idea = ""  # una anécdota elegida a mano se sostiene sola: se cuenta, se dice de qué libro es y se da su matiz
     gancho = T.split_sentences(partes[0].text)[0]
-    scenes: list[Scene] = [
-        escena_frase("Caso", "caso", ROTULOS["caso"], partes, tema_txt=tema(lesson), pause_after_s=0.6),
-        escena_frase("Idea", "idea", ROTULOS["idea_detras"], [_fixed("idea_detras"), Part(idea, f"leccion.{origen}")], skip_parts=1, pause_after_s=0.4),
-        escena_credito(book),
-    ]
+    scenes: list[Scene] = [con_historia(escena_frase("Caso", "caso", ROTULOS["caso"], partes, tema_txt=tema(lesson), pause_after_s=0.6))]
+    if idea:
+        scenes.append(escena_frase("Idea", "idea", ROTULOS["idea_detras"], [_fixed("idea_detras"), Part(idea, f"leccion.{origen}")], skip_parts=1, pause_after_s=0.4))
+    scenes.append(escena_credito(book))
     matiz = escena_matiz(lesson, MATIZ_CORTO if breve else MATIZ_ENTERO)
     if matiz:
         scenes.append(matiz)
@@ -1419,7 +1485,7 @@ def pieza_caso(book: Book, index: int, breve: bool = False) -> Pieza | None:
         gancho=gancho,
         gancho_origen="leccion.cuerpo",
         titulo_pub=arranque_literal(f"Un caso: {titulo_corto(lesson.titulo)}", 16),
-        descripcion_pub=_descripcion(book, [partes[0].text, f"La idea detrás: {idea}", _matiz_pub(lesson)]),
+        descripcion_pub=_descripcion(book, [partes[0].text, f"La idea detrás: {idea}" if idea else "", _matiz_pub(lesson)]),
         etiquetas_pub=_etiquetas(book, lesson),
         portada={"tag": ROTULOS["caso"], "text": arranque_literal(gancho, PORTADA_PALABRAS), "tema": tema(lesson)},
     )

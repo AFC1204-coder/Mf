@@ -130,6 +130,10 @@ def _ajuste(valor: str | None, unidad: str, por_defecto: str) -> str:
     return f"{m.group(1) or '+'}{m.group(2)}{unidad}"
 
 
+class VozRetirada(RuntimeError):
+    """La voz pedida ya no existe en el servicio: reintentar no lo arregla."""
+
+
 class EdgeTTSEngine(TTSEngine):
     name = "edge"
 
@@ -174,7 +178,23 @@ class EdgeTTSEngine(TTSEngine):
             )
         return [WordTiming(text=w.text, start_s=round(w.start_s - corte, 3), end_s=round(w.end_s - corte, 3)) for w in timings[n:]]
 
+    # El servicio retira voces sin avisar y sigue contestando con otra: en diciembre de 2026 «fr-FR-RemyMultilingualNeural»
+    # desapareció de su lista y lo que devolvía leía el español con fonética francesa, sin dar ningún error.
+    # Antes de la primera locución se comprueba que la voz pedida sigue en la lista; si no, se para.
+    _voces_servicio: frozenset[str] | None = None
+
+    async def _comprobar_voz(self, voice: str) -> None:
+        cls = type(self)
+        if cls._voces_servicio is None:
+            try:
+                cls._voces_servicio = frozenset(v["ShortName"] for v in await edge_tts.list_voices(proxy=self.proxy))
+            except Exception:  # noqa: BLE001 (si la lista no responde, no se bloquea por eso)
+                cls._voces_servicio = frozenset()
+        if cls._voces_servicio and voice not in cls._voces_servicio:
+            raise VozRetirada(f"La voz «{voice}» ya no está en el servicio de Edge TTS: lo que devuelva puede no sonar en español. Elige otra voz (--voice).")
+
     async def _synth_async(self, text: str, out_path: Path, voice: str) -> list[WordTiming]:
+        await self._comprobar_voz(voice)
         communicate = edge_tts.Communicate(
             text,
             voice=voice,
@@ -224,6 +244,8 @@ class EdgeTTSEngine(TTSEngine):
                     ultimo = RuntimeError(f"Edge TTS devolvió un audio incompleto ({falta})")
                 else:
                     ultimo = RuntimeError("Edge TTS devolvió un audio vacío")
+            except VozRetirada:
+                raise  # no es pasajero
             except Exception as exc:  # noqa: BLE001 (edge-tts y aiohttp lanzan tipos distintos para el mismo fallo pasajero)
                 ultimo = exc
             if intento < REINTENTOS - 1:

@@ -1025,3 +1025,30 @@ class DatoPuntualTest(unittest.TestCase):
         self.assertIsNone(dato("(2) segundo punto"))
         self.assertIsNone(dato("en 1998 y 2004"))  # dos cifras: ninguna manda
         self.assertIsNone(dato("sin cifras aquí"))
+
+
+class HistoriaTest(unittest.TestCase):
+    def test_el_hilo_son_prefijos_literales_de_cada_frase(self):
+        from tools.video import compartir as K
+        from tools.video.scriptwriter import Part
+
+        texto = "Woods empezó a golpear pelotas a los 18 meses. Federer, en cambio, practicó muchos deportes. Ambos llegaron lejos."
+        escena = K.con_historia(K.escena_frase("Caso", "caso", K.ROTULOS["caso"], [Part(texto, "leccion.cuerpo")]))
+        hitos = escena.view["historia"]
+        self.assertEqual([h["t"] for h in hitos], ["Woods empezó a golpear…", "Federer, en cambio, practicó…", "Ambos llegaron lejos."])
+        for h in hitos:
+            self.assertIn(h["t"].rstrip("…"), texto)
+
+    def test_con_menos_de_tres_frases_no_hay_hilo(self):
+        from tools.video import compartir as K
+        from tools.video.scriptwriter import Part
+
+        escena = K.con_historia(K.escena_frase("Caso", "caso", K.ROTULOS["caso"], [Part("Una frase sola. Y otra más.", "leccion.cuerpo")]))
+        self.assertNotIn("historia", escena.view)
+
+    def test_las_anecdotas_aprobadas_siguen_siendo_texto_de_su_leccion(self):
+        from tools.video import compartir as K
+
+        for r in K.anecdotas(recargar=True).values():
+            self.assertTrue(r["empieza"].strip(), r["leccion"])
+            self.assertTrue(int(r["parrafo"]) >= 1, r["leccion"])

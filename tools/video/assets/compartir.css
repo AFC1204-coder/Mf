@@ -518,3 +518,17 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .con-dato .cs-kin .w.num { font-size: 1em; }
 .ar-16x9 .con-comp .cs-dato { grid-column: 2; }
 .ar-16x9 .con-comp.con-dato .cs-comp { grid-row: 1 / span 3; }
+
+/* ── el hilo de la historia: los momentos del relato, uno debajo de otro, unidos por una línea ── */
+.cs-hist ol { gap: 0; }
+.cs-hist li, .cs-hist li.act, .cs-hist li.hecho, .cs-hist li.falta { border: none; background: none; box-shadow: none; opacity: 1; border-radius: 0; padding: 0.7em 0 0.7em 0; gap: 1.6em; align-items: center; position: relative; }
+.cs-hist li > i { flex: none; width: 2.2em; height: 2.2em; border-radius: 50%; font-size: 1em; background: transparent; box-shadow: inset 0 0 0 0.3em color-mix(in srgb, var(--tone) 45%, transparent); position: relative; z-index: 1; }
+.cs-hist li + li::before { content: ''; position: absolute; left: 1em; top: -0.7em; height: 1.4em; width: 0.22em; margin-left: -0.01em; background: color-mix(in srgb, var(--tone) 35%, transparent); }
+.cs-hist li > b { font-family: 'VF Outfit', sans-serif; font-weight: 500; font-size: 4.2em; line-height: 1.2; color: var(--cs-ink2); min-height: 1.2em; }
+.cs-hist li.hecho > i { background: color-mix(in srgb, var(--tone) 55%, transparent); box-shadow: none; }
+.cs-hist li.act > i { background: var(--tone); box-shadow: 0 0 0 0.7em color-mix(in srgb, var(--tone) 22%, transparent); }
+.cs-hist li.act > b { color: var(--cs-ink); font-weight: 700; font-size: 4.6em; }
+.cs-hist li.falta > b { min-height: 0; }
+.cs-hist .cs-kicker { margin-bottom: 1.6em; }
+.ar-9x16 .cs-hist { margin-bottom: 3.4em; }
+.ar-16x9 .cs-hist li.act > b, .ar-16x9 .cs-hist li > b { font-size: 3.4em; }

@@ -284,3 +284,16 @@ tools/video/.venv/bin/python -m unittest discover -s tools/video/tests -t .
 - **Ni Gemini ni Kokoro dan marcas por palabra.** Con esas voces, los subtítulos y la entrada de los términos se reparten de forma proporcional dentro de cada escena; con Edge son exactos.
 - **Voces mezcladas.** Con `--engine auto`, si la cuota de Gemini se agota a mitad de un libro el resto sale con Edge. La orden lo avisa; para una serie con una sola voz, fija `--engine` y `--voice`.
 - **Pronunciación.** Las voces `es-ES-*` y las de Kokoro leen los títulos y términos en inglés a la española; las multilingües de Edge los pronuncian bien a cambio de un acento menos peninsular.
+
+## Anécdotas: historias que el propio texto cuenta
+
+Qué párrafo de una lección cuenta una anécdota no se adivina con reglas: se elige a mano en `tools/video/anecdotas.csv`
+(`leccion_id`, `parrafo`, `frases` «2-5» si no va el párrafo entero, `empieza` con sus primeras palabras, `estado`
+«aprobada»). La pieza `caso` de esa lección cuenta ese tramo, literal y entero, con **el hilo de la historia**: cada
+frase es un momento y los ya contados quedan a la vista con sus primeras palabras (un prefijo literal; no se les pone
+nombre). Después, la idea que hay detrás (si la lección la tiene redactada), el libro y el matiz. Si el texto de la
+lección cambia y ya no empieza como se aprobó, la anécdota deja de valer sola. Con `--seleccionadas` entran las
+anécdotas aprobadas del libro, sean de la lección que sean.
+
+Además, cuando una frase da una sola cifra destacable, la cifra aparece en grande sobre el texto en el momento en que
+la voz la dice (`dato_de_pagina`): es la palabra del texto, solo cambia su tamaño.
