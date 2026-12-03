@@ -1,0 +1,213 @@
+{
+ "4af0c003-fb77-45a6-80a3-50d3c4bbba39": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Dos maneras de leer la reforma del pensamiento",
+   "pie": "Según la lección: el libro describe un proceso psicológico y social, no un procedimiento mecánico.",
+   "datos": {
+    "izq": {
+     "t": "«Lavado de cerebro»",
+     "tono": "mal",
+     "items": [
+      "Procedimiento casi mecánico",
+      "Borra unas creencias y pone otras",
+      "Cualquiera se convierte bajo presión"
+     ]
+    },
+    "der": {
+     "t": "Reforma del pensamiento",
+     "tono": "ok",
+     "items": [
+      "Presión, culpa, miedo y necesidad de pertenencia",
+      "Respuestas variadas: adaptación, adhesión, resistencia",
+      "Un entorno que estrecha el margen de la persona"
+     ]
+    }
+   }
+  }
+ ],
+ "d253d442-6433-4fe4-8767-1981bd499150": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "espectro",
+   "titulo": "El totalismo es cuestión de grado",
+   "pie": "Esquema de la lección: la colocación es ilustrativa; pesan la acumulación, la intensidad y la falta de salida.",
+   "datos": {
+    "polos": [
+     "Rasgo aislado",
+     "Entorno sin salida"
+    ],
+    "marcas": [
+     {
+      "pos": 0.12,
+      "t": "Jerga propia o confesión ritual"
+     },
+     {
+      "pos": 0.5,
+      "t": "Varios rasgos combinados e intensos"
+     },
+     {
+      "pos": 0.9,
+      "t": "Sin información, vínculos ni dudas"
+     }
+    ]
+   }
+  }
+ ],
+ "d079327e-188a-4011-8197-7600c7ad39a7": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Control del entorno y manipulación mística",
+   "pie": "Agrupación de dos temas hecha por la lección, no por Lifton: un tándem que cierra y rellena.",
+   "datos": {
+    "izq": {
+     "t": "Control del entorno",
+     "tono": "info",
+     "items": [
+      "Limita lo que se ve, oye y lee, y con quién se habla",
+      "Interfiere en el diálogo de la persona consigo misma",
+      "Cierra el campo de lo que puede comprobar"
+     ]
+    },
+    "der": {
+     "t": "Manipulación mística",
+     "tono": "a",
+     "items": [
+      "Experiencias planificadas que parecen espontáneas",
+      "Se atribuyen a un propósito superior",
+      "Parecen confirmar la doctrina desde dentro"
+     ]
+    }
+   }
+  }
+ ],
+ "1bd451bd-d7d5-4b6f-8de0-8419fffa8de3": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "escalera",
+   "titulo": "Cómo la culpa se vuelve pegamento",
+   "pie": "Agrupación de dos temas hecha por la lección, no por Lifton: pureza y confesión como circuito.",
+   "datos": {
+    "escalones": [
+     {
+      "t": "Exigencia de pureza",
+      "d": "Un patrón que nadie alcanza del todo"
+     },
+     {
+      "t": "Culpa y vergüenza",
+      "d": "La persona se siente siempre en falta"
+     },
+     {
+      "t": "Culto a la confesión",
+      "d": "Ritual obligado que alivia a cambio de exposición"
+     },
+     {
+      "t": "Más dependencia del grupo",
+      "d": "Cuanto más se confiesa, más se pertenece"
+     },
+     {
+      "t": "Marcharse es más difícil",
+      "d": "La pertenencia pesa más cada vez"
+     }
+    ]
+   }
+  }
+ ],
+ "310bf28c-70db-4b5e-8c64-014a9f57a845": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "jerarquia",
+   "titulo": "Doctrina incuestionable y lenguaje que la protege",
+   "pie": "Agrupación de dos temas hecha por la lección, no por Lifton. El ejemplo del grupo es inventado.",
+   "datos": {
+    "raiz": "Doctrina que no se cuestiona",
+    "ramas": [
+     {
+      "t": "Ciencia sagrada",
+      "hijos": [
+       {
+        "t": "Moralmente incuestionable"
+       },
+       {
+        "t": "Científicamente exacta"
+       },
+       {
+        "t": "Las dudas son defecto de quien duda"
+       }
+      ]
+     },
+     {
+      "t": "Lenguaje cargado",
+      "hijos": [
+       {
+        "t": "Jerga propia, breve y emotiva"
+       },
+       {
+        "t": "Cliché que corta el pensamiento"
+       },
+       {
+        "t": "Marca quién pertenece y quién no"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "03931f31-0d9c-4876-8881-e296db4608f9": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Cuando la doctrina pesa más que la persona",
+   "pie": "Agrupación de dos temas hecha por la lección, no por Lifton. Resume el primero; el segundo aparece en el último paso.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "La doctrina interpreta la experiencia",
+      "d": "Primacía de la doctrina sobre la persona"
+     },
+     {
+      "t": "Si chocan, se corrige la experiencia",
+      "d": "Incluso el pasado se relee para que encaje"
+     },
+     {
+      "t": "La persona desconfía de su percepción",
+      "d": "Delega el criterio en la doctrina y sus representantes"
+     },
+     {
+      "t": "Quien se aparta puede perder su lugar",
+      "d": "Derecho a existir: dentro cuentan, fuera sobran"
+     }
+    ]
+   }
+  }
+ ],
+ "4f156ff5-9275-486a-8315-6e3065888f5b": [
+  {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Qué hizo Lifton y qué hicieron otros",
+   "pie": "Según la lección: el uso sistemático como lista para etiquetar grupos concretos es obra de otros autores.",
+   "datos": {
+    "izq": {
+     "t": "Lifton",
+     "tono": "ok",
+     "items": [
+      "Criterios para describir el grado de totalismo de cualquier entorno",
+      "Los usó también para sectas y movimientos como Aum Shinrikyo"
+     ]
+    },
+    "der": {
+     "t": "Otros autores",
+     "tono": "info",
+     "items": [
+      "Los aplican como lista para etiquetar grupos, empresas o comunidades",
+      "Resultados desiguales"
+     ]
+    }
+   }
+  }
+ ]
+}
