@@ -1008,3 +1008,20 @@ class RecorridoTest(unittest.TestCase):
         nodo = next(s for s in pieza.scenes if s.kind == "c-nodo")
         nodo.parts[1] = K.Part("La idea central número 1 se dice mejor así.", nodo.parts[1].origin)
         self.assertTrue(L.has_errors(L.lint_pieza(pieza, book)))
+
+
+class DatoPuntualTest(unittest.TestCase):
+    def test_una_cifra_destacable_por_pagina(self):
+        from tools.video import compartir_frames as CF
+
+        def dato(t):
+            w = t.split()
+            return CF.dato_de_pagina(w, 0, len(w))
+
+        self.assertEqual(dato("tenía 10.000 horas de práctica"), (1, "10.000"))
+        self.assertEqual(dato("el 40 % de los casos"), (1, "40 %"))  # el signo va con su número
+        self.assertEqual(dato("un 5% más"), (1, "5%"))
+        self.assertIsNone(dato("mediante repetición masiva (tipo 1),"))  # una enumeración no es un dato
+        self.assertIsNone(dato("(2) segundo punto"))
+        self.assertIsNone(dato("en 1998 y 2004"))  # dos cifras: ninguna manda
+        self.assertIsNone(dato("sin cifras aquí"))

@@ -19,6 +19,22 @@ from .frames import ASSETS, REPO_ROOT, State, scene_states
 from .scriptwriter import Scene
 
 _CIFRA = re.compile(r"\d")
+# Un dato que merece verse en grande: una cifra de dos dígitos o más, o un porcentaje. No una enumeración «(1)» ni «1.».
+_DATO = re.compile(r"^[¿¡«\"“(]*(\d[\d.,]*\d\s?[%€$]?|\d\s?%)[.,;:!?»\"”)…]*$")
+
+
+def dato_de_pagina(palabras: list[str], a: int, b: int) -> tuple[int, str] | None:
+    """(posición, cifra) si la página da una sola cifra destacable; None si no da ninguna o da varias.
+
+    La cifra es literal (la palabra del texto sin su puntuación): solo cambia su tamaño."""
+    hay = []
+    for i in range(a, b):
+        w = palabras[i]
+        m = _DATO.match(w)
+        if m and not (w.startswith("(") and w.rstrip(".,;:").endswith(")")):
+            unidad = palabras[i + 1].rstrip(".,;:)»") if i + 1 < b else ""
+            hay.append((i, m.group(1) + (f" {unidad}" if unidad in ("%", "€", "$") else "")))  # «40 %»: el signo va con su número
+    return hay[0] if len(hay) == 1 else None
 
 DEPENDENCIAS = [ASSETS / "compartir.css", ASSETS / "compartir.js", ASSETS / "iconos-lucide.js"]
 
@@ -88,16 +104,19 @@ def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
     puntos = ""
     if len(paginas) > 1:
         puntos = '<div class="cs-pages">' + "".join(f'<i class="{"on" if i == pi else "done" if i < pi else ""}"></i>' for i in range(len(paginas))) + "</div>"
+    # El dato puntual: la cifra que la frase acaba de dar, en grande sobre el texto (aparece cuando la voz la dice).
+    dato = dato_de_pagina(palabras, a, b) if v.get("style") != "pregunta" else None
+    grande = f'<div class="cs-dato">{_e(dato[1])}</div>' if dato and dato[0] < visto else ""
     comp = _companero(v)
     if comp:
         # Con el esquema delante, el texto baja un cuerpo y el rótulo del tema sobra: el esquema ya dice de qué va.
         talla = " xl" if n > 11 else " l"
         if not (v.get("fig") or {}).get("title"):  # unos nombres sueltos no dicen qué momento es: lo dice el rótulo
             comp = _kicker(rotulo, icono=str(v.get("style") or "")) + comp
-        return comp + f'<p class="cs-kin{talla}">{" ".join(trozos)}</p>' + puntos, "con-comp"
+        return comp + grande + f'<p class="cs-kin{talla}">{" ".join(trozos)}</p>' + puntos, "con-comp" + (" con-dato" if grande else "")
     foto = _foto(v)
-    cuerpo = foto + _kicker(rotulo, tema=bool(v.get("tema")), icono=str(v.get("style") or "")) + f'<p class="cs-kin{talla}">{" ".join(trozos)}</p>' + puntos
-    return cuerpo, ("con-foto" if foto else "solo" if visto == 0 else "")
+    cuerpo = foto + _kicker(rotulo, tema=bool(v.get("tema")), icono=str(v.get("style") or "")) + grande + f'<p class="cs-kin{talla}">{" ".join(trozos)}</p>' + puntos
+    return cuerpo, ("con-foto" if foto else "solo" if visto == 0 else "") + (" con-dato" if grande else "")
 
 
 def _companero(v: dict[str, Any]) -> str:

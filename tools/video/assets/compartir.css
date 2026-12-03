@@ -510,3 +510,11 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-medallones span { width: 5.2em; height: 5.2em; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'VF Playfair', serif; font-weight: 700; font-size: 5.4em; letter-spacing: 0.02em; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, #121214); box-shadow: inset 0 0 0 0.05em color-mix(in srgb, var(--accent) 65%, transparent), 0 0 0 0.14em color-mix(in srgb, var(--accent) 16%, transparent); }
 .ar-1x1 .cs-medallones, .ar-16x9 .cs-medallones { margin-bottom: 2.4em; }
 .ar-1x1 .cs-medallones span, .ar-16x9 .cs-medallones span { font-size: 4em; }
+
+/* ── el dato puntual: la cifra que la frase da, en grande sobre el texto ── */
+.cs-dato { font-family: 'VF Outfit', sans-serif; font-weight: 800; font-size: 21em; line-height: 0.95; letter-spacing: -0.02em; color: var(--tone); font-variant-numeric: tabular-nums; margin: 0 0 0.12em; }
+.con-comp .cs-dato { font-size: 15em; }
+.con-dato .cs-kin { font-size: 7.6em; }
+.con-dato .cs-kin .w.num { font-size: 1em; }
+.ar-16x9 .con-comp .cs-dato { grid-column: 2; }
+.ar-16x9 .con-comp.con-dato .cs-comp { grid-row: 1 / span 3; }
