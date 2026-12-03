@@ -138,7 +138,10 @@ def incompleta(texto: str, timings: list[WordTiming], duracion_s: float) -> str:
     # En textos cortos el servicio funde a veces dos cifras con la palabra vecina («Lección 10: Las 42…»): se toleran
     # dos marcas de menos; el corte de verdad lo sigue delatando la duración.
     total = len((texto or "").split())
-    if palabras >= 8 and len(timings) < min(MARCAS_MIN * total, total - 2):
+    # …y junta las cifras con su unidad o con la cifra vecina («400 a 1600 mg», «16.50 dólares»): cada palabra con
+    # cifras puede venir sin marca propia.
+    cifras = sum(1 for t in (texto or "").split() if any(c.isdigit() for c in t))
+    if palabras >= 8 and len(timings) < min(MARCAS_MIN * total, total - 2) - cifras:
         return f"{len(timings)} marcas para {len(texto.split())} palabras"
     if duracion_s - timings[-1].end_s < COLA_MIN_S:
         return f"dura {duracion_s:.1f} s y la última palabra acaba en {timings[-1].end_s:.1f} s"

@@ -178,6 +178,34 @@ def anchor_clause(sentence: str, max_words: int = 16) -> str:
     return shorten_clause(s, max_words)
 
 
+# La barra y el signo del dólar, dichos como se dicen. Medido con la voz de los vídeos (dic. 2026): «zorro/erizo» sonaba
+# «zorro barra diagonal erizo», «60/40» «sesenta diagonal cuarenta», «11/36» «noviembre de treinta y seis», «1/11»
+# «uno coma once», «mg/día» ininteligible y «$16.50» «dieciséis pesos con cincuenta centavos». Las fracciones sencillas
+# («2/3», «1/4») las dice bien («dos tercios») y no se tocan.
+_POR = {"día": "día", "dia": "día", "kg": "kg", "min": "minuto", "ml": "mililitro", "s": "segundo", "h": "hora"}
+_UNIDAD = r"(?:mg|mcg|g|kg|ng|ml|l|ui|km|m|kcal)"
+_BARRA = re.compile(r"(?<![\w/])([^\W_]+)/([^\W_]+)(?![\w/]|-\w)")
+_DOLARES = re.compile(r"\$\s?(\d[\d.,]*\d|\d)(\s(?:mil millones|millones|millón|billones|mil)\b)?")
+
+
+def _barra_dicha(m: re.Match[str]) -> str:
+    a, b = m.group(1), m.group(2)
+    if a.isdigit() and b.isdigit():
+        x, y = int(a), int(b)
+        if 0 < x < y <= 10:
+            return m.group(0)  # una fracción sencilla: la voz la dice bien
+        if x >= y or x + y == 100 or (x >= 1000 and y >= 1000):
+            return f"{a} {b}"  # una proporción o un par («80/20», «24/7», «2019/2020»)
+        return f"{a} entre {b}"
+    if a.isdigit() or b.isdigit():
+        return f"{a} entre {b}"  # «1/N»
+    if re.fullmatch(_UNIDAD, a, flags=re.IGNORECASE) and b.lower() in _POR:
+        return f"{a} por {_POR[b.lower()]}"
+    if (len(a) <= 4 and len(b) <= 4 and a.isupper() and b.isupper()) or (len(a) == 1 and len(b) == 1):
+        return f"{a} {b}"  # siglas y letras sueltas («A/B», «TCP/IP»)
+    return f"{a}, {b}"
+
+
 def for_speech(text: str) -> str:
     """Versión para la voz: mismos términos, sin signos que el motor lee mal.
 
@@ -185,6 +213,7 @@ def for_speech(text: str) -> str:
     """
     t = clean(text)
     t = re.sub(r"\s*(?:→|->|⇒|=>)\s*", ", ", t)
+    t = re.sub(r"(?<=\d)[—–](?=\d)", " a ", t)  # un intervalo («300–500 mg»): como raya pasaba a coma y sonaba a lista
     t = re.sub(r"\s+[—–]\s+", ", ", t)
     t = re.sub(r"(?<=\w)[—–](?=\w)", ", ", t)
     t = t.replace("—", ", ").replace("–", ", ")
@@ -193,6 +222,10 @@ def for_speech(text: str) -> str:
     t = re.sub(r"\bvs\.?(?=\s)", "frente a", t)
     t = re.sub(r"\betc\.(?=\s+[a-záéíóúñ])", "etcétera,", t)
     t = t.replace("&", " y ")
+    t = _DOLARES.sub(lambda m: f"{m.group(1)}{m.group(2)} de dólares" if m.group(2) else f"{m.group(1)} dólares", t)
+    t = re.sub(rf"\b({_UNIDAD})/kg/min\b", r"\1 por kg y minuto", t, flags=re.IGNORECASE)
+    t = _BARRA.sub(_barra_dicha, t)
+    t = re.sub(r"(?<=[^\W\d_])/(?=[^\W\d_])", ", ", t)  # cadenas de tres («frágil/robusto/antifrágil»)
     t = re.sub(r"[*_`#|]", " ", t)
     t = re.sub(r"\s+([,.;:!?])", r"\1", t)
     t = re.sub(r",\s*,", ",", t)

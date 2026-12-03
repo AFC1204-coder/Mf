@@ -75,3 +75,29 @@ class TresCifrasTest(unittest.TestCase):
         marcas = [WordTiming("regla", 0.0, 0.3), WordTiming("10", 0.3, 0.6), WordTiming("10", 0.7, 1.0), WordTiming("10", 1.1, 1.5), WordTiming("no", 1.6, 1.7)]
         unidas = unir_marcas("regla 10/10/10 no", marcas)
         self.assertEqual([(w.text, w.start_s, w.end_s) for w in unidas], [("regla", 0.0, 0.3), ("10/10/10", 0.3, 1.5), ("no", 1.6, 1.7)])
+
+
+class BarrasYDolaresTest(unittest.TestCase):
+    """Lo que la voz leía mal («barra diagonal», fechas, pesos) se le da dicho; lo que lee bien no se toca."""
+
+    def test_lecturas(self):
+        from tools.video import text as T
+
+        casos = {
+            "La distinción zorro/erizo es útil.": "La distinción zorro, erizo es útil.",
+            "Una cartera 60/40 (acciones/bonos).": "Una cartera 60 40 (acciones, bonos).",
+            "Es decir 11/36, algo menos.": "Es decir 11 entre 36, algo menos.",
+            "Es 1/11, aproximadamente.": "Es 1 entre 11, aproximadamente.",
+            "Probabilidad 2/3 y 1/4.": "Probabilidad 2/3 y 1/4.",
+            "Dosis: 400–1600 mg/día.": "Dosis: 400 a 1600 mg por día.",
+            "Las pruebas A/B y TCP/IP.": "Las pruebas A B y TCP IP.",
+            "Disponibilidad 24/7.": "Disponibilidad 24 7.",
+            "A $16.50 ($1.000 de riesgo).": "A 16.50 dólares (1.000 dólares de riesgo).",
+            "Ganó $7 millones en un año.": "Ganó 7 millones de dólares en un año.",
+            "Es frágil/robusto/antifrágil.": "Es frágil, robusto, antifrágil.",
+            "La estrategia 1/N.": "La estrategia 1 entre N.",
+            "Un VO2 de 50 ml/kg/min.": "Un VO2 de 50 ml por kg y minuto.",
+            "La regla 10/10/10 no manda.": "La regla 10/10/10 no manda.",
+        }
+        for escrito, dicho in casos.items():
+            self.assertEqual(T.for_speech(escrito), dicho)
