@@ -98,6 +98,30 @@ def necesita_apoyo(texto: str, voz: str) -> bool:
     # Una locución breve con un título o un nombre en inglés («Del libro The War of Art, de Steven Pressfield.») arrastra
     # a la voz al inglés entera: medido con William, «Del libro Range, de David Epstein.» sonaba «The libro Range…».
     return len(t.split()) <= APOYO_CORTA and bool(_NOMBRE_PROPIO.search(t))
+# «10/10/10» (la regla de Decisive) la voz lo lee como una fecha: «diez de octubre del diez». Tres cifras entre barras
+# se le dan separadas por comas («10, 10, 10») y sus tres marcas se vuelven a unir en la palabra que se ve en pantalla.
+_TRES_CIFRAS = re.compile(r"(?<![\d/])(\d{1,3})/(\d{1,3})/(\d{1,3})(?![\d/])")
+
+
+def para_la_voz(texto: str) -> str:
+    """El texto tal como hay que dárselo a la voz para que lo lea como se escribe."""
+    return _TRES_CIFRAS.sub(r"\1, \2, \3", texto or "")
+
+
+def unir_marcas(texto: str, timings: list[WordTiming]) -> list[WordTiming]:
+    """Deshace en las marcas lo que `para_la_voz` separó: una marca por cada palabra del texto original."""
+    out = list(timings)
+    desde = 0
+    for m in _TRES_CIFRAS.finditer(texto or ""):
+        cifras = list(m.groups())
+        for i in range(desde, len(out) - 2):
+            if [re.sub(r"\W", "", w.text) for w in out[i : i + 3]] == cifras:
+                out[i : i + 3] = [WordTiming(text=m.group(0), start_s=out[i].start_s, end_s=out[i + 2].end_s)]
+                desde = i + 1
+                break
+    return out
+
+
 # El servicio corta a veces una locución antes del final sin dar error: el archivo llega, suena bien y le falta la
 # última frase. Se vio al comprobar los audiolibros con un reconocedor de voz (2 de 74 lecciones, una frase del matiz
 # sin decir). Dos señales lo delatan: llegan marcas para menos palabras de las que tiene el texto, o el audio dura
@@ -167,7 +191,10 @@ class EdgeTTSEngine(TTSEngine):
 
     def variante(self, text: str, voice: str | None = None) -> str:
         """Para la caché: la misma frase dicha con apoyo es otro audio que la dicha sin él."""
-        return "apoyo-es-1" if necesita_apoyo(text, voice or self.voice) else ""
+        partes = ["apoyo-es-1"] if necesita_apoyo(text, voice or self.voice) else []
+        if para_la_voz(text) != text:
+            partes.append("cifras-1")
+        return "+".join(partes)
 
     def _con_apoyo(self, text: str, out_path: Path, voice: str) -> list[WordTiming]:
         """Sintetiza «APOYO_ES + texto» y deja en `out_path` solo el texto, con sus marcas desplazadas."""
@@ -202,7 +229,7 @@ class EdgeTTSEngine(TTSEngine):
     async def _synth_async(self, text: str, out_path: Path, voice: str) -> list[WordTiming]:
         await self._comprobar_voz(voice)
         communicate = edge_tts.Communicate(
-            text,
+            para_la_voz(text),
             voice=voice,
             rate=self.rate,
             pitch=self.pitch,
@@ -227,7 +254,7 @@ class EdgeTTSEngine(TTSEngine):
                             end_s=round(start_s + dur_s, 3),
                         )
                     )
-        return timings
+        return unir_marcas(text, timings)
 
     def synthesize(self, text: str, out_path: Path, voice: str | None = None) -> TTSResult:
         chosen_voice = voice or self.voice

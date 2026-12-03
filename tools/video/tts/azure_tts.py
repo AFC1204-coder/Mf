@@ -23,7 +23,7 @@ from xml.sax.saxutils import escape
 import requests
 
 from .base import TTSEngine, TTSResult, WordTiming, estimate_word_timings, probe_duration
-from .edge_tts_engine import RITMO, TONO, _ajuste, incompleta
+from .edge_tts_engine import RITMO, TONO, _ajuste, incompleta, para_la_voz, unir_marcas
 
 VOZ = "fr-FR-RemyMultilingualNeural"
 IDIOMA = "es-ES"
@@ -38,7 +38,7 @@ class AzureSinClave(RuntimeError):
 
 def ssml(texto: str, voz: str, ritmo: str = RITMO, tono: str = TONO, idioma: str = IDIOMA) -> str:
     """El texto, tal cual, dentro de la voz; a las multilingües se les declara el idioma."""
-    cuerpo = f'<prosody rate="{ritmo}" pitch="{tono}">{escape(texto)}</prosody>'
+    cuerpo = f'<prosody rate="{ritmo}" pitch="{tono}">{escape(para_la_voz(texto))}</prosody>'
     if "Multilingual" in voz:
         cuerpo = f'<lang xml:lang="{idioma}">{cuerpo}</lang>'
     return f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="{idioma}"><voice name="{escape(voz)}">{cuerpo}</voice></speak>'
@@ -90,7 +90,7 @@ class AzureTTSEngine(TTSEngine):
             detalle = getattr(res, "cancellation_details", None)
             raise RuntimeError(f"Azure Speech no devolvió audio: {getattr(detalle, 'error_details', None) or res.reason}")
         out_path.write_bytes(res.audio_data)
-        return marcas
+        return unir_marcas(texto, marcas)
 
     def _por_rest(self, texto: str, out_path: Path, voz: str) -> list[WordTiming]:
         r = requests.post(

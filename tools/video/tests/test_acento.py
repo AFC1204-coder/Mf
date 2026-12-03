@@ -56,3 +56,22 @@ class RecorteTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TresCifrasTest(unittest.TestCase):
+    """«10/10/10» se leía como una fecha («diez de octubre del diez»)."""
+
+    def test_se_dan_a_la_voz_separadas(self):
+        from tools.video.tts.edge_tts_engine import para_la_voz
+
+        self.assertEqual(para_la_voz("La regla 10/10/10 no manda."), "La regla 10, 10, 10 no manda.")
+        self.assertEqual(para_la_voz("El principio 80/20 y el 3/4."), "El principio 80/20 y el 3/4.")
+        self.assertEqual(para_la_voz("El 12/10/2020 llovió."), "El 12/10/2020 llovió.")
+
+    def test_las_marcas_vuelven_a_ser_una(self):
+        from tools.video.tts.base import WordTiming
+        from tools.video.tts.edge_tts_engine import unir_marcas
+
+        marcas = [WordTiming("regla", 0.0, 0.3), WordTiming("10", 0.3, 0.6), WordTiming("10", 0.7, 1.0), WordTiming("10", 1.1, 1.5), WordTiming("no", 1.6, 1.7)]
+        unidas = unir_marcas("regla 10/10/10 no", marcas)
+        self.assertEqual([(w.text, w.start_s, w.end_s) for w in unidas], [("regla", 0.0, 0.3), ("10/10/10", 0.3, 1.5), ("no", 1.6, 1.7)])
