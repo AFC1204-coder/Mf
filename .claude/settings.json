@@ -9,7 +9,11 @@
       "Bash(node tools/libros/*)",
       "Bash(node tools/datos/*)",
       "Bash(npx vitest run*)",
-      "Bash(gh api *)"
+      "Bash(gh api *)",
+      "WebSearch",
+      "WebFetch",
+      "mcp__Supabase__get_project",
+      "mcp__Supabase__list_projects"
     ]
   }
 }
