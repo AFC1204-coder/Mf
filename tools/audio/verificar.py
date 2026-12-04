@@ -80,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.audio.verificar", description=__doc__.split("\n")[0])
     ap.add_argument("libros", nargs="*")
     ap.add_argument("--piezas", help="En lugar de audiolibros: una carpeta con vídeos de tools/video (busca cada script.json con su video.mp4) y comprueba que la voz dice todo el guion.")
+    ap.add_argument("--lecciones", help="De esos libros, solo estas lecciones (ids separados por comas).")
     ap.add_argument("--modelo", default="small", help="Modelo de Whisper o ruta a uno ya descargado (por defecto: small).")
     args = ap.parse_args(argv)
     try:
@@ -150,11 +151,12 @@ def main(argv: list[str] | None = None) -> int:
                 escenas = json.loads(guion.read_text(encoding="utf-8")).get("scenes") or []
                 subt = guion.with_name("video.srt")
                 comprobar(f"{guion.parent.name[:48]:48}", video, palabras(" ".join(str(e.get("narration") or "") for e in escenas)), srt=leer_srt(subt.read_text(encoding="utf-8")) if subt.is_file() else None)
+    solo = {x.strip().lower() for x in args.lecciones.split(",") if x.strip()} if args.lecciones else None
     for q in args.libros:
         book = C.load_book(q)
         for n, lec in enumerate(book.lessons, start=1):
             mp3 = G.SALIDA / f"{lec.id}.mp3"
-            if not mp3.is_file():
+            if not mp3.is_file() or (solo is not None and lec.id.lower() not in solo):
                 continue
             esperado = palabras(" ".join(t for p in G.partes_de_leccion(n, lec.titulo, lec.cuerpo, lec.autocorreccion) for t in p))
             comprobar(f"{book.titulo[:28]:28} {n:02d}", mp3, esperado)
