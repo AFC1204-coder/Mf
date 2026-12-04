@@ -54,6 +54,16 @@ class RecorteTest(unittest.TestCase):
             self.assertEqual(c._key(largo, VOZ), CachedTTS(type("M", (), {})(), Path(d))._key(largo, VOZ))  # lo largo no cambia de clave
 
 
+class PotenciasTest(unittest.TestCase):
+    def test_veces_y_potencias(self):
+        from tools.video import text as T
+        self.assertEqual(T.for_speech("eventos 10x más grandes"), "eventos 10 veces más grandes")
+        self.assertEqual(T.for_speech("por 1.9x."), "por 1.9 veces.")
+        self.assertEqual(T.for_speech("unas 10^120 partidas"), "unas 10 elevado a 120 partidas")
+        self.assertEqual(T.for_speech("es σ²/n."), "es σ al cuadrado entre n.")
+        self.assertEqual(T.for_speech("el tórax y el índex"), "el tórax y el índex")
+
+
 if __name__ == "__main__":
     unittest.main()
 

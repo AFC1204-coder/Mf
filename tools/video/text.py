@@ -224,8 +224,12 @@ def for_speech(text: str) -> str:
     t = t.replace("&", " y ")
     t = _DOLARES.sub(lambda m: f"{m.group(1)}{m.group(2)} de dólares" if m.group(2) else f"{m.group(1)} dólares", t)
     t = re.sub(rf"\b({_UNIDAD})/kg/min\b", r"\1 por kg y minuto", t, flags=re.IGNORECASE)
+    t = re.sub(r"²/(?=\w)", " al cuadrado entre ", t)  # «σ²/n»
     t = _BARRA.sub(_barra_dicha, t)
     t = re.sub(r"(?<=[^\W\d_])/(?=[^\W\d_])", ", ", t)  # cadenas de tres («frágil/robusto/antifrágil»)
+    t = re.sub(r"(?<=\d)x(?![\w])", " veces", t)  # «10x más grandes»: la voz decía «diez equis»
+    t = re.sub(r"(?<=\d)\^(?=[\dα-ω])", " elevado a ", t)  # «10^120»: decía «acento circunflejo»
+    t = re.sub(r"(?<=[\w)])²", " al cuadrado", t).replace("³", " al cubo")  # decía «superíndice 2»
     t = re.sub(r"[*_`#|]", " ", t)
     t = re.sub(r"\s+([,.;:!?])", r"\1", t)
     t = re.sub(r",\s*,", ",", t)
