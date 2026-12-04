@@ -592,3 +592,10 @@ Publicados tras generar, verificar (verificador independiente con web), corregir
 Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
 - Xenogénesis (Butler), Las penas del joven Werther (Goethe), Manufacturing Consent (Herman y Chomsky), La guía del autoestopista galáctico (Adams), El mar de la fertilidad (Mishima), The Bell Curve (Herrnstein y Murray).
 - La ficción se presenta como lecturas temáticas. *Manufacturing Consent* y *The Bell Curve* exponen las tesis como tesis de los autores, con las críticas conocidas incluidas. *Autoestopista* necesitó 3 rondas de verificación y *El mar de la fertilidad* 2; los errores hallados se corrigieron antes de cargar.
+
+## Lote 6 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- Human Smoke (Baker), Las moléculas de la emoción (Pert), La respuesta de relajación (Benson), Un mundo feliz (Huxley), El poder de los hábitos (Duhigg), La tabla rasa (Pinker).
+- *Human Smoke*, *Moléculas de la emoción*, *Tabla rasa* y *Respuesta de relajación* exponen las tesis como de sus autores, con las críticas conocidas incluidas. *Un mundo feliz* se presenta como lectura temática. Los hallazgos del verificador (todos de nivel DUDA) se corrigieron antes de cargar.
+- *El poder de los hábitos*: la primera carga no coincidía con el JSON final (20 huellas distintas); se borró y recargó desde el SQL actual hasta obtener 0 diferencias.
+- Incoherencia menor conocida: en *Moléculas de la emoción*, lección 5, una opción correcta aún dice «un masaje puede liberar», mientras que el texto dice «terapias corporales» (no es falso, solo menos preciso).
