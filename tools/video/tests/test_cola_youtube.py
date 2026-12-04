@@ -20,6 +20,16 @@ class ColaTest(unittest.TestCase):
         self.assertEqual(C.pendientes(50, cola=["Decisive"], filas=filas), [])
         self.assertEqual(sum(len(c) for _, c in C.pendientes(1, cola=["Decisive"], filas=[])), 1)
 
+    def test_lo_retenido_no_bloquea_la_cola(self):
+        todo = C.pendientes(50, cola=["Decisive"], filas=[], retenidas={})[0][1]
+        resto = C.pendientes(50, cola=["Decisive"], filas=[], retenidas={("decisive", todo[0]): "la escucha falló"})[0][1]
+        self.assertEqual(resto, todo[1:])
+        with tempfile.TemporaryDirectory() as d:
+            ruta = Path(d) / "retenidas.csv"
+            self.assertEqual(C.leer_retenidas(ruta), {})
+            C.escribir_retenidas({("decisive", "fondo-01"): "la escucha falló, con comas"}, ruta)
+            self.assertEqual(C.leer_retenidas(ruta), {("decisive", "fondo-01"): "la escucha falló, con comas"})
+
 
 if __name__ == "__main__":
     unittest.main()

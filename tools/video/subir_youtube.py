@@ -204,6 +204,20 @@ def main(argv: list[str] | None = None) -> int:
         cola, sin_voz = con_voz_comprobada(cola, lambda f: OUTPUT / f["libro"] / "compartir" / hechas[(f["libro"], f["pieza"])].get("carpeta", carpeta) / f["pieza"] / "video.mp4")
         for f, motivo in sin_voz:
             print(f"  ✗ {f['libro']}/{f['pieza']}: no se sube, {motivo}", flush=True)
+        # Lo que se escuchó y falló se aparta de la cola (retenidas.csv): si no, cada ejecución lo volvería a generar,
+        # volvería a fallar y ocuparía el sitio de las piezas que vienen detrás. Vuelve a la cola al quitar su línea.
+        from . import cola_youtube as Q
+
+        retenidas = Q.leer_retenidas()
+        antes = dict(retenidas)
+        for f, motivo in sin_voz:
+            if motivo.startswith("la escucha falló"):
+                retenidas.setdefault((f["libro"], f["pieza"]), motivo)
+        for f in cola:
+            retenidas.pop((f["libro"], f["pieza"]), None)  # ahora pasa: deja de estar retenida
+        if retenidas != antes and not args.simular:
+            Q.escribir_retenidas(retenidas)
+        sin_voz = [(f, m) for f, m in sin_voz if (f["libro"], f["pieza"]) not in antes]  # las ya retenidas no vuelven a poner la ejecución en rojo
     cola = cola[: max(0, args.max)]
     sin_pasar = 1 if args.exigir_voz and sin_voz else 0  # se sube lo que pasó, pero la ejecución queda en rojo para que se mire
     if not cola:

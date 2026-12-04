@@ -27,9 +27,35 @@ def libros_en_cola(ruta: Path = COLA) -> list[str]:
     return [l.strip() for l in ruta.read_text(encoding="utf-8").splitlines() if l.strip() and not l.lstrip().startswith("#")]
 
 
-def pendientes(max_piezas: int, consulta=load_book, cola: list[str] | None = None, filas: list[dict[str, str]] | None = None) -> list[tuple[str, list[str]]]:
-    """[(título del libro, [claves de pieza pendientes])] hasta cubrir `max_piezas`. Pendiente = elegida y sin enlace en el registro."""
+RETENIDAS = RAIZ / "retenidas.csv"  # piezas que fallaron la escucha: no se vuelven a generar ni a intentar hasta que alguien quite su línea
+
+
+def leer_retenidas(ruta: Path | None = None) -> dict[tuple[str, str], str]:
+    """{(libro, pieza): motivo} de las piezas apartadas de la cola."""
+    import csv
+
+    ruta = RETENIDAS if ruta is None else ruta
+    if not ruta.is_file():
+        return {}
+    with ruta.open(encoding="utf-8", newline="") as fh:
+        return {(f["libro"], f["pieza"]): f.get("motivo", "") for f in csv.DictReader(fh) if f.get("libro") and f.get("pieza")}
+
+
+def escribir_retenidas(retenidas: dict[tuple[str, str], str], ruta: Path | None = None) -> None:
+    import csv
+
+    ruta = RETENIDAS if ruta is None else ruta
+    with ruta.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["libro", "pieza", "motivo"])
+        for (libro, pieza), motivo in sorted(retenidas.items()):
+            w.writerow([libro, pieza, motivo])
+
+
+def pendientes(max_piezas: int, consulta=load_book, cola: list[str] | None = None, filas: list[dict[str, str]] | None = None, retenidas: dict[tuple[str, str], str] | None = None) -> list[tuple[str, list[str]]]:
+    """[(título del libro, [claves de pieza pendientes])] hasta cubrir `max_piezas`. Pendiente = elegida, sin enlace en el registro y no retenida."""
     ya = {(f["libro"], f["pieza"]) for f in (P.leer_csv(CSV) if filas is None else filas) if f["youtube"]}
+    ya |= set(leer_retenidas() if retenidas is None else retenidas)  # una pieza retenida no bloquea las que vienen detrás
     salida: list[tuple[str, list[str]]] = []
     falta = max_piezas
     for titulo in libros_en_cola() if cola is None else cola:

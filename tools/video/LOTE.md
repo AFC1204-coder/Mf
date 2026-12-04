@@ -145,7 +145,7 @@ python -m tools.audio.verificar --piezas tools/video/output --marcar --pendiente
 python -m tools.video.subir_youtube --exigir-voz
 ```
 
-`--marcar` deja un `voz.json` junto a cada vídeo y `--exigir-voz` solo sube los que pasaron la escucha de ese mismo archivo. El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla sigue en la cola hasta que se arregle su causa.
+`--marcar` deja un `voz.json` junto a cada vídeo y `--exigir-voz` solo sube los que pasaron la escucha de ese mismo archivo. El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla la escucha se aparta en `tools/video/retenidas.csv` (libro, pieza y motivo): no se vuelve a generar ni ocupa el sitio de los que vienen detrás, y solo pone en rojo la ejecución en la que falló. Arreglada la causa, se quita su línea y vuelve a la cola.
 
 El latín y los nombres propios el reconocedor los escribe a su manera («fecistinos adt» por «fecisti nos ad te»). Si un vídeo queda algo por debajo del umbral sin ningún tramo sin oír, se compara letra a letra y sin espacios: si ahí coincide, pasa con un aviso. Así se vio que la voz deletreaba en inglés el «cor» de «inquietum est cor nostrum»; ahora lo dice de corrido.
 
