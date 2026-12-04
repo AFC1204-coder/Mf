@@ -14,10 +14,12 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import json
 import re
 import subprocess
 import sys
 import unicodedata
+from pathlib import Path
 
 from tools.audio import generar_audiolibro as G
 from tools.video import corpus as C
@@ -76,10 +78,24 @@ def con_voz(audio, tramo: tuple[float, float] | None) -> bool:
     return float((energia > 0.01).mean()) >= VOZ_MIN
 
 
+MARCA = "voz.json"
+
+
+def voz_al_dia(video: Path) -> dict | None:
+    """La escucha guardada de un vídeo, si es de ese mismo archivo; None si no la hay o el vídeo ha cambiado."""
+    try:
+        marca = json.loads(video.with_name(MARCA).read_text(encoding="utf-8"))
+        return marca if isinstance(marca, dict) and marca.get("video_bytes") == video.stat().st_size else None
+    except (OSError, ValueError):
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.audio.verificar", description=__doc__.split("\n")[0])
     ap.add_argument("libros", nargs="*")
     ap.add_argument("--piezas", help="En lugar de audiolibros: una carpeta con vídeos de tools/video (busca cada script.json con su video.mp4) y comprueba que la voz dice todo el guion.")
+    ap.add_argument("--marcar", action="store_true", help="Con --piezas: deja junto a cada vídeo un voz.json con el resultado (lo lee subir_youtube --exigir-voz).")
+    ap.add_argument("--pendientes", action="store_true", help="Con --piezas: solo los vídeos sin un voz.json al día.")
     ap.add_argument("--lecciones", help="De esos libros, solo estas lecciones (ids separados por comas).")
     ap.add_argument("--modelo", default="small", help="Modelo de Whisper o ruta a uno ya descargado (por defecto: small).")
     args = ap.parse_args(argv)
@@ -135,6 +151,10 @@ def main(argv: list[str] | None = None) -> int:
                 r = max(r, UMBRAL)
         mal = info.language != "es" or r < UMBRAL or bool(huecos)
         malas += mal
+        if args.marcar and srt is not None:
+            # El resultado queda junto al vídeo: `subir_youtube --exigir-voz` solo sube lo que pasó esta escucha.
+            marca = {"ok": not mal, "idioma": info.language, "parecido": round(r, 3), "no_se_oye": huecos, "avisos": avisos, "video_bytes": medio.stat().st_size}
+            medio.with_name(MARCA).write_text(json.dumps(marca, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{'✗' if mal else '✓'} {nombre}  {info.language}  {r:.3f}  {len(esperado)}→{len(oido)} palabras", flush=True)
         for h in huecos:
             print(f"      no se oye: «{h[:160]}»", flush=True)
@@ -142,12 +162,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"      aviso, hay voz pero no se reconoce (lleva inglés): «{h[:120]}»", flush=True)
 
     if args.piezas:
-        import json
-        from pathlib import Path
-
         for guion in sorted(Path(args.piezas).rglob("script.json")):
             video = guion.with_name("video.mp4")
-            if video.is_file():
+            if video.is_file() and not (args.pendientes and voz_al_dia(video) is not None):
                 escenas = json.loads(guion.read_text(encoding="utf-8")).get("scenes") or []
                 subt = guion.with_name("video.srt")
                 comprobar(f"{guion.parent.name[:48]:48}", video, palabras(" ".join(str(e.get("narration") or "") for e in escenas)), srt=leer_srt(subt.read_text(encoding="utf-8")) if subt.is_file() else None)

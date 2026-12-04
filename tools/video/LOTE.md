@@ -135,6 +135,18 @@ Al subir, cada vídeo lleva además:
 
 Los subtítulos y las listas piden un permiso más amplio que el de solo subir: al autorizar en el OAuth Playground, escribe los dos permisos separados por un espacio: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`. El segundo permite gestionar los vídeos y listas del canal, no solo subir. Sin él, el vídeo se sube igual y esos dos extras quedan anotados como aviso.
 
+### Antes de subir, se escucha
+
+Un reconocedor de voz (Whisper, local y gratuito) escucha cada vídeo y comprueba que dice todo su guion y en español. Así se cazaron una voz que el servicio había cambiado por otra con fonética francesa y lecturas como «diez de octubre» por «10/10/10».
+
+```
+pip install faster-whisper
+python -m tools.audio.verificar --piezas tools/video/output --marcar --pendientes
+python -m tools.video.subir_youtube --exigir-voz
+```
+
+`--marcar` deja un `voz.json` junto a cada vídeo y `--exigir-voz` solo sube los que pasaron la escucha de ese mismo archivo. El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla sigue en la cola hasta que se arregle su causa.
+
 ## La voz desde Azure
 
 > Desde diciembre de 2026 los vídeos usan `en-AU-WilliamMultilingualNeural` (Edge TTS, gratis), elegida de oído al desaparecer la anterior. Lo que sigue solo hace falta si se quiere recuperar la voz antigua.

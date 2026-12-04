@@ -105,6 +105,23 @@ def pendientes(filas: list[dict[str, str]], hechas: dict[tuple[str, str], dict[s
     return [f for f in filas if not f.get("youtube") and (f["libro"], f["pieza"]) in hechas and (not libro or libro in f["libro"]) and (not tipos or f["tipo"] in tipos)]
 
 
+def con_voz_comprobada(cola: list[dict[str, str]], video_de: Any) -> tuple[list[dict[str, str]], list[tuple[dict[str, str], str]]]:
+    """Separa lo que pasó la escucha de lo que no (sin escuchar, vídeo cambiado después, o con algo sin oír)."""
+    from tools.audio.verificar import voz_al_dia
+
+    pasan, fuera = [], []
+    for f in cola:
+        marca = voz_al_dia(video_de(f))
+        if marca is None:
+            fuera.append((f, "su voz no se ha comprobado"))
+        elif not marca.get("ok"):
+            falta = "; ".join(str(h)[:80] for h in marca.get("no_se_oye") or [])
+            fuera.append((f, f"la escucha falló (idioma {marca.get('idioma')}, parecido {marca.get('parecido')}{', no se oye: ' + falta if falta else ''})"))
+        else:
+            pasan.append(f)
+    return pasan, fuera
+
+
 def token_de_acceso() -> str:
     faltan = [v for v in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.getenv(v)]
     if faltan:
@@ -176,15 +193,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--privacidad", choices=PRIVACIDADES, default="private", help="Cómo quedan en YouTube (por defecto, privados).")
     ap.add_argument("--aspecto", default="9:16")
     ap.add_argument("--token-del-proxy", action="store_true", help="En una sesión en la nube: el permiso lo pone el proxy de red (credencial guardada para www.googleapis.com), no hay claves aquí.")
+    ap.add_argument("--exigir-voz", action="store_true", help="Solo sube los vídeos que han pasado la escucha (python -m tools.audio.verificar --piezas … --marcar): entera y en español.")
     ap.add_argument("--simular", action="store_true", help="Lista lo que subiría, con su título, y no sube nada.")
     args = ap.parse_args(argv)
     carpeta = args.aspecto.replace(":", "x")
     hechas = P.piezas_para_publicar(OUTPUT, carpeta)  # las piezas largas, en horizontal si existen así
     filas, _ = P.sincronizar(P.leer_csv(CSV), hechas)
-    cola = pendientes(filas, hechas, args.libro, set(args.tipos.split(",")) if args.tipos else None)[: max(0, args.max)]
+    cola = pendientes(filas, hechas, args.libro, set(args.tipos.split(",")) if args.tipos else None)
+    if args.exigir_voz:
+        cola, sin_voz = con_voz_comprobada(cola, lambda f: OUTPUT / f["libro"] / "compartir" / hechas[(f["libro"], f["pieza"])].get("carpeta", carpeta) / f["pieza"] / "video.mp4")
+        for f, motivo in sin_voz:
+            print(f"  ✗ {f['libro']}/{f['pieza']}: no se sube, {motivo}", flush=True)
+    cola = cola[: max(0, args.max)]
+    sin_pasar = 1 if args.exigir_voz and sin_voz else 0  # se sube lo que pasó, pero la ejecución queda en rojo para que se mire
     if not cola:
         print("Nada que subir: no hay piezas renderizadas sin enlace con ese filtro.")
-        return 0
+        return sin_pasar
     token = "" if args.simular else "proxy-injected" if args.token_del_proxy else token_de_acceso()
     fallos = 0
     for f in cola:
@@ -220,7 +244,7 @@ def main(argv: list[str] | None = None) -> int:
                 break  # seguir solo gasta intentos
     if not args.simular:
         print("Ahora: python -m tools.video.cli publicados")
-    return 1 if fallos else 0
+    return 1 if fallos or sin_pasar else 0
 
 
 if __name__ == "__main__":

@@ -66,3 +66,31 @@ class CapitulosTest(unittest.TestCase):
         pub = {"youtube": {"titulo": "A fondo: X", "descripcion": "Texto. #Libros"}}
         self.assertIn("0:00 Idea", S.metadatos(pub, 229, "private", self.MARCAS)["snippet"]["description"])
         self.assertNotIn("0:00", S.metadatos(pub, 120, "private", self.MARCAS)["snippet"]["description"])
+
+
+class VozComprobadaTest(unittest.TestCase):
+    """Con --exigir-voz solo se sube lo que pasó la escucha, y de ese mismo archivo."""
+
+    def test_separa_lo_que_no_paso(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from tools.video import subir_youtube as S
+
+        with tempfile.TemporaryDirectory() as tmp:
+            videos = {}
+            for nombre, marca in (("bien", {"ok": True}), ("mal", {"ok": False, "idioma": "en", "parecido": 0.1, "no_se_oye": ["una frase"]}), ("sin", None), ("cambiado", {"ok": True})):
+                d = Path(tmp) / nombre
+                d.mkdir()
+                v = d / "video.mp4"
+                v.write_bytes(b"x" * 10)
+                if marca is not None:
+                    (d / "voz.json").write_text(json.dumps({**marca, "video_bytes": 10}), encoding="utf-8")
+                videos[nombre] = v
+            videos["cambiado"].write_bytes(b"x" * 11)  # se volvió a generar después de escucharlo
+            cola = [{"libro": "l", "pieza": n} for n in videos]
+            pasan, fuera = S.con_voz_comprobada(cola, lambda f: videos[f["pieza"]])
+            self.assertEqual([f["pieza"] for f in pasan], ["bien"])
+            self.assertEqual({f["pieza"] for f, _ in fuera}, {"mal", "sin", "cambiado"})
+            self.assertIn("una frase", dict((f["pieza"], m) for f, m in fuera)["mal"])
