@@ -25,6 +25,7 @@ from tools.audio import generar_audiolibro as G
 from tools.video import corpus as C
 
 UMBRAL = 0.90
+UMBRAL_BAJO, UMBRAL_LETRAS = 0.80, 0.93  # entre 0,80 y el umbral y sin tramos sin oír: se mira letra a letra
 MUESTREO = 16000
 
 
@@ -35,6 +36,12 @@ def palabras(texto: str) -> list[str]:
 
 def parecido(esperado: list[str], oido: list[str]) -> float:
     return difflib.SequenceMatcher(None, esperado, oido, autojunk=False).ratio()
+
+
+def parecido_letras(esperado: list[str], oido: list[str]) -> float:
+    """Lo mismo letra a letra y sin espacios: el latín o los nombres propios el reconocedor los escribe a su manera
+    («fecistinos adt» por «fecisti nos ad te») y palabra a palabra parecen fallos sin serlo."""
+    return difflib.SequenceMatcher(None, "".join(esperado), "".join(oido), autojunk=False).ratio()
 
 
 def faltan(esperado: list[str], oido: list[str], minimo: int = 6) -> list[str]:
@@ -149,6 +156,11 @@ def main(argv: list[str] | None = None) -> int:
                 avisos, huecos = dudosos, [h for h in huecos if h not in dudosos]
             if not huecos:
                 r = max(r, UMBRAL)
+        if info.language == "es" and not huecos and UMBRAL_BAJO <= r < UMBRAL:
+            letras = parecido_letras(esperado, oido)
+            if letras >= UMBRAL_LETRAS:
+                avisos.append(f"palabras que el reconocedor escribe de otra manera (latín, nombres): por letras coincide {letras:.3f}")
+                r = UMBRAL
         mal = info.language != "es" or r < UMBRAL or bool(huecos)
         malas += mal
         if args.marcar and srt is not None:
@@ -159,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
         for h in huecos:
             print(f"      no se oye: «{h[:160]}»", flush=True)
         for h in avisos:
-            print(f"      aviso, hay voz pero no se reconoce (lleva inglés): «{h[:120]}»", flush=True)
+            print(f"      aviso, {h}" if h.startswith("palabras que") else f"      aviso, hay voz pero no se reconoce (lleva inglés): «{h[:120]}»", flush=True)
 
     if args.piezas:
         for guion in sorted(Path(args.piezas).rglob("script.json")):

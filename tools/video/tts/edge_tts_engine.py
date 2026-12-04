@@ -106,16 +106,23 @@ _TRES_CIFRAS = re.compile(r"(?<![\d/])(\d{1,3})/(\d{1,3})/(\d{1,3})(?![\d/])")
 _CIFRA_HA = re.compile(r"(\d) ha (?=[a-záéíóúñ]+(?:ado|ido|to|so|cho)\b)")
 
 
+_COR = re.compile(r"\b[Cc]or\b")
+
+
 def para_la_voz(texto: str) -> str:
     """El texto tal como hay que dárselo a la voz para que lo lea como se escribe."""
     t = _TRES_CIFRAS.sub(r"\1, \2, \3", texto or "")
     # «50 ha sido criticado» sonaba «cincuenta hectáreas sido criticado»: una coma tras la cifra lo evita.
-    return _CIFRA_HA.sub(r"\1, ha ", t)
+    t = _CIFRA_HA.sub(r"\1, ha ", t)
+    # El latín «cor» («inquietum est cor nostrum») lo deletreaba en inglés, «si-o-ar»: con k lo dice de corrido.
+    return _COR.sub(lambda m: "K" + m.group(0)[1:] if m.group(0)[0] == "C" else "k" + m.group(0)[1:], t)
 
 
 def unir_marcas(texto: str, timings: list[WordTiming]) -> list[WordTiming]:
     """Deshace en las marcas lo que `para_la_voz` separó: una marca por cada palabra del texto original."""
     out = list(timings)
+    if _COR.search(texto or ""):
+        out = [WordTiming(text=re.sub(r"\b([Kk])or\b", lambda m: ("C" if m.group(1) == "K" else "c") + "or", w.text), start_s=w.start_s, end_s=w.end_s) for w in out]
     desde = 0
     for m in _TRES_CIFRAS.finditer(texto or ""):
         cifras = list(m.groups())

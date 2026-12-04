@@ -90,3 +90,14 @@ class VerificarTramosTest(unittest.TestCase):
         self.assertTrue(V.con_voz(voz, (1.0, 3.0)))
         self.assertFalse(V.con_voz(silencio, (1.0, 3.0)))
         self.assertFalse(V.con_voz(voz, None))
+
+
+class LetrasTest(unittest.TestCase):
+    def test_latin_escrito_de_otra_manera(self):
+        from tools.audio import verificar as V
+
+        esperado = V.palabras("fecisti nos ad te domine et inquietum est cor nostrum donec requiescat in te")
+        oido = V.palabras("fecistinos adt domine et inquietum est cornostrum do nec requiesca tinte")
+        self.assertLess(V.parecido(esperado, oido), 0.6)
+        self.assertGreater(V.parecido_letras(esperado, oido), 0.93)
+        self.assertLess(V.parecido_letras(esperado, V.palabras("otra frase que no tiene nada que ver con aquella")), 0.6)

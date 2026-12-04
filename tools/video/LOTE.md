@@ -147,6 +147,8 @@ python -m tools.video.subir_youtube --exigir-voz
 
 `--marcar` deja un `voz.json` junto a cada vídeo y `--exigir-voz` solo sube los que pasaron la escucha de ese mismo archivo. El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla sigue en la cola hasta que se arregle su causa.
 
+El latín y los nombres propios el reconocedor los escribe a su manera («fecistinos adt» por «fecisti nos ad te»). Si un vídeo queda algo por debajo del umbral sin ningún tramo sin oír, se compara letra a letra y sin espacios: si ahí coincide, pasa con un aviso. Así se vio que la voz deletreaba en inglés el «cor» de «inquietum est cor nostrum»; ahora lo dice de corrido.
+
 ## La voz desde Azure
 
 > Desde diciembre de 2026 los vídeos usan `en-AU-WilliamMultilingualNeural` (Edge TTS, gratis), elegida de oído al desaparecer la anterior. Lo que sigue solo hace falta si se quiere recuperar la voz antigua.

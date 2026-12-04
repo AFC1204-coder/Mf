@@ -64,6 +64,16 @@ class PotenciasTest(unittest.TestCase):
         self.assertEqual(T.for_speech("el tórax y el índex"), "el tórax y el índex")
 
 
+class CorTest(unittest.TestCase):
+    def test_cor_latino(self):
+        from tools.video.tts.edge_tts_engine import para_la_voz, unir_marcas
+        from tools.video.tts.base import WordTiming
+        self.assertEqual(para_la_voz("inquietum est cor nostrum"), "inquietum est kor nostrum")
+        self.assertEqual(para_la_voz("el corazón y el color"), "el corazón y el color")
+        m = unir_marcas("est cor nostrum", [WordTiming(text=x, start_s=0, end_s=1) for x in ("est", "kor", "nostrum")])
+        self.assertEqual([w.text for w in m], ["est", "cor", "nostrum"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
