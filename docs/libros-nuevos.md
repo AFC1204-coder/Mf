@@ -587,3 +587,8 @@ Publicados tras generar, verificar (verificador independiente con web), corregir
 Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
 - Los 7 hábitos de la gente altamente efectiva (Covey), La guerra del arte (Pressfield), Can't Hurt Me (Goggins), El cuento de la criada (Atwood), El monje que vendió su Ferrari (Sharma), La semana laboral de 4 horas (Ferriss).
 - Los hallazgos del verificador se aplicaron antes de publicar. En *El monje que vendió su Ferrari* se eliminaron elementos de la fábula que las búsquedas no confirmaron (jardín, faro, dharma) y la lección 2 se reescribió sin segunda verificación (solo reduce contenido). *La semana laboral de 4 horas* se presenta con cautela (anecdótico, sesgo de supervivencia, época).
+
+## Lote 5 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- Xenogénesis (Butler), Las penas del joven Werther (Goethe), Manufacturing Consent (Herman y Chomsky), La guía del autoestopista galáctico (Adams), El mar de la fertilidad (Mishima), The Bell Curve (Herrnstein y Murray).
+- La ficción se presenta como lecturas temáticas. *Manufacturing Consent* y *The Bell Curve* exponen las tesis como tesis de los autores, con las críticas conocidas incluidas. *Autoestopista* necesitó 3 rondas de verificación y *El mar de la fertilidad* 2; los errores hallados se corrigieron antes de cargar.
