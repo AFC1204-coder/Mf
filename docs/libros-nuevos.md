@@ -582,3 +582,8 @@ Añadidos 66 diagramas (uno por lección) y 12 mapas para: Wilber, The Blueprint
 Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
 - La tabla rasa (Pinker), Un mundo feliz (Huxley), Las moléculas de la emoción (Pert), El efecto ganador (Robertson), La respuesta de relajación (Benson), El poder de los hábitos (Duhigg).
 - Los hallazgos del verificador (atribuciones, afirmaciones científicas suavizadas, datos de la novela) se corrigieron antes de publicar.
+
+## Lote 4 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- Los 7 hábitos de la gente altamente efectiva (Covey), La guerra del arte (Pressfield), Can't Hurt Me (Goggins), El cuento de la criada (Atwood), El monje que vendió su Ferrari (Sharma), La semana laboral de 4 horas (Ferriss).
+- Los hallazgos del verificador se aplicaron antes de publicar. En *El monje que vendió su Ferrari* se eliminaron elementos de la fábula que las búsquedas no confirmaron (jardín, faro, dharma) y la lección 2 se reescribió sin segunda verificación (solo reduce contenido). *La semana laboral de 4 horas* se presenta con cautela (anecdótico, sesgo de supervivencia, época).
