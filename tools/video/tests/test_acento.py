@@ -67,6 +67,8 @@ class TresCifrasTest(unittest.TestCase):
         self.assertEqual(para_la_voz("La regla 10/10/10 no manda."), "La regla 10, 10, 10 no manda.")
         self.assertEqual(para_la_voz("El principio 80/20 y el 3/4."), "El principio 80/20 y el 3/4.")
         self.assertEqual(para_la_voz("El 12/10/2020 llovió."), "El 12/10/2020 llovió.")
+        self.assertEqual(para_la_voz("El modelo 40/10/50 ha sido criticado."), "El modelo 40, 10, 50, ha sido criticado.")
+        self.assertEqual(para_la_voz("Una finca de 50 ha de regadío."), "Una finca de 50 ha de regadío.")
 
     def test_las_marcas_vuelven_a_ser_una(self):
         from tools.video.tts.base import WordTiming

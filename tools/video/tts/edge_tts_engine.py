@@ -103,9 +103,14 @@ def necesita_apoyo(texto: str, voz: str) -> bool:
 _TRES_CIFRAS = re.compile(r"(?<![\d/])(\d{1,3})/(\d{1,3})/(\d{1,3})(?![\d/])")
 
 
+_CIFRA_HA = re.compile(r"(\d) ha (?=[a-záéíóúñ]+(?:ado|ido|to|so|cho)\b)")
+
+
 def para_la_voz(texto: str) -> str:
     """El texto tal como hay que dárselo a la voz para que lo lea como se escribe."""
-    return _TRES_CIFRAS.sub(r"\1, \2, \3", texto or "")
+    t = _TRES_CIFRAS.sub(r"\1, \2, \3", texto or "")
+    # «50 ha sido criticado» sonaba «cincuenta hectáreas sido criticado»: una coma tras la cifra lo evita.
+    return _CIFRA_HA.sub(r"\1, ha ", t)
 
 
 def unir_marcas(texto: str, timings: list[WordTiming]) -> list[WordTiming]:
