@@ -1,0 +1,42 @@
+{
+ "libro": "The Evolution of Cooperation",
+ "hallazgos": [
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "41f05242-20f1-4120-ac90-a1edcf6a6558",
+   "severidad": "ERROR",
+   "frase": "La tensión central que Axelrod articula es que muchos diseños institucionales modernos (turnover ejecutivo, mercados financieros de corto plazo, plataformas digitales que rotan vendedores rápidamente) inadvertidamente erosionan las condiciones para la cooperación al acortar las sombras de futuro relevantes.",
+   "problema": "Atribución anacrónica: el libro es de 1984 y no trata plataformas digitales ni formula esta tesis sobre diseños institucionales modernos; es una extrapolación del redactor presentada como tesis de Axelrod. Lo mismo vale para la pregunta/respuesta asociada ('plataformas que rotan vendedores').",
+   "correcto": "Axelrod (1984) trata la sombra del futuro con ejemplos como el sistema 'vive y deja vivir' en las trincheras de la Primera Guerra Mundial, el Congreso de EE. UU. o relaciones comerciales; la aplicación a plataformas digitales debe presentarse como lectura propia.",
+   "evidencia": "https://en.wikipedia.org/wiki/The_Evolution_of_Cooperation"
+  },
+  {
+   "pieza": "fondo-09",
+   "lesson_id": "77a2d382-e031-4668-a6e9-a13bae690243",
+   "severidad": "DUDA",
+   "frase": "Según Axelrod, TIT FOR TAT falla con ruido, reputaciones imperfectas, asimetrías de poder o valores no monetarios: es una excelente herramienta, pero no un marco totalizador.",
+   "problema": "El libro de 1984 sí discute el 'eco' de represalias entre estrategias tipo TIT FOR TAT, pero el análisis sistemático del ruido, la reciprocidad indirecta por reputación y estrategias como 'generous TIT FOR TAT' son literatura posterior (Molander 1985; Nowak y Sigmund 1992, 1998). Las asimetrías de poder y los valores no monetarios como límites no son una autocrítica de Axelrod en el libro. Se atribuye a Axelrod una autocrítica que es de críticos y trabajos posteriores.",
+   "correcto": "Generous TIT FOR TAT procede de Nowak y Sigmund (Nature, 1992), que señalan que los torneos de Axelrod suponían programas sin errores.",
+   "evidencia": "https://www.nature.com/articles/355250a0"
+  },
+  {
+   "pieza": "presentacion",
+   "lesson_id": "",
+   "severidad": "DUDA",
+   "frase": "Cooperation is not a moral preference but an evolutionarily stable strategy under appropriate conditions.",
+   "problema": "Frase en inglés que suena a cita y no lo es. Además, que TIT FOR TAT sea una estrategia evolutivamente estable (ESS) se discutió: Axelrod habla sobre todo de estabilidad 'colectiva', y Boyd y Lorberbaum (1987) demostraron que ninguna estrategia pura es ESS en el dilema del prisionero repetido.",
+   "correcto": "Boyd y Lorberbaum, Nature 327 (1987): 'No pure strategy is evolutionarily stable in the repeated Prisoner's Dilemma game'.",
+   "evidencia": "https://www.nature.com/articles/327058a0"
+  },
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "8d0f223d-e4d7-4cd5-9db9-17e72469d6d6",
+   "severidad": "DUDA",
+   "frase": "Axelrod propuso que el dilema del prisionero iterado proporciona el otro pilar fundamental",
+   "problema": "La idea de que la reciprocidad en interacciones repetidas explica la cooperación entre no parientes (altruismo recíproco) es de Robert Trivers (1971). Axelrod, con Hamilton (Science, 1981), la formalizó y popularizó con los torneos. Del mismo modo, el dilema iterado ya se estudiaba antes (Flood y Dresher, 1950; Rapoport y Chammah, 1965), así que presentarlo como 'el insight central de Axelrod' exagera su originalidad.",
+   "correcto": "Altruismo recíproco: Trivers 1971; Axelrod y Hamilton 1981, 'The Evolution of Cooperation', Science.",
+   "evidencia": "https://en.wikipedia.org/wiki/Reciprocal_altruism"
+  }
+ ],
+ "comprobado": "Web: torneo de 1979-1980 (14 programas, 200 jugadas, Rapoport), Boyd y Lorberbaum 1987, Nowak y Sigmund 1992. De memoria: estructura de pagos, Trivers, ejemplos del libro y fecha de publicación (1984)."
+}
