@@ -226,7 +226,7 @@ def generar_libro(book: C.Book, tts: Any, voz: str, indice: dict[str, Any], *, c
                 continue
             cuenta["sin_cambios"] += 1
             dur = float(previa.get("s") or 0)
-        elif al_dia(previa, h, r, mp3, fuera=str(indice.get("base") or "").startswith("https://")):
+        elif solo is None and al_dia(previa, h, r, mp3, fuera=str(indice.get("base") or "").startswith("https://")):
             cuenta["sin_cambios"] += 1
             dur = float(previa.get("s") or 0)
             print(f"  ↷ {n:02d} {lec.titulo[:60]} — sin cambios", flush=True)
