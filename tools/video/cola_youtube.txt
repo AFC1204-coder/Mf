@@ -22,10 +22,13 @@ Supercommunicators
 Dopamine Nation
 Range
 The Evolution of Cooperation
-El Pensamiento Económico Antes de Adam Smith (Vol. I)
 Confesiones
 Originals: How Non-Conformists Move the World
 
 # Fuera de la cola: la revisión de hechos (docs/auditoria/2026-12-05-videos-libros-originales-en-cola) deja cinco dudas
 # que no se pueden resolver sin el libro delante («cinco frases», «empatía táctica», «metafraseo»…):
 #   Verbal Judo
+#
+# Fuera de la cola: la lección 6 («La Ilustración escocesa: Hume, Ferguson…») atribuye a Rothbard una preferencia
+# que su capítulo no sostiene (docs/auditoria/2026-12-05-ideas-clave); hay que reescribirla antes:
+#   El Pensamiento Económico Antes de Adam Smith (Vol. I)
