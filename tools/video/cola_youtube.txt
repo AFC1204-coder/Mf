@@ -5,7 +5,6 @@ Four Thousand Weeks
 Hábitos Atómicos
 El hombre en busca de sentido
 The War of Art
-Verbal Judo
 Attached
 Games People Play
 # Libros con una anécdota aprobada (anecdotas.csv); su selección de lecciones es la propuesta, sin revisar a mano.
@@ -20,12 +19,13 @@ How to Live, or A Life of Montaigne in One Question and Twenty Attempts at an An
 Visual Explanations
 Free-Range Kids: Giving Our Children the Freedom We Had Without Going Nuts with Worry
 Supercommunicators
-# Fuera de la cola hasta corregir en la biblioteca los errores de docs/auditoria/2026-12-04-videos-libros-en-cola:
-# The Evolution of Cooperation
-# El Pensamiento Económico Antes de Adam Smith (Vol. I)
-# Confesiones
-# Originals: How Non-Conformists Move the World
-#
-# Fuera de la cola hasta corregir en la biblioteca los errores de docs/auditoria/2026-12-05-videos-libros-originales-en-cola:
-#   Dopamine Nation
-#   Range
+Dopamine Nation
+Range
+The Evolution of Cooperation
+El Pensamiento Económico Antes de Adam Smith (Vol. I)
+Confesiones
+Originals: How Non-Conformists Move the World
+
+# Fuera de la cola: la revisión de hechos (docs/auditoria/2026-12-05-videos-libros-originales-en-cola) deja cinco dudas
+# que no se pueden resolver sin el libro delante («cinco frases», «empatía táctica», «metafraseo»…):
+#   Verbal Judo
