@@ -1,0 +1,78 @@
+{
+ "libro": "Range (David Epstein)",
+ "hallazgos": [
+  {
+   "pieza": "caso-02 / fondo-02",
+   "lesson_id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+   "severidad": "ERROR",
+   "frase": "fue portada de Golf Digest a los 5 años",
+   "problema": "Woods no fue portada a los 5 años: salió en un artículo de Golf Digest (noviembre de 1981). Su primera portada en esa revista fue en noviembre de 1994.",
+   "correcto": "A los 5 años apareció en un artículo de Golf Digest; Epstein habla de que apareció en la revista, no de una portada. Primera portada: noviembre de 1994.",
+   "evidencia": "https://www.golfdigest.com/story/from-the-archive-tigers-debut-appearance-in-golf-digest ; https://www.espn.com/golf/story/_/id/30510098"
+  },
+  {
+   "pieza": "caso-02 / fondo-02",
+   "lesson_id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+   "severidad": "DUDA",
+   "frase": "tenía 10.000 horas de práctica deliberada antes de la adolescencia",
+   "problema": "No he encontrado esta cifra en Range ni en otras fuentes. Parece añadida para enlazar con la 'regla de las 10.000 horas'. Epstein cuenta hitos (palo a los meses, TV a los 2 años, Golf Digest a los 5), no un recuento de horas.",
+   "correcto": "Range narra la precocidad de Woods con hitos de edad, sin una cifra de 10.000 horas antes de la adolescencia.",
+   "evidencia": "https://golf.com/news/tiger-woods-40-biggest-moments-television-debut-at-age-2/"
+  },
+  {
+   "pieza": "caso-02 / fondo-02",
+   "lesson_id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+   "severidad": "DUDA",
+   "frase": "fútbol, baloncesto, bádminton, squash",
+   "problema": "La lista de Epstein no incluye el squash. Él enumera esquí, lucha, natación, monopatín, baloncesto, balonmano, tenis de mesa, bádminton y fútbol.",
+   "correcto": "Epstein: 'skiing, wrestling, swimming, skateboarding, basketball, handball, table tennis, badminton, and soccer'.",
+   "evidencia": "https://davidepstein.substack.com/p/heres-why-federers-developmental-22-10-03"
+  },
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "8153db1a-ddc7-425a-9f83-7baa3a936578",
+   "severidad": "DUDA",
+   "frase": "la práctica deliberada masiva de Ericsson — las 10.000 horas —",
+   "problema": "Atribuye a Ericsson la 'regla de las 10.000 horas', que popularizó Gladwell. Ericsson la rechazó: 10.000 era un promedio con mucha variación entre personas, no un umbral.",
+   "correcto": "Las 10.000 horas son la lectura de Gladwell de un promedio en el estudio de violinistas de Ericsson; Ericsson dijo que no hay nada mágico en esa cifra.",
+   "evidencia": "https://www.salon.com/2016/04/10/malcolm_gladwell_got_us_wrong_our_research_was_key_to_the_10000_hour_rule_but_heres_what_got_oversimplified/"
+  },
+  {
+   "pieza": "fondo-02",
+   "lesson_id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+   "severidad": "DUDA",
+   "frase": "El mecanismo que Epstein propone para explicar la ventaja del generalista tardío es el aprendizaje de tipo 2: en lugar de aprender los patrones específicos de un dominio mediante repetición masiva (tipo 1)",
+   "problema": "No he encontrado en Range un concepto de 'aprendizaje de tipo 1/tipo 2'. Epstein habla de dificultades deseables (Bjork), entrelazado, pensamiento analógico y conceptual, y de entornos amables o perversos. La etiqueta parece inventada o mezclada con el Sistema 1/2 de Kahneman.",
+   "correcto": "Epstein usa 'desirable difficulties', 'interleaving' y 'match quality'; no una tipología de aprendizaje tipo 1/tipo 2.",
+   "evidencia": "https://davidepstein.substack.com/p/kind-and-wicked-learning-environments"
+  },
+  {
+   "pieza": "fondo-08",
+   "lesson_id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+   "severidad": "DUDA",
+   "frase": "Epstein documenta que los problemas que definen el siglo XXI — cambio climático, inteligencia artificial, pandemias, crisis financieras — son problemas perversos (wicked problems)",
+   "problema": "Confunde dos conceptos. Los 'wicked problems' de Rittel y Webber (1973) no son lo mismo que los 'entornos de aprendizaje perversos' de Hogarth, que usa Epstein. No consta que Range presente el cambio climático, la IA o las pandemias como wicked problems.",
+   "correcto": "Range usa 'wicked learning environments' (Hogarth): entornos con feedback engañoso o tardío. 'Wicked problems' es otro concepto, de planificación de políticas.",
+   "evidencia": "https://en.wikipedia.org/wiki/Wicked_problem ; https://brooker.co.za/blog/2019/08/12/kind-wicked.html"
+  },
+  {
+   "pieza": "fondo-08",
+   "lesson_id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+   "severidad": "DUDA",
+   "frase": "Epstein cita el trabajo de Kahneman sobre el efecto WYSIATI",
+   "problema": "No he podido confirmar que Range cite el WYSIATI. Kahneman sale en el libro sobre todo por su colaboración con Klein (2009) sobre entornos amables y perversos.",
+   "correcto": "Range cita a Kahneman y Klein (2009), que dieron la razón a Hogarth sobre los entornos amables y perversos.",
+   "evidencia": "https://davidepstein.substack.com/p/kind-and-wicked-learning-environments"
+  },
+  {
+   "pieza": "fondo-08",
+   "lesson_id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+   "severidad": "DUDA",
+   "frase": "Tetlock mismo matizó que en dominios con reglas claras y feedback rápido (cirugía, ajedrez, programación), los especialistas superan decisivamente a los generalistas.",
+   "problema": "Atribución dudosa. Esa salvedad procede de Kahneman y Klein (2009) y de Hogarth, sobre cuándo es fiable la intuición experta en entornos amables. Tetlock estudió pronósticos geopolíticos y económicos, no cirugía, ajedrez ni programación.",
+   "correcto": "Kahneman y Klein (2009): la pericia intuitiva es fiable en entornos regulares con feedback rápido; es la base que usa Epstein.",
+   "evidencia": "https://davidepstein.substack.com/p/kind-and-wicked-learning-environments"
+  }
+ ],
+ "comprobado": "Web: lista de deportes de Federer (Substack de Epstein), Woods y Golf Digest (archivo de Golf Digest y ESPN), Ericsson y las 10.000 horas, Hogarth/Kahneman-Klein, wicked problems. Sin acceso al texto de Range (WebFetch bloqueado): la ausencia de 'tipo 1/2', del WYSIATI y de las '10.000 horas antes de la adolescencia' se basa en búsquedas sin resultado y en memoria."
+}

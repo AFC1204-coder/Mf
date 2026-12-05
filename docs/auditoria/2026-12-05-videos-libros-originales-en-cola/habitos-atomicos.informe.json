@@ -1,0 +1,15 @@
+{
+ "libro": "Hábitos Atómicos (James Clear)",
+ "hallazgos": [
+  {
+   "pieza": "fondo-03-las-cuatro-leyes-del-cambio-de-comportamient",
+   "lesson_id": "d0426e86-5b3f-480c-9d08-84ac97d9c460",
+   "severidad": "DUDA",
+   "frase": "Conecta con Buzsáki (Rhythms of the Brain): la consolidación del hábito en los ganglios basales que permite su ejecución automática está relacionada con los ritmos de oscilación que Buzsáki identifica como mecanismo de consolidación de la memoria procedimental.",
+   "problema": "El trabajo de Buzsáki sobre oscilaciones y consolidación se centra en el hipocampo (ondas agudas y ripples) y la memoria declarativa/episódica, no en la memoria procedimental de los ganglios basales. No se encontró respaldo para la atribución.",
+   "correcto": "Buzsáki identifica las ondas agudas-ripples hipocampales como mecanismo de consolidación de memorias (sobre todo declarativas) durante el sueño NREM; atribuirle un mecanismo de consolidación procedimental en ganglios basales no está documentado.",
+   "evidencia": "https://en.wikipedia.org/wiki/Sharp_waves_and_ripples"
+  }
+ ],
+ "comprobado": "Web: los cuatro problemas de las metas según Clear (jamesclear.com y resúmenes), Buzsáki. Solo de memoria: 1,01^365≈37,8 y 0,99^365≈0,03, ejemplo «no soy fumador», cuatro leyes y regla de los dos minutos, Huerta de Soto, Sapolsky, Hill."
+}
