@@ -1,0 +1,442 @@
+[
+ {
+  "id": "149ffd37-1493-4b73-82af-5eec8cfdcfef",
+  "libro": "Hábitos Atómicos",
+  "frase": "los ganadores y los perdedores de cualquier competición tienen las mismas metas, por lo que las metas no explican la diferencia",
+  "severidad": "OK",
+  "problema": "Es una afirmación fuerte, pero la lección la presenta como parte del diagnóstico de Clear («El error fundamental que Clear diagnostica…»), y la atribución es correcta.",
+  "correcto": "En Hábitos Atómicos Clear lo formula como «Problema n.º 1: ganadores y perdedores tienen las mismas metas» y lo vincula al sesgo de supervivencia.",
+  "evidencia": "https://www.shortform.com/blog/atomic-habits-quotes/",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "149ffd37-1493-4b73-82af-5eec8cfdcfef",
+  "libro": "Hábitos Atómicos",
+  "frase": "mejorar un 1% cada día produce, al cabo de un año, un resultado 37 veces mejor que el punto de partida",
+  "severidad": "OK",
+  "problema": "La cifra es aritméticamente correcta (1,01^365 ≈ 37,8), y la autocorrección ya advierte de que la metáfora del compounding es engañosa para el comportamiento.",
+  "correcto": "1,01^365 ≈ 37,78; 0,99^365 ≈ 0,03. Clear da estas mismas cifras en el capítulo 1.",
+  "evidencia": "https://www.shortform.com/blog/atomic-habits-quotes/",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "2532f2be-367e-4580-b1ff-b81644306e10",
+  "libro": "Hábitos Atómicos",
+  "frase": "Los cambios orientados a resultados (quiero perder 10 kilos) o a procesos (voy a correr tres veces por semana) fracasan a largo plazo si no van acompañados de un cambio en la imagen que el individuo tiene de sí mismo.",
+  "severidad": "OK",
+  "problema": "Es la tesis de Clear y la frase depende del «el insight… de Clear… es que» anterior. No es un hallazgo empírico, pero la autocorrección ya califica el modelo de superficial.",
+  "correcto": "Clear distingue entre hábitos basados en resultados y hábitos basados en la identidad, y sostiene que el cambio de conducta que no encaja con la identidad no dura. Es su tesis, no un resultado experimental.",
+  "evidencia": "https://www.goodreads.com/work/quotes/62221762",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+  "libro": "Dopamine Nation",
+  "frase": "cada activación del lado del placer produce una respuesta compensatoria del lado del dolor de magnitud equivalente",
+  "severidad": "DUDA",
+  "problema": "Se presenta como «propiedad homeostática fundamental» del cerebro, cuando es la metáfora de la balanza de Lembke («equal and opposite»). Según el modelo del proceso oponente, la respuesta compensatoria crece con la repetición, así que no es de magnitud equivalente. La autocorrección no lo corrige.",
+  "correcto": "Lembke dice que, tras el placer, la balanza se inclina «una cantidad igual y opuesta» hacia el dolor, pero usa la balanza como metáfora. No es una ley neurofisiológica medida.",
+  "evidencia": "https://www.npr.org/transcripts/1030930259",
+  "cambio_minimo": "cada activación del lado del placer produce, según la metáfora de la balanza de Lembke, una respuesta compensatoria del lado del dolor"
+ },
+ {
+  "id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+  "libro": "Dopamine Nation",
+  "frase": "cuando el consumo de un estímulo placentero se vuelve crónico o compulsivo, el balance se inclina permanentemente hacia el lado del dolor",
+  "severidad": "DUDA",
+  "problema": "«Permanentemente» contradice la tesis central de Lembke (y la lección siguiente sobre el ayuno de 4 semanas): según ella, el desequilibrio es persistente pero reversible con la abstinencia.",
+  "correcto": "Lembke: con el consumo intenso y prolongado, la balanza «acaba quedando cargada del lado del dolor», y la abstinencia mantenida permite restablecer el equilibrio.",
+  "evidencia": "https://www.npr.org/sections/health-shots/2021/08/25/1030930259/in-dopamine-nation-overabundance-keeps-u-s-craving-more",
+  "cambio_minimo": "cuando el consumo de un estímulo placentero se vuelve crónico o compulsivo, el balance se inclina de forma persistente hacia el lado del dolor"
+ },
+ {
+  "id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+  "libro": "Dopamine Nation",
+  "frase": "las tasas de depresión, ansiedad, suicidio y adicción van en aumento, sobre todo en los países ricos",
+  "severidad": "DUDA",
+  "problema": "No se presenta como causa: la frase siguiente habla de correlación, así que la objeción del reparo no se aplica. El problema está en el suicidio: la tasa mundial estandarizada por edad bajó un 36% entre 2000 y 2019, y también bajó en Europa. Solo la región de las Américas (EE. UU.) subió.",
+  "correcto": "OMS: tasa mundial de suicidio estandarizada por edad de 14,0 (2000) a 9,0 (2019) por 100.000, con descenso en todas las regiones salvo las Américas.",
+  "evidencia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9476842/",
+  "cambio_minimo": "las tasas de depresión, ansiedad y adicción van en aumento, sobre todo en los países ricos"
+ },
+ {
+  "id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+  "libro": "Dopamine Nation",
+  "frase": "El acceso sin precedentes al placer está correlacionado con más sufrimiento, no con menos.",
+  "severidad": "OK",
+  "problema": "Contra lo que dice el reparo, el cuerpo lo plantea expresamente como correlación, no como causa.",
+  "correcto": "Lembke lo presenta como observación de época, no como relación causal demostrada.",
+  "evidencia": "https://www.npr.org/transcripts/1030930259",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "b0e2ad69-dfbb-4fed-9edb-888e3c9390b9",
+  "libro": "Dopamine Nation",
+  "frase": "El azúcar, el sexo, los videojuegos, las redes sociales producen liberaciones menores pero repetidas y diseñadas para maximizar la anticipación (notificaciones, incertidumbre variable, scroll infinito). En todos los casos, el sistema dopaminérgico se ajusta a la baja — reduce el número de receptores de dopamina disponibles — para compensar la sobreestimulación.",
+  "severidad": "DUDA",
+  "problema": "La reducción de receptores D2 está documentada en adicción a drogas (Volkow). Para azúcar y obesidad los datos son mixtos, y para redes sociales o videojuegos no hay estudios que la demuestren. «En todos los casos» extrapola. La autocorrección de esta lección no lo matiza.",
+  "correcto": "Revisión sistemática de 2023: no hay evidencia longitudinal de que el uso de redes sociales cause neuroadaptaciones como las de las sustancias, y no se han medido cambios en receptores D2 en usuarios de redes sociales.",
+  "evidencia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10216498/",
+  "cambio_minimo": "En las adicciones a sustancias, el sistema dopaminérgico se ajusta a la baja — reduce el número de receptores de dopamina disponibles — para compensar la sobreestimulación."
+ },
+ {
+  "id": "150d1661-90bb-4b63-add7-f24e40ac6a79",
+  "libro": "Dopamine Nation",
+  "frase": "los primeros 7-14 días son los más difíciles",
+  "severidad": "OK",
+  "problema": "La cifra coincide casi con la de Lembke, que habla de 10-14 días. La recuperación en torno a las 4 semanas también es suya, como observación clínica.",
+  "correcto": "Lembke: si los pacientes superan los primeros 10 a 14 días, suelen sentirse mucho mejor, y a las 4 semanas muchos están mejor y más motivados. MDedge añade que falta evidencia empírica.",
+  "evidencia": "https://mdedge.com/content/dopamine-fasting-some-mds-are-prescribing-it-should-you",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "150d1661-90bb-4b63-add7-f24e40ac6a79",
+  "libro": "Dopamine Nation",
+  "frase": "el cerebro gradualmente upregula los receptores de dopamina en respuesta al déficit",
+  "severidad": "DUDA",
+  "problema": "Se da como mecanismo comprobado en un plazo de 2-4 semanas. En estudios PET con consumidores de cocaína, en cambio, la reducción de receptores D2 sigue presente al mes y a los 4 meses, y en monos persiste hasta un año. La recuperación de receptores en 4 semanas no está demostrada.",
+  "correcto": "Volkow y colaboradores: la reducción de receptores D2 es duradera (al mes y a los 4 meses de abstinencia), con recuperación lenta y variable entre individuos.",
+  "evidencia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3261322",
+  "cambio_minimo": "el cerebro, según el modelo de Lembke, recupera gradualmente la sensibilidad del sistema de recompensa"
+ },
+ {
+  "id": "150d1661-90bb-4b63-add7-f24e40ac6a79",
+  "libro": "Dopamine Nation",
+  "frase": "El ayuno de redes sociales, de noticias, de entretenimiento digital no es solo una práctica de productividad — es una intervención de resensibilización dopaminérgica.",
+  "severidad": "OK",
+  "problema": "Lembke sí extiende el ayuno a las conductas digitales, y la autocorrección ya avisa de que esa extrapolación supera la evidencia.",
+  "correcto": "Lembke aplica el ayuno de 30 días también a medios digitales. Harvard Health critica el «dopamine fasting» popular por basarse en una mala comprensión de la ciencia.",
+  "evidencia": "https://www.health.harvard.edu/blog/dopamine-fasting-misunderstanding-science-spawns-a-maladaptive-fad-2020022618917",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "8153db1a-ddc7-425a-9f83-7baa3a936578",
+  "libro": "Range",
+  "frase": "el experto con 30 años de experiencia puede ser tan malo prediciendo como el novato, pero con más certeza",
+  "severidad": "OK",
+  "problema": "Va formulado como posibilidad («puede») y concuerda con Tetlock, a quien Epstein cita: los expertos apenas superaban el azar o a los aficionados y eran muy sobreconfiados.",
+  "correcto": "Tetlock: los expertos políticos rara vez superaban a los legos y a algoritmos simples, y mostraban un exceso de confianza serio.",
+  "evidencia": "https://knowledge.wharton.upenn.edu/article/expert-political-judgement",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "8153db1a-ddc7-425a-9f83-7baa3a936578",
+  "libro": "Range",
+  "frase": "La medicina, la gestión empresarial, la política, los mercados financieros, la investigación científica — todos son dominios perversos en distintos grados.",
+  "severidad": "OK",
+  "problema": "La matización «en distintos grados» y la autocorrección (que detalla el carácter mixto de la medicina) evitan la conclusión errónea. La distinción amable/perverso es de Hogarth y Epstein la usa.",
+  "correcto": "Epstein (cap. 1) toma de Hogarth la distinción entre entornos amables y perversos, y presenta muchos dominios profesionales como más o menos perversos.",
+  "evidencia": "https://supersummary-web-next-production-czfub8ffp-liftventures-dev.vercel.app/range/important-quotes",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+  "libro": "Range",
+  "frase": "los estudios de científicos Nobel, fundadores de empresas tecnológicas exitosas y artistas con carreras largas muestran consistentemente mayor amplitud de intereses y experiencias previas que la media de sus campos, no mayor especialización temprana",
+  "severidad": "DUDA",
+  "problema": "Solo los Nobel tienen un estudio sistemático de amplitud (Root-Bernstein: más aficiones artísticas que otros científicos de élite). En los fundadores, lo que Epstein cita es la edad (fundadores de más edad), no la amplitud, y los propios autores advierten de que sus datos son heterogéneos. «Consistentemente» exagera. La autocorrección apunta al sesgo de supervivencia, pero no corrige la descripción de la evidencia.",
+  "correcto": "Root-Bernstein et al. (2008): los Nobel tienen bastantes más aficiones artísticas que los miembros de la Royal Society y la NAS. Los propios autores avisan de que los datos se recogieron de forma distinta según el grupo.",
+  "evidencia": "https://www.gwern.net/doc/psychology/energy/2008-rootbernstein.pdf",
+  "cambio_minimo": "los estudios de científicos Nobel, fundadores de empresas tecnológicas exitosas y artistas con carreras largas muestran a menudo mayor amplitud de intereses y experiencias previas que la media de sus campos, no mayor especialización temprana"
+ },
+ {
+  "id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+  "libro": "Range",
+  "frase": "los erizos no solo predecían peor que los zorros sino peor que algoritmos simples",
+  "severidad": "OK",
+  "problema": "Coincide con Tetlock. El experto medio ya quedaba algo por debajo de los algoritmos de extrapolación simple, los erizos eran los peores y ni siquiera los zorros superaban a los modelos estadísticos.",
+  "correcto": "Tetlock (2005): los expertos rindieron peor que algoritmos de extrapolación simples, los zorros superaron a los erizos y los modelos estadísticos superaron a todos.",
+  "evidencia": "https://www.cato-unbound.org/print-issue/323",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+  "libro": "Range",
+  "frase": "Epstein documenta que los problemas que definen el siglo XXI — cambio climático, inteligencia artificial, pandemias, crisis financieras — son problemas perversos donde la expertise profunda en un solo dominio no solo es insuficiente sino potencialmente engañosa",
+  "severidad": "DUDA",
+  "problema": "No he encontrado esta tesis ni esta lista en Range. Además, «documenta» presenta como dato lo que en todo caso sería una opinión. La autocorrección matiza la superioridad del generalista, pero no esta atribución.",
+  "correcto": "Range defiende el valor de la amplitud en entornos perversos, pero no consta que «documente» que esos problemas concretos lo sean.",
+  "evidencia": "https://supersummary-web-next-production-czfub8ffp-liftventures-dev.vercel.app/range/important-quotes",
+  "cambio_minimo": "Epstein sostiene que muchos de los grandes problemas actuales son problemas perversos donde la expertise profunda en un solo dominio no solo es insuficiente sino potencialmente engañosa"
+ },
+ {
+  "id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+  "libro": "Range",
+  "frase": "en dominios complejos (geopolítica, innovación, estrategia), los generalistas superan consistentemente a los especialistas",
+  "severidad": "OK",
+  "problema": "Se atribuye a Epstein, y la autocorrección ya aclara que en dominios amables los especialistas ganan.",
+  "correcto": "Tetlock: los zorros superan a los erizos en predicción geopolítica.",
+  "evidencia": "https://knowledge.wharton.upenn.edu/article/expert-political-judgement",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "41f05242-20f1-4120-ac90-a1edcf6a6558",
+  "libro": "The Evolution of Cooperation",
+  "frase": "Una lectura actual de la tesis de Axelrod es que muchos diseños institucionales modernos (turnover ejecutivo, mercados financieros de corto plazo, plataformas digitales que rotan vendedores rápidamente) inadvertidamente erosionan las condiciones para la cooperación al acortar las sombras de futuro relevantes.",
+  "severidad": "OK",
+  "problema": "Está marcado como «una lectura actual», no como hallazgo de Axelrod, y la extrapolación es coherente con su marco (la sombra del futuro, w).",
+  "correcto": "Axelrod: la cooperación depende de la sombra del futuro (probabilidad de reencuentro y valor del futuro).",
+  "evidencia": "https://cacm.acm.org/magazines/2000/12/7494-reputation-systems/fulltext",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "41f05242-20f1-4120-ac90-a1edcf6a6558",
+  "libro": "The Evolution of Cooperation",
+  "frase": "Las consecuencias se ven en deterioro de relaciones comerciales, especulación destructiva, y degradación de la calidad de servicios donde antes había accountability reputacional.",
+  "severidad": "DUDA",
+  "problema": "Afirma como hecho observado unas consecuencias causales sin ninguna fuente. La autocorrección no lo matiza.",
+  "correcto": "No he encontrado evidencia que atribuya esos fenómenos al acortamiento de la sombra del futuro. Es una interpretación.",
+  "evidencia": "https://cacm.acm.org/magazines/2000/12/7494-reputation-systems/fulltext",
+  "cambio_minimo": "Según esta lectura, las consecuencias podrían verse en deterioro de relaciones comerciales, especulación destructiva, y degradación de la calidad de servicios donde antes había accountability reputacional."
+ },
+ {
+  "id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+  "libro": "The Evolution of Cooperation",
+  "frase": "En diseño de plataformas digitales, ha guiado el diseño de sistemas reputacionales (eBay, Uber, Airbnb) que extienden la sombra del futuro y visibilidad para sostener cooperación entre extraños anónimos.",
+  "severidad": "DUDA",
+  "problema": "No hay constancia de que eBay, Uber o Airbnb diseñaran sus sistemas siguiendo a Axelrod. Lo que existe es literatura académica (Resnick y Zeckhauser) que analiza esos sistemas con su concepto de «sombra del futuro».",
+  "correcto": "Resnick et al. (2000) explican los sistemas de reputación como mecanismos que crean una «sombra del futuro», citando a Axelrod. Es un análisis a posteriori, no un relato de cómo se diseñaron.",
+  "evidencia": "https://cacm.acm.org/magazines/2000/12/7494-reputation-systems/fulltext",
+  "cambio_minimo": "En diseño de plataformas digitales, ha servido para analizar sistemas reputacionales (eBay, Uber, Airbnb) que extienden la sombra del futuro y visibilidad para sostener cooperación entre extraños anónimos."
+ },
+ {
+  "id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+  "libro": "The Evolution of Cooperation",
+  "frase": "Los mercados con participantes anónimos efímeros (algunos mercados crypto, mercados spot puros) muestran más comportamiento defector y manipulación porque la sombra del futuro es corta.",
+  "severidad": "DUDA",
+  "problema": "La manipulación en criptomercados está documentada, pero la causa («porque la sombra del futuro es corta») y la comparación con los mercados spot no tienen fuente. Es una hipótesis presentada como hecho.",
+  "correcto": "No he encontrado ningún estudio que atribuya la manipulación en esos mercados a la sombra del futuro corta frente a otras causas (poca regulación, anonimato, liquidez).",
+  "evidencia": "https://cacm.acm.org/magazines/2000/12/7494-reputation-systems/fulltext",
+  "cambio_minimo": "Los mercados con participantes anónimos efímeros (algunos mercados crypto, mercados spot puros) pueden mostrar más comportamiento defector y manipulación si la sombra del futuro es corta."
+ },
+ {
+  "id": "57664c71-2601-4812-823e-78ed7b5df506",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "Rothbard traza la línea Aristóteles → escolásticos → austriacos como la tradición correcta, y Heráclito → Platón → Hegel → Marx como la tradición errónea y peligrosa.",
+  "severidad": "DUDA",
+  "problema": "Está atribuido a Rothbard, y su hostilidad a Platón está confirmada. Pero no he podido confirmar que Rothbard trace la cadena Heráclito → Platón → Hegel → Marx: es la genealogía clásica de Popper en La sociedad abierta. En el vol. II, Rothbard busca las raíces de Marx en el milenarismo y en Plotino/Hegel.",
+  "correcto": "Las reseñas de la obra confirman que Rothbard ve a Platón como «fuente de programas de despotismo social» y es muy crítico con Marx, pero no mencionan a Heráclito.",
+  "evidencia": "https://mises.org/online-book/review-austrian-economics/economic-thought-adam-smith-vol-i-and-classical-economics-vol-ii-murray-n-rothbard-aldershot-england-and-brookfield-vt-edward-elgar-1995",
+  "cambio_minimo": "Rothbard traza la línea Aristóteles → escolásticos → austriacos como la tradición correcta, y la de Platón como la tradición colectivista que reaparecerá en Hegel y Marx."
+ },
+ {
+  "id": "487a85b8-6960-412b-8c10-6f0555306e8d",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "El mayor aporte revisionista de Rothbard es la rehabilitación de los escolásticos medievales y renacentistas (siglos XIII-XVII) como los verdaderos fundadores de la economía científica.",
+  "severidad": "OK",
+  "problema": "Está etiquetado como tesis revisionista de Rothbard. La idea procede de Schumpeter, a quien Rothbard sigue.",
+  "correcto": "Schumpeter (History of Economic Analysis) dice que los escolásticos fueron quienes más se acercaron a ser los «fundadores» de la economía científica. Rothbard desarrolla esa tesis.",
+  "evidencia": "https://mises.org/mises-wire/true-founders-economics-school-salamanca",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "487a85b8-6960-412b-8c10-6f0555306e8d",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "Rothbard argumenta que la política española (imperialismo, expulsión de los moriscos, fiscalidad aplastante) destruyó lo que los teóricos escolásticos prescribían",
+  "severidad": "OK",
+  "problema": "Se presenta como argumento de Rothbard. Él atribuye el declive español a la política de la Corona (impuestos, destrucción de la industria sedera de Granada), aunque no he confirmado que cite expresamente la expulsión de 1609.",
+  "correcto": "Rothbard, «Mercantilism in Spain»: la aparente prosperidad del siglo XVI fue una ilusión, y las medidas regias, incluidas grandes subidas de impuestos, arruinaron la industria.",
+  "evidencia": "https://mises.org/library/mercantilism-spain",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "487a85b8-6960-412b-8c10-6f0555306e8d",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "Martín de Azpilcueta (1493-1586)",
+  "severidad": "DUDA",
+  "problema": "Fecha de nacimiento discutida. Rothbard y otras fuentes austriacas dan 1493, pero la Real Academia de la Historia da el 13 de diciembre de 1492. Es un detalle menor que no está en el reparo.",
+  "correcto": "RAH (DB~e): Barásoain, 13.XII.1492 – Roma, 21.VI.1586.",
+  "evidencia": "https://dbe.rah.es/biografias/7368/martin-de-azpilcueta",
+  "cambio_minimo": "Martín de Azpilcueta (1492-1586)"
+ },
+ {
+  "id": "a7a5358f-33db-4ebd-8c79-ca34a3849502",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "Sus Reflexiones sobre la formación y distribución de las riquezas (1766) anticiparon prácticamente toda la economía austriaca",
+  "severidad": "DUDA",
+  "problema": "Es un juicio de Rothbard, pero en esta frase aparece sin atribuir. Turgot hizo aportes reales (capital, interés, preferencia temporal), pero «prácticamente toda» es una valoración partidista. Además, el texto se escribió en 1766 pero se publicó en 1769-1770.",
+  "correcto": "Rothbard llama «brillante» la carrera de Turgot y le atribuye aportes al capital, al interés y a la preferencia temporal. Las Reflexiones se escribieron en 1766 y se publicaron en las Ephémérides en 1769-1770.",
+  "evidencia": "https://mises.org/online-book/turgot-collection/introduction",
+  "cambio_minimo": "Sus Reflexiones sobre la formación y distribución de las riquezas (1766) anticiparon, según Rothbard, buena parte de la economía austriaca"
+ },
+ {
+  "id": "a7a5358f-33db-4ebd-8c79-ca34a3849502",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "Anne-Robert-Jacques Turgot (1727-1781) es para Rothbard el economista más brillante del siglo XVIII, superior en rigor teórico al propio Adam Smith.",
+  "severidad": "OK",
+  "problema": "Atribuido correctamente a Rothbard como juicio suyo. Las fechas son correctas. Los datos del cargo (1774-1776), las reformas y el cese en 1776, el mismo año que La riqueza de las naciones, también son correctos.",
+  "correcto": "Rothbard: la carrera de Turgot fue «breve pero brillante» y lo prefiere a Smith. Turgot fue controlador general de Finanzas de 1774 a 1776.",
+  "evidencia": "https://Www.Wikipedia.org/wiki/Anne_Turgot",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "586a7267-6f93-4728-aaae-747382dd158b",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "para Rothbard sus figuras más valiosas no son Smith sino sus predecesores y contemporáneos: David Hume y Adam Ferguson",
+  "severidad": "DUDA",
+  "problema": "No he podido confirmar esta atribución. Rothbard critica a Hume (su exposición monetaria sería «un deterioro considerable» respecto a Cantillon, y lo ve inflacionista), y no consta que dé a Ferguson un papel destacado. Sus precursores preferidos son Cantillon y Turgot.",
+  "correcto": "Rothbard sí reconoce a Hume la exposición del mecanismo de flujo precio-especie, pero lo considera inferior a Cantillon y le reprocha que celebrara los efectos del aumento de dinero.",
+  "evidencia": "https://mises.org/library/david-hume-and-theory-money",
+  "cambio_minimo": "para Rothbard, Smith no es la única figura relevante: también destacan sus predecesores y contemporáneos, como David Hume y Adam Ferguson"
+ },
+ {
+  "id": "586a7267-6f93-4728-aaae-747382dd158b",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "Smith fue el más famoso de los escoceses pero no el más profundo.",
+  "severidad": "OK",
+  "problema": "La frase está dentro de «La tensión que Rothbard desarrolla», así que es su juicio. Que Rothbard ve a Smith como retroceso (valor-trabajo, abandono del empresario) es correcto.",
+  "correcto": "Las reseñas confirman que Rothbard considera a Smith una influencia en gran medida regresiva en la teoría económica.",
+  "evidencia": "https://mises.org/library/murray-rothbards-adam-smith",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "586a7267-6f93-4728-aaae-747382dd158b",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "frase": "Ferguson formuló el principio que se convierte en el lema de la Escuela Austriaca: las instituciones son resultado de la acción humana pero no de un designio humano.",
+  "severidad": "OK",
+  "problema": "La cita es correcta: Essay on the History of Civil Society (1767), «the result of human action, but not the execution of any human design». Hayek la adoptó en el título de su ensayo de 1967.",
+  "correcto": "Ferguson (1767). Hayek, «The Results of Human Action but not of Human Design» (1967).",
+  "evidencia": "https://en.wikipedia.org/wiki/Adam_Ferguson",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "afe09100-3582-4d8a-bcca-12cf4800a98b",
+  "libro": "Confesiones",
+  "frase": "Los experimentos de Milgram y Zimbardo confirman que la estructura social puede activar comportamientos que la voluntad individual no habría elegido.",
+  "severidad": "DUDA",
+  "problema": "Milgram estudia la obediencia a la autoridad, no la desindividuación en grupo, y el experimento de la cárcel de Stanford de Zimbardo está muy cuestionado por fallos metodológicos (instrucciones a los guardias, demand characteristics). Usarlos como confirmación de la desindividuación induce a error.",
+  "correcto": "Le Texier (2019, American Psychologist) documenta que los guardias recibieron instrucciones y que el estudio no prueba lo que se le atribuye. El experimento de Milgram trata de la obediencia.",
+  "evidencia": "https://doi.org/10.1037/amp0000401",
+  "cambio_minimo": "Los experimentos de psicología social sobre obediencia y desindividuación sugieren que la estructura social puede activar comportamientos que la voluntad individual no habría elegido."
+ },
+ {
+  "id": "afe09100-3582-4d8a-bcca-12cf4800a98b",
+  "libro": "Confesiones",
+  "frase": "los neurocientíficos lo localizan en circuitos subcorticales que operan independientemente de la evaluación prefrontal",
+  "severidad": "DUDA",
+  "problema": "No existe un consenso neurocientífico que «localice» el deseo del mal por el mal en circuitos subcorticales. Es una simplificación sin fuente.",
+  "correcto": "La neurociencia de la conducta antisocial implica redes distribuidas (prefrontal, amígdala, etc.) y no localiza un «mal» independiente de la evaluación prefrontal.",
+  "evidencia": "https://plato.stanford.edu/entries/augustine/",
+  "cambio_minimo": "los neurocientíficos lo relacionan con circuitos subcorticales"
+ },
+ {
+  "id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+  "libro": "Confesiones",
+  "frase": "Esta posición anticipa la fenomenología de Husserl por quince siglos",
+  "severidad": "OK",
+  "problema": "El propio Husserl abre sus Lecciones sobre la conciencia interna del tiempo (1905) con Agustín, Confesiones XI, y recomienda estudiar los capítulos 13-18.",
+  "correcto": "Husserl atribuye a Agustín haber sido el primero en sentir profundamente las dificultades del problema del tiempo.",
+  "evidencia": "https://dialnet.unirioja.es/descarga/articulo/7031201.pdf",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+  "libro": "Confesiones",
+  "frase": "Buzsáki documenta que el cerebro construye la experiencia temporal mediante oscilaciones y secuencias neuronales",
+  "severidad": "OK",
+  "problema": "Es correcto como síntesis del trabajo de Buzsáki (Rhythms of the Brain; Buzsáki y Tingley, 2018: el hipocampo como generador de secuencias). La lección lo presenta como paralelo moderno, no como afirmación de Agustín.",
+  "correcto": "Buzsáki y Tingley (2018), «Space and time: the hippocampus as a sequence generator», Trends in Cognitive Sciences.",
+  "evidencia": "https://doi.org/10.1016/j.tics.2018.07.006",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+  "libro": "Confesiones",
+  "frase": "Agustín llegó a una conclusión compatible por vía filosófica: el tiempo es relativo al alma que lo experimenta.",
+  "severidad": "DUDA",
+  "problema": "Equipara dos sentidos de «relativo» que no tienen relación. En la relatividad, el tiempo depende del sistema de referencia físico, no de la mente, y la teoría mantiene invariantes objetivos. Agustín habla de la medición mental del tiempo (distentio animi). El lector puede creer que hay una convergencia sustantiva, y la autocorrección no lo aclara.",
+  "correcto": "Agustín (Conf. XI) sitúa la medida del tiempo en el alma y sostiene que el tiempo fue creado con el mundo. No dice nada sobre la relatividad física.",
+  "evidencia": "https://plato.stanford.edu/entries/augustine/",
+  "cambio_minimo": "Agustín llegó, por vía filosófica, a una conclusión que solo superficialmente recuerda a la de Einstein: el tiempo, tal como lo medimos, está en el alma que lo experimenta."
+ },
+ {
+  "id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+  "libro": "Confesiones",
+  "frase": "las adicciones raramente se superan mediante acumulación gradual de razones para dejarlo",
+  "severidad": "DUDA",
+  "problema": "Es una generalización excesiva. Hay evidencia de cambios súbitos (en tabaco, cerca de la mitad de los intentos de dejarlo no se planifican y duran más), pero la otra mitad son planificados, y el cambio gradual está bien documentado (modelo de etapas).",
+  "correcto": "West y Sohal (BMJ, 2006): el 48,6% de los últimos intentos de dejar de fumar no se planificaron, y estos tenían más probabilidad de durar 6 meses.",
+  "evidencia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1382540",
+  "cambio_minimo": "las adicciones a menudo no se superan mediante acumulación gradual de razones para dejarlo"
+ },
+ {
+  "id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+  "libro": "Confesiones",
+  "frase": "el primer paso es admitir la impotencia, que es exactamente lo que Agustín hace bajo la higuera antes de que la gracia actúe",
+  "severidad": "DUDA",
+  "problema": "El primer paso de AA es correcto («admitimos que éramos impotentes ante el alcohol»), y en Conf. VIII.12 Agustín se lamenta de su incapacidad («¿hasta cuándo?»). Pero «exactamente» convierte un paralelo interpretativo en identidad.",
+  "correcto": "AA, paso 1: «We admitted we were powerless over alcohol». El paralelo con Agustín es interpretativo.",
+  "evidencia": "https://www.aa.org/the-twelve-steps",
+  "cambio_minimo": "el primer paso es admitir la impotencia, algo parecido a lo que Agustín hace bajo la higuera antes de que la gracia actúe"
+ },
+ {
+  "id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+  "libro": "Confesiones",
+  "frase": "Kuhn describió un fenómeno estructuralmente similar en la ciencia: el cambio de paradigma no es una transición gradual sino una ruptura gestáltica",
+  "severidad": "OK",
+  "problema": "Correcto: Kuhn compara el cambio de paradigma con un «cambio de gestalt» precedido de anomalías acumuladas. Se presenta como analogía («estructuralmente similar»).",
+  "correcto": "Kuhn, La estructura de las revoluciones científicas (1962), cap. X: «gestalt switch».",
+  "evidencia": "https://plato.stanford.edu/entries/thomas-kuhn/",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "038c8b64-5ca7-4b0f-97ff-eec2a035fd56",
+  "libro": "Confesiones",
+  "frase": "la mayoría de las personas no fracasan por falta de capacidad sino por desorden en sus prioridades",
+  "severidad": "DUDA",
+  "problema": "Es una afirmación empírica sobre «la mayoría de las personas» sin ninguna fuente, y no hay estudios que la sostengan. La autocorrección cuestiona otra cosa (que la jerarquía de bienes sea cognoscible).",
+  "correcto": "No he encontrado evidencia empírica que la respalde. Es una opinión del redactor.",
+  "evidencia": "https://plato.stanford.edu/entries/augustine/",
+  "cambio_minimo": "muchas personas no fracasan por falta de capacidad sino por desorden en sus prioridades"
+ },
+ {
+  "id": "038c8b64-5ca7-4b0f-97ff-eec2a035fd56",
+  "libro": "Confesiones",
+  "frase": "El ordo amoris agustiniano es un framework de priorización más profundo que la matriz de Eisenhower",
+  "severidad": "OK",
+  "problema": "Es un juicio de valor evidente, no un hecho verificable, y la frase explica su criterio. No induce a un error fáctico.",
+  "correcto": "Ordo amoris (De civitate Dei XV.22) y uti/frui (De doctrina christiana I) son conceptos agustinianos auténticos.",
+  "evidencia": "https://plato.stanford.edu/entries/augustine/",
+  "cambio_minimo": ""
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "libro": "Confesiones",
+  "frase": "El mecanismo tiene respaldo experimental sólido. La investigación de James Pennebaker demostró que escribir sobre experiencias traumáticas produce mejoras medibles en salud física y psicológica",
+  "severidad": "DUDA",
+  "problema": "El paradigma de Pennebaker es real, pero el metaanálisis de 146 estudios aleatorizados (Frattaroli, 2006) encuentra un efecto medio pequeño (r = 0,075) y muy variable. «Respaldo sólido» y «demostró» exageran.",
+  "correcto": "Frattaroli (2006, Psychological Bulletin): efecto medio positivo y significativo pero pequeño (r = 0,075), con gran heterogeneidad.",
+  "evidencia": "https://pubmed.ncbi.nlm.nih.gov/17073523/",
+  "cambio_minimo": "El mecanismo tiene cierto respaldo experimental. La investigación de James Pennebaker mostró que escribir sobre experiencias traumáticas puede producir mejoras medibles, aunque modestas, en salud física y psicológica"
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "libro": "Confesiones",
+  "frase": "Agustín describió exactamente este mecanismo 1.600 años antes de que Pennebaker lo midiera experimentalmente.",
+  "severidad": "DUDA",
+  "problema": "Es anacrónico. Agustín no describe un mecanismo de procesamiento narrativo del trauma con efectos sobre la salud. «Exactamente» convierte un paralelo en identidad.",
+  "correcto": "Pennebaker mide efectos de la escritura expresiva sobre la salud. Las Confesiones son un texto teológico de alabanza y confesión dirigido a Dios.",
+  "evidencia": "https://pubmed.ncbi.nlm.nih.gov/17073523/",
+  "cambio_minimo": "Agustín intuyó algo parecido a este mecanismo 1.600 años antes de que Pennebaker lo midiera experimentalmente."
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "libro": "Confesiones",
+  "frase": "Agustín confesó el robo de las peras y la adicción sexual",
+  "severidad": "DUDA",
+  "problema": "«Adicción sexual» es un concepto clínico moderno (y discutido) que Agustín no usa. Él habla de concupiscencia y de la «costumbre» (consuetudo) de la carne (Conf. VIII.5.10). Aplicar la etiqueta induce a error.",
+  "correcto": "Conf. VIII.5: Agustín describe la cadena de la costumbre (consuetudo) y de la concupiscencia, no una «adicción».",
+  "evidencia": "https://www.newadvent.org/fathers/110108.htm",
+  "cambio_minimo": "Agustín confesó el robo de las peras y su esclavitud a la concupiscencia"
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "libro": "Confesiones",
+  "frase": "el influencer confiesa la ansiedad y el síndrome del impostor. La primera es dolorosa y transformadora; la segunda es cómoda y autopromocionante.",
+  "severidad": "DUDA",
+  "problema": "Es una generalización sin fuente sobre «el influencer» presentada como hecho. Es opinión y puede estigmatizar a quien habla de ansiedad.",
+  "correcto": "No hay evidencia que respalde la caracterización general. Es un juicio del redactor.",
+  "evidencia": "https://plato.stanford.edu/entries/augustine/",
+  "cambio_minimo": "un influencer puede confesar la ansiedad o el síndrome del impostor de forma estratégica. La primera es dolorosa y transformadora; la segunda puede ser cómoda y autopromocionante."
+ }
+]

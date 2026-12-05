@@ -1,0 +1,51 @@
+{
+ "libro": "Verbal Judo (George J. Thompson)",
+ "hallazgos": [
+  {
+   "pieza": "libro",
+   "lesson_id": "",
+   "severidad": "DUDA",
+   "frase": "Las cinco frases destructivas. Y cómo evitarlas.",
+   "problema": "No he encontrado una lista de 'cinco frases'. Thompson y los materiales de Verbal Judo hablan de '7 things never to say' (columnas de Police1) y de '11 things never to say' (formaciones basadas en el libro).",
+   "correcto": "Listas de 7 u 11 frases que nunca hay que decir ('Calm down!', 'Come here!', 'Because those are the rules'…).",
+   "evidencia": "https://www.police1.com/communications/articles/7-things-never-to-say-to-anyone-and-why-part-1-g027ypc4t8HczI4X/ ; https://www.iup.edu/teachingexcellence/files/reflective_practice/past_events/2018-19/facilitating_challenging_conversations_in_the_classroom/11-7-18-rplgm-de-escalation-powerpoint-verbal-judo.pdf"
+  },
+  {
+   "pieza": "libro",
+   "lesson_id": "",
+   "severidad": "DUDA",
+   "frase": "Empatía táctica. Sentir frente a entender.",
+   "problema": "'Empatía táctica' (tactical empathy) es un término acuñado por Chris Voss (Never Split the Difference, 2016), no por Thompson. Thompson habla de empatía como entender la perspectiva del otro, distinta de la simpatía o la aprobación.",
+   "correcto": "Thompson: empatía = comprender el punto de vista del otro sin necesidad de aprobarlo; 'tactical empathy' es de Voss.",
+   "evidencia": "https://thedecisionlab.com/thinkers/law/chris-voss ; https://www.shortform.com/blog/?p=125113"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "07f4841a-afda-46d5-9ff7-72c6da4a9726",
+   "severidad": "DUDA",
+   "frase": "Los 14 beneficios del parafraseo que Thompson enumera",
+   "problema": "No he podido confirmar que Thompson enumere 14 beneficios. Los resúmenes del libro solo dicen que el parafraseo es la herramienta más poderosa y fácil de aprender.",
+   "correcto": "No verificable con las fuentes accesibles.",
+   "evidencia": "https://thepowermoves.com/verbal-judo-summary/"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "07f4841a-afda-46d5-9ff7-72c6da4a9726",
+   "severidad": "DUDA",
+   "frase": "Herramienta 3: El metafraseo.",
+   "problema": "No he encontrado 'meta-phrasing' ni 'metaphrase' como herramienta de Verbal Judo en ningún resumen o material de formación. Las preguntas de ejemplo (¿tiene arma?, ¿dirección exacta?) son de protocolo de emergencias.",
+   "correcto": "No verificable; no aparece en resúmenes ni en materiales del Verbal Judo Institute consultados.",
+   "evidencia": "https://www.shortform.com/pdf/verbal-judo-pdf-george-thompson"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "07f4841a-afda-46d5-9ff7-72c6da4a9726",
+   "severidad": "DUDA",
+   "frase": "El parafraseo de Thompson conecta con De Becker (The Gift of Fear): ambos autores identifican que la sensación de haber sido escuchado es el factor que más reduce la activación del sistema de amenaza del interlocutor.",
+   "problema": "Atribución no sustentada. The Gift of Fear trata de la intuición para detectar peligro y de las señales previas a la violencia, no del parafraseo ni de 'sentirse escuchado' como factor de desescalada. Lo de la amígdala tampoco es de ninguno de los dos.",
+   "correcto": "De Becker: la intuición y las señales de alarma (pre-incident indicators) para predecir violencia.",
+   "evidencia": "https://en.wikipedia.org/wiki/The_Gift_of_Fear"
+  }
+ ],
+ "comprobado": "Web: Sword of Insertion y 'Let me be sure I heard what you just said' (citas de Goodreads y resúmenes), cara profesional, los cinco pasos, listas de frases que nunca hay que decir (Police1), origen de 'tactical empathy'. Sin acceso al texto del libro (WebFetch bloqueado). De memoria: Thompson como formador policial, y el contenido de The Gift of Fear."
+}

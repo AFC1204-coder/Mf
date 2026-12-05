@@ -1,0 +1,24 @@
+{
+ "libro": "Originals — Adam Grant",
+ "hallazgos": [
+  {
+   "pieza": "fondo-02",
+   "lesson_id": "84a923be-b282-42de-898b-ed9b6395d8a0",
+   "severidad": "ERROR",
+   "frase": "Los fundadores de Warby Parker, según cuenta Grant, no dejaron sus trabajos de inmediato, sino que siguieron empleados mientras lanzaban el negocio y solo se dedicaron a él más tarde, cuando la empresa había arrancado.",
+   "problema": "Los fundadores no estaban empleados: eran estudiantes del MBA de Wharton. Según Grant, siguieron estudiando, hicieron prácticas de verano y se aseguraron empleos de respaldo por si la empresa fracasaba. No «siguieron» en ningún trabajo.",
+   "correcto": "Siguieron en la escuela de negocios y se aseguraron empleos de respaldo para después de graduarse, en lugar de dejar los estudios para dedicarse a tiempo completo.",
+   "evidencia": "https://www.success.com/are-you-an-original"
+  },
+  {
+   "pieza": "fondo-02",
+   "lesson_id": "84a923be-b282-42de-898b-ed9b6395d8a0",
+   "severidad": "ERROR",
+   "frase": "en parte porque los fundadores no se dedicaban a tiempo completo y conservaban sus empleos",
+   "problema": "Es el mismo error: no tenían empleos que conservar. Además, Blumenthal se lo propuso en 2009 cuando era alumno de Grant, no «antiguo alumno».",
+   "correcto": "Grant no invirtió porque seguían en la escuela y tenían trabajos de respaldo preparados («worst financial decision I've ever made»). En 2009 Blumenthal era alumno suyo en Wharton.",
+   "evidencia": "https://www.mprnews.org/story/2016/02/08/npr-books-originals-non-comformists"
+  }
+ ],
+ "comprobado": "Con web: el episodio de Warby Parker y la inversión rechazada por Grant. De memoria: «rechazar la opción por defecto», la regla de probabilidades iguales de Simonton, la producción de los compositores, el estudio de Berg sobre evaluación por pares y el de Shin sobre procrastinación (solo resumidos en la presentación) y las ventajas e inconvenientes de llegar primero."
+}

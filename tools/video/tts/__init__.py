@@ -20,7 +20,7 @@ _VOZ_EDGE = re.compile(r"^[a-z]{2,3}-[A-Z]{2}-\w+Neural$")
 
 
 def is_edge_voice(voice: str | None) -> bool:
-    """«es-ES-AlvaroNeural», «en-US-AndrewMultilingualNeural»… (las de Gemini son un nombre suelto)."""
+    """«es-ES-AlvaroNeural», «en-US-BrianMultilingualNeural»… (las de Gemini son un nombre suelto)."""
     return bool(voice and _VOZ_EDGE.match(voice))
 
 
@@ -65,6 +65,10 @@ def get_tts_engine(
         return GeminiTTSEngine(model=gemini_model, voice=voice)
     if mode == "edge":
         return EdgeTTSEngine(voice=voice)
+    if mode == "azure":
+        from .azure_tts import AzureTTSEngine  # la misma familia de voces que Edge, desde el servicio oficial (pide clave)
+
+        return AzureTTSEngine(voice=voice)
     if mode == "kokoro":
         from .kokoro_tts import KokoroTTSEngine  # import tardío: es opcional
 

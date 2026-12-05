@@ -1,0 +1,15 @@
+{
+ "libro": "Decisive (Chip Heath y Dan Heath)",
+ "hallazgos": [
+  {
+   "pieza": "fondo-02-ampliar-las-opciones",
+   "lesson_id": "197bb40a-62f2-4c06-8581-cc766713728c",
+   "severidad": "DUDA",
+   "frase": "El matiz. Generar más opciones tiene un coste: demasiadas alternativas pueden paralizar, como mostró la investigación sobre la paradoja de la elección.",
+   "problema": "Presenta la sobrecarga de elección como resultado establecido («como mostró»). El efecto es frágil: el metaanálisis de Scheibehenne, Greifeneder y Todd (2010) halló un efecto medio prácticamente nulo con gran variabilidad entre estudios.",
+   "correcto": "La sobrecarga de elección aparece solo en ciertas condiciones; el efecto medio entre estudios es cercano a cero (Scheibehenne et al., 2010). Mejor: «algunas investigaciones sugieren que, en ciertas condiciones, demasiadas alternativas pueden paralizar».",
+   "evidencia": "https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html"
+  }
+ ],
+ "comprobado": "Web: cifras de Nutt (52% vs 32%, 1993) vía resúmenes del libro, metaanálisis de sobrecarga de elección. Solo de memoria: Wason 1960, Lord-Ross-Lepper 1979, Loewenstein (brecha frío-calor), Suzy Welch 10/10/10, orden WRAP-villanos, Grossmann y Kross (autodistanciamiento)."
+}
