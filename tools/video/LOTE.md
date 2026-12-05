@@ -135,6 +135,10 @@ Al subir, cada vídeo lleva además:
 
 Los subtítulos y las listas piden un permiso más amplio que el de solo subir: al autorizar en el OAuth Playground, escribe los dos permisos separados por un espacio: `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`. El segundo permite gestionar los vídeos y listas del canal, no solo subir. Sin él, el vídeo se sube igual y esos dos extras quedan anotados como aviso.
 
+### Antes de entrar en la cola, se revisan los hechos
+
+Un libro no se añade a `cola_youtube.txt` sin la revisión independiente de `REVISION-HECHOS.md` (el guion se vuelca con `python -m tools.video.guion_para_revision`).
+
 ### Antes de subir, se escucha
 
 Un reconocedor de voz (Whisper, local y gratuito) escucha cada vídeo y comprueba que dice todo su guion y en español. Así se cazaron una voz que el servicio había cambiado por otra con fonética francesa y lecturas como «diez de octubre» por «10/10/10».
