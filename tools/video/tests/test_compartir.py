@@ -1025,6 +1025,10 @@ class DatoPuntualTest(unittest.TestCase):
         self.assertIsNone(dato("(2) segundo punto"))
         self.assertIsNone(dato("en 1998 y 2004"))  # dos cifras: ninguna manda
         self.assertIsNone(dato("sin cifras aquí"))
+        self.assertIsNone(dato("Robinson en los años 90, es fundamental"))  # una década señala, no mide
+        self.assertIsNone(dato("en 1988 un estudio"))  # un año tampoco
+        self.assertIsNone(dato("el capítulo 25 trata"))
+        self.assertEqual(dato("unas 4.000 semanas de vida"), (1, "4.000"))
 
 
 class HistoriaTest(unittest.TestCase):

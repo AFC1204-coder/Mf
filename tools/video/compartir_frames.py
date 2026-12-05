@@ -22,6 +22,10 @@ _CIFRA = re.compile(r"\d")
 # Un dato que merece verse en grande: una cifra de dos dígitos o más, o un porcentaje. No una enumeración «(1)» ni «1.».
 _DATO = re.compile(r"^[¿¡«\"“(]*(\d[\d.,]*\d\s?[%€$]?|\d\s?%)[.,;:!?»\"”)…]*$")
 
+# Un número que señala (una década, un año, un capítulo) no es un dato que destacar.
+_NO_MIDE = {"años", "año", "capítulo", "capítulos", "cap", "lección", "lecciones", "libro", "libros", "siglo", "página", "páginas", "volumen", "vol", "parte", "número", "nº", "hábito", "ley", "regla", "paso"}
+_ANIO = re.compile(r"^(1\d|20)\d\d$")
+
 
 def dato_de_pagina(palabras: list[str], a: int, b: int) -> tuple[int, str] | None:
     """(posición, cifra) si la página da una sola cifra destacable; None si no da ninguna o da varias.
@@ -32,6 +36,9 @@ def dato_de_pagina(palabras: list[str], a: int, b: int) -> tuple[int, str] | Non
         w = palabras[i]
         m = _DATO.match(w)
         if m and not (w.startswith("(") and w.rstrip(".,;:").endswith(")")):
+            antes = palabras[i - 1].lower().strip("¿¡«\"“(.,;:") if i > a else ""
+            if antes in _NO_MIDE or _ANIO.match(m.group(1)):
+                continue  # «los años 90», «capítulo 25», «en 1988»: una referencia, no una medida
             unidad = palabras[i + 1].rstrip(".,;:)»") if i + 1 < b else ""
             hay.append((i, m.group(1) + (f" {unidad}" if unidad in ("%", "€", "$") else "")))  # «40 %»: el signo va con su número
     return hay[0] if len(hay) == 1 else None
