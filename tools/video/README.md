@@ -280,7 +280,7 @@ En pantalla se ve el texto de la lección tal cual. A la voz se le da el mismo t
 | `$16.50`, `$7 millones` | «16 pesos con 50 centavos» | «16.50 dólares», «7 millones de dólares» |
 | `300–500 mg` | una lista («300, 500») | «300 a 500 mg» |
 
-Las fracciones sencillas (`2/3`, `1/4`) las dice bien y no se tocan. Una cifra seguida de «ha» y un participio («50 ha sido») la leía como hectáreas: se le da con una coma tras la cifra. Los multiplicadores y las potencias se dicen con palabras: `10x` → «10 veces», `10^120` → «10 elevado a 120», `σ²` → «σ al cuadrado». Los signos `=`, `×`, `±`, `>`, `<`, `~`, `€` y `°C` los lee bien sin ayuda (comprobado). Sin resolver: las fórmulas de física con subíndices y símbolos (`Φ₀`, `∂`, `⟩`), que aparecen en un solo libro.
+Las fracciones sencillas (`2/3`, `1/4`) las dice bien y no se tocan. Una cifra seguida de «ha» y un participio («50 ha sido») la leía como hectáreas: se le da con una coma tras la cifra. Los multiplicadores y las potencias se dicen con palabras: `10x` → «10 veces», `10^120` → «10 elevado a 120», `σ²` → «σ al cuadrado». Los signos `=`, `×`, `±`, `−`, `>`, `<`, `€`, `°C` y las unidades pegadas (`20ms`) los lee bien sin ayuda (comprobado). El `~` ante una cifra se lo saltaba («~12 milisegundos» sonaba «12 milisegundos»): se le da «aproximadamente». Sin resolver: las fórmulas de física con subíndices y símbolos (`Φ₀`, `∂`, `⟩`), que aparecen en un solo libro.
 
 ## Límites conocidos
 

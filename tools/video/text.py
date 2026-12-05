@@ -227,6 +227,7 @@ def for_speech(text: str) -> str:
     t = re.sub(r"²/(?=\w)", " al cuadrado entre ", t)  # «σ²/n»
     t = _BARRA.sub(_barra_dicha, t)
     t = re.sub(r"(?<=[^\W\d_])/(?=[^\W\d_])", ", ", t)  # cadenas de tres («frágil/robusto/antifrágil»)
+    t = re.sub(r"~\s?(?=\d)", "aproximadamente ", t)  # «~20 veces»: la voz se salta el signo y se pierde el «más o menos»
     t = re.sub(r"(?<=\d)x(?![\w])", " veces", t)  # «10x más grandes»: la voz decía «diez equis»
     t = re.sub(r"(?<=\d)\^(?=[\dα-ω])", " elevado a ", t)  # «10^120»: decía «acento circunflejo»
     t = re.sub(r"(?<=[\w)])²", " al cuadrado", t).replace("³", " al cubo")  # decía «superíndice 2»

@@ -63,6 +63,11 @@ class PotenciasTest(unittest.TestCase):
         self.assertEqual(T.for_speech("es σ²/n."), "es σ al cuadrado entre n.")
         self.assertEqual(T.for_speech("el tórax y el índex"), "el tórax y el índex")
 
+    def test_aproximadamente(self):
+        from tools.video import text as T
+        self.assertEqual(T.for_speech("a escala ~20 veces"), "a escala aproximadamente 20 veces")
+        self.assertEqual(T.for_speech("los 7±2 de Miller, de −1 a 1"), "los 7±2 de Miller, de −1 a 1")
+
 
 class CorTest(unittest.TestCase):
     def test_cor_latino(self):
