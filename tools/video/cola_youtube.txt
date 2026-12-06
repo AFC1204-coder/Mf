@@ -25,6 +25,15 @@ The Evolution of Cooperation
 Confesiones
 Originals: How Non-Conformists Move the World
 
+# Segundo lote (docs/auditoria/2026-12-06-videos-lote-2): revisión de hechos sin errores ni dudas.
+Factfulness
+#
+# Fuera de la cola hasta corregir los errores que encontró esa revisión (pendiente del visto bueno del dueño):
+#   Meditaciones
+#   Deep Work
+#   Influencia
+#   Thinking, Fast and Slow
+#
 # Fuera de la cola: la revisión de hechos (docs/auditoria/2026-12-05-videos-libros-originales-en-cola) deja cinco dudas
 # que no se pueden resolver sin el libro delante («cinco frases», «empatía táctica», «metafraseo»…):
 #   Verbal Judo
