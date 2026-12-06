@@ -599,3 +599,10 @@ Publicados tras generar, verificar (verificador independiente con web), corregir
 - *Human Smoke*, *Moléculas de la emoción*, *Tabla rasa* y *Respuesta de relajación* exponen las tesis como de sus autores, con las críticas conocidas incluidas. *Un mundo feliz* se presenta como lectura temática. Los hallazgos del verificador (todos de nivel DUDA) se corrigieron antes de cargar.
 - *El poder de los hábitos*: la primera carga no coincidía con el JSON final (20 huellas distintas); se borró y recargó desde el SQL actual hasta obtener 0 diferencias.
 - Incoherencia menor conocida: en *Moléculas de la emoción*, lección 5, una opción correcta aún dice «un masaje puede liberar», mientras que el texto dice «terapias corporales» (no es falso, solo menos preciso).
+
+## Lote 7 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- Game Changers (Asprey), Tools of Titans (Ferriss), Boundless (Greenfield), Tribe of Mentors (Ferriss), El chef de 4 horas (Ferriss), No More Mr. Nice Guy (Glover).
+- *Game Changers* y *Boundless* (biohacking) tienen confianza baja y base sobre todo anecdótica con interés comercial de los autores; las lecciones lo señalan y presentan sus tesis como de los autores. Los libros de Ferriss se presentan como recopilaciones o consejos curados, no como método demostrado. *No More Mr. Nice Guy* se presenta como tesis clínica del autor (edición de 2003), no como diagnóstico reconocido.
+- Los hallazgos del verificador (todos de nivel DUDA, sin ERROR) se corrigieron antes de cargar. En *Tribe of Mentors* se retiró un autor relacionado que no aparecía en la conexión cruzada.
+- Nota menor: en *Boundless* el generador incluyó al propio autor (Greenfield) entre los autores relacionados (el lint lo admite).
