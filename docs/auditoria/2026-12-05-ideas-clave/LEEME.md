@@ -15,6 +15,6 @@ No se han comprobado ni corregido: quedan para una revisión de esas lecciones.
 ## Revisión de los reparos
 
 Un revisor de hechos independiente comprobó los 19 reparos (44 afirmaciones): 0 errores, 24 dudas, 20 correctas (`reparos-informe.json`).
-`reparos-propuestos.json` recoge 20 cambios mínimos que suavizan las dudas concretas. **No están aplicados**: esperan el visto bueno del dueño.
+`reparos-aplicados.json` recoge los 20 cambios mínimos que suavizan las dudas concretas. Aplicados el 6 de diciembre de 2026 con el visto bueno del dueño (12 lecciones).
 Fuera de esa lista quedan cuatro dudas: dos sobre lo que dice Rothbard (sin acceso al libro), la fecha de nacimiento de Azpilcueta
 y la frase de Dopamine Nation sobre azúcar, videojuegos y receptores, que pide quitar una oración entera.

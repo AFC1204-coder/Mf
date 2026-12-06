@@ -1,0 +1,317 @@
+[
+ {
+  "tabla": "lecciones",
+  "id": "152546c5-69d1-4097-8c6e-a444a537c5e1",
+  "campo": "conexion_cruzada",
+  "antes": "Dyer en Tus Zonas Sagradas describe el mismo principio desde la psicología popular: las zonas erróneas son exactamente los territorios donde el individuo aplica energía a lo que no controla.",
+  "ahora": "Dyer en Tus Zonas Erróneas toca un terreno cercano desde la psicología popular: entre las zonas erróneas que describe están la culpa por el pasado y la preocupación por el futuro."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "152546c5-69d1-4097-8c6e-a444a537c5e1",
+  "campo": "cuerpo",
+  "antes": "De nosotros dependen nuestros juicios",
+  "ahora": "En la formulación de Epicteto, que Marco Aurelio hereda, de nosotros dependen nuestros juicios"
+ },
+ {
+  "tabla": "preguntas",
+  "id": "9e41c8da-a6fc-4f85-b20d-c13967737d97",
+  "campo": "texto",
+  "antes": "según Marco Aurelio en las Meditaciones",
+  "ahora": "que recorre las Meditaciones de Marco Aurelio"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "c1074a40-2d5d-4462-8680-ef6426180e3b",
+  "campo": "conexion_cruzada",
+  "antes": "Dyer en Tus Zonas Sagradas dedica un capítulo entero al momento presente",
+  "ahora": "Dyer trata el momento presente"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "c1074a40-2d5d-4462-8680-ef6426180e3b",
+  "campo": "conexion_cruzada",
+  "antes": "desde la filosofía práctica dos mil años antes",
+  "ahora": "desde la filosofía práctica unos mil ochocientos años antes"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "74705a99-2d9d-445c-9604-787867ccd90b",
+  "campo": "cuerpo",
+  "antes": "marco de los 80 años",
+  "ahora": "marco de minimización del arrepentimiento"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "74705a99-2d9d-445c-9604-787867ccd90b",
+  "campo": "cuerpo",
+  "antes": "imaginar cómo evaluarías la decisión actual desde el lecho de muerte",
+  "ahora": "imaginarse a los 80 años y preguntarse de qué decisiones se arrepentiría"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "74705a99-2d9d-445c-9604-787867ccd90b",
+  "campo": "conexion_cruzada",
+  "antes": "Rees-Mogg y Davidson en El Individuo Soberano añaden la dimensión histórica: las civilizaciones que ignoran su propia mortalidad toman decisiones que aceleran su declive, exactamente como los individuos que ignoran la suya.",
+  "ahora": "Cabe una lectura histórica, que es una extensión propia y no una tesis de El Individuo Soberano de Rees-Mogg y Davidson: las civilizaciones que ignoran su propia mortalidad pueden tomar decisiones que aceleran su declive, como los individuos que ignoran la suya."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "70a2dbfc-a0aa-4688-90d3-cd0e1387c761",
+  "campo": "cuerpo",
+  "antes": "hay dos grupos que prosperarán: los que pueden trabajar con sistemas inteligentes complejos y los que son los mejores en lo que hacen.",
+  "ahora": "hay tres grupos que prosperarán: los que pueden trabajar con sistemas inteligentes complejos, los que son los mejores en lo que hacen y los que tienen acceso a capital."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
+  "campo": "cuerpo",
+  "antes": "recompensa desproporcionadamente dos tipos de trabajadores. El primero es quien puede dominar rápidamente herramientas complejas",
+  "ahora": "recompensa desproporcionadamente dos capacidades. La primera es la de dominar rápidamente herramientas complejas"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
+  "campo": "cuerpo",
+  "antes": "El segundo es quien puede producir trabajo de élite en calidad y velocidad.",
+  "ahora": "La segunda es la de producir trabajo de élite en calidad y velocidad."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
+  "campo": "conexion_cruzada",
+  "antes": "los estados de concentración profunda que Newport describe corresponden a patrones de actividad gamma en redes prefrontales que Buzsáki identifica como característicos del procesamiento cognitivo de alta demanda. El flow no es solo experiencia subjetiva — tiene sustrato neurológico en la sincronización de oscilaciones que permite el binding de información compleja. Newport describe el fenómeno desde la psicología positiva; Buzsáki provee el mecanismo desde la neurociencia.",
+  "ahora": "Buzsáki estudia cómo las oscilaciones cerebrales coordinan el procesamiento de información. Que el flow tenga una firma neurológica concreta sigue sin establecerse: la evidencia es mixta. Newport describe el fenómeno desde la psicología positiva; la neurociencia aún no ofrece un mecanismo cerrado."
+ },
+ {
+  "tabla": "preguntas",
+  "id": "5dec1733-c3db-41c8-bcc0-339e123a9698",
+  "campo": "texto",
+  "antes": "¿Cuáles son los dos tipos de trabajadores que Newport predice prosperarán en la economía del conocimiento?",
+  "ahora": "¿Quiénes predice Newport que prosperarán en la economía del conocimiento por sus capacidades?"
+ },
+ {
+  "tabla": "preguntas",
+  "id": "c2607dff-72b9-4d0f-af57-8bbed4bb938e",
+  "campo": "texto",
+  "antes": "¿Qué dos tipos de trabajadores identifica Newport como los que prosperarán",
+  "ahora": "¿Qué dos grupos de trabajadores identifica Newport entre los que prosperarán"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "0bb98e4e-553e-489d-a19e-7293b6d8bed7",
+  "campo": "cuerpo",
+  "antes": "Newport dedica la primera parte del libro a explicar",
+  "ahora": "Newport dedica un capítulo del libro a explicar"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "0bb98e4e-553e-489d-a19e-7293b6d8bed7",
+  "campo": "cuerpo",
+  "antes": "—Slack, mensajes directos, respuesta en minutos— que son óptimas para la coordinación logística pero destructivas",
+  "ahora": "—mensajería instantánea, respuesta en minutos— que facilitan la coordinación logística pero son destructivas"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
+  "campo": "cuerpo",
+  "antes": "La metáfora del pavo real es ilustrativa: una madre pavo real cuida",
+  "ahora": "El experimento de la pava es ilustrativo: una pava cuida"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
+  "campo": "cuerpo",
+  "antes": "Si se coloca un hurón disecado",
+  "ahora": "Si se coloca un turón disecado"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
+  "campo": "cuerpo",
+  "antes": "si se coloca un polluelo sin el sonido, lo ataca",
+  "ahora": "si un polluelo no emite el sonido, lo ignora o a veces lo mata"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
+  "campo": "cuerpo",
+  "antes": "el cumplimiento subía al 93%.",
+  "ahora": "el cumplimiento subía al 93% cuando el favor pedido era pequeño."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
+  "campo": "autocorreccion",
+  "antes": "es una simplificación que el propio Cialdini matizó en ediciones posteriores añadiendo un séptimo principio (unidad) ausente en la edición original.",
+  "ahora": "es una simplificación. En ediciones posteriores Cialdini añadió además un séptimo principio (unidad), ausente en la edición original."
+ },
+ {
+  "tabla": "preguntas",
+  "id": "5f36256c-e86b-48f5-b182-accd481d0d1f",
+  "campo": "texto",
+  "antes": "La metáfora del pavo real de Cialdini ilustra",
+  "ahora": "El experimento de la pava que cita Cialdini ilustra"
+ },
+ {
+  "tabla": "preguntas",
+  "id": "5f36256c-e86b-48f5-b182-accd481d0d1f",
+  "campo": "explicacion",
+  "antes": "En el entorno natural del pavo real,",
+  "ahora": "En el entorno natural de la pava,"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
+  "campo": "conexion_cruzada",
+  "antes": "documenta la base neurobiológica de la reciprocidad: las redes de neuronas espejo y los sistemas de recompensa social están calibrados para detectar y responder a intercambios recíprocos. Lo que Cialdini describe como principio psicológico, Sapolsky lo ancla en circuitos específicos del córtex prefrontal y el sistema límbico. La reciprocidad no es una convención cultural: es un mecanismo neurológico con base evolutiva profunda.",
+  "ahora": "trata la reciprocidad sobre todo desde la evolución de la cooperación, y advierte de que el papel de las neuronas espejo se ha exagerado. La reciprocidad no es solo una convención cultural: tiene una base evolutiva profunda."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
+  "campo": "conexion_cruzada",
+  "antes": "demuestra matemáticamente que la estrategia de reciprocidad (tit-for-tat) domina en juegos iterados, lo que explica su universalidad.",
+  "ahora": "muestra con torneos por ordenador que la estrategia de reciprocidad (tit-for-tat) obtuvo los mejores resultados en juegos iterados, lo que ayuda a explicar su extensión."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
+  "campo": "cuerpo",
+  "antes": "el regalo no solicitado genera más obligación que el solicitado: precisamente",
+  "ahora": "el regalo no solicitado también genera obligación: precisamente"
+ },
+ {
+  "tabla": "preguntas",
+  "id": "60b05240-2cc6-448b-82a8-ff8ac969bed1",
+  "campo": "texto",
+  "antes": "genera más obligación psicológica de reciprocidad que el regalo solicitado?",
+  "ahora": "genera obligación psicológica de reciprocidad aunque no se haya pedido?"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "6bf89ade-c9ed-498f-918f-5ea6df9ffb21",
+  "campo": "conexion_cruzada",
+  "antes": "Kahneman conecta este principio con el Sistema 1: la presión",
+  "ahora": "Puede leerse como un proceso del Sistema 1 de Kahneman: la presión"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
+  "campo": "autocorreccion",
+  "antes": "Gigerenzen",
+  "ahora": "Gigerenzer"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "0b748ea7-56c6-4c41-95df-b707d491e477",
+  "campo": "autocorreccion",
+  "antes": "Gigerenzen",
+  "ahora": "Gigerenzer"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
+  "campo": "conexion_cruzada",
+  "antes": "Cialdini documenta el anclaje como uno de los principios de influencia más utilizados en ventas y negociación bajo el nombre de",
+  "ahora": "Cialdini describe un fenómeno emparentado pero distinto, muy utilizado en ventas y negociación:"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
+  "campo": "autocorreccion",
+  "antes": "no se ha replicado de forma robusta en mercados financieros distintos del original",
+  "ahora": "apareció sobre todo en los primeros días de cotización y, según sus propios autores, sin valor predictivo fiable a largo plazo"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+  "campo": "cuerpo",
+  "antes": "El experimento de las palabras",
+  "ahora": "El ejemplo de las palabras"
+ },
+ {
+  "tabla": "preguntas",
+  "id": "e879d85a-c082-4d72-abe8-26b2d9e1105f",
+  "campo": "texto",
+  "antes": "¿Qué demuestra el experimento de las palabras",
+  "ahora": "¿Qué ilustra el ejemplo de las palabras"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+  "campo": "conexion_cruzada",
+  "antes": "el yo recordador de Kahneman construye la narrativa más coherente con los supervivientes visibles exactamente porque el Sistema 1 no señala",
+  "ahora": "el Sistema 1 de Kahneman construye la narrativa más coherente con los supervivientes visibles precisamente porque no señala"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+  "campo": "autocorreccion",
+  "antes": "sostener un vaso de agua caliente",
+  "ahora": "sostener una taza de café caliente"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+  "campo": "autocorreccion",
+  "antes": "Kahneman reconoció públicamente en 2012, en una carta abierta a investigadores de priming, que el campo había sufrido de la misma falacia narrativa que el libro describe: los investigadores habían publicado resultados positivos sin suficiente escepticismo porque las historias eran demasiado coherentes para resistir.",
+  "ahora": "Kahneman advirtió en 2012, en una carta abierta a investigadores de priming, de que veía venir un descarrilamiento y pidió réplicas; en 2017 reconoció que había confiado demasiado en estudios con poca potencia estadística."
+ },
+ {
+  "tabla": "preguntas",
+  "id": "2d03d62f-e17f-4fe6-a3a5-3c18be53a14e",
+  "campo": "opciones",
+  "antes": "no se replicó robustamente, y Kahneman reconoció públicamente que el campo sufrió la misma falacia narrativa que su libro describe",
+  "ahora": "no se replicó robustamente, y Kahneman reconoció públicamente que había confiado demasiado en estudios con poca potencia estadística"
+ },
+ {
+  "tabla": "preguntas",
+  "id": "2d03d62f-e17f-4fe6-a3a5-3c18be53a14e",
+  "campo": "opciones",
+  "antes": "sostener agua caliente",
+  "ahora": "sostener una taza caliente"
+ },
+ {
+  "tabla": "preguntas",
+  "id": "2d03d62f-e17f-4fe6-a3a5-3c18be53a14e",
+  "campo": "explicacion",
+  "antes": "Kahneman reconoció en una carta abierta de 2012 que el campo de investigación en priming había sufrido la misma falacia narrativa que su libro describe: investigadores publicaron resultados positivos sin suficiente escepticismo porque las historias eran demasiado coherentes para resistir.",
+  "ahora": "Kahneman pidió réplicas en una carta abierta de 2012 y en 2017 reconoció que había confiado demasiado en estudios con poca potencia estadística."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+  "campo": "cuerpo",
+  "antes": "en sesiones de trabajo con un descanso para comer a mediados del día",
+  "ahora": "en sesiones de trabajo separadas por dos pausas para comer"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+  "campo": "cuerpo",
+  "antes": "Kahneman extrae el principio de diseño de decisiones:",
+  "ahora": "De ahí se sigue un principio de diseño de decisiones:"
+ },
+ {
+  "tabla": "lecciones",
+  "id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+  "campo": "autocorreccion",
+  "antes": "El estudio de los jueces israelíes, aunque metodológicamente robusto, puede tener explicaciones alternativas (las sesiones terminaban con casos más difíciles, los jueces hacían descansos estratégicos).",
+  "ahora": "El estudio de los jueces israelíes, muy citado, ha recibido críticas metodológicas: el orden de los casos no era aleatorio, lo que puede explicar buena parte del patrón."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "a5886a1e-6f80-449b-91f0-dbce7aca226b",
+  "campo": "cita_memorable",
+  "antes": "Los humanos no son irracionales — son predeciblemente irracionales.",
+  "ahora": "Los humanos no son irracionales: simplemente no encajan en el modelo del agente racional."
+ },
+ {
+  "tabla": "lecciones",
+  "id": "a5886a1e-6f80-449b-91f0-dbce7aca226b",
+  "campo": "cuerpo",
+  "antes": "si los Humanos son predeciblemente irracionales",
+  "ahora": "si los Humanos se desvían de forma predecible del modelo racional"
+ }
+]
