@@ -1,0 +1,51 @@
+{
+  "libro": "Deep Work",
+  "hallazgos": [
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "70a2dbfc-a0aa-4688-90d3-cd0e1387c761",
+      "severidad": "ERROR",
+      "frase": "Newport propone que en la economía del conocimiento actual hay dos grupos que prosperarán: los que pueden trabajar con sistemas inteligentes complejos y los que son los mejores en lo que hacen.",
+      "problema": "Newport enumera tres grupos, no dos (y los toma de Brynjolfsson y McAfee): los que trabajan bien con máquinas inteligentes, los mejores en lo que hacen y los que tienen acceso a capital. Lo que dice después es que solo a los dos primeros se puede aspirar mediante esfuerzo.",
+      "correcto": "«In this new economy, three groups will have a particular advantage: those who can work well and creatively with intelligent machines, those who are the best at what they do, and those with access to capital.» (cap. 1).",
+      "evidencia": "https://www.goodreads.com/quotes/7430211-in-this-new-economy-three-groups-will-have-a-particular"
+    },
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
+      "severidad": "DUDA",
+      "frase": "La dimensión económica: Newport argumenta que la economía del conocimiento del siglo XXI recompensa desproporcionadamente dos tipos de trabajadores. El primero es quien puede dominar rápidamente herramientas complejas —lenguajes de programación, sistemas de análisis, tecnologías emergentes. El segundo es quien puede producir trabajo de élite en calidad y velocidad.",
+      "problema": "Confunde los «grupos» ganadores (tres: trabajadores muy cualificados, superestrellas y dueños de capital) con las «dos capacidades centrales» que Newport dice que hay que tener para entrar en ellos. Dominar rápido cosas difíciles y producir a nivel de élite no son dos tipos de trabajador, sino dos habilidades que necesita la misma persona. La misma confusión se repite en el esquema («Dos tipos de trabajadores premiados») y contradice la lista de fondo-01.",
+      "correcto": "«Two Core Abilities for Thriving in the New Economy: 1. The ability to quickly master hard things. 2. The ability to produce at an elite level, in terms of both quality and speed.»",
+      "evidencia": "https://medium.freecodecamp.org/going-deeper-on-deep-work-two-core-abilities-for-thriving-in-the-new-economy-6c7667b4eed6"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "0bb98e4e-553e-489d-a19e-7293b6d8bed7",
+      "severidad": "DUDA",
+      "frase": "Newport dedica la primera parte del libro a explicar por qué, si el deep work es tan valioso, es tan poco practicado.",
+      "problema": "La Parte 1 («The Idea») tiene tres capítulos: «Deep Work Is Valuable», «Deep Work Is Rare» y «Deep Work Is Meaningful». A la rareza dedica solo el capítulo 2, no la primera parte entera.",
+      "correcto": "Newport dedica el segundo capítulo («Deep Work Is Rare») a esa pregunta.",
+      "evidencia": "https://sachinjain024.github.io/awesome-books-mindmap/deep-work/chapters/chapter-02.html"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "0bb98e4e-553e-489d-a19e-7293b6d8bed7",
+      "severidad": "DUDA",
+      "frase": "Newport observa que muchas organizaciones han adoptado tácticas de comunicación instantánea —Slack, mensajes directos, respuesta en minutos— que son óptimas para la coordinación logística pero destructivas para la concentración cognitiva.",
+      "problema": "No se ha podido confirmar que el libro (2016) nombre Slack: los resúmenes que lo citan lo añaden como ejemplo propio. De memoria, los ejemplos de Newport en el capítulo 2 son la mensajería instantánea interna (menciona la empresa Hall), las oficinas abiertas de Facebook y la presencia en redes; tampoco afirma que esas herramientas sean «óptimas» para la coordinación.",
+      "correcto": "Atribuirle solo «mensajería instantánea», sin nombrar Slack, salvo comprobación con el libro delante.",
+      "evidencia": "https://sachinjain024.github.io/awesome-books-mindmap/deep-work/chapters/chapter-02.html"
+    },
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
+      "severidad": "DUDA",
+      "frase": "los estados de concentración profunda que Newport describe corresponden a patrones de actividad gamma en redes prefrontales que Buzsáki identifica como característicos del procesamiento cognitivo de alta demanda. El flow no es solo experiencia subjetiva — tiene sustrato neurológico en la sincronización de oscilaciones que permite el binding de información compleja.",
+      "problema": "Se presenta como hecho establecido una correspondencia que no está respaldada. Buzsáki no trata el flow ni el deep work en «Rhythms of the Brain», y la literatura sobre el sustrato neural del flow no es concluyente: la hipótesis más citada es la contraria (hipofrontalidad transitoria, menos actividad prefrontal) y los EEG recogen sobre todo cambios en theta y alfa frontales. El oyente saldría creyendo que «flow = gamma prefrontal» es ciencia asentada.",
+      "correcto": "Evidencia mixta: hipofrontalidad transitoria (Dietrich, 2004) frente a teorías de sincronización; no hay una firma gamma prefrontal establecida para el flow.",
+      "evidencia": "https://pubmed.ncbi.nlm.nih.gov/15522630/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12827708/"
+    }
+  ],
+  "comprobado": "Con web: los tres grupos y las dos capacidades centrales, estructura del capítulo 2, mención de Slack (sin confirmar), neurociencia del flow. Solo de memoria: definición de deep/shallow work, mielina (vía Coyle), residuo de atención de Sophie Leroy, fórmula tiempo × intensidad, secciones «principio de menor resistencia» y «culto a internet», uso de Csikszentmihalyi y del shutdown ritual, «ley del mínimo esfuerzo» de Kahneman (todo ello correcto)."
+}
