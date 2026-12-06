@@ -574,3 +574,35 @@ Publicados (todos con proceso completo: generador → verificador independiente 
 - **Errores (ERROR) encontrados por los verificadores y corregidos antes de publicar:** cargo y política atribuidos a la persona equivocada (Berry), autor homónimo (Karl/Michael Polanyi en Schumacher), escena de Feynman descrita al revés, tesis atribuida a Rovelli que él rechaza (universo de bloque), emboscado de Jünger presentado solo como pasivo, olfato clasificado como receptor de contacto (Hall). Los libros con ERROR pasaron una segunda verificación sobre el texto corregido.
 - **Aprendido:** el generador falla sobre todo en nombres, cargos, capítulos y anécdotas de memoria, y en homónimos; el prompt (`tools/libros/prompts/generador.md`) incluye ahora esas lecciones. La lista `tools/libros/autores-corpus.json` está algo desactualizada respecto a la tabla `libros`.
 - **Límite general:** ningún verificador pudo leer el texto íntegro de los libros (solo reseñas, fichas y búsqueda web); lo no confirmado se suavizó o se rotuló como lectura de la lección. Confianza media en todos.
+
+## Visuales del lote de 12 (Lector/Grok)
+Añadidos 66 diagramas (uno por lección) y 12 mapas para: Wilber, The Blueprint, Complex PTSD, *El sueño de un hombre ridículo*, Existentialism and Human Emotions, Livewired, *Memorias del subsuelo*, Superintelligence, Foundations of the Science of War, The Orchid and the Dandelion, Thought Reform, You Are Not Your Brain. Generados solo a partir del texto de las lecciones (sin fuentes externas), con lint sin rechazos. Los pies conservan los matices («según el autor», «hipótesis»). Revisión pendiente de ojo humano: la matriz de ortogonalidad de Superintelligence (celdas «Menos capaz» deducidas de «casi cualquier grado de inteligencia»).
+
+## Lote 3 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- La tabla rasa (Pinker), Un mundo feliz (Huxley), Las moléculas de la emoción (Pert), El efecto ganador (Robertson), La respuesta de relajación (Benson), El poder de los hábitos (Duhigg).
+- Los hallazgos del verificador (atribuciones, afirmaciones científicas suavizadas, datos de la novela) se corrigieron antes de publicar.
+
+## Lote 4 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- Los 7 hábitos de la gente altamente efectiva (Covey), La guerra del arte (Pressfield), Can't Hurt Me (Goggins), El cuento de la criada (Atwood), El monje que vendió su Ferrari (Sharma), La semana laboral de 4 horas (Ferriss).
+- Los hallazgos del verificador se aplicaron antes de publicar. En *El monje que vendió su Ferrari* se eliminaron elementos de la fábula que las búsquedas no confirmaron (jardín, faro, dharma) y la lección 2 se reescribió sin segunda verificación (solo reduce contenido). *La semana laboral de 4 horas* se presenta con cautela (anecdótico, sesgo de supervivencia, época).
+
+## Lote 5 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- Xenogénesis (Butler), Las penas del joven Werther (Goethe), Manufacturing Consent (Herman y Chomsky), La guía del autoestopista galáctico (Adams), El mar de la fertilidad (Mishima), The Bell Curve (Herrnstein y Murray).
+- La ficción se presenta como lecturas temáticas. *Manufacturing Consent* y *The Bell Curve* exponen las tesis como tesis de los autores, con las críticas conocidas incluidas. *Autoestopista* necesitó 3 rondas de verificación y *El mar de la fertilidad* 2; los errores hallados se corrigieron antes de cargar.
+
+## Lote 6 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- Human Smoke (Baker), Las moléculas de la emoción (Pert), La respuesta de relajación (Benson), Un mundo feliz (Huxley), El poder de los hábitos (Duhigg), La tabla rasa (Pinker).
+- *Human Smoke*, *Moléculas de la emoción*, *Tabla rasa* y *Respuesta de relajación* exponen las tesis como de sus autores, con las críticas conocidas incluidas. *Un mundo feliz* se presenta como lectura temática. Los hallazgos del verificador (todos de nivel DUDA) se corrigieron antes de cargar.
+- *El poder de los hábitos*: la primera carga no coincidía con el JSON final (20 huellas distintas); se borró y recargó desde el SQL actual hasta obtener 0 diferencias.
+- Incoherencia menor conocida: en *Moléculas de la emoción*, lección 5, una opción correcta aún dice «un masaje puede liberar», mientras que el texto dice «terapias corporales» (no es falso, solo menos preciso).
+
+## Lote 7 (6 libros, de la lista de 63 pendientes)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias). Con diagrama por lección y mapa por libro.
+- Game Changers (Asprey), Tools of Titans (Ferriss), Boundless (Greenfield), Tribe of Mentors (Ferriss), El chef de 4 horas (Ferriss), No More Mr. Nice Guy (Glover).
+- *Game Changers* y *Boundless* (biohacking) tienen confianza baja y base sobre todo anecdótica con interés comercial de los autores; las lecciones lo señalan y presentan sus tesis como de los autores. Los libros de Ferriss se presentan como recopilaciones o consejos curados, no como método demostrado. *No More Mr. Nice Guy* se presenta como tesis clínica del autor (edición de 2003), no como diagnóstico reconocido.
+- Los hallazgos del verificador (todos de nivel DUDA, sin ERROR) se corrigieron antes de cargar. En *Tribe of Mentors* se retiró un autor relacionado que no aparecía en la conexión cruzada.
+- Nota menor: en *Boundless* el generador incluyó al propio autor (Greenfield) entre los autores relacionados (el lint lo admite).

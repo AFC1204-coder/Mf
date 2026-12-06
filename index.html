@@ -124,6 +124,7 @@
       <button type="button" class="biblio-tab" onclick="showView('esquemas')">Esquemas</button>
       <button type="button" class="biblio-tab" onclick="showView('ensayos')">Ensayos</button>
       <button type="button" class="biblio-tab" onclick="verQuotes()">Ideas</button>
+      <button type="button" class="biblio-tab" onclick="showView('listas')">Listas</button>
       <button type="button" class="biblio-tab" onclick="showView('consulta')">Consulta</button>
     </nav>
     <section class="estanteria" aria-label="Estantería">
@@ -192,6 +193,14 @@
     <div id="fav-libros-cont"></div>
     <p class="sec-label" style="margin-top:2rem" id="fav-lecs-lbl">Lecciones</p>
     <div id="fav-lecs-cont"></div>
+  </div>
+
+  <!-- LISTAS -->
+  <div class="view" id="view-listas">
+    <button class="back-btn" onclick="showView('biblioteca')">← Biblioteca</button>
+    <h1 class="page-title">Listas</h1>
+    <p class="page-sub" style="margin-bottom:1.6rem">Tus selecciones de libros y lecciones, para ordenar o para compartir.</p>
+    <div id="listas-cont"></div>
   </div>
 
   <!-- CITAS -->
@@ -410,6 +419,8 @@
 <script src="lib/invitado.js" defer></script>
 <script src="lib/estado.js" defer></script>
 <script src="lib/leida.js" defer></script>
+<script src="lib/listas.js" defer></script>
+<script src="listas-ui.js" defer></script>
 <script src="lib/retos.js" defer></script>
 <script src="lib/estudio.js" defer></script>
 <script src="lib/tiempo.js" defer></script>
@@ -422,6 +433,7 @@
 <script src="inicio-ui.js" defer></script>
 <script src="lib/swipe.js" defer></script>
 <script src="lib/audio.js" defer></script>
+<script src="lib/video.js" defer></script>
 <script src="lib/tarjeta.js" defer></script>
 <script src="tarjeta-ui.js" defer></script>
 <script src="lib/recomendar.js" defer></script>

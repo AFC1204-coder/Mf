@@ -81,6 +81,8 @@ const msgTimer = setInterval(() => {
    STATE
 ═══════════════════════════════════════════ */
 let libros=[], lecs=[], preg=[], prog=[], revisiones=[];
+let audiosIdx=null;   // datos/audios.json: qué lecciones tienen el audio grabado (lib/audio.js)
+let videosIdx=null;   // datos/videos.json: qué lección y qué libro tienen vídeo (lib/video.js)
 let libroActual=null, lecActual=null;
 let ejeActivo=null, subEjeActivo=null, searchQ='', lecFilter='all';
 let testPregs=[], testIdx=0, testResp=[], testCorr=0, testErr=0;
@@ -521,17 +523,19 @@ const leerJSON=async u=>{ try{ const r=await fetch(u,{cache:'no-cache'}); return
 
 /** Contenido: libros, lecciones (sin índice de búsqueda ni SVG antiguos), preguntas, diagramas y mapas. */
 async function descargarCorpus(){
-  const [lb, ls, pr, conUrl, conSvg, dg, mp] = await Promise.all([
+  const [lb, ls, pr, conUrl, conSvg, dg, mp, vd, au] = await Promise.all([
     sb('libros?select=*&publico=eq.true&order=fecha_creacion.asc'),
     sbAll(`lecciones?select=${Corpus.COLUMNAS_LECCION}&activa=eq.true&order=orden.asc`),
     sbAll('preguntas?select=*&activa=eq.true'),
     sbAll('lecciones?select=id,imagen_principal&activa=eq.true&imagen_principal=not.like.data:*'),
     sbAll('lecciones?select=id&activa=eq.true&imagen_principal=like.data:*'),
     leerJSON('datos/diagramas.json'),
-    leerJSON('datos/mapas.json')
+    leerJSON('datos/mapas.json'),
+    leerJSON('datos/videos.json'),
+    leerJSON('datos/audios.json')
   ]);
   Corpus.fusionarImagenes(ls, conUrl, conSvg);
-  return { v: Corpus.VERSION, ts: Date.now(), libros: lb, lecs: ls, preg: pr, dg, mp };
+  return { v: Corpus.VERSION, ts: Date.now(), libros: lb, lecs: ls, preg: pr, dg, mp, vd, au };
 }
 /** Datos del usuario (pequeños): se piden en cada apertura. */
 async function descargarUsuario(){
@@ -544,6 +548,8 @@ async function descargarUsuario(){
 function aplicarCorpus(c){
   libros = c.libros.map(l=>({...l, eje:normalizeEje(l.eje)}));
   lecs = c.lecs; preg = c.preg || [];
+  videosIdx = c.vd || null;
+  audiosIdx = c.au || null;
   try{
     if(typeof Visuales!=='undefined'){
       Visuales.fusionarDiagramas(lecs, c.dg, Diagrama);
@@ -1872,10 +1878,12 @@ function renderLibroHero(){
           ${esquemaDeLibro(l)?`<button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="event.stopPropagation();abrirEsquema('${esquemaDeLibro(l).key}')">Mapa</button>`:''}
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="testDelLibro('${l.id}')"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg> Test</button>
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="abrirPdfModal()">⬇ PDF</button>
+          <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="ListasUI.abrirAnadir('libro','${l.id}')">＋ Lista</button>
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="compartirLibro()">🔗 Compartir</button>
         </div>
       </div>
     </div>
+    ${videoBloqueHtml(typeof VideoLeccion!=='undefined'?VideoLeccion.deLibro(videosIdx,l.id):[])}
     ${ideasInvHtml}
     ${infografiaLibroHtml(l)}`;
   if(!l.portada_url){
@@ -1926,6 +1934,7 @@ function renderLecs(list,q=''){
         <div class="ruta-m">
           <span>${Didactica.minutosLectura(l)} min</span>
           ${conFigura?`<span>con diagrama</span>`:''}
+          ${typeof VideoLeccion!=='undefined'&&VideoLeccion.tiene(videosIdx,l.id)?`<span>con vídeo</span>`:''}
           ${nA?`<span>${nA} autor${nA>1?'es':''} cruzado${nA>1?'s':''}</span>`:''}
           ${sig&&sig.id===l.id?`<span class="ruta-sig">siguiente</span>`:''}
         </div>
@@ -2019,6 +2028,39 @@ function renderRuta(){
 }
 
 /* ═══════════════════════════════════════════
+   VÍDEO DE LA LECCIÓN Y DEL LIBRO (YouTube, bajo demanda)
+   Hasta que se pulsa no se carga nada de YouTube: ni reproductor ni miniatura.
+═══════════════════════════════════════════ */
+function videoBloqueHtml(items){
+  if(!items||!items.length) return '';
+  return `<div class="vid-bloque">
+    <div class="vid-botones">`+items.map(v=>`<button type="button" class="vid-btn" data-yt="${v.yt}" aria-expanded="false" onclick="videoAbrir(this)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20"/></svg>
+      <span>${esc(v.etiqueta)}</span>${v.duracion?`<span class="vid-dur">${esc(v.duracion)}</span>`:''}
+    </button>`).join('')+`</div>
+    <div class="vid-marco" hidden></div>
+  </div>`;
+}
+function videoAbrir(btn){
+  const bloque=btn.closest('.vid-bloque'), marco=bloque&&bloque.querySelector('.vid-marco');
+  const yt=btn.dataset.yt, url=VideoLeccion.urlIncrustar(yt);
+  if(!marco||!url) return;
+  const yaAbierto=btn.getAttribute('aria-expanded')==='true';
+  videoCerrar();
+  if(yaAbierto) return;                              // segundo toque en el mismo botón: cerrar
+  if(typeof ttsStop==='function') ttsStop();         // el audio de la lección y el vídeo no suenan a la vez
+  btn.setAttribute('aria-expanded','true');
+  marco.innerHTML=`<div class="vid-caja"><iframe src="${url}" title="${esc(btn.querySelector('span').textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="vid-pie"><a href="${VideoLeccion.urlVer(yt)}" target="_blank" rel="noopener">Abrir en YouTube</a><button type="button" onclick="videoCerrar()">Cerrar</button></div>`;
+  marco.hidden=false;
+  marco.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function videoCerrar(){
+  document.querySelectorAll('.vid-marco').forEach(m=>{ m.innerHTML=''; m.hidden=true; });
+  document.querySelectorAll('.vid-btn[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));
+}
+
+/* ═══════════════════════════════════════════
    VER LECCION
 ═══════════════════════════════════════════ */
 function verLeccion(id, from=null, skipPush=false, replace=false){
@@ -2070,6 +2112,25 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
     <span class="lec-min">${mins} min</span>
     ${done?`<span class="lec-done">Completada</span>`:''}
   </div>`;
+  html+=`<div class="tts-player" id="tts-player">
+    <button class="tts-btn tts-play" id="tts-play-btn" onclick="ttsTogglePlay()" title="Reproducir">
+      <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+    </button>
+    <div class="tts-info">
+      <span class="tts-label" id="tts-label">${ttsRotuloLeccion()}</span>
+      <span class="tts-engine" id="tts-engine">${ttsRotuloGrabado()}</span>
+    </div>
+    <span class="tts-status" id="tts-status"></span>
+    <button class="tts-btn${ttsAudiolibro?' active':''}" id="tts-book-btn" onclick="ttsToggleAudiolibro()" title="Seguir con la siguiente lección al acabar (activado) o parar al final de cada una">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </button>
+    <button class="tts-btn" id="tts-download-btn" onclick="ttsDownload()" title="Descargar MP3" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V4h4v6h4l-6 6z"/><rect x="4" y="18" width="16" height="2" rx="1"/></svg>
+    </button>
+    <button class="tts-btn" id="tts-stop-btn" onclick="ttsStop()" title="Detener" style="display:none">
+      <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+    </button>
+  </div>`;
   if(lecsL.length>1){
     html+=`<nav class="lec-pasos" aria-label="Lecciones del tomo">`+lecsL.map((l,i)=>
       `<button type="button" class="lec-paso${comp.has(l.id)?' done':''}${l.id===id?' on':''}" onclick="verLeccion('${l.id}');window.scrollTo(0,0)" title="${i+1}. ${esc(l.titulo)}" aria-label="Lección ${i+1}: ${esc(l.titulo)}"${l.id===id?' aria-current="step"':''}></button>`
@@ -2088,25 +2149,8 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
 
   html+=`<div class="lec-body fmt">${cuerpoConFigura(lecActual.cuerpo,figuras)}</div>`;
 
-  html+=`<div class="tts-player" id="tts-player">
-    <button class="tts-btn tts-play" id="tts-play-btn" onclick="ttsTogglePlay()" title="Reproducir">
-      <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
-    </button>
-    <div class="tts-info">
-      <span class="tts-label">Escuchar lección</span>
-      <span class="tts-engine" id="tts-engine"></span>
-    </div>
-    <span class="tts-status" id="tts-status"></span>
-    <button class="tts-btn${ttsAudiolibro?' active':''}" id="tts-book-btn" onclick="ttsToggleAudiolibro()" title="Modo audiolibro: encadena las lecciones del libro">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    </button>
-    <button class="tts-btn" id="tts-download-btn" onclick="ttsDownload()" title="Descargar MP3" style="display:none">
-      <svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V4h4v6h4l-6 6z"/><rect x="4" y="18" width="16" height="2" rx="1"/></svg>
-    </button>
-    <button class="tts-btn" id="tts-stop-btn" onclick="ttsStop()" title="Detener" style="display:none">
-      <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-    </button>
-  </div>`;
+
+  html+=videoBloqueHtml(typeof VideoLeccion!=='undefined'?VideoLeccion.deLeccion(videosIdx,lecActual.id):[]);
 
   if(lecActual.detalles?.length){
     html+=`<div class="det-grid">`+
@@ -2170,6 +2214,7 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
       ?`<button class="act-btn" id="btn-marcar-leida" onclick="marcarCompletada('${id}')">Marcar leída</button>`
       :`<button class="act-btn done-mark" disabled>Leída</button>`}
     <button class="act-btn" id="btn-fav-lec" onclick="toggleFavLecDetalle('${id}',this)">${fav?'Guardada':'Guardar'}</button>
+    <button class="act-btn" onclick="ListasUI.abrirAnadir('leccion','${id}')">Añadir a lista</button>
     <button class="act-btn share carta-ok" onclick="compartirLeccion()">Enviar</button>
     <button class="act-btn" onclick="Reportar.abrir('leccion','${id}')">¿Algo no cuadra?</button>
     ${prev?`<button class="act-btn carta-ok" onclick="verLeccion('${prev.id}');window.scrollTo(0,0)">Anterior</button>`:''}
@@ -2340,15 +2385,20 @@ let ttsAudio=null;
 let ttsAudioBlob=null;
 let ttsMode=null;
 let ttsLeccionId=null, ttsSilencioUrl=null;
-let ttsAudiolibro=localStorage.getItem('mf_audiolibro')==='1';
+let ttsGrabada=false;   // lo que suena es el audio grabado (no la voz generada al momento)
+let ttsAudiolibro=(()=>{ try{ return localStorage.getItem('mf_audiolibro')!=='0'; }catch(e){ return true; } })();  // por defecto, sigue con la siguiente lección
 
 function ttsToggleAudiolibro(){
   ttsAudiolibro=!ttsAudiolibro;
   try{ localStorage.setItem('mf_audiolibro',ttsAudiolibro?'1':'0'); }catch(e){}
   const btn=document.getElementById('tts-book-btn');
   if(btn) btn.classList.toggle('active',ttsAudiolibro);
-  toast(ttsAudiolibro?'Modo audiolibro activado: seguirá con la siguiente lección':'Modo audiolibro desactivado');
+  const rot=document.getElementById('tts-label');
+  if(rot) rot.textContent=ttsRotuloLeccion();
+  toast(ttsAudiolibro?'Seguirá con la siguiente lección hasta el final del libro':'Se detendrá al acabar cada lección');
 }
+
+function ttsRotuloLeccion(){ return ttsAudiolibro?'Escuchar el libro seguido':'Escuchar lección'; }
 
 function ttsLeccionVecina(delta){
   if(!lecActual||!Array.isArray(lecs)) return null;
@@ -2358,11 +2408,46 @@ function ttsLeccionVecina(delta){
   return delLibro[idx+delta]||null;
 }
 
-function ttsAvanzarAudiolibro(){
+/** El audio grabado de una lección (de la caché del dispositivo o de la red); null si no lo tiene. */
+async function ttsBlobGrabado(lec){
+  const g=ttsGrabado(lec);
+  if(!g) return null;
+  let b=await ttsCacheGet(g.clave);
+  if(!b){ b=await ttsFetchGrabado(g); if(b) await ttsCachePut(g.clave,b); }
+  return b||null;
+}
+
+let ttsSiguiente=null;   // {id, blob}: el audio de la lección que viene, ya descargado para que el cambio no se note
+/** Mientras suena una lección, deja descargada la siguiente: así el cambio ocurre en el mismo instante en que acaba. */
+function ttsPrecargarSiguiente(){
+  if(!ttsAudiolibro) return;
   const sig=ttsLeccionVecina(1);
-  if(!sig){ toast('Fin del libro'); return; }
+  if(!sig||(ttsSiguiente&&ttsSiguiente.id===sig.id)) return;
+  const marca={id:sig.id,blob:null};
+  ttsSiguiente=marca;
+  ttsBlobGrabado(sig).then(b=>{ marca.blob=b; }).catch(()=>{});
+}
+
+/** Sigue con la siguiente lección del libro sin parar: reutiliza el mismo elemento de audio, que el móvil ya dejó sonar
+ *  (uno nuevo, creado sin tocar la pantalla, lo bloquearía) y no suelta la sesión multimedia de la pantalla de bloqueo. */
+async function ttsAvanzarAudiolibro(){
+  const sig=ttsLeccionVecina(1);
+  if(!sig){ toast('Fin del libro'); ttsMediaLimpiar(); return; }
+  const a=ttsAudio;
+  const listo=ttsSiguiente&&ttsSiguiente.id===sig.id?ttsSiguiente.blob:null;
+  ttsSiguiente=null;
+  ttsLeccionId=null;                       // verLeccion no debe parar el audio que va a seguir
   verLeccion(sig.id);
-  setTimeout(()=>{ if(lecActual&&lecActual.id===sig.id) ttsTogglePlay(); },120);
+  if(!lecActual||lecActual.id!==sig.id) return;
+  try{ window.scrollTo(0,0); }catch(e){}
+  const blob=listo||await ttsBlobGrabado(sig);
+  if(lecActual.id!==sig.id||ttsLeccionId) return;      // mientras llegaba, cambiaste de lección o pulsaste play
+  if(blob&&a){
+    ttsLeccionId=sig.id; ttsMode='cloud'; ttsGrabada=true; ttsAudioBlob=blob; ttsAudio=a;
+    ttsPlayCloud(blob);
+  }else{
+    setTimeout(()=>{ if(lecActual&&lecActual.id===sig.id) ttsTogglePlay(); },120);   // sin audio grabado: voz generada al momento
+  }
 }
 
 function ttsGetText(){
@@ -2493,7 +2578,7 @@ function ttsUpdateUI(state){
     stopBtn.style.display='flex';
     dlBtn.style.display=showDl?'flex':'none';
     status.textContent='Reproduciendo…';
-    if(engine) engine.textContent=ttsMode==='cloud'?'Google Cloud · sigue con la pantalla apagada':'Voz del navegador · se detiene al apagar la pantalla';
+    if(engine) engine.textContent=ttsMode==='cloud'?(ttsGrabada?'Audio grabado':'Google Cloud')+' · sigue con la pantalla apagada':'Voz del navegador · se detiene al apagar la pantalla';
   } else if(state==='paused'){
     playBtn.innerHTML='<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>';
     playBtn.title='Reanudar';
@@ -2508,11 +2593,30 @@ function ttsUpdateUI(state){
     stopBtn.style.display='none';
     dlBtn.style.display='none';
     status.textContent='';
-    if(engine) engine.textContent='';
+    if(engine) engine.textContent=ttsRotuloGrabado();
     ttsPaused=false;
   }
 }
 
+/** El audio grabado con la voz de los vídeos (datos/audios.json), si la lección lo tiene y sigue diciendo lo que el texto. */
+function ttsGrabado(lec){
+  return typeof AudioLeccion!=='undefined'&&AudioLeccion.grabado?AudioLeccion.grabado(audiosIdx,lec):null;
+}
+/** «Audio grabado · 3 min» mientras no suena nada, para saber qué se va a oír. Vacío si la lección no lo tiene. */
+function ttsRotuloGrabado(){
+  const g=lecActual?ttsGrabado(lecActual):null;
+  if(!g) return '';
+  const d=typeof VideoLeccion!=='undefined'?VideoLeccion.duracion(g.s):'';
+  return 'Audio grabado'+(d?' · '+d:'');
+}
+async function ttsFetchGrabado(g){
+  try{
+    const r=await fetch(g.url);
+    if(!r.ok) return null;
+    const b=await r.blob();
+    return b&&b.size>1000?b:null;
+  }catch(e){ return null; }
+}
 async function ttsFetchPreGenerated(id){
   try{
     const r=await fetch(`${AUDIO_BUCKET_URL}/${id}.mp3`);
@@ -2544,8 +2648,16 @@ async function ttsTogglePlay(){
   ttsUpdateUI('loading');
 
   try{
+    const grabado=ttsGrabado(lecActual);
+    let blob=null;
+    ttsGrabada=false;
+    if(grabado){
+      blob=await ttsCacheGet(grabado.clave);
+      if(!blob){ blob=await ttsFetchGrabado(grabado); if(blob) await ttsCachePut(grabado.clave,blob); }
+      ttsGrabada=!!blob;
+    }
     const cacheId=lecActual.id+'-v5';
-    let blob=await ttsCacheGet(cacheId);
+    if(!blob) blob=await ttsCacheGet(cacheId);
     if(!blob){
       blob=await ttsFetchPreGenerated(lecActual.id);
       if(!blob) blob=await ttsCallGoogle(text);
@@ -2585,6 +2697,7 @@ function ttsMediaSession(){
     set('play',()=>{ if(ttsAudio&&ttsAudio.paused) ttsAudio.play().catch(()=>{}); });
     set('pause',()=>{ if(ttsAudio&&!ttsAudio.paused) ttsAudio.pause(); });
     set('stop',()=>ttsStop());
+    set('nexttrack',ttsAudiolibro?()=>ttsAvanzarAudiolibro():null);
     set('seekbackward',d=>{ if(ttsAudio) ttsAudio.currentTime=AudioLeccion.saltar(ttsAudio.currentTime,ttsAudio.duration,-((d&&d.seekOffset)||AudioLeccion.SALTO_S)); });
     set('seekforward',d=>{ if(ttsAudio) ttsAudio.currentTime=AudioLeccion.saltar(ttsAudio.currentTime,ttsAudio.duration,(d&&d.seekOffset)||AudioLeccion.SALTO_S); });
     set('seekto',d=>{ if(ttsAudio&&d&&isFinite(d.seekTime)) ttsAudio.currentTime=AudioLeccion.saltar(0,ttsAudio.duration,d.seekTime); });
@@ -2605,7 +2718,7 @@ function ttsMediaLimpiar(){
   try{
     navigator.mediaSession.playbackState='none';
     navigator.mediaSession.metadata=null;
-    ['play','pause','stop','seekbackward','seekforward','seekto'].forEach(k=>{ try{ navigator.mediaSession.setActionHandler(k,null); }catch(e){} });
+    ['play','pause','stop','seekbackward','seekforward','seekto','nexttrack'].forEach(k=>{ try{ navigator.mediaSession.setActionHandler(k,null); }catch(e){} });
   }catch(e){}
 }
 
@@ -2617,7 +2730,7 @@ function ttsPlayCloud(blob){
   let ultimaPos=0;
   a.onplay=()=>{ if(Ambiente.bed) Ambiente.bed(0.2); ttsUpdateUI('playing'); ttsMediaEstado('playing'); };
   a.onpause=()=>{ if(!a.ended){ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('paused'); ttsMediaEstado('paused'); } };
-  a.onended=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); ttsMediaLimpiar(); if(ttsAudiolibro) ttsAvanzarAudiolibro(); };
+  a.onended=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); if(ttsAudiolibro) ttsAvanzarAudiolibro(); else ttsMediaLimpiar(); };
   a.onloadedmetadata=()=>ttsMediaEstado(a.paused?'paused':'playing');
   a.ontimeupdate=()=>{ const t=Date.now(); if(t-ultimaPos>5000){ ultimaPos=t; ttsMediaEstado(a.paused?'paused':'playing'); } };
   a.onerror=()=>{
@@ -2626,6 +2739,7 @@ function ttsPlayCloud(blob){
   };
   ttsMediaSession();
   a.play().catch(()=>ttsPlayWebSpeech(ttsGetText()));
+  ttsPrecargarSiguiente();
 }
 
 /** Tras repintar la lección: que el reproductor refleje lo que de verdad está sonando. */
@@ -3324,12 +3438,13 @@ function verAutor(enc){
    NAVIGATION
 ═══════════════════════════════════════════ */
 function showView(name, skipPush=false, replace=false){
+  videoCerrar();   // un vídeo abierto no sigue sonando en otra pantalla
   if(name!=='leccion' && typeof lecturaPausar==='function') lecturaPausar();
   if(name!=='leccion'){if(ttsAudio){ttsAudio.pause();ttsAudio=null;}if(window.speechSynthesis){speechSynthesis.cancel();}ttsUtterance=null;ttsPaused=false;ttsMode=null;ttsAudioUrl=null;}
   document.body.classList.toggle('noche', name==='cuaderno');
   document.body.classList.toggle('en-sesion', name==='sesion'||name==='onboarding');
   Lectura.apply(name);
-  if (modoCarta() && (name==='home' || name==='favoritos' || name==='esquemas' || name==='ensayos' || name==='repaso-srs' || name==='test' || name==='busqueda' || name==='consulta' || name==='ruta')) {
+  if (modoCarta() && (name==='home' || name==='favoritos' || name==='esquemas' || name==='ensayos' || name==='repaso-srs' || name==='test' || name==='busqueda' || name==='consulta' || name==='ruta' || name==='listas')) {
     if (lecActual) { verLeccion(lecActual.id); return; }
     if (libroActual) { verLibro(libroActual.id); return; }
   }
@@ -3339,7 +3454,7 @@ function showView(name, skipPush=false, replace=false){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   // Cinco secciones: Hoy · Biblioteca · Repaso · Tú · Buscar
   const secMap={home:'home',sesion:'home',onboarding:'home',ruta:'home',biblioteca:'biblioteca',lecciones:'biblioteca',quotes:'biblioteca',esquemas:'biblioteca','esquema-viewer':'biblioteca',ensayos:'biblioteca','ensayo-detalle':'biblioteca',autor:'biblioteca',
-    'repaso-srs':'repaso-srs',test:'repaso-srs',resultados:'repaso-srs',repaso:'repaso-srs',tu:'tu',favoritos:'tu',busqueda:'busqueda',consulta:'consulta'};
+    'repaso-srs':'repaso-srs',test:'repaso-srs',resultados:'repaso-srs',repaso:'repaso-srs',tu:'tu',favoritos:'tu',listas:'biblioteca',busqueda:'busqueda',consulta:'consulta'};
   const sec=secMap[name];
   document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
   if(sec){ document.getElementById(`nav-${sec}`)?.classList.add('active'); document.getElementById(`bnav-${sec}`)?.classList.add('active'); }
@@ -3365,6 +3480,7 @@ function showView(name, skipPush=false, replace=false){
   if(name==='tu')renderTu();
   if(name==='consulta')renderConsulta();
   if(name==='favoritos')renderFavoritos();
+  if(name==='listas'&&typeof renderListas==='function')renderListas();
   if(name==='ensayos')renderEnsayos();
   if(name==='busqueda'){ setTimeout(()=>{ const i=document.getElementById('corpus-search-input'); if(i)i.focus(); },100); }
   if(name==='repaso-srs')initSRS();
