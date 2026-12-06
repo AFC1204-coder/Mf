@@ -1,0 +1,43 @@
+# Libros que se suben solos a YouTube, uno por línea y en este orden (título o id).
+# Se añaden aquí cuando su selección de lecciones (seleccion.csv) está revisada.
+Decisive
+Four Thousand Weeks
+Hábitos Atómicos
+El hombre en busca de sentido
+The War of Art
+Attached
+Games People Play
+# Libros con una anécdota aprobada (anecdotas.csv); su selección de lecciones es la propuesta, sin revisar a mano.
+Surely You're Joking, Mr. Feynman!: Adventures of a Curious Character
+The Road to Character
+Why Nations Fail
+Endless Forms Most Beautiful: The New Science of Evo Devo
+Moonwalking with Einstein
+A Short History of Nearly Everything
+El príncipe
+How to Live, or A Life of Montaigne in One Question and Twenty Attempts at an Answer
+Visual Explanations
+Free-Range Kids: Giving Our Children the Freedom We Had Without Going Nuts with Worry
+Supercommunicators
+Dopamine Nation
+Range
+The Evolution of Cooperation
+Confesiones
+Originals: How Non-Conformists Move the World
+
+# Segundo lote (docs/auditoria/2026-12-06-videos-lote-2): revisión de hechos sin errores ni dudas.
+Factfulness
+#
+# Fuera de la cola hasta corregir los errores que encontró esa revisión (pendiente del visto bueno del dueño):
+#   Meditaciones
+#   Deep Work
+#   Influencia
+#   Thinking, Fast and Slow
+#
+# Fuera de la cola: la revisión de hechos (docs/auditoria/2026-12-05-videos-libros-originales-en-cola) deja cinco dudas
+# que no se pueden resolver sin el libro delante («cinco frases», «empatía táctica», «metafraseo»…):
+#   Verbal Judo
+#
+# Fuera de la cola: la lección 6 («La Ilustración escocesa: Hume, Ferguson…») atribuye a Rothbard una preferencia
+# que su capítulo no sostiene (docs/auditoria/2026-12-05-ideas-clave); hay que reescribirla antes:
+#   El Pensamiento Económico Antes de Adam Smith (Vol. I)

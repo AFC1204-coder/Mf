@@ -1,0 +1,45 @@
+# Revisión de hechos antes de publicar un vídeo
+
+La voz lee el texto de la biblioteca tal cual, así que un error de la lección sale dicho en un vídeo público.
+Ningún control mecánico lo ve: hace falta un revisor independiente que contraste el guion con fuentes.
+En la primera pasada (25 libros, diciembre de 2026) encontró 11 errores y 42 dudas; 6 libros tenían al menos un error
+(`docs/auditoria/2026-12-04-videos-libros-en-cola`, `docs/auditoria/2026-12-05-videos-libros-originales-en-cola`
+y las correcciones en `docs/auditoria/2026-12-05-correcciones-biblioteca.md`).
+
+**Regla: un libro no entra en `cola_youtube.txt` sin pasar esta revisión.**
+
+## Pasos
+
+1. Renderiza el libro (`LOTE.md`) y vuelca su guion: `python -m tools.video.guion_para_revision --salida CARPETA "Título"`.
+2. Encarga la revisión a un agente **distinto** del que escribió o corrigió el texto, con búsqueda web, unos cinco libros
+   por agente, con el encargo de abajo. Solo lee e informa.
+3. Guarda los informes en `docs/auditoria/<fecha>-…/`.
+4. **Error**: se corrige en la biblioteca con el cambio mínimo (la frase antigua como condición del `update`), junto con las
+   preguntas y esquemas que repitan el dato; se regeneran el vídeo y el audio de la lección; el libro entra en la cola.
+   **Duda** sobre una cifra, un nombre o una atribución concreta: se retira o se suaviza igual. **Duda** opinable: se anota.
+   Si las dudas afectan a la estructura de varias lecciones y no se resuelven sin el libro delante, el libro no entra.
+5. Límite conocido: el revisor trabaja con búsqueda web y memoria, casi nunca con el texto del libro. Cada informe dice
+   en «comprobado» qué quedó solo de memoria.
+
+## Encargo para el revisor
+
+> Eres un revisor independiente de hechos. No escribiste estos textos y no tienes que defenderlos. Objetivo único del dueño: que el oyente NO adquiera conceptos erróneos.
+> 
+> Cada fichero .md que se te asigna contiene, de un libro, el guion literal que una voz va a leer en vídeos públicos de YouTube (resúmenes de lecciones de la app «Mente Fría»; texto en español). Cada sección «## pieza — título (lesson_id …)» es un vídeo. El texto del «fondo-NN» es la lección completa (cuerpo, idea clave y matiz/autocorrección); «presentacion» y «caso» reutilizan frases de las lecciones.
+> 
+> Para cada fichero comprueba, con BÚSQUEDA WEB siempre que sea posible (no solo memoria):
+> 1. Atribuciones: ¿el libro/autor defiende de verdad lo que se le atribuye? ¿Se atribuye al libro algo que es de otro autor o una interpretación posterior?
+> 2. Datos concretos: cada cifra, año, nombre propio, experimento, anécdota biográfica: ¿es correcto?
+> 3. Citas entrecomilladas o en latín/inglés atribuidas a alguien: ¿son reales y están bien atribuidas?
+> 4. El matiz/crítica que se menciona: ¿es real y está bien descrito?
+> 
+> Severidad:
+> - ERROR: afirmación falsa, atribución falsa, cifra/fecha/nombre/cita incorrectos (con fuente que lo demuestre).
+> - DUDA: no se puede confirmar ni refutar tras buscar, o es una exageración/simplificación que puede inducir a error.
+> No informes de lo que está bien, ni de estilo, ni de matices opinables. Sé estricto pero no inventes problemas: cada hallazgo necesita evidencia.
+> 
+> NO modifiques ningún fichero del repositorio ni ninguna base de datos. Solo escribe tu informe.
+> 
+> Salida: escribe un fichero JSON por libro en la misma carpeta, con nombre <nombre-del-md>.informe.json:
+> {"libro":"…","hallazgos":[{"pieza":"fondo-03","lesson_id":"…","severidad":"ERROR|DUDA","frase":"la frase literal afectada, copiada exacta","problema":"…","correcto":"qué dice la fuente","evidencia":"url"}],"comprobado":"una línea: qué se verificó con web y qué solo de memoria"}
+> Y devuelve como respuesta final solo un resumen de 10 líneas como máximo: nº de ERROR y DUDA por libro y los ERROR más graves.

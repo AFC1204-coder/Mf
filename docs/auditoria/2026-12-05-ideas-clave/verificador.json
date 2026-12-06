@@ -1,0 +1,140 @@
+[
+ {
+  "id": "149ffd37-1493-4b73-82af-5eec8cfdcfef",
+  "veredicto": "CORREGIR",
+  "problema": "Presenta sin matiz la acumulación de pequeños cambios hasta 'transformar la vida' (la autocorrección dice que la metáfora del 1% compuesto es engañosa: rendimientos decrecientes, mesetas, límites) y añade un 'por eso' causal entre acumulación y sistemas que el cuerpo no establece; el matiz final solo cubre la oposición sistema/meta.",
+  "propuesta": "Para Clear, las pequeñas mejoras constantes se acumulan y pesan más los sistemas que las metas, aunque el progreso real tiene mesetas y límites, y los sistemas también necesitan metas."
+ },
+ {
+  "id": "2532f2be-367e-4580-b1ff-b81644306e10",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "d0426e86-5b3f-480c-9d08-84ac97d9c460",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "b0e2ad69-dfbb-4fed-9edb-888e3c9390b9",
+  "veredicto": "OK",
+  "problema": "Menor: 'su sobreestimulación' gramaticalmente remite a la dopamina; se entiende como sobreestimulación del sistema dopaminérgico.",
+  "propuesta": ""
+ },
+ {
+  "id": "150d1661-90bb-4b63-add7-f24e40ac6a79",
+  "veredicto": "CORREGIR",
+  "problema": "Más fuerte que el cuerpo: este dice que 4 semanas (mínimo) es lo que suele hacer falta para que el sistema 'comience a recuperar su equilibrio' y que la reversibilidad se da en muchos pacientes, 'no siempre'; la idea dice que resensibilizan y revierten las adicciones.",
+  "propuesta": "Según la experiencia clínica de Lembke, suelen hacer falta al menos cuatro semanas de abstinencia total para que el sistema de recompensa empiece a reequilibrarse, y a veces la adicción resulta reversible."
+ },
+ {
+  "id": "8153db1a-ddc7-425a-9f83-7baa3a936578",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+  "veredicto": "CORREGIR",
+  "problema": "No se entiende sola: 'sus casos excepcionales' es ambiguo (puede leerse como los casos de Woods). Contenido correcto.",
+  "propuesta": "Epstein sostiene que la especialización temprana de Tiger Woods es la excepción entre los atletas de élite, aunque estudiar solo a los mejores no prueba que explorar antes aumente la probabilidad de éxito."
+ },
+ {
+  "id": "5951fede-4d66-4412-8db5-fd5efbfec75d",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+  "veredicto": "OK",
+  "problema": "Menor: la excepción de los dominios de reglas claras procede de la autocorrección (Kahneman y Klein), aunque esta indica que Epstein la reconoce en el capítulo 1, así que la atribución es aceptable.",
+  "propuesta": ""
+ },
+ {
+  "id": "8d0f223d-e4d7-4cd5-9db9-17e72469d6d6",
+  "veredicto": "CORREGIR",
+  "problema": "Atribución al autor: Axelrod insiste en que la cooperación puede emerger sin que los jugadores sean racionales ni prevean el futuro (vale incluso para bacterias por evolución); 'por cálculo racional' es el encuadre del cuerpo, no la tesis de Axelrod. El cuerpo también habla de 'estructura de incentivos', que es más fiel.",
+  "propuesta": "Axelrod sostiene que cuando las mismas partes interactúan repetidamente, la cooperación entre egoístas se vuelve viable sin altruismo, por la estructura de incentivos, aunque el modelo simplifica la realidad."
+ },
+ {
+  "id": "a9646c8a-49be-4f05-b2aa-103c19d94e25",
+  "veredicto": "CORREGIR",
+  "problema": "Algo más fuerte que la autocorrección: esta dice que en ciertas condiciones (ruido, asimetrías, poblaciones grandes) TIT FOR TAT 'puede ser dominado'; 'en otras condiciones la superan' suena a regla general.",
+  "propuesta": "En los torneos de Axelrod ganó TIT FOR TAT, que coopera primero y luego repite la jugada previa del rival; eso no prueba que sea óptima, pues con ruido u otras condiciones pueden superarla otras estrategias."
+ },
+ {
+  "id": "41f05242-20f1-4120-ac90-a1edcf6a6558",
+  "veredicto": "CORREGIR",
+  "problema": "Más fuerte que el cuerpo: este dice que el coste de las represalias 'puede exceder' la ganancia y que depende también del factor de descuento; la idea afirma que 'pesan más' sin condición. 'No es el único factor' queda sin referente claro.",
+  "propuesta": "Axelrod sostiene que a los egoístas les conviene cooperar si es probable volver a encontrarse y valoran el futuro, pues las represalias pueden superar la ganancia de desertar; pero no es el único factor."
+ },
+ {
+  "id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "57664c71-2601-4812-823e-78ed7b5df506",
+  "veredicto": "CORREGIR",
+  "problema": "'Hito fundador del análisis económico' es más fuerte que el cuerpo ('la economía comienza con los griegos... Aristóteles es el hito fundamental') y atribuye a la ley natural y la propiedad un papel de análisis económico; omite su análisis del intercambio y el dinero. Nota: Rothbard también critica partes de la economía aristotélica (igualdad en el intercambio, condena del interés), lo que el cuerpo no recoge.",
+  "propuesta": "Para Rothbard, Aristóteles es el hito fundamental del pensamiento económico griego por su ley natural, su defensa de la propiedad privada y su análisis del intercambio, aunque aceptaba la esclavitud."
+ },
+ {
+  "id": "487a85b8-6960-412b-8c10-6f0555306e8d",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "a7a5358f-33db-4ebd-8c79-ca34a3849502",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "586a7267-6f93-4728-aaae-747382dd158b",
+  "veredicto": "CORREGIR",
+  "problema": "Atribución dudosa al autor: en el capítulo de Rothbard sobre la Ilustración escocesa las figuras tratadas son Carmichael, Hutcheson y Hume, y a Hume lo juzga un claro retroceso respecto de Cantillon; Ferguson no figura entre sus elegidos, así que 'para Rothbard, Hume y Ferguson aportaron más que Smith' probablemente no lo sostiene Rothbard (el fallo está en el propio cuerpo de la lección, conviene revisarlo). Además el 'pero Smith también hizo aportes' viene de la autocorrección y la frase lo mezcla con la voz de Rothbard. Lo que sí sostiene Rothbard y está en el cuerpo: Smith fue en aspectos cruciales un retroceso.",
+  "propuesta": "Para Rothbard, Smith fue el escocés más famoso pero no el más profundo y, con su teoría del valor-trabajo y el olvido del empresario, supuso un retroceso; aun así, aportó el análisis de la división del trabajo."
+ },
+ {
+  "id": "afe09100-3582-4d8a-bcca-12cf4800a98b",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+  "veredicto": "CORREGIR",
+  "problema": "Más fuerte que Agustín: 'el tiempo no existe en el mundo exterior' es una lectura subjetivista discutida; Agustín sostiene que el tiempo fue creado con el mundo y ligado al cambio de las criaturas, y lo que sitúa en el alma es su medida (distentio animi). El cuerpo lo apoya al hablar de medir impresiones en la mente.",
+  "propuesta": "Para Agustín, medimos el tiempo en el alma: el pasado está presente como memoria, el presente como atención y el futuro como expectación; la neurociencia muestra que intervienen varios sistemas cerebrales."
+ },
+ {
+  "id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "038c8b64-5ca7-4b0f-97ff-eec2a035fd56",
+  "veredicto": "OK",
+  "problema": "",
+  "propuesta": ""
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "veredicto": "CORREGIR",
+  "problema": "Atribuye a las Confesiones como tesis lo que es una interpretación del cuerpo, y la formulación induce a error: la conversión (386) es anterior a la escritura (c. 397-400), así que el texto no produce la conversión. Lo sostenible del cuerpo es que, al escribir, Agustín descubre cosas de sí que no sabía.",
+  "propuesta": "En las Confesiones, Agustín no solo narra su vida: al escribirla descubre cosas de sí mismo que antes no conocía, aunque ese autoconocimiento narrado podría ser en parte una confabulación coherente."
+ }
+]

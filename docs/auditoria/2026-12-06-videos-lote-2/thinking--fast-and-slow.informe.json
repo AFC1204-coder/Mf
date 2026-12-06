@@ -1,0 +1,123 @@
+{
+  "libro": "Thinking, Fast and Slow",
+  "hallazgos": [
+    {
+      "pieza": "fondo-10",
+      "lesson_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+      "severidad": "ERROR",
+      "frase": "Kahneman reconoció públicamente en 2012, en una carta abierta a investigadores de priming, que el campo había sufrido de la misma falacia narrativa que el libro describe: los investigadores habían publicado resultados positivos sin suficiente escepticismo porque las historias eran demasiado coherentes para resistir.",
+      "problema": "La carta de 2012 no dice eso. En ese correo (26-9-2012) Kahneman se declara creyente en los efectos de priming, avisa de que ve «un descarrilamiento en ciernes» por las dudas sobre su solidez y propone una cadena de réplicas entre laboratorios («daisy chain»). No habla de falacia narrativa ni reprocha a los investigadores falta de escepticismo. La admisión llegó en febrero de 2017 y fue sobre sí mismo: en un comentario al blog de Schimmack reconoció que había confiado demasiado en estudios con poca potencia estadística al escribir el capítulo 4.",
+      "correcto": "2012: carta que advierte de un «train wreck looming» y pide réplicas. 2017: «I placed too much faith in underpowered studies»; los efectos de priming no pueden ser tan grandes ni tan robustos como sugería su capítulo.",
+      "evidencia": "https://www.nature.com/articles/nature.2012.11535 ; https://replicationindex.com/2017/02/02/reconstruction-of-a-train-wreck-how-priming-research-went-of-the-rails/comment-page-1/"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
+      "severidad": "ERROR",
+      "frase": "El programa de heurísticas y sesgos de Kahneman y Tversky ha sido criticado por Gerd Gigerenzen y sus colaboradores en un debate académico de décadas que el libro de Kahneman presenta de forma parcial.",
+      "problema": "Nombre propio mal escrito: el psicólogo se llama Gerd Gigerenzer. La voz leerá «Gigerenzen» (la frase siguiente sí lo escribe bien).",
+      "correcto": "Gerd Gigerenzer.",
+      "evidencia": "https://en.wikipedia.org/wiki/Gerd_Gigerenzer"
+    },
+    {
+      "pieza": "fondo-10",
+      "lesson_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+      "severidad": "DUDA",
+      "frase": "El \"embodied priming\" — la idea de que activaciones conceptuales abstractas producen efectos físicos medibles, como que sostener un vaso de agua caliente aumenta las evaluaciones de calidez interpersonal — no se ha replicado de forma robusta en estudios con mayor potencia estadística.",
+      "problema": "El estudio aludido (Williams y Bargh, 2008) usaba una taza de café caliente, no un vaso de agua, y no se ha podido confirmar que Kahneman lo cite en el libro: los ejemplos del capítulo 4 son el «efecto Florida», el priming del dinero y el «efecto Lady Macbeth». La frase anterior lo presenta como uno de «los ejemplos más dramáticos que Kahneman cita». Además la definición está invertida: en ese estudio es una sensación física la que altera un juicio abstracto.",
+      "correcto": "Poner como ejemplo uno que sí está en el libro (caminar más despacio tras leer palabras sobre la vejez, que tampoco se replicó) o decir «taza de café caliente» sin atribuirlo al libro.",
+      "evidencia": "https://www.litcharts.com/lit/thinking-fast-and-slow/part-1-chapter-4 ; https://bps.org.uk/psychologist/suspect-primes"
+    },
+    {
+      "pieza": "fondo-10",
+      "lesson_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+      "severidad": "DUDA",
+      "frase": "El experimento de las palabras \"banana\" y \"vómito\" es el ejemplo minimalista: solo leer estas dos palabras activa una pequeña historia causal (alguien comió una banana en mal estado), produce una ligera respuesta de aversión física, y aumenta la probabilidad de recordar las dos palabras juntas en el futuro — todo sin ninguna instrucción de crear una narrativa.",
+      "problema": "No es un experimento: es una demostración que Kahneman hace al lector al inicio del capítulo 4 (le muestra «Bananas Vomit» y describe lo que previsiblemente le ha ocurrido). La pregunta final dice que el experimento «demuestra» esos efectos; no hay datos detrás de ese ejemplo concreto. (De memoria; no localizado el pasaje en web.)",
+      "correcto": "«El ejemplo de las palabras…» / «la demostración con que Kahneman abre el capítulo».",
+      "evidencia": "https://www.litcharts.com/lit/thinking-fast-and-slow/part-1-chapter-4"
+    },
+    {
+      "pieza": "fondo-10",
+      "lesson_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+      "severidad": "DUDA",
+      "frase": "WYSIATI y la coherencia asociativa son el mecanismo que subyace a la falacia narrativa de Taleb: el yo recordador de Kahneman construye la narrativa más coherente con los supervivientes visibles exactamente porque el Sistema 1 no señala la información ausente (los fracasos no visibles).",
+      "problema": "Mezcla conceptos. El «yo recordador» de Kahneman es quien evalúa retrospectivamente las experiencias vividas (regla del pico y el final); no interviene en la falacia narrativa ni en el sesgo de supervivencia, que Kahneman atribuye al Sistema 1 y a WYSIATI. El oyente puede salir con una idea equivocada de qué es el yo recordador (que la presentación define bien).",
+      "correcto": "Es el Sistema 1 (no el yo recordador) el que construye la historia con los casos visibles.",
+      "evidencia": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+    },
+    {
+      "pieza": "presentacion",
+      "lesson_id": "",
+      "severidad": "DUDA",
+      "frase": "Los humanos no son irracionales — son predeciblemente irracionales.",
+      "problema": "«Predeciblemente irracionales» es la fórmula (y el título, 2008) de Dan Ariely, no de Kahneman. Kahneman evita esa etiqueta: en las conclusiones del libro escribe que le incomoda que su trabajo con Tversky se cite como prueba de que las decisiones humanas son irracionales, cuando solo mostró que el modelo del agente racional no describe bien a los humanos. Bajo «Del libro Thinking, Fast and Slow» suena a tesis suya. (La cita de Kahneman, de memoria; las reseñas confirman que rehúye el término.)",
+      "correcto": "Kahneman: los humanos no son irracionales; simplemente no encajan en el modelo del agente racional. «Predictably irrational» es de Ariely.",
+      "evidencia": "https://en.wikipedia.org/wiki/Predictably_Irrational ; https://news.gallup.com/businessjournal/14503/what-were-they-thinking.aspx"
+    },
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
+      "severidad": "DUDA",
+      "frase": "Cialdini documenta el anclaje como uno de los principios de influencia más utilizados en ventas y negociación bajo el nombre de \"contraste perceptivo\".",
+      "problema": "El contraste perceptivo de Cialdini no es el anclaje ni uno de sus principios de influencia (es un mecanismo previo que expone en el capítulo 1). Además actúa en sentido opuesto: el anclaje arrastra la estimación hacia el número previo (asimilación), mientras que el contraste hace que lo segundo parezca más distinto de lo primero (tras el traje caro, el jersey parece barato).",
+      "correcto": "Son fenómenos emparentados pero distintos; Cialdini describe el contraste, no el anclaje.",
+      "evidencia": "https://www.altura.com/robert-cialdini-principle-0-perceptual-contrast ; https://changingminds.org/explanations/theories/perceptual_contrast.htm"
+    },
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
+      "severidad": "DUDA",
+      "frase": "El efecto de que las acciones con nombres fáciles de pronunciar producen mayores retornos iniciales — uno de los ejemplos más citados — no se ha replicado de forma robusta en mercados financieros distintos del original.",
+      "problema": "No se ha podido confirmar ni refutar: la búsqueda no encontró ni réplicas fallidas en otros mercados ni réplicas logradas. Es una afirmación concreta sobre la literatura sin fuente localizable.",
+      "correcto": "Lo documentado: Alter y Oppenheimer (2006) lo hallaron en NYSE y AMEX, con efecto máximo en los primeros días y sin valor predictivo fiable a largo plazo, según los propios autores.",
+      "evidencia": "https://www.princeton.edu/news/2006/05/29/study-stock-performance-tied-ease-pronouncing-companys-name"
+    },
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
+      "severidad": "DUDA",
+      "frase": "El libro tiende a presentar la facilidad cognitiva como un sesgo universal cuando su magnitud y dirección son más condicionadas de lo que la presentación popular sugiere.",
+      "problema": "De memoria (no confirmado en web): el propio capítulo 5 del libro recoge el caso contrario que la lección opone como crítica —el test de reflexión cognitiva impreso en letra poco legible, que reducía los errores al activar el Sistema 2 (Alter et al., 2007)—. La crítica atribuye al libro una omisión que no comete; y ese resultado, a su vez, no se replicó (Meyer et al., 2015).",
+      "correcto": "Kahneman ya señala que la tensión cognitiva moviliza el Sistema 2; lo que ha fallado después es la réplica de ese hallazgo.",
+      "evidencia": "https://www.litcharts.com/lit/thinking-fast-and-slow/part-1-chapter-4"
+    },
+    {
+      "pieza": "fondo-11",
+      "lesson_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+      "severidad": "DUDA",
+      "frase": "Los jueces revisaban casos de libertad condicional en sesiones de trabajo con un descanso para comer a mediados del día.",
+      "problema": "Dato inexacto: el estudio registra dos pausas diarias para comer (un tentempié a media mañana y el almuerzo), que dividen la jornada en tres sesiones. Las decisiones analizadas fueron 1.112, de ocho jueces en diez meses.",
+      "correcto": "Dos pausas para comer al día, tres sesiones de decisión.",
+      "evidencia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3084045"
+    },
+    {
+      "pieza": "fondo-11",
+      "lesson_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+      "severidad": "DUDA",
+      "frase": "El estudio de los jueces israelíes, aunque metodológicamente robusto, puede tener explicaciones alternativas (las sesiones terminaban con casos más difíciles, los jueces hacían descansos estratégicos).",
+      "problema": "Las críticas publicadas son precisamente metodológicas, así que «metodológicamente robusto» induce a error: Weinshall-Margel y Shapard (PNAS, 2011) mostraron que el orden de los casos no era aleatorio (dependía, entre otras cosas, de la presencia de abogado, y los presos sin abogado, con peor pronóstico, quedaban al final de la sesión) y que decide un tribunal de tres miembros, no un juez solo. La crítica no es que los casos finales fueran «más difíciles». El cuerpo de la lección y la pregunta final afirman sin reservas que «el factor que predecía la decisión no era la naturaleza del caso».",
+      "correcto": "El orden de los casos no era aleatorio y pudo producir buena parte del patrón; los autores replicaron que el efecto se mantiene al controlar la representación letrada. La causalidad sigue discutida.",
+      "evidencia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3198355 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3198336 ; https://en.wikipedia.org/wiki/Hungry_judge_effect"
+    },
+    {
+      "pieza": "fondo-11",
+      "lesson_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+      "severidad": "DUDA",
+      "frase": "La depleción del ego tiene múltiples fuentes: no solo el esfuerzo cognitivo sostenido sino también la supresión de emociones, la toma de decisiones repetida (el \"síndrome de la fatiga de decisión\"), y la restricción calórica.",
+      "problema": "La respuesta de la pregunta lo atribuye a Kahneman («Kahneman documenta… restricción calórica»). De memoria, el capítulo 3 enumera como tareas que agotan: suprimir pensamientos, inhibir emociones, elegir bajo conflicto, intentar impresionar; «saltarse la dieta» aparece como CONSECUENCIA del agotamiento, no como causa, y lo que Kahneman aporta es la hipótesis de la glucosa de Baumeister (limonada con azúcar frente a edulcorante), hoy muy cuestionada. «Restricción calórica» y «síndrome de la fatiga de decisión» no se han podido localizar en el libro; el «patrón documentado de mayor impulsividad al final del día» tampoco tiene fuente.",
+      "correcto": "Atribuir a Kahneman solo la lista del capítulo y la hipótesis de la glucosa, señalando que esta última no se ha sostenido en metaanálisis posteriores.",
+      "evidencia": "https://www.litcharts.com/lit/thinking-fast-and-slow/part-1-chapter-3 ; https://bps.org.uk/research-digest/new-review-prompts-re-think-what-low-sugar-levels-do-our-thinking ; https://en.wikipedia.org/wiki/Ego_depletion"
+    },
+    {
+      "pieza": "fondo-11",
+      "lesson_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+      "severidad": "DUDA",
+      "frase": "Kahneman extrae el principio de diseño de decisiones: las decisiones importantes deberían tomarse en condiciones de alta disponibilidad del Sistema 2 — descansado, alimentado, sin haberse sometido a trabajo cognitivo previo intenso.",
+      "problema": "De memoria (no confirmado en web): el capítulo 3 no formula esa prescripción ni un «principio de diseño»; Kahneman se limita a comentar que jueces cansados y hambrientos tienden a recurrir a la opción por defecto. Es una conclusión de la lección presentada como del autor.",
+      "correcto": "Presentarlo como lectura propia, no como principio que Kahneman extrae.",
+      "evidencia": "https://www.litcharts.com/lit/thinking-fast-and-slow/part-1-chapter-3"
+    }
+  ],
+  "comprobado": "Con web: carta de Kahneman de 2012 y comentario de 2017, estudios de priming del cap. 4, Danziger 2011 (1.112 decisiones, dos pausas, 65 % a casi cero) y crítica de Weinshall-Margel y Shapard, Alter y Oppenheimer 2006, contraste perceptivo de Cialdini, origen de «predictably irrational», hipótesis de la glucosa y réplicas fallidas de la depleción del ego. Solo de memoria: citas de la presentación (correctas, incluida la de «cognitivamente ocupado»), caso Linda, jueces alemanes y el dado (Englich 2006), proverbios con rima, Zajonc, WYSIATI, la demostración «Bananas Vomit», lista de tareas agotadoras del cap. 3, presencia del test en letra ilegible en el cap. 5, frase de Kahneman sobre «irracional»."
+}
