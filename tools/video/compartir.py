@@ -105,9 +105,9 @@ ROTULOS = {
     "tramo_practica": "Qué probar",
 }
 
-# Variante de prueba de la pieza «a fondo» (MF_FONDO_V2=1): pregunta antes de la explicación, índice del vídeo junto al
-# crédito y repaso del esquema antes del cierre. Apagada, la pieza sale como siempre.
-FONDO_V2 = os.environ.get("MF_FONDO_V2") == "1"
+# La pieza «a fondo» pregunta antes de explicar, enseña el índice del vídeo junto al crédito y repasa el esquema antes
+# del cierre (aprobado por el dueño en diciembre de 2026). MF_FONDO_V2=0 la deja como era, para comparar.
+FONDO_V2 = os.environ.get("MF_FONDO_V2") != "0"
 # Cómo se llama cada tramo en el índice (rótulos de formato, no contenido; no se leen).
 TRAMOS = {seccion: ROTULOS[clave] for seccion, clave in (("Idea", "tramo_idea"), ("Pregunta", "tramo_pregunta"), ("Explicación", "tramo_explica"),
           ("Esquema", "tramo_esquema"), ("Ampliación", "tramo_detalle"), ("Conexiones", "tramo_conexion"), ("Matiz", "tramo_matiz"), ("Práctica", "tramo_practica"))}
