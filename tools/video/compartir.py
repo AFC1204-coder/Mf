@@ -1772,7 +1772,7 @@ def pieza_fondo(book: Book, index: int, breve: bool = False) -> Pieza | None:
         enumerar(scene)  # un párrafo que enumera enseña su propia lista en lugar del esquema
     if abre:
         cabeza = [
-            escena_frase("Caso", "caso", ROTULOS["caso"], abre, tema_txt=tema(lesson), pause_after_s=0.5),
+            _con_foto(escena_frase("Caso", "caso", ROTULOS["caso"], abre, tema_txt=tema(lesson), pause_after_s=0.5), foto_de("leccion", lesson.id)),
             escena_credito(book),
             escena_frase("Idea", "idea", ROTULOS["idea_detras"], [_fixed("idea_detras"), Part(idea, f"leccion.{origen}")], skip_parts=1, pause_after_s=0.4),
         ]
