@@ -91,7 +91,26 @@ ROTULOS = {
     "detalle": "MÁS A FONDO",
     "comprueba2": "OTRA COMPROBACIÓN",
     "ambitos": "DÓNDE SE APLICA",
+    "predice": "ANTES DE EMPEZAR",
+    "resuelve": "LO QUE PREGUNTÁBAMOS",
+    "repaso": "REPASO",
+    "indice": "EN ESTE VÍDEO",
+    "tramo_idea": "La idea",
+    "tramo_pregunta": "Una pregunta",
+    "tramo_explica": "La explicación",
+    "tramo_esquema": "El esquema",
+    "tramo_detalle": "Más a fondo",
+    "tramo_conexion": "Otros autores",
+    "tramo_matiz": "El matiz",
+    "tramo_practica": "Qué probar",
 }
+
+# Variante de prueba de la pieza «a fondo» (MF_FONDO_V2=1): pregunta antes de la explicación, índice del vídeo junto al
+# crédito y repaso del esquema antes del cierre. Apagada, la pieza sale como siempre.
+FONDO_V2 = os.environ.get("MF_FONDO_V2") == "1"
+# Cómo se llama cada tramo en el índice (rótulos de formato, no contenido; no se leen).
+TRAMOS = {seccion: ROTULOS[clave] for seccion, clave in (("Idea", "tramo_idea"), ("Pregunta", "tramo_pregunta"), ("Explicación", "tramo_explica"),
+          ("Esquema", "tramo_esquema"), ("Ampliación", "tramo_detalle"), ("Conexiones", "tramo_conexion"), ("Matiz", "tramo_matiz"), ("Práctica", "tramo_practica"))}
 
 # Iconos (los 18 de la biblioteca, `lib/mapa.js`). Señalan **qué tipo de momento o de figura** es, igual que los
 # rótulos: nunca qué significa el contenido. Asignar un icono a un concepto sería interpretarlo; aquí no se hace.
@@ -651,15 +670,8 @@ def escena_conexion(lesson: Lesson) -> Scene | None:
     return scene
 
 
-def escenas_comprueba(lesson: Lesson, breve: bool = False, rotulo: str | None = None) -> list[Scene]:
-    """Pregunta → pausa para pensar → respuesta y su porqué. Vacío si la lección no tiene una pregunta que se entienda sola."""
-    q = pregunta_autonoma(lesson)
-    if not q:
-        return []
-    correcta = _punto(q.opciones[q.correcta])
-    explic = explicacion_autonoma(q, EXPLICACION_PALABRAS if breve else EXPLICACION_LARGA)
-    respuesta = [_fixed("respuesta"), Part(correcta, "pregunta.opcion")] + ([Part(explic, "pregunta.explicacion")] if explic else [])
-    pensar = Scene(
+def _pausa_pensar(q: Question) -> Scene:
+    return Scene(
         "c-pausa",
         "Pregunta",
         {"kicker": ROTULOS["pensar"], "question": q.texto, "countdown": 3},
@@ -668,6 +680,68 @@ def escenas_comprueba(lesson: Lesson, breve: bool = False, rotulo: str | None = 
         hold_s=PAUSA_PENSAR_S,
         pause_after_s=0.0,
     )
+
+
+def escenas_predice(lesson: Lesson) -> list[Scene]:
+    """La pregunta de la lección **antes** de explicarla: quien arriesga una respuesta atiende después para comprobarla.
+    Solo pregunta y pausa; la respuesta llega donde siempre, tras la explicación (`escenas_comprueba`)."""
+    q = pregunta_de_arranque(lesson)
+    if not q:
+        return []
+    return [escena_frase("Pregunta", "pregunta", ROTULOS["predice"], [Part(q.texto, "pregunta.texto")], pause_after_s=0.15), _pausa_pensar(q)]
+
+
+ARRANQUE_CUBIERTA = 0.6  # cuánto de la respuesta tiene que estar en el cuerpo para preguntarla antes de explicarlo
+
+
+def pregunta_de_arranque(lesson: Lesson) -> Question | None:
+    """La pregunta que se hace antes de explicar: la que el **cuerpo** de la lección responde mejor (así la explicación
+    es la respuesta), y no una sobre el matiz o sobre la propia biblioteca. Ninguna, si el cuerpo no responde ninguna."""
+    cuerpo = set(T.content_tokens(lesson.cuerpo))
+    mejor: tuple[float, Question] | None = None
+    for q in preguntas_autonomas(lesson):
+        if SALVEDAD.search(q.texto) or "biblioteca" in T.norm(q.texto):
+            continue
+        resp = set(T.content_tokens(q.opciones[q.correcta]))
+        parte = len(resp & cuerpo) / len(resp) if resp else 0.0
+        if parte >= ARRANQUE_CUBIERTA and (mejor is None or parte > mejor[0]):
+            mejor = (parte, q)
+    return mejor[1] if mejor else None
+
+
+def _solo(lesson: Lesson, qs: list[Question]) -> Lesson:
+    return Lesson(id=lesson.id, titulo=lesson.titulo, orden=lesson.orden, cuerpo=lesson.cuerpo, preguntas=qs)
+
+
+def con_indice(scenes: list[Scene]) -> None:
+    """Pone junto al crédito el índice del vídeo: sus tramos, en orden, con su rótulo de formato. No se lee."""
+    credito = next((s for s in scenes if s.kind == "c-credito"), None)
+    tramos = list(dict.fromkeys(TRAMOS[s.section] for s in scenes if s.section in TRAMOS))
+    if credito and len(tramos) >= 4:
+        credito.view.update({"indice": tramos, "indice_rotulo": ROTULOS["indice"]})
+
+
+def escena_repaso(figura: list[Scene]) -> Scene | None:
+    """El esquema entero otra vez, sin voz, justo antes de despedirse: lo último que se ve es la estructura completa."""
+    entero = next((s for s in reversed(figura) if s.view.get("mode") == "pie"), None)
+    if not entero or not figura_entera(entero.view):
+        return None
+    return Scene("c-figura", "Repaso", dict(entero.view, kicker=ROTULOS["repaso"]), [], hold_s=ENTERO_LEER_S + 0.8, pause_after_s=0.3)
+
+
+def escenas_comprueba(lesson: Lesson, breve: bool = False, rotulo: str | None = None, ya_hecha: bool = False) -> list[Scene]:
+    """Pregunta → pausa para pensar → respuesta y su porqué. Vacío si la lección no tiene una pregunta que se entienda sola.
+    Con `ya_hecha` (la pregunta se hizo al empezar), la pregunta solo se vuelve a ver un momento, sin voz ni cuenta atrás."""
+    q = pregunta_autonoma(lesson)
+    if not q:
+        return []
+    correcta = _punto(q.opciones[q.correcta])
+    explic = explicacion_autonoma(q, EXPLICACION_PALABRAS if breve else EXPLICACION_LARGA)
+    respuesta = [_fixed("respuesta"), Part(correcta, "pregunta.opcion")] + ([Part(explic, "pregunta.explicacion")] if explic else [])
+    pensar = _pausa_pensar(q)
+    if ya_hecha:
+        vuelve = Scene("c-pausa", "Pregunta", {"kicker": rotulo or ROTULOS["resuelve"], "question": q.texto, "countdown": 0}, [], hold_s=max(2.2, T.n_words(q.texto) / LECTURA_PPS), pause_after_s=0.0)
+        return [vuelve, escena_frase("Respuesta", "respuesta", ROTULOS["respuesta"], respuesta, skip_parts=1, pause_after_s=0.5)]
     return [
         escena_frase("Pregunta", "pregunta", rotulo or ROTULOS["pregunta"], [Part(q.texto, "pregunta.texto")], tema_txt=tema(lesson) if not rotulo else "", pause_after_s=0.15),
         pensar,
@@ -1634,14 +1708,14 @@ def preguntas_autonomas(lesson: Lesson) -> list[Question]:
     return [primera] + preguntas_autonomas(resto)
 
 
-def escenas_comprueba_otra(lesson: Lesson) -> list[Scene]:
+def escenas_comprueba_otra(lesson: Lesson, primera: Question | None = None) -> list[Scene]:
     """Una segunda pregunta, distinta de la primera, para el final de la pieza larga: volver a recordar al cabo de un
     rato fija más que hacerlo una sola vez. Vacío si no hay otra que se entienda sola y pregunte por otra cosa."""
     qs = preguntas_autonomas(lesson)
     if len(qs) < 2:
         return []
-    primera = qs[0]
-    for q in qs[1:]:
+    primera = primera or qs[0]
+    for q in [x for x in qs if x.id != primera.id]:
         if cubre(q.opciones[q.correcta], primera.opciones[primera.correcta], 0.6) or cubre(q.texto, primera.texto, 0.7):
             continue
         solo = Lesson(id=lesson.id, titulo=lesson.titulo, orden=lesson.orden, cuerpo=lesson.cuerpo, preguntas=[q])
@@ -1682,11 +1756,12 @@ def pieza_fondo(book: Book, index: int, breve: bool = False) -> Pieza | None:
     scenes: list[Scene] = [
         _con_foto(escena_frase("Idea", "idea", ROTULOS["fondo"], [Part(idea, f"leccion.{origen}")], tema_txt=tema(lesson), pause_after_s=0.4), foto_de("leccion", lesson.id)),
         escena_credito(book),
+        *(predice := escenas_predice(lesson) if FONDO_V2 else []),
         *explicacion,
         *_sin_pie_repetido(figura, lesson),
         *_otras_figuras(lesson),
         *escenas_detalles(lesson),  # lo que la lección amplía en apartados propios
-        *escenas_comprueba(lesson, rotulo=ROTULOS["comprueba"]),  # antes de seguir: ¿se ha entendido? (recordar activamente fija la idea)
+        *escenas_comprueba(_solo(lesson, [q0]) if (q0 := pregunta_de_arranque(lesson) if predice else None) else lesson, rotulo=ROTULOS["resuelve" if predice else "comprueba"], ya_hecha=bool(predice)),  # antes de seguir: ¿se ha entendido? (recordar activamente fija la idea)
     ]
     conexion = escena_conexion(lesson)
     if conexion:
@@ -1700,7 +1775,12 @@ def pieza_fondo(book: Book, index: int, breve: bool = False) -> Pieza | None:
         escena = escena_frase("Práctica", "practica", ROTULOS["practica"], practica, pause_after_s=0.5)
         enumerar(escena)
         scenes.append(con_ambitos(escena, lesson))
-    scenes += escenas_comprueba_otra(lesson)  # antes de irse, otra vez: ¿qué queda?
+    scenes += escenas_comprueba_otra(lesson, q0)  # antes de irse, otra vez: ¿qué queda?
+    if FONDO_V2:
+        repaso = escena_repaso(figura)
+        if repaso:
+            scenes.append(repaso)
+        con_indice(scenes)
     scenes.append(escena_cierre(book, recuerda=idea))
     return _base(
         book,

@@ -218,7 +218,7 @@ def _formulas_permitidas(pieza, book: Book) -> set[str]:
 
 # Claves de las vistas que no llevan contenido (estructura, estilos, rótulos fijos que se comprueban aparte).
 _CLAVES_SIN_TEXTO = {"spec", "style", "mode", "patron", "icon", "tone", "words", "pos", "order", "foto"}  # «foto» se comprueba aparte
-_CLAVES_ROTULO = {"kicker", "brand", "lema", "cta", "recuerda_rotulo", "tag"}
+_CLAVES_ROTULO = {"kicker", "brand", "lema", "cta", "recuerda_rotulo", "tag", "indice", "indice_rotulo"}
 
 
 def _textos_de_vista(view: dict) -> list[tuple[str, str]]:

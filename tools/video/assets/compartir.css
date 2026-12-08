@@ -532,3 +532,11 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-hist .cs-kicker { margin-bottom: 1.6em; }
 .ar-9x16 .cs-hist { margin-bottom: 3.4em; }
 .ar-16x9 .cs-hist li.act > b, .ar-16x9 .cs-hist li > b { font-size: 3.4em; }
+
+/* Índice del vídeo junto al crédito (pieza «a fondo», variante de prueba). */
+.cs-indice { margin-top: 3.4em; }
+.cs-indice > span { display: block; font-size: 3.6em; font-weight: 600; letter-spacing: 0.2em; color: var(--cs-ink2); margin-bottom: 1em; }
+.cs-indice ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.2em 1.6em; }
+.cs-indice li { display: flex; align-items: center; gap: 0.9em; padding: 0.9em 1.6em 0.9em 1em; border-radius: 99em; background: color-mix(in srgb, var(--accent) 9%, #141416); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.cs-indice li i { font-style: normal; font-size: 3.6em; font-weight: 700; width: 1.7em; height: 1.7em; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #121214; background: var(--accent); }
+.cs-indice li b { font-size: 4.8em; font-weight: 600; color: var(--cs-ink); }

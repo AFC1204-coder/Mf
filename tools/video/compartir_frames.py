@@ -162,7 +162,7 @@ def _stage_pausa(v: dict[str, Any], tag: str) -> tuple[str, str]:
     cd = int(v.get("countdown") or 0)
     return (
         f'<p class="cs-q-small">{_e(v.get("question"))}</p>'
-        + f'<div class="cs-think"><b>{cd}</b><span>{_e(v.get("kicker"))}</span><span class="cs-kic" data-icon="{_e(K.ICONOS["pensar"])}"></span></div>',
+        + (f'<div class="cs-think"><b>{cd}</b><span>{_e(v.get("kicker"))}</span><span class="cs-kic" data-icon="{_e(K.ICONOS["pensar"])}"></span></div>' if cd else _kicker(str(v.get("kicker") or ""))),
         "",
     )
 
@@ -375,6 +375,15 @@ def _medallon(v: dict[str, Any]) -> str:
     return '<div class="cs-medallones">' + "".join(f"<span>{_e(x)}</span>" for x in ini) + "</div>"
 
 
+def _indice(v: dict[str, Any]) -> str:
+    """El índice del vídeo junto al crédito: los tramos que vienen, numerados (rótulos de formato)."""
+    tramos = v.get("indice") or []
+    if not tramos:
+        return ""
+    items = "".join(f"<li><i>{j + 1}</i><b>{_e(t)}</b></li>" for j, t in enumerate(tramos))
+    return f'<div class="cs-indice"><span>{_e(v.get("indice_rotulo"))}</span><ol>{items}</ol></div>'
+
+
 def _stage_credito(v: dict[str, Any], tag: str) -> tuple[str, str]:
     rotulo = v.get("kicker") if v.get("kicker") != tag else K.ROTULOS["credito"]
     autor = f'<div class="cs-author">{_e(v.get("author"))}</div>' if v.get("author") else ""
@@ -383,7 +392,8 @@ def _stage_credito(v: dict[str, Any], tag: str) -> tuple[str, str]:
         + _kicker(rotulo, icono="credito")
         + f'<h1 class="cs-book{_largo(v.get("title", ""), 28, 52)}">{_e(v.get("title"))}</h1>'
         + autor
-        + f'<div class="cs-eje">{_e(v.get("eje"))}</div>',
+        + f'<div class="cs-eje">{_e(v.get("eje"))}</div>'
+        + _indice(v),
         "",
     )
 
