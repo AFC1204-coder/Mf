@@ -1,0 +1,69 @@
+{
+  "libro": "Antifragil",
+  "hallazgos": [
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "93d08a22-6c27-4165-8d09-8ca0e8505c27",
+      "severidad": "ERROR",
+      "frase": "Taleb trata el desorden como inherentemente beneficioso, pero esto es parcialmente falso.",
+      "problema": "El matiz atribuye a Taleb una postura que él no sostiene y luego presenta como corrección propia («cierto nivel de desorden moderado es antifrágil», «hay umbrales de daño») lo que es la tesis del propio Taleb. Taleb limita expresamente la antifragilidad: el beneficio crece con la intensidad del estresor solo «hasta cierto punto», la hormesis depende de la dosis y la respuesta es convexa solo hasta el punto de rotura. También es inexacta la frase siguiente «Taleb confunde antifragilidad con resiliencia a la destrucción total».",
+      "correcto": "Taleb: «For the antifragile, shocks bring more benefits (equivalently, less harm) as their intensity increases — up to a point»; en su definición matemática (Taleb y Douady) la respuesta beneficiosa vale solo hasta el punto de rotura. La crítica real y defendible es otra (que el libro no ofrece criterios operativos para saber dónde está el umbral), no que Taleb considere bueno todo desorden.",
+      "evidencia": "https://www.fooledbyrandomness.com/pebbles.pdf ; https://arxiv.org/abs/1808.00065v1 ; https://en.wikipedia.org/wiki/Antifragility"
+    },
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "93d08a22-6c27-4165-8d09-8ca0e8505c27",
+      "severidad": "DUDA",
+      "frase": "La premisa más radical de Taleb es que la mayoría de sistemas naturales y sociales NO funcionan optimalmente en orden. Funcionan mejor en desorden.",
+      "problema": "Exageración de la tesis. Taleb sostiene que los sistemas complejos/orgánicos se debilitan si se les priva de estresores y volatilidad (hasta cierto punto), no que «la mayoría de sistemas funcionan mejor en desorden» sin más; el propio libro clasifica muchos sistemas como frágiles, a los que el desorden daña. La misma exageración está en la idea «El orden perfecto es el signo de la mayor fragilidad», que se repite en «presentacion».",
+      "correcto": "«Complex systems are weakened, even killed, when deprived of stressors»: lo que daña es la supresión artificial de la variabilidad en sistemas antifrágiles, con el límite de la dosis.",
+      "evidencia": "https://fs.blog/antifragile/ ; https://en.wikipedia.org/wiki/Antifragility"
+    },
+    {
+      "pieza": "fondo-07",
+      "lesson_id": "58b8c949-5984-4edc-9839-3aef0eb0f4c4",
+      "severidad": "DUDA",
+      "frase": "Taleb conecta este principio con la historia antigua: los arquitectos romanos tenían que vivir bajo los puentes que diseñaban.",
+      "problema": "Lo que Taleb dice es que los romanos hacían a los ingenieros pasar un tiempo (dormir) bajo el puente que habían construido una vez terminado, no que los «arquitectos» tuvieran que «vivir» bajo sus puentes. Además es una anécdota que Taleb afirma sin fuente; no se ha encontrado respaldo histórico independiente, por lo que no debería darse como hecho histórico.",
+      "correcto": "Taleb: «The Romans forced engineers to sleep under a bridge once it was completed» / los ingenieros debían «spend some time under the bridge they built». Atribuirlo a Taleb («según Taleb») y con ese alcance.",
+      "evidencia": "https://fs.blog/learning-to-love-volatility/ ; https://www.commondreams.org/views/2012/12/07/having-skin-game"
+    },
+    {
+      "pieza": "fondo-07",
+      "lesson_id": "58b8c949-5984-4edc-9839-3aef0eb0f4c4",
+      "severidad": "DUDA",
+      "frase": "Los capitanes fenicios navegaban en los barcos que construían.",
+      "problema": "No se ha podido localizar este ejemplo en Antifrágil ni en reseñas o resúmenes del capítulo 23. Lo que sí consta de Taleb es la máxima general «Every captain goes down with every ship» y, en otros textos (Skin in the Game), el código de Hammurabi sobre el constructor cuya casa se derrumba. Tampoco se ha hallado respaldo histórico de la afirmación sobre los fenicios.",
+      "correcto": "Ejemplos verificables de Taleb: el capitán que se hunde con su barco (formulación genérica) y la ley de Hammurabi sobre el constructor.",
+      "evidencia": "https://en.wikipedia.org/wiki/Antifragile_(book) ; https://mises.org/mises-wire/under-skin"
+    },
+    {
+      "pieza": "fondo-07",
+      "lesson_id": "58b8c949-5984-4edc-9839-3aef0eb0f4c4",
+      "severidad": "DUDA",
+      "frase": "El resultado es lo que Taleb llama fragilización silenciosa: los riesgos se socializan mientras las ganancias se privatizan, y los errores de los que no tienen exposición son pagados por quienes sí la tienen.",
+      "problema": "No se encuentra que Taleb use el término «fragilización silenciosa». El término que el libro emplea para esto (capítulo 23) es «transferencia de fragilidad» (el problema de agencia como transferencia de fragilidad / antifragilidad a costa de otros). Se le atribuye un nombre que no parece suyo.",
+      "correcto": "Taleb habla de «the malignant transfer of fragility and antifragility from one party to the other» y del «agency problem as transfer of fragility».",
+      "evidencia": "https://www.goodreads.com/book/show/13642197 ; https://en.wikipedia.org/wiki/Antifragile_(book)"
+    },
+    {
+      "pieza": "fondo-06",
+      "lesson_id": "8c22850b-77a2-46ae-b2a1-dcc5e08bad86",
+      "severidad": "DUDA",
+      "frase": "Los ingenieros intentan eliminar la variabilidad, estandarizar las partes, crear redundancia mínima.",
+      "problema": "Simplificación que puede inducir a error y que no es la de Taleb. (a) La ingeniería de puentes, aviones o motores usa de forma rutinaria márgenes de seguridad y redundancia; (b) la contraposición que hace Taleb entre lo orgánico y lo mecánico (capítulo «El gato y la lavadora») se basa en la respuesta al estrés: lo vivo necesita estresores, se autorrepara y se atrofia sin uso; lo mecánico se desgasta con el uso y necesita reparación externa. La redundancia (dos riñones) la opone Taleb al diseño humano «ajustado y apalancado» y a la idea de eficiencia de los economistas, no a los ingenieros. Lo mismo afecta a la idea «La vida prospera mediante redundancia. Las máquinas colapsan cuando la pierden.» (repetida en «presentacion») y a «Un sistema mecánico perfecto es frágil».",
+      "correcto": "Taleb: la naturaleza construye con capas de redundancia («two kidneys») frente al diseño humano optimizado y apalancado; los sistemas complejos se debilitan si se les priva de estresores. El detalle del capítulo del gato y la lavadora se ha contrastado solo de memoria.",
+      "evidencia": "https://www.edge.org/response-detail/10199 ; https://fs.blog/antifragile/"
+    },
+    {
+      "pieza": "presentacion",
+      "lesson_id": "",
+      "severidad": "DUDA",
+      "frase": "Trilogía de la fragilidad.",
+      "problema": "El término de Taleb es «la Tríada» (the Triad: fragile, robust, antifragile), no «trilogía»; «trilogía» designa tres obras y puede confundirse con la serie de libros del autor. Se repite en «Trilogía fragilidad-robustez-antifragilidad» y en el título de fondo-01.",
+      "correcto": "«La Tríada: frágil, robusto, antifrágil».",
+      "evidencia": "https://en.wikipedia.org/wiki/Antifragile_(book)"
+    }
+  ],
+  "comprobado": "Con web: límite «hasta cierto punto» de la antifragilidad, anécdota del puente romano, terminología del capítulo 23 (transferencia de fragilidad), redundancia/dos riñones y estresores; solo de memoria: capítulo «El gato y la lavadora», problema de agencia en Adam Smith, Hayek 1945, Mises, Strauss y Howe y McGilchrist (sin incidencias que informar salvo lo indicado)."
+}
