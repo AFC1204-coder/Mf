@@ -11,6 +11,7 @@ from pathlib import Path
 from tools.video import compartir as K
 from tools.video import compartir_frames as CF
 from tools.video import lint as L
+from tools.video import text as T
 from tools.video.corpus import book_from_rows
 from tools.video.text import split_sentences as T_split
 from tools.video.scriptwriter import Part
@@ -1056,3 +1057,54 @@ class HistoriaTest(unittest.TestCase):
         for r in K.anecdotas(recargar=True).values():
             self.assertTrue(r["empieza"].strip(), r["leccion"])
             self.assertTrue(int(r["parrafo"]) >= 1, r["leccion"])
+
+
+class FondoFormatoNuevoTest(FondoConComprobacionYConexionesTest):
+    """Pregunta antes de explicar, caso primero, índice y segunda voz: todo con texto del corpus y rótulos declarados."""
+
+    CUERPO = "\n\n".join(
+        [
+            "Conocer los sesgos no impide caer en ellos, y por eso hace falta un proceso. " * 3,
+            "Decidir entre una sola opción y nada es decidir a ciegas. " * 4,
+            "Por ejemplo, una empresa que solo se pregunta si compra o no compra una fábrica. Al añadir una tercera opción real, la decisión cambia.",
+            "Quien amplía las opciones compara mejor. " * 4,
+        ]
+    )
+
+    def test_pregunta_antes_de_explicar_y_se_resuelve_despues_en_silencio(self):
+        pieza, book = self._fondo(self._leccion(cuerpo=self.CUERPO))
+        sec = [(s.kind, s.section, s.view.get("kicker")) for s in pieza.scenes]
+        antes = sec.index(("c-frase", "Pregunta", K.ROTULOS["predice"]))
+        self.assertLess(antes, next(i for i, s in enumerate(pieza.scenes) if s.section == "Explicación"))
+        despues = next(i for i, s in enumerate(pieza.scenes) if s.view.get("kicker") == K.ROTULOS["resuelve"])
+        self.assertGreater(despues, antes)
+        self.assertFalse(pieza.scenes[despues].narration)  # la pregunta ya se oyó: ahora solo se ve
+        self.assertEqual(sum(s.narration == "¿Por qué no basta con conocer los sesgos?" for s in pieza.scenes), 1)
+        self.assertEqual([i for i in L.lint_pieza(pieza, book) if i.level == "error"], [])
+
+    def test_sin_respuesta_en_el_cuerpo_no_se_pregunta_antes(self):
+        pieza, _ = self._fondo(self._leccion())
+        self.assertNotIn(K.ROTULOS["predice"], [s.view.get("kicker") for s in pieza.scenes])
+        self.assertIn(K.ROTULOS["comprueba"], [s.view.get("kicker") for s in pieza.scenes])
+
+    def test_abre_con_el_caso_que_la_leccion_cuenta_y_no_lo_repite(self):
+        pieza, book = self._fondo(self._leccion(cuerpo=self.CUERPO))
+        caso = T.paragraphs(self.CUERPO)[2]
+        self.assertEqual((pieza.scenes[0].section, pieza.scenes[0].narration), ("Caso", caso))
+        self.assertEqual(pieza.scenes[1].kind, "c-credito")
+        self.assertTrue(pieza.scenes[2].narration.endswith("Considerar al menos dos alternativas reales mejora el resultado."))
+        self.assertNotIn(caso, [s.narration for s in pieza.scenes if s.section == "Explicación"])
+        self.assertEqual([i for i in L.lint_pieza(pieza, book) if i.level == "error"], [])
+
+    def test_sin_caso_abre_con_la_idea(self):
+        pieza, _ = self._fondo(self._leccion())
+        self.assertEqual((pieza.scenes[0].section, pieza.scenes[0].view["kicker"]), ("Idea", K.ROTULOS["fondo"]))
+
+    def test_indice_junto_al_credito_y_segunda_voz_en_pregunta_y_matiz(self):
+        pieza, _ = self._fondo(self._leccion(cuerpo=self.CUERPO))
+        credito = next(s for s in pieza.scenes if s.kind == "c-credito")
+        self.assertGreaterEqual(len(credito.view["indice"]), 4)
+        self.assertTrue(set(credito.view["indice"]) <= set(K.ROTULOS.values()))
+        otra = {s.section for s in pieza.scenes if s.view.get("voz")}
+        self.assertEqual(otra, {"Pregunta", "Matiz"})
+        self.assertTrue(all(s.narration and s.view["voz"] == K.VOZ_EDGE_2 for s in pieza.scenes if s.view.get("voz")))

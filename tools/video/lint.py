@@ -410,11 +410,15 @@ def lint_pieza(pieza, book: Book) -> list[Issue]:
             dicho = " ".join(x.narration for x in pieza.scenes if x.kind == "c-frase" and x.section != "Explicación")
             if parrafos and all(f in dicho for f in T.split_sentences(parrafos[0])):
                 j = 1  # la pieza abrió con el primer párrafo entero
+            # El párrafo que la pieza contó entero al abrir, como caso, no se repite: es el único salto admitido.
+            abierto = {T.clean(p.text) for x in pieza.scenes if x.section == "Caso" for p in x.parts if p.origin == "leccion.cuerpo"}
             for s in pieza.scenes:
                 if s.section != "Explicación":
                     continue
                 for part in s.parts:
                     t = T.clean(part.text)
+                    while j < len(parrafos) and parrafos[j] in abierto and parrafos[j] != t:
+                        j += 1
                     if j < len(parrafos) and parrafos[j] == t:
                         j += 1
                     elif j == 0 and parrafos and parrafos[0].endswith(t) and all(f in dicho for f in T.split_sentences(parrafos[0][: -len(t)])):
