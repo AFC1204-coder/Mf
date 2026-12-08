@@ -109,10 +109,10 @@ ROTULOS = {
 # La pieza «a fondo» pregunta antes de explicar, enseña el índice del vídeo junto al crédito y repasa el esquema antes
 # del cierre (aprobado por el dueño en diciembre de 2026). MF_FONDO_V2=0 la deja como era, para comparar.
 FONDO_V2 = os.environ.get("MF_FONDO_V2") != "0"
-# Variantes de prueba (apagadas): abrir con el caso o la anécdota que la lección cuenta (MF_FONDO_GANCHO=1) y leer las
-# preguntas y el matiz con una segunda voz (MF_FONDO_VOZ2=1).
-FONDO_GANCHO = os.environ.get("MF_FONDO_GANCHO") == "1"
-FONDO_VOZ2 = os.environ.get("MF_FONDO_VOZ2") == "1"
+# Abrir con el caso o la anécdota que la lección cuenta, cuando lo hay (MF_FONDO_GANCHO=0 lo apaga), y leer las
+# preguntas y el matiz con una segunda voz (MF_FONDO_VOZ2=0 lo apaga).
+FONDO_GANCHO = os.environ.get("MF_FONDO_GANCHO") != "0"
+FONDO_VOZ2 = os.environ.get("MF_FONDO_VOZ2") != "0"
 VOZ_EDGE_2 = os.environ.get("MF_VOZ2") or "en-US-AvaMultilingualNeural"
 GANCHO_PALABRAS = 90  # un caso más largo retrasa demasiado la idea
 # Cómo se llama cada tramo en el índice (rótulos de formato, no contenido; no se leen).
