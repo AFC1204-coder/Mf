@@ -44,7 +44,7 @@ Los dos formatos de arriba son una serie: tienen sentido si ya estás en la bibl
 | Pieza | Qué cuenta | De qué campos sale | Cuántas |
 |---|---|---|---|
 | **`idea`** *(la principal, 1-2 min)* | La idea, en frío → de qué libro sale → **la explicación** (los primeros párrafos del cuerpo, enteros) → su esquema, pieza a pieza → el matiz → marca | `idea_clave` (o la idea redactada, o el arranque del cuerpo), el cuerpo, `datos/diagramas.json`, `autocorreccion` | Una por lección |
-| **`fondo`** *(a fondo, 3-5 min)* | La lección entera, suelta: la idea → libro → **todo el cuerpo**, párrafo a párrafo → sus esquemas leídos enteros → una pregunta para comprobar → con qué autores conecta → el matiz completo → qué probar → marca | los mismos, más `preguntas`, `conexion_cruzada`, `autores_relacionados` y `aplicacion_practica` | Una por lección con cuerpo (el 99 %) |
+| **`fondo`** *(a fondo, 3-5 min)* | La lección entera, suelta: el caso que la lección cuenta, si lo hay (si no, la idea) → libro e índice del vídeo → la idea → una pregunta **antes** de explicar, con pausa → **todo el cuerpo**, párrafo a párrafo → sus esquemas leídos enteros → la respuesta a la pregunta → con qué autores conecta → el matiz completo → qué probar → otra pregunta → el esquema entero como repaso → marca. Las preguntas y el matiz los lee una segunda voz (solo con Edge) | los mismos, más `preguntas`, `conexion_cruzada`, `autores_relacionados` y `aplicacion_practica` | Una por lección con cuerpo (el 99 %) |
 | **`recorrido`** *(idea a idea, 1-3 min)* | El libro, lección a lección: de qué va → el título y la idea literal de cada lección → la frase que las une → marca | `descripcion_breve`, `titulo` e `idea_clave` de cada lección, `datos/mapas.json` | Una por libro con tres lecciones con idea (403 de 519) |
 | `pregunta` | Una pregunta → 3 s para pensar → la respuesta y su porqué → libro → el matiz → marca | `preguntas` (la opción correcta y el arranque de la explicación; **las opciones falsas no salen**) | Una por lección que tenga una pregunta que se entienda sola (el 71 %) |
 | `practica` | Qué probar → la idea que hay detrás → libro → el matiz → marca | `aplicacion_practica`, la idea, `autocorreccion` | Una por lección |
@@ -197,6 +197,8 @@ python -m tools.video.cli seleccion                 # toda la biblioteca → too
 python -m tools.video.cli seleccion "Decisive"      # solo ese libro
 python -m tools.video.cli libro "Decisive" --format compartir --seleccionadas
 ```
+
+**Variantes de la pieza «a fondo»** (variables de entorno, todas encendidas por defecto; `=0` las apaga): `MF_FONDO_V2` (pregunta antes de explicar, índice y repaso), `MF_FONDO_GANCHO` (abrir con el caso o la anécdota aprobada de la lección; el párrafo va entero y no se repite en la explicación) y `MF_FONDO_VOZ2` (segunda voz para preguntas y matiz; `MF_VOZ2` elige cuál). Nada de esto añade texto: la pregunta, el caso y el matiz son los del corpus, y los rótulos están en `ROTULOS`.
 
 Con `--seleccionadas` salen **un vídeo del libro** y **la pieza larga («a fondo») de cada lección elegida**. El vídeo del libro es la pieza `presentacion`: el libro en una frase (el cierre del mapa), de qué va (la descripción), sus ideas centrales (las etiquetas del mapa) y el recorrido lección a lección, cada una con su idea literal; unos dos minutos. La tienen 403 de los 519 libros; los demás usan el recorrido o la presentación corta. `--piezas` cambia los tipos (p. ej. `--piezas presentacion,idea` para la versión corta de cada lección).
 
