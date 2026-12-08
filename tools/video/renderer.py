@@ -525,7 +525,7 @@ def render_episode(
     audio_dir = work_dir / "audio"
     for i, scene in enumerate(episode.scenes):
         if scene.narration:
-            res = tts.synthesize(scene.speech, audio_dir / f"escena_{i + 1:02d}.mp3", voice=voice)
+            res = tts.synthesize(scene.speech, audio_dir / f"escena_{i + 1:02d}.mp3", voice=(scene.view.get("voz") if isinstance(scene.view, dict) else None) or voice)
             datos = _decode_pcm(res.audio_path)
             if style.trim_tail_s is not None and res.word_timings:
                 # Edge deja ~1 s de silencio tras la última palabra, que se suma a la pausa del guion: en un vídeo

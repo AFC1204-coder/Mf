@@ -95,6 +95,7 @@ ROTULOS = {
     "resuelve": "LO QUE PREGUNTÁBAMOS",
     "repaso": "REPASO",
     "indice": "EN ESTE VÍDEO",
+    "tramo_caso": "Un caso",
     "tramo_idea": "La idea",
     "tramo_pregunta": "Una pregunta",
     "tramo_explica": "La explicación",
@@ -108,8 +109,14 @@ ROTULOS = {
 # La pieza «a fondo» pregunta antes de explicar, enseña el índice del vídeo junto al crédito y repasa el esquema antes
 # del cierre (aprobado por el dueño en diciembre de 2026). MF_FONDO_V2=0 la deja como era, para comparar.
 FONDO_V2 = os.environ.get("MF_FONDO_V2") != "0"
+# Variantes de prueba (apagadas): abrir con el caso o la anécdota que la lección cuenta (MF_FONDO_GANCHO=1) y leer las
+# preguntas y el matiz con una segunda voz (MF_FONDO_VOZ2=1).
+FONDO_GANCHO = os.environ.get("MF_FONDO_GANCHO") == "1"
+FONDO_VOZ2 = os.environ.get("MF_FONDO_VOZ2") == "1"
+VOZ_EDGE_2 = os.environ.get("MF_VOZ2") or "en-US-AvaMultilingualNeural"
+GANCHO_PALABRAS = 90  # un caso más largo retrasa demasiado la idea
 # Cómo se llama cada tramo en el índice (rótulos de formato, no contenido; no se leen).
-TRAMOS = {seccion: ROTULOS[clave] for seccion, clave in (("Idea", "tramo_idea"), ("Pregunta", "tramo_pregunta"), ("Explicación", "tramo_explica"),
+TRAMOS = {seccion: ROTULOS[clave] for seccion, clave in (("Caso", "tramo_caso"), ("Idea", "tramo_idea"), ("Pregunta", "tramo_pregunta"), ("Explicación", "tramo_explica"),
           ("Esquema", "tramo_esquema"), ("Ampliación", "tramo_detalle"), ("Conexiones", "tramo_conexion"), ("Matiz", "tramo_matiz"), ("Práctica", "tramo_practica"))}
 
 # Iconos (los 18 de la biblioteca, `lib/mapa.js`). Señalan **qué tipo de momento o de figura** es, igual que los
@@ -1749,13 +1756,33 @@ def pieza_fondo(book: Book, index: int, breve: bool = False) -> Pieza | None:
     explicacion = escenas_explicacion(lesson, None, ya_dicho=(idea,))
     if sum(T.n_words(s.narration) for s in explicacion) < 60:
         return None  # con tan poco cuerpo, la pieza «idea» ya lo dice todo
+    # Abrir con lo concreto: la anécdota aprobada de la lección o el párrafo que ella misma presenta como caso, entero.
+    # Después, la idea («La idea detrás.»); el párrafo ya contado no se repite en la explicación.
+    abre: list[Part] = []
+    if FONDO_GANCHO:
+        caso = caso_parrafo(lesson, [], GANCHO_PALABRAS)
+        abre = [p for p in anecdota_partes(lesson) if T.n_words(p.text) <= GANCHO_PALABRAS] or ([caso] if caso else [])
+        if abre and len(explicacion) > 2:
+            explicacion = [s for s in explicacion if T.clean(s.narration) != T.clean(abre[0].text)]
+        else:
+            abre = []
     figura = escenas_figura(lesson, max_words=FIGURA_FONDO)
     acompanar(explicacion, figura)  # el esquema, a la vista mientras se explica; después se recorre entero igualmente
     for scene in explicacion:
         enumerar(scene)  # un párrafo que enumera enseña su propia lista en lugar del esquema
+    if abre:
+        cabeza = [
+            escena_frase("Caso", "caso", ROTULOS["caso"], abre, tema_txt=tema(lesson), pause_after_s=0.5),
+            escena_credito(book),
+            escena_frase("Idea", "idea", ROTULOS["idea_detras"], [_fixed("idea_detras"), Part(idea, f"leccion.{origen}")], skip_parts=1, pause_after_s=0.4),
+        ]
+    else:
+        cabeza = [
+            _con_foto(escena_frase("Idea", "idea", ROTULOS["fondo"], [Part(idea, f"leccion.{origen}")], tema_txt=tema(lesson), pause_after_s=0.4), foto_de("leccion", lesson.id)),
+            escena_credito(book),
+        ]
     scenes: list[Scene] = [
-        _con_foto(escena_frase("Idea", "idea", ROTULOS["fondo"], [Part(idea, f"leccion.{origen}")], tema_txt=tema(lesson), pause_after_s=0.4), foto_de("leccion", lesson.id)),
-        escena_credito(book),
+        *cabeza,
         *(predice := escenas_predice(lesson) if FONDO_V2 else []),
         *explicacion,
         *_sin_pie_repetido(figura, lesson),
@@ -1781,6 +1808,10 @@ def pieza_fondo(book: Book, index: int, breve: bool = False) -> Pieza | None:
         if repaso:
             scenes.append(repaso)
         con_indice(scenes)
+    if FONDO_VOZ2:
+        for sc in scenes:
+            if sc.narration and (sc.section == "Matiz" or (sc.section == "Pregunta" and sc.kind == "c-frase")):
+                sc.view["voz"] = VOZ_EDGE_2  # otra voz para quien pregunta y para la nota de la biblioteca
     scenes.append(escena_cierre(book, recuerda=idea))
     return _base(
         book,
