@@ -2312,7 +2312,7 @@ function guardarNota(id){const ta=document.getElementById(`nota-${id}`);if(ta){s
 function toggleFavLecDetalle(id,btn){toggleFavLec(id,btn);btn.textContent=favLecs().includes(id)?'Guardada':'Guardar';}
 function volverDeLeccion(){if(libroActual)showView('lecciones');else showView('home');}
 
-let folioGestosBound=false, folioLock=false, folioX0=0, folioY0=0, folioAcc=0;
+let folioGestosBound=false, folioLock=false, folioX0=0, folioY0=0, folioAcc=0, folioToque=false;
 function irLeccionFolio(dir){
   const cont=document.getElementById('leccion-contenido');
   if(!cont||folioLock) return;
@@ -2342,11 +2342,14 @@ function bindFolioGestos(){
   if(!view||folioGestosBound) return;
   folioGestosBound=true;
   view.addEventListener('touchstart', e=>{
-    if(!folioTargetOK(e.target)) return;
-    const t=e.changedTouches[0]; folioX0=t.clientX; folioY0=t.clientY;
+    folioToque=false;
+    if(e.touches.length>1||!folioTargetOK(e.target)) return;   // un toque en un botón (p. ej. reproducir) no es un gesto de pasar hoja
+    const t=e.changedTouches[0]; folioX0=t.clientX; folioY0=t.clientY; folioToque=true;
   }, {passive:true});
+  view.addEventListener('touchcancel', ()=>{ folioToque=false; }, {passive:true});
   view.addEventListener('touchend', e=>{
-    if(!document.getElementById('view-leccion').classList.contains('active')) return;
+    const valido=folioToque; folioToque=false;
+    if(!valido||!document.getElementById('view-leccion').classList.contains('active')) return;
     const t=e.changedTouches[0];
     const dx=t.clientX-folioX0, dy=t.clientY-folioY0;
     if(Math.abs(dx)<72||Math.abs(dx)<Math.abs(dy)*1.25) return;
