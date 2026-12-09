@@ -36,11 +36,11 @@ Thinking, Fast and Slow
 # Tercer lote (docs/auditoria/2026-12-08-videos-lote-3): revisión de hechos sin errores ni dudas.
 Grit: The Power of Passion and Perseverance
 #
-# Del tercer lote, fuera de la cola hasta corregir lo que encontró la revisión (pendiente del visto bueno del dueño):
-#   Nudge
-#   El arte de la guerra
-#   Antifragil
-#   Fluir
+# Del mismo lote, con los errores corregidos en la biblioteca (correcciones-aplicadas.json) y los vídeos rehechos:
+Nudge
+El arte de la guerra
+Antifragil
+Fluir
 #
 # Fuera de la cola: la revisión de hechos (docs/auditoria/2026-12-05-videos-libros-originales-en-cola) deja cinco dudas
 # que no se pueden resolver sin el libro delante («cinco frases», «empatía táctica», «metafraseo»…):
