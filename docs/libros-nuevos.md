@@ -661,3 +661,12 @@ Publicados tras generar, verificar (verificador independiente con web), corregir
 - *Predatory Thinking*: «corregir» con 4 DUDA y ningún ERROR; corregido sin segunda verificación.
 - *The Supreme Doctrine*: primera verificación con ERROR (1955 presentado como año del original francés); corregido (1951 declarado) y segundo verificador independiente dio «publicar» (2 DUDA menores aplicadas: obra francesa en dos volúmenes desde 1951, y fuente de la cifra).
 - De la lista de 52, 22 títulos ya estaban en la biblioteca. Pendientes de confirmar con el usuario: *Sadhana*, *Concentration*, *Psychological Warfare*, el ensayo de C. S. Lewis y si «Blueprint» era otro libro distinto del de Plomin.
+
+## Lote 15 (6 libros publicados, de la lista de 52)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias en los 6). Con diagrama por lección y mapa por libro. En ningún caso el verificador pudo leer el texto del libro: se apoyó en bibliografía y reseñas, así que las lecciones se limitan a tesis generales y las lecturas propias están marcadas.
+- *The Wages of Destruction* (Adam Tooze, 2006; confianza media), *The Strange Death of Europe* (Douglas Murray, 2017; media), *Genghis Khan and the Making of the Modern World* (Jack Weatherford, 2004; media), *American Caesar* (William Manchester, 1978; media), *Twelve Against the Gods* (William Bolitho, 1929; baja), *Eichmann en Jerusalén. Informe sobre la banalidad del mal* (Hannah Arendt; original inglés 1963; media).
+- *Genghis Khan*: la primera verificación halló un ERROR de redacción (frase invertida sobre la tolerancia religiosa); se corrigió y un segundo verificador independiente dio «publicar» (2 DUDA menores aplicadas: «el papel» → «la imprenta», «los historiadores» → «algunos historiadores»).
+- *Strange Death* (ensayo polémico): las tesis van como del autor, con las críticas; se retiraron dos afirmaciones no comprobadas (que la inmigración «por sí sola» no sería decisiva; que el autor rechaza la etiqueta de «reemplazo»).
+- *Eichmann*: DUDA corregidas (motivación atribuida a Arendt, «odio profundo», sobre los consejos judíos); se nombra a Stangneth sin año.
+- *Twelve Against the Gods*: no se enumeran los doce personajes (las fuentes dan listas distintas); lecciones generales sobre el aventurero frente al orden, con lecturas propias marcadas.
+- *Wages* y *American Caesar*: solo DUDA menores (suavizados: «factor de peso», «relativamente», analogía César–MacArthur como tesis central).
