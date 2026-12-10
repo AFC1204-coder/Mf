@@ -670,3 +670,13 @@ Publicados tras generar, verificar (verificador independiente con web), corregir
 - *Eichmann*: DUDA corregidas (motivación atribuida a Arendt, «odio profundo», sobre los consejos judíos); se nombra a Stangneth sin año.
 - *Twelve Against the Gods*: no se enumeran los doce personajes (las fuentes dan listas distintas); lecciones generales sobre el aventurero frente al orden, con lecturas propias marcadas.
 - *Wages* y *American Caesar*: solo DUDA menores (suavizados: «factor de peso», «relativamente», analogía César–MacArthur como tesis central).
+
+## Lote 16 (7 libros publicados, de la lista de 52)
+Publicados tras generar, verificar (verificador independiente con web), corregir y comprobar la carga con huellas (0 diferencias en los 7). Con diagrama por lección y mapa por libro. En ningún caso el verificador pudo leer el texto del libro (sin acceso a mises.org, Wikisource, etc.): se apoyó en bibliografía, reseñas y conocimiento sólido, así que las lecciones son de tesis generales y las lecturas propias están marcadas.
+- *The Vision of the Anointed* (Sowell, 1995; media), *The Revolt of the Public* (Gurri, 2014, ed. ampliada 2018; media), *On Power* (Jouvenel; original francés 1945, ed. inglesa 1949; media), *The Fiat Standard* (Ammous, 2021; media), *What Has Government Done to Our Money?* (Rothbard, 1963; alta), *La ley* (Bastiat, 1850; alta), *Lo que se ve y lo que no se ve* (Bastiat, 1850; media).
+- Obras de tesis fuertes (Sowell, Gurri, Jouvenel, Ammous, Rothbard): se presentan como tesis del autor, con las críticas de la corriente contraria en la autocorrección de cada lección.
+- *La ley*: la primera verificación halló un ERROR (se decía que la última línea del ensayo era la crítica a la mentalidad del legislador; es un pasaje central, no el final). Corregido y segundo verificador independiente: «publicar»; 3 DUDA menores aplicadas.
+- *Rothbard*: la primera verificación halló un ERROR (se decía que el libro dejaba abierta la vía de transición al patrón oro, cuando detalla un plan por pasos). Corregido y segundo verificador independiente: «publicar»; DUDA menor aplicada (definición de inflación). El año 1963 (primera edición, Pine Tree Press) tiene discrepancia con fichas que dan 1964.
+- *On Power*: el verificador no halló fuente de la edición inglesa de 1948; se dejó 1949; el «trinquete» se atribuye a Higgs como imagen posterior.
+- *Anointed*: «the benighted» traducido como «ignorantes»; se aclara que la «visión restringida» viene de *A Conflict of Visions*.
+- *Revolt*, *Fiat*, *Lo que se ve*: solo DUDA menores (suavizados; asimetría de grupos atribuida a categorías posteriores de la lección).
