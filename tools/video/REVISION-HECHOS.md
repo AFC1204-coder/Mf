@@ -7,6 +7,8 @@ En la primera pasada (25 libros, diciembre de 2026) encontró 11 errores y 42 du
 y las correcciones en `docs/auditoria/2026-12-05-correcciones-biblioteca.md`).
 
 **Regla: un libro no entra en `cola_youtube.txt` sin pasar esta revisión.**
+Lo comprueba `python -m tools.video.cola_youtube --sin-revision` (y un test): cada libro de la cola necesita su
+`<título>.informe.json` en `docs/auditoria/`.
 
 ## Pasos
 

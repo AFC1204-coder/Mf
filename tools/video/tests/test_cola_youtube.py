@@ -30,6 +30,16 @@ class ColaTest(unittest.TestCase):
             C.escribir_retenidas({("decisive", "fondo-01"): "la escucha falló, con comas"}, ruta)
             self.assertEqual(C.leer_retenidas(ruta), {("decisive", "fondo-01"): "la escucha falló, con comas"})
 
+    def test_ningun_libro_entra_en_la_cola_sin_revision_de_hechos(self):
+        self.assertEqual(C.sin_revision(), [], "libros en cola_youtube.txt sin informe en docs/auditoria (REVISION-HECHOS.md)")
+
+    def test_detecta_el_libro_sin_informe(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "lote").mkdir()
+            (Path(d) / "lote" / "how-to-live-or-a-life-of-montaigne-in-one.md.informe.json").write_text("{}", encoding="utf-8")
+            cola = ["How to Live, or A Life of Montaigne in One Question", "Un libro sin revisar", "Howard"]
+            self.assertEqual(C.sin_revision(cola, Path(d)), ["Un libro sin revisar", "Howard"])
+
 
 if __name__ == "__main__":
     unittest.main()

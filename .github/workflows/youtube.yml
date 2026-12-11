@@ -77,6 +77,7 @@ jobs:
       - name: Qué toca hoy
         id: cola
         run: |
+          python -m tools.video.cola_youtube --sin-revision
           python -m tools.video.cola_youtube --max "$CUANTAS" --plan > libros.txt
           cat libros.txt
           echo "hay=$([ -s libros.txt ] && echo si || echo no)" >> "$GITHUB_OUTPUT"

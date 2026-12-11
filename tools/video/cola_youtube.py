@@ -27,6 +27,30 @@ def libros_en_cola(ruta: Path = COLA) -> list[str]:
     return [l.strip() for l in ruta.read_text(encoding="utf-8").splitlines() if l.strip() and not l.lstrip().startswith("#")]
 
 
+AUDITORIA = RAIZ.parent.parent / "docs" / "auditoria"
+
+
+def _clave(texto: str) -> str:
+    import re
+    import unicodedata
+
+    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()).strip()
+
+
+def sin_revision(cola: list[str] | None = None, auditoria: Path = AUDITORIA) -> list[str]:
+    """Libros de la cola sin informe de la revisión de hechos (`REVISION-HECHOS.md`): no deberían estar en ella.
+
+    El informe se reconoce por el nombre del fichero (`<título>.informe.json`, que puede ir recortado).
+    """
+    informes = [_clave(f.name.split(".")[0]) for f in auditoria.glob("*/*.informe.json")] if auditoria.is_dir() else []
+    faltan = []
+    for titulo in libros_en_cola() if cola is None else cola:
+        k = _clave(titulo)
+        if not any(i and (k == i or (len(i) >= 12 and k.startswith(i)) or i.startswith(k + " ")) for i in informes):
+            faltan.append(titulo)
+    return faltan
+
+
 RETENIDAS = RAIZ / "retenidas.csv"  # piezas que fallaron la escucha: no se vuelven a generar ni a intentar hasta que alguien quite su línea
 
 
@@ -75,7 +99,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max", type=int, default=2, help="Cuántas piezas como mucho (por defecto 2).")
     ap.add_argument("--solo-libros", action="store_true", help="Imprime solo el título de cada libro, una línea por libro.")
     ap.add_argument("--plan", action="store_true", help="Una línea por libro, «título<TAB>vertical<TAB>fondo» con 1 o 0 según haya que generar esa clase de pieza.")
+    ap.add_argument("--sin-revision", action="store_true", help="Lista los libros de la cola sin informe de revisión de hechos y termina (código 1 si hay alguno).")
     args = ap.parse_args(argv)
+    if args.sin_revision:
+        faltan = sin_revision()
+        print("\n".join(faltan) if faltan else "Todos los libros de la cola tienen su informe de revisión de hechos.")
+        return 1 if faltan else 0
     for titulo, claves in pendientes(args.max):
         if args.plan:
             print(f"{titulo}\t{int(any(not c.startswith('fondo') for c in claves))}\t{int(any(c.startswith('fondo') for c in claves))}")
