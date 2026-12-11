@@ -1,0 +1,78 @@
+{
+ "libro": "The Psychology of Money",
+ "hallazgos": [
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "641060c1-0c3b-4357-be12-9a43d731acee",
+   "severidad": "ERROR",
+   "frase": "Y dentro de ese 7%, un puñado diminuto (Apple, Amazon, Microsoft) explica la mayor parte de la rentabilidad total del índice.",
+   "problema": "Housel no dice esto del Russell 3000. El dato que cita (J.P. Morgan Asset Management, desde 1980) es que prácticamente toda la rentabilidad del índice vino del 7 % de las empresas; no afirma que tres empresas dentro de ese 7 % expliquen la mayor parte. Los ejemplos de Amazon y Apple los da en otro párrafo y con otro alcance (su peso en la rentabilidad del S&P 500 en 2018, del orden del 6-7 % cada una), y Microsoft no figura en ese pasaje. Además el dato es falso como hecho: en el estudio de Bessembinder las cinco mayores creadoras de riqueza suman en torno al 10 % del total, no «la mayor parte». Se repite en el esquema («Un puñado de empresas explica la mayor parte de la rentabilidad del índice.») y en la respuesta de la pregunta («Un puñado diminuto dentro de ese 7% explica la mayor parte del retorno total del índice»).",
+   "correcto": "Lo que dice el libro: el 40 % de los componentes del Russell 3000 perdió al menos el 70 % de su valor y no se recuperó, y prácticamente toda la rentabilidad del índice procede del 7 % de empresas que lo superaron por al menos dos desviaciones típicas.",
+   "evidencia": "https://stansberryresearch.com/articles/tails-you-win-essential-wisdom-from-americas-best-performing-stocks-let-your-winners-run-my-netflix-story-when-the-stock-market-doesnt-need-the-economy ; https://alphaarchitect.com/2017/01/26/treasury-bills-outperform-stocks-say/ ; https://youexec.com/book-summaries/psychology-of-money"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "641060c1-0c3b-4357-be12-9a43d731acee",
+   "severidad": "DUDA",
+   "frase": "De ellas, el 40% pierde valor de forma permanente.",
+   "problema": "Simplificación que cambia el dato: no es que el 40 % «pierda valor» sin más, sino que el 40 % de los componentes del índice desde 1980 perdió al menos el 70 % de su valor desde máximos y no lo recuperó (estudio de J.P. Morgan que cita Housel). Dicho en presente y sin umbral ni periodo, suena a ley general. Se repite en el esquema («40 %. pierde valor de forma permanente.») y en la respuesta.",
+   "correcto": "Desde 1980, el 40 % de las empresas que han pasado por el Russell 3000 perdió al menos el 70 % de su valor y nunca se recuperó.",
+   "evidencia": "https://stansberryresearch.com/articles/tails-you-win-essential-wisdom-from-americas-best-performing-stocks-let-your-winners-run-my-netflix-story-when-the-stock-market-doesnt-need-the-economy"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "641060c1-0c3b-4357-be12-9a43d731acee",
+   "severidad": "DUDA",
+   "frase": "Porque si 7 de cada 10 inversiones son mediocres, el inversor se siente incompetente incluso cuando su estrategia es óptima.",
+   "problema": "La cifra «7 de cada 10» no procede del libro ni de los datos citados en la lección (40 % y 7 %) y se confunde con el 7 % de la misma lección. Es una cifra inventada presentada como premisa.",
+   "correcto": "El libro no da un «7 de cada 10»; lo más cercano es que se puede acertar la mitad de las veces y aun así ganar mucho. Mejor «si la mayoría de las inversiones son mediocres».",
+   "evidencia": "https://youexec.com/book-summaries/psychology-of-money"
+  },
+  {
+   "pieza": "fondo-05",
+   "lesson_id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+   "severidad": "ERROR",
+   "frase": "Además, la investigación de Kahneman muestra que el efecto del ingreso sobre el bienestar tiene un techo (aproximadamente 75.000 USD en su estudio original, ajustado por inflación) — por encima del cual más dinero no compra más felicidad, pero por debajo del cual menos dinero sí genera sufrimiento real.",
+   "problema": "Tres fallos. (1) El estudio de Kahneman y Deaton (2010) solo halló la meseta en el bienestar emocional diario; la evaluación de la vida seguía subiendo con el ingreso, así que «más dinero no compra más felicidad» ya era inexacto. (2) El propio Kahneman lo corrigió: en Killingsworth, Kahneman y Mellers (PNAS, 2023) el bienestar emocional sigue creciendo con el ingreso para la mayoría, y la meseta solo aparece en la minoría más infeliz, en torno a 100.000 USD. (3) 75.000 USD es la cifra nominal de 2010, no una cifra «ajustada por inflación» (ajustada son unos 100.000).",
+   "correcto": "Kahneman y Deaton (2010): el bienestar emocional se aplanaba hacia los 75.000 USD de entonces; la satisfacción vital no. Revisión de 2023 con el propio Kahneman: no hay techo para la mayoría; solo para el grupo más infeliz.",
+   "evidencia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10068796/ ; https://sciencedaily.com/releases/2023/03/230306163006.htm"
+  },
+  {
+   "pieza": "fondo-05",
+   "lesson_id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+   "severidad": "DUDA",
+   "frase": "Las personas con altos ingresos pero sin control sobre su agenda reportan niveles de estrés y satisfacción similares a personas con ingresos mucho menores.",
+   "problema": "Se presenta como hallazgo «documentado por la investigación» sin fuente identificable. Lo que cita Housel es una frase del psicólogo Angus Campbell (1981) sobre la sensación de control como predictor fiable del bienestar; no hay en el libro una comparación de estrés entre rentas altas sin control y rentas bajas. Igual de fuerte es «La investigación en bienestar confirma que la autonomía percibida es el predictor más robusto de satisfacción vital, por encima del ingreso absoluto» en la respuesta.",
+   "correcto": "Housel se apoya en Campbell (The Sense of Wellbeing in America, 1981): tener sensación de controlar la propia vida predice el bienestar mejor que las condiciones objetivas que él estudió. Conviene atribuirlo así y retirar la comparación concreta.",
+   "evidencia": "https://www.goodreads.com/work/quotes/65374007"
+  },
+  {
+   "pieza": "fondo-05",
+   "lesson_id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+   "severidad": "DUDA",
+   "frase": "el flow — la experiencia óptima — requiere autonomía en la elección de actividades, confirmando que el control sobre el tiempo no es solo un lujo sino una condición necesaria para el rendimiento psicológico óptimo.",
+   "problema": "Las condiciones del flujo según Csikszentmihalyi son metas claras, retroalimentación inmediata y equilibrio entre reto y habilidad; la libre elección de la actividad no es un requisito (él mismo halló más flujo en el trabajo que en el ocio). «Confirmando» atribuye a Fluir una conclusión que no saca.",
+   "correcto": "El flujo requiere metas claras, feedback y equilibrio reto-habilidad; la autonomía no figura como condición necesaria.",
+   "evidencia": "https://en.wikipedia.org/wiki/Flow_(psychology)"
+  },
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "3b6f775d-b7e2-47f7-a06c-83e771503067",
+   "severidad": "DUDA",
+   "frase": "¿Qué es la \"asimetría narrativa\" que Housel identifica respecto al éxito y el fracaso?",
+   "problema": "«Asimetría narrativa» entre comillas y atribuida a Housel no es un término del libro; es una etiqueta de la lección. La idea (atribuimos el éxito al mérito y el fracaso a malas decisiones, infravalorando suerte y riesgo) sí es de Housel. No se encontró el término en ninguna fuente sobre el libro.",
+   "correcto": "Housel habla de suerte y riesgo como «siblings»/«doppelgangers»; no acuña «asimetría narrativa». Quitar las comillas o decir «lo que esta lección llama».",
+   "evidencia": "https://www.goodreads.com/work/quotes/65374007"
+  },
+  {
+   "pieza": "fondo-07",
+   "lesson_id": "4fc01613-6e70-42a4-b10e-d90ff8b21ebf",
+   "severidad": "DUDA",
+   "frase": "¿Por qué Housel argumenta que el ahorro sin objetivo definido es superior al ahorro planificado por metas?",
+   "problema": "Exagera la tesis. En el capítulo «Save Money» Housel dice que no hace falta un motivo concreto para ahorrar y que ahorrar para lo imprevisible es una de las mejores razones; no sostiene que sea «superior» al ahorro por metas (que da por bueno) ni que «desafíe la ortodoxia». La comparación de los 50.000 euros repartidos en cinco fondos tampoco es del libro.",
+   "correcto": "Housel: ahorrar no requiere un objetivo específico; ahorrar para una casa o la jubilación está bien, pero el ahorro sin destino da flexibilidad ante lo impredecible.",
+   "evidencia": "https://ca.finance.yahoo.com/news/author-qa-with-morgan-housel-banking-on-the-things-that-never-change-132130037.html"
+  }
+ ],
+ "comprobado": "Con web: datos del Russell 3000 (J.P. Morgan vía fuentes secundarias; no se pudo abrir el texto del libro), concentración de retornos (Bessembinder), Kahneman-Deaton 2010 y la revisión de 2023, muerte de Kent Evans y terminal de Lakeside, respuesta de Housel sobre el ahorro sin destino. Solo de memoria: cita de Campbell, pasaje de Amazon/Apple en el S&P 500 de 2018, condiciones del flujo, contenidos de Taleb, Duke, DeMarco, Schwartz y Bahcall."
+}

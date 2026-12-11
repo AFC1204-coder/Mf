@@ -1,0 +1,69 @@
+{
+ "libro": "Thinking in Systems",
+ "hallazgos": [
+  {
+   "pieza": "fondo-08",
+   "lesson_id": "4cb8bf9c-9c8d-46a9-b195-7580cce25c47",
+   "severidad": "ERROR",
+   "frase": "Meadows introduce el concepto de que los sistemas tienen fronteras naturales determinadas por la estructura de sus bucles de retroalimentación más importantes.",
+   "problema": "Meadows sostiene lo contrario: no hay fronteras naturales. Escribe que no existen sistemas separados, que el mundo es un continuo, que no hay una única frontera legítima que trazar y que dónde ponerla depende del propósito de la discusión; las fronteras «son obra nuestra» y deben reconsiderarse para cada problema. Tampoco es suya la regla de la frase siguiente («La señal de frontera incorrecta es que el modelo produce predicciones sistemáticamente erróneas en una dirección»). El propio matiz de la lección («Meadows no ofrece criterios») depende de esta atribución falsa: su criterio es el propósito.",
+   "correcto": "Meadows: «There are no separate systems. The world is a continuum. Where to draw a boundary around a system depends on the purpose of the discussion»; «There is no single, legitimate boundary to draw around a system».",
+   "evidencia": "https://www.goodreads.com/quotes/1332893-there-are-no-separate-systems-the-world-is-a-continuum ; https://jarango.com/2021/04/21/redrawing-system-boundaries/"
+  },
+  {
+   "pieza": "fondo-08",
+   "lesson_id": "4cb8bf9c-9c8d-46a9-b195-7580cce25c47",
+   "severidad": "DUDA",
+   "frase": "La elección de fronteras es el acto de modelado más importante y más silencioso — y Meadows argumenta que la mayoría de fallos de comprensión sistémica provienen de fronteras mal trazadas.",
+   "problema": "No se encuentra en el libro que «la mayoría» de los fallos venga de las fronteras ni que sea «el acto de modelado más importante». Meadows trata las fronteras como una entre varias fuentes de sorpresa (junto a la no linealidad, los retrasos, los factores limitantes y la racionalidad limitada). El esquema repite la atribución: «Meadows: el acto de modelado más importante y más silencioso.»",
+   "correcto": "Meadows: las fronteras mal elegidas son una de las razones por las que los sistemas nos sorprenden; advierte de olvidar que las hemos creado nosotros.",
+   "evidencia": "https://jarango.com/2021/04/21/redrawing-system-boundaries/"
+  },
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "218d9ac1-efd0-4cd5-9590-f009b07399d2",
+   "severidad": "DUDA",
+   "frase": "Un solo bucle. Un patrón de comportamiento. Lineal y predecible.",
+   "problema": "Un solo bucle de retroalimentación no produce comportamiento lineal: en Meadows un bucle reforzador da crecimiento exponencial y uno compensador una aproximación asintótica a la meta. El oyente aprende que «un bucle = lineal», que es falso.",
+   "correcto": "Un bucle reforzador: crecimiento (o colapso) exponencial; un bucle compensador: búsqueda de meta. Quitar «Lineal».",
+   "evidencia": "https://www.goodreads.com/work/quotes/3873538"
+  },
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "218d9ac1-efd0-4cd5-9590-f009b07399d2",
+   "severidad": "DUDA",
+   "frase": "Taleb (El Cisne Negro) describe los cambios de dominancia de bucles como el mecanismo generador de Cisnes Negros: los sistemas que han estado en un régimen estable durante mucho tiempo acumulan fragilidad invisible hasta el cambio de dominancia, que produce el evento extremo que los modelos basados en el comportamiento pasado no podían predecir.",
+   "problema": "Taleb no habla de «dominancia de bucles» ni propone ese mecanismo; el vocabulario es de Meadows y el puente es de la lección. Además, la idea de que la estabilidad prolongada acumula fragilidad oculta es de Antifrágil (y del artículo con Blyth de 2011), no la tesis de El Cisne Negro, que insiste en la impredecibilidad.",
+   "correcto": "Formular como lectura propia: «puede leerse junto a Taleb…», y citar Antifrágil para la fragilidad acumulada.",
+   "evidencia": "https://en.wikipedia.org/wiki/The_Black_Swan:_The_Impact_of_the_Highly_Improbable"
+  },
+  {
+   "pieza": "fondo-09",
+   "lesson_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+   "severidad": "DUDA",
+   "frase": "La trampa de la adicción de Meadows es estructuralmente idéntica al concepto de escalada del compromiso que Kahneman documenta — ambos describen mecanismos donde las inversiones pasadas distorsionan las decisiones presentes creando dependencia.",
+   "problema": "Dos problemas. La «escalada del compromiso» es un concepto de Barry Staw (1976); Kahneman trata la falacia del coste hundido. Y no son «estructuralmente idénticos»: la trampa de adicción de Meadows (trasladar la carga al interventor) no trata de inversiones pasadas, sino de una solución que debilita la capacidad del sistema de resolver el problema por sí mismo.",
+   "correcto": "Escalada del compromiso: Staw, «Knee-Deep in the Big Muddy» (1976). La adicción de Meadows es otra estructura; como mucho «recuerda a».",
+   "evidencia": "https://en.wikipedia.org/wiki/Escalation_of_commitment ; https://www.gwern.net/doc/psychology/cognitive-bias/sunk-cost/1976-staw.pdf"
+  },
+  {
+   "pieza": "fondo-09",
+   "lesson_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+   "severidad": "DUDA",
+   "frase": "La trampa de la deriva hacia bajo rendimiento conecta con el fragilismo de Taleb: la eliminación gradual del estrés moderado (el estándar exigente) produce deterioro sistémico que no se detecta hasta que el sistema falla ante un estrés que antes habría absorbido.",
+   "problema": "«Fragilismo» no es un concepto de Taleb; su término es «fragilista» (quien fragiliza sistemas interviniendo). La idea de que suprimir estresores debilita es de Antifrágil, pero equipararla a la deriva de estándares es una lectura de la lección.",
+   "correcto": "Taleb: «fragilista» y la tesis de que privar a un sistema de estresores lo fragiliza (Antifrágil).",
+   "evidencia": "https://en.wikipedia.org/wiki/Antifragile_(book)"
+  },
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "84e35f90-dbf2-4894-a5f7-c1836e0d330e",
+   "severidad": "DUDA",
+   "frase": "La diferencia entre un sistema frágil y uno antifrágil frecuentemente es simplemente el nivel de sus stocks de reserva — Taleb lo llama optionalidad; Meadows lo llama resiliencia.",
+   "problema": "Taleb no llama «opcionalidad» a las reservas: las llama redundancia. La opcionalidad es otra cosa (tener opciones con ganancia asimétrica). Además, Taleb distingue expresamente lo resiliente/robusto (aguanta) de lo antifrágil (mejora con el desorden), de modo que unas reservas dan robustez, no antifragilidad; la frase borra la distinción central de su libro. Para Meadows la resiliencia tampoco es solo el nivel de los stocks, sino la riqueza de bucles que restauran el sistema.",
+   "correcto": "Taleb: reservas = redundancia; robusto ≠ antifrágil. Meadows: la resiliencia nace de muchos bucles de retroalimentación capaces de restaurar el sistema.",
+   "evidencia": "https://en.wikipedia.org/wiki/Antifragile_(book)"
+  }
+ ],
+ "comprobado": "Con web: citas de Meadows sobre las fronteras (fuentes secundarias y Goodreads; el PDF del capítulo no era accesible), autoría de la escalada del compromiso (Staw). De memoria: definiciones de stock/flow, dominancia cambiante, lista de trampas, comportamiento de un solo bucle, y la terminología de Taleb (redundancia, opcionalidad, fragilista) y de Deutsch."
+}
