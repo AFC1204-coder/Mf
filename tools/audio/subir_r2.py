@@ -2,14 +2,15 @@
 
     CLOUDFLARE_API_TOKEN=… python -m tools.audio.subir_r2 --cuenta <id de cuenta> --cubo mentefria-audio --base https://pub-….r2.dev/
 
-El token necesita el permiso «Workers R2 Storage: Edit». Solo sube lo que falta o ha cambiado (compara el tamaño con el
-que hay en el cubo). Al terminar escribe `base` en `datos/audios.json`: desde ese momento la app pide los audios al
+El token necesita el permiso «Workers R2 Storage: Edit». Solo sube lo que falta o ha cambiado (compara la huella MD5 con
+la etiqueta del cubo: dos grabaciones distintas pueden pesar lo mismo). Al terminar escribe `base` en `datos/audios.json`: desde ese momento la app pide los audios al
 cubo y la carpeta `audio/` del repositorio deja de hacer falta.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import sys
 import time
@@ -26,16 +27,16 @@ def _cabeceras() -> dict[str, str]:
     return {"Authorization": f"Bearer {os.getenv('CLOUDFLARE_API_TOKEN') or 'proxy-injected'}"}
 
 
-def en_cubo(cuenta: str, cubo: str) -> dict[str, int]:
-    """Lo que ya hay en el cubo: nombre → tamaño."""
-    hay: dict[str, int] = {}
+def en_cubo(cuenta: str, cubo: str) -> dict[str, str]:
+    """Lo que ya hay en el cubo: nombre → etiqueta (el MD5 del archivo, al subirse de una vez)."""
+    hay: dict[str, str] = {}
     cursor = ""
     while True:
         r = requests.get(f"{API}/accounts/{cuenta}/r2/buckets/{cubo}/objects", headers=_cabeceras(), params={"per_page": 1000, **({"cursor": cursor} if cursor else {})}, timeout=60)
         r.raise_for_status()
         d = r.json()
         for o in d.get("result") or []:
-            hay[str(o.get("key"))] = int(o.get("size") or 0)
+            hay[str(o.get("key"))] = str(o.get("etag") or "").strip('"').lower()
         info = d.get("result_info") or {}
         cursor = str(info.get("cursor") or "")
         if not cursor or not info.get("is_truncated"):
@@ -73,10 +74,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  ✗ {leccion_id}: no está ni en audio/ ni en el cubo", flush=True)
                 fallidos += 1
             continue
-        if hay.get(mp3.name) == mp3.stat().st_size:
+        datos = mp3.read_bytes()
+        if hay.get(mp3.name) == hashlib.md5(datos).hexdigest():
             continue
         try:
-            subir(args.cuenta, args.cubo, mp3.name, mp3.read_bytes())
+            subir(args.cuenta, args.cubo, mp3.name, datos)
             subidos += 1
         except Exception as exc:  # noqa: BLE001 (un archivo que falla no detiene la subida)
             print(f"  ✗ {mp3.name}: {exc}", flush=True)
