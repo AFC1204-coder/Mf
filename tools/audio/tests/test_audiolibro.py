@@ -9,7 +9,8 @@ def test_huella_igual_que_en_la_app():
     # El mismo valor está fijado en tests/audio.test.js: si una de las dos cuentas cambia, falla uno de los dos.
     assert G.huella_texto("Señal — antojo", "Uno.\n\nDos «tres» 😀.", "Pero no siempre.") == "f5bf28c3"
     assert G.huella_texto(None, None, None) == G.huella_texto("", "", "")
-    assert G.huella_texto("a", "b", "c") != G.huella_texto("a", "b ", "c")
+    assert G.huella_texto("a", "b", "c") == G.huella_texto("a", "b ", " c")  # los espacios del borde no cuentan (como en la app)
+    assert G.huella_texto("a", "b", "c") != G.huella_texto("a", "b.", "c")
 
 
 def test_partes_solo_texto_de_la_leccion_y_las_dos_formulas():
