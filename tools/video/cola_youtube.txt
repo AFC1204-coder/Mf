@@ -42,6 +42,19 @@ El arte de la guerra
 Antifragil
 Fluir
 #
+# Cuarto lote (docs/auditoria/2026-12-11-videos-lote-4): errores y dudas corregidos en la biblioteca
+# (correcciones-aplicadas.json), audios regrabados y vídeos rehechos:
+The Selfish Gene
+El Cisne Negro
+Never Split the Difference
+Why We Sleep
+Mindset: The New Psychology of Success
+Los 7 hábitos de la gente altamente efectiva
+The Psychology of Money
+Las 48 Leyes del Poder
+The Structure of Scientific Revolutions
+Thinking in Systems
+#
 # Fuera de la cola: la revisión de hechos (docs/auditoria/2026-12-05-videos-libros-originales-en-cola) deja cinco dudas
 # que no se pueden resolver sin el libro delante («cinco frases», «empatía táctica», «metafraseo»…):
 #   Verbal Judo
