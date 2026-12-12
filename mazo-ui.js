@@ -119,16 +119,21 @@ function mazoFichaHtml(f, i, n) {
       <div class="mz-acc mz-ver"><button type="button" class="mz-btn" onclick="mazoVer(${i})">Ver la idea</button></div>${pie}</article>`;
   if (f.tipo === 'idea' && lec) {
     const fig = (typeof Diagrama !== 'undefined' ? Diagrama.deLeccion(lec) : []).slice(0, 1).map(Diagrama.render).join('');
-    const amp = [lec.autocorreccion && `<p class="mz-amp-k">El matiz</p><p class="mz-txt">${esc(Mazo.extracto(lec.autocorreccion, 360))}</p>`,
-                 lec.aplicacion_practica && `<p class="mz-amp-k">Para aplicarlo</p><p class="mz-txt">${esc(Mazo.extracto(lec.aplicacion_practica, 280))}</p>`].filter(Boolean).join('');
+    // Tres niveles: idea → matiz → lección completa; el ejemplo (aplicación práctica) se abre aparte con un toque
+    const ej = lec.aplicacion_practica ? `<div class="mz-ej"><p class="mz-amp-k">Un ejemplo para aplicarlo</p><p class="mz-txt">${esc(Mazo.extracto(lec.aplicacion_practica, 800))}</p></div>` : '';
+    const mat = lec.autocorreccion ? `<div class="mz-mat"><p class="mz-amp-k">El matiz</p><p class="mz-txt">${esc(Mazo.extracto(lec.autocorreccion, 800))}</p></div>` : '';
+    const min = Didactica.minutosLectura(lec);
+    const niveles = mat ? `<div class="mz-niv" aria-hidden="true"><span class="on">Idea</span><span>Matiz</span><span>Lección</span></div>` : '';
+    const sigue = mat ? `<button type="button" class="mz-btn mz-prof" data-min="${min}" onclick="mazoProfundizar(${i},'${lec.id}')">Profundizar</button>` : leer;
     return `<article class="mz-card mz-idea" id="mz-${i}">
       <p class="mz-k">${f.siguiente ? 'Lo que toca leer' : 'Una idea'}</p>
       ${fig ? `<div class="mz-fig">${fig}</div>` : ''}
       ${!fig && mazoLibro(lec) && mazoLibro(lec).portada_url ? `<img class="mz-cover" src="${esc(mazoLibro(lec).portada_url)}" alt="" loading="lazy" onerror="this.remove()" onload="if(this.naturalWidth<=1)this.remove()">` : ''}
       <h3 class="mz-t">${esc(lec.titulo)}</h3><p class="mz-src">${mazoFuente(lec)}</p>
+      ${niveles}
       <p class="mz-txt">${esc(Mazo.extracto(lec.idea_clave, fig ? 220 : 380))}</p>
-      ${amp ? `<div class="mz-amp">${amp}</div>` : ''}
-      <div class="mz-acc">${amp ? `<button type="button" class="mz-btn ghost mz-ampliar" onclick="mazoAmpliar(${i})">Ampliar</button>` : ''}${leer}<button type="button" class="mz-btn ghost mz-guardar" onclick="mazoGuardar('${lec.id}',this)">Me quedo con esto</button><button type="button" class="mz-btn ghost" onclick="TarjetaUI.abrir('${lec.id}')">Compartir</button></div>${pie}</article>`;
+      ${ej}${mat}
+      <div class="mz-acc">${sigue}${ej ? `<button type="button" class="mz-btn ghost mz-ej-b" onclick="mazoEjemplo(${i})">Un ejemplo</button>` : ''}<button type="button" class="mz-btn ghost mz-guardar" onclick="mazoGuardar('${lec.id}',this)">Me quedo con esto</button><button type="button" class="mz-btn ghost" onclick="TarjetaUI.abrir('${lec.id}')">Compartir</button></div>${pie}</article>`;
   }
   if (f.tipo === 'matiz' && lec) return `<article class="mz-card mz-matiz">
       <p class="mz-k">El matiz</p><h3 class="mz-t">${esc(lec.titulo)}</h3><p class="mz-src">${mazoFuente(lec)}</p>
@@ -191,13 +196,22 @@ function mazoLeer(id, tipo) {
   if (typeof track === 'function') track('ficha', { tipo, accion: 'leer', peldano: 2 });
   abrirFolioAtril(id);
 }
-function mazoAmpliar(i) {
+// Nivel 2 (el matiz) y, con el segundo toque, nivel 3 (la lección completa)
+function mazoProfundizar(i, lecId) {
   const c = document.getElementById('mz-' + i);
   if (!c) return;
-  c.classList.toggle('abierta');
-  const b = c.querySelector('.mz-ampliar');
-  if (b) b.textContent = c.classList.contains('abierta') ? 'Menos' : 'Ampliar';
-  if (c.classList.contains('abierta') && typeof track === 'function') track('ficha', { tipo: 'idea', accion: 'ampliar', peldano: 1 });
+  if (c.classList.contains('n2')) return mazoLeer(lecId, 'idea');
+  c.classList.add('n2');
+  const niv = c.querySelectorAll('.mz-niv span'); if (niv[1]) niv[1].classList.add('on');
+  const b = c.querySelector('.mz-prof'); if (b) b.textContent = `Lección completa · ${b.dataset.min} min`;
+  if (typeof track === 'function') track('ficha', { tipo: 'idea', accion: 'matiz', peldano: 1 });
+}
+function mazoEjemplo(i) {
+  const c = document.getElementById('mz-' + i);
+  if (!c) return;
+  const abierto = c.classList.toggle('ej');
+  const b = c.querySelector('.mz-ej-b'); if (b) b.textContent = abierto ? 'Ocultar ejemplo' : 'Un ejemplo';
+  if (abierto && typeof track === 'function') track('ficha', { tipo: 'idea', accion: 'ejemplo', peldano: 1 });
 }
 function mazoVer(i) {
   const c = document.getElementById('mz-' + i);
