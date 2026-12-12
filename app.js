@@ -1840,6 +1840,13 @@ function infografiaLibroHtml(l){
   </figure>`;
 }
 
+/** Portada que no carga (sitio externo caído o bloqueado): el marcador del eje en vez de una imagen rota. */
+function heroCoverFallo(img){
+  if(!img||!img.parentNode) return;
+  const d=document.createElement('div'); d.className='libro-hero-cover-ph';
+  d.innerHTML=ejeIcon(libroActual&&libroActual.eje);
+  img.replaceWith(d);
+}
 const NOMBRE_DUENO='Alejandro'; // «X te ha enviado este libro» en la portada del invitado
 function renderLibroHero(){
   const l=libroActual;
@@ -1853,7 +1860,7 @@ function renderLibroHero(){
   const ctaLec=sigL||ordenadas[0];
   const ctaTxt=!lecsL.length?'':done===0?'Empezar a leer':sigL?`Continuar · lección ${ordenadas.findIndex(x=>x.id===sigL.id)+1}`:'Releer desde el principio';
   const coverHTML = l.portada_url
-    ? `<img class="libro-hero-cover" src="${l.portada_url}" alt="${l.titulo}" loading="lazy">`
+    ? `<img class="libro-hero-cover" src="${escAttr(l.portada_url)}" alt="${escAttr(l.titulo)}" loading="lazy" onerror="heroCoverFallo(this)" onload="if(this.naturalWidth<=1)heroCoverFallo(this)">`
     : `<div class="libro-hero-cover-ph" id="hero-cover-ph">${ejeIcon(l.eje)}</div>`;
   const ideasInv = modoCarta() ? Invitado.ideasDelLibro(lecsL,3) : [];
   const kickerInv = modoCarta() ? `<div class="invit-kicker">${esc(NOMBRE_DUENO)} te ha enviado este libro</div>` : '';
