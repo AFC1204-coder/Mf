@@ -1,0 +1,33 @@
+{
+ "libro": "The Intelligent Investor — Benjamin Graham",
+ "hallazgos": [
+  {
+   "pieza": "fondo-03-el-sr-mercado-tu-socio-maniaco-depresivo",
+   "lesson_id": "2baade3f-7ba6-4a63-b0d0-8d7f785254e3",
+   "severidad": "ERROR",
+   "frase": "El mercado, dice, está ahí para servirnos, no para guiarnos; lo útil es su cartera, no su sabiduría.",
+   "problema": "Se atribuye a Graham ('dice') una frase que es de Warren Buffett, en su carta a los accionistas de Berkshire Hathaway de 1987 (fechada en febrero de 1988), donde comenta la alegoría de Graham.",
+   "correcto": "Buffett (carta de 1987): 'Mr. Market is there to serve you, not to guide you. It is his pocketbook, not his wisdom, that you will find useful.' La idea está en Graham, pero la formulación citada es de Buffett.",
+   "evidencia": "https://en.wikipedia.org/wiki/Mr._Market"
+  },
+  {
+   "pieza": "fondo-04-margen-de-seguridad-la-idea-central",
+   "lesson_id": "8a003e30-644f-4b8f-af19-952662f82fd7",
+   "severidad": "DUDA",
+   "frase": "Graham lo justifica con ingeniería. Un puente se diseña para soportar mucho más que el peso máximo previsto, porque el diseñador sabe que se equivoca.",
+   "problema": "La analogía del puente se cita habitualmente como de Buffett ('The Superinvestors of Graham-and-Doddsville', 1984: puente para 30.000 libras y camiones de 10.000); no he podido confirmar que Graham la use en el capítulo 20 de The Intelligent Investor, donde el margen se explica con cobertura de intereses y diferencial entre rendimiento por beneficios y tipo de los bonos.",
+   "correcto": "Atribuir la analogía del puente a Buffett, o presentarla como ilustración propia, salvo que se localice el pasaje en el texto de Graham.",
+   "evidencia": "https://fs.blog/mr-market/ ; https://www.businessinsider.in/Heres-an-explanation-of-Ben-Grahams-concept-of-margin-of-safety/articleshow/50939320.cms"
+  },
+  {
+   "pieza": "fondo-01-inversion-frente-a-especulacion",
+   "lesson_id": "1a294c91-0572-4645-ab87-70ad0eff63f4",
+   "severidad": "DUDA",
+   "frase": "Escribió antes de que existieran los fondos indexados (el primero se lanzó en 1976), de modo que su inversor «defensivo» tuvo que elegir acciones a mano, y hoy muchos recomendarían un índice.",
+   "problema": "Simplificación: 1976 es el primer fondo indexado para minoristas (First Index Investment Trust de Vanguard); el primer fondo indexado (institucional, Wells Fargo) es de 1971, anterior a la edición de 1973. Además Graham contemplaba que el inversor defensivo comprara fondos de inversión (cap. 9) y en sus últimos años (entrevista de 1976) se mostró favorable a la indexación, así que 'tuvo que elegir acciones a mano' induce a error.",
+   "correcto": "Primer fondo indexado institucional en 1971 y primer fondo indexado para el público en 1976; Graham ya ofrecía al inversor defensivo la vía de los fondos de inversión.",
+   "evidencia": "https://en.wikipedia.org/wiki/Index_fund"
+  }
+ ],
+ "comprobado": "Web: cita de Buffett sobre el Sr. Mercado (carta 1987) y analogía del puente. De memoria contrastada: 1ª ed. 1949, frase de Buffett 'by far the best book', definición de inversión del cap. 1, Sr. Mercado en cap. 8, lema 'margin of safety' del cap. 20, giro de Buffett hacia 'wonderful company at a fair price', fechas de fondos indexados."
+}

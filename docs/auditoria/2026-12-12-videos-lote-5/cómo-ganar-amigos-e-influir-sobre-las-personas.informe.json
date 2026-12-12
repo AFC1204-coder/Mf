@@ -1,0 +1,51 @@
+{
+ "libro": "Cómo Ganar Amigos e Influir sobre las Personas — Dale Carnegie",
+ "hallazgos": [
+  {
+   "pieza": "fondo-06-como-manejar-el-desacuerdo-ganar-discusiones",
+   "lesson_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
+   "severidad": "DUDA",
+   "frase": "Kahneman en Pensar Rápido, Pensar Despacio formaliza el mecanismo: el Sistema 1 responde al desacuerdo como amenaza antes de que el Sistema 2 pueda evaluar el argumento.",
+   "problema": "Atribución dudosa: Kahneman no plantea en ese libro un mecanismo específico según el cual el Sistema 1 trate el desacuerdo como amenaza; es una extrapolación de la lección presentada como tesis de Kahneman.",
+   "correcto": "Presentarlo como lectura propia que relaciona a Carnegie con el marco de dos sistemas, no como algo que Kahneman 'formaliza'.",
+   "evidencia": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+  },
+  {
+   "pieza": "fondo-06-como-manejar-el-desacuerdo-ganar-discusiones",
+   "lesson_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
+   "severidad": "DUDA",
+   "frase": "Carnegie formula una paradoja que la investigación posterior en psicología social confirmó: no se puede ganar una discusión.",
+   "problema": "Exageración: no hay un cuerpo de investigación que 'confirme' que no se puede ganar una discusión; hay hallazgos afines (reactancia, efecto contraproducente discutido y en buena parte no replicado), no una confirmación del aforismo.",
+   "correcto": "Es un aforismo de Carnegie ('You can't win an argument') con cierta afinidad con estudios posteriores, no una tesis confirmada.",
+   "evidencia": "https://en.wikipedia.org/wiki/Backfire_effect"
+  },
+  {
+   "pieza": "fondo-07-hacer-que-el-otro-diga-si-la-inercia-del-acu",
+   "lesson_id": "27b4d270-b424-4148-b082-3db48567492f",
+   "severidad": "DUDA",
+   "frase": "El principio tiene un límite claro que Carnegie reconoce: los síes deben ser genuinos.",
+   "problema": "En el capítulo del 'sí, sí' (con el proverbio 'quien pisa con suavidad va lejos' y el método socrático) Carnegie no desarrolla ese límite ni el efecto inverso por percibir manipulación; la reactancia psicológica es un concepto posterior (Brehm, 1966). Se atribuye a Carnegie una cautela que es de la lección.",
+   "correcto": "Carnegie recomienda empezar por puntos de acuerdo y obtener síes; la advertencia sobre secuencias artificiales y reactancia es un añadido posterior.",
+   "evidencia": "https://en.wikipedia.org/wiki/Reactance_(psychology)"
+  },
+  {
+   "pieza": "fondo-07-hacer-que-el-otro-diga-si-la-inercia-del-acu",
+   "lesson_id": "27b4d270-b424-4148-b082-3db48567492f",
+   "severidad": "DUDA",
+   "frase": "Kahneman añade que el Sistema 1 usa el estado mental de acuerdo como heurístico — si he dicho sí varias veces, el siguiente sí es el camino de menor resistencia cognitiva.",
+   "problema": "No consta que Kahneman proponga tal heurístico; atribución sin respaldo.",
+   "correcto": "Presentarlo como interpretación propia, no como aportación de Kahneman.",
+   "evidencia": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+  },
+  {
+   "pieza": "fondo-08-como-cambiar-a-las-personas-sin-generar-rese",
+   "lesson_id": "5bb6eeb0-7328-4418-b61f-e0e8cae0f220",
+   "severidad": "DUDA",
+   "frase": "La psicología del feedback de Carol Dweck sobre mentalidad de crecimiento confirma el mecanismo de Carnegie: el feedback efectivo señala el comportamiento específico, no la identidad global — exactamente lo que Carnegie prescribe sin el vocabulario de Dweck.",
+   "problema": "Sobresimplifica: Dweck (p. ej. Mueller y Dweck, 1998) recomienda elogiar el esfuerzo/proceso y no rasgos de la persona, mientras que Carnegie prescribe también elogios y etiquetas globales ('da a la otra persona una gran reputación que mantener'), lo que se acerca más al elogio de la persona que Dweck desaconseja. Además, la replicabilidad de los efectos de mentalidad de crecimiento está discutida. 'Confirma' induce a error.",
+   "correcto": "Hay coincidencia parcial (feedback específico), pero no confirmación; en el punto de la reputación las posiciones divergen.",
+   "evidencia": "https://en.wikipedia.org/wiki/Mindset#Fixed_and_growth_mindset"
+  }
+ ],
+ "comprobado": "Verificado: citas de principios ('dos meses', 'el nombre... sonido más dulce', 'única forma de ganar una discusión es evitarla', 'nunca digas que está equivocada', proverbio 'quien pisa con suavidad', 'gran reputación que mantener'), capítulo de Cialdini sobre consistencia y pie en la puerta. Atribuciones a Kahneman y Dweck evaluadas de memoria con apoyo web general."
+}
