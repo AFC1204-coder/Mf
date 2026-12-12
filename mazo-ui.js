@@ -149,7 +149,8 @@ function mazoFichaHtml(f, i, n) {
       ${lec ? `<h3 class="mz-t">¿Tienes ${min} minutos?</h3><p class="mz-txt">${esc(lec.titulo)} — ${mazoFuente(lec)}</p>
       <div class="mz-acc"><button type="button" class="mz-btn" onclick="mazoLeer('${lec.id}','cierre')">Leer ahora</button>
       <button type="button" class="mz-btn ghost" onclick="mazoCerrar()">Hasta luego</button></div>`
-      : `<div class="mz-acc"><button type="button" class="mz-btn ghost" onclick="mazoCerrar()">Hasta luego</button></div>`}${pie}</article>`;
+      : `<div class="mz-acc"><button type="button" class="mz-btn ghost" onclick="mazoCerrar()">Hasta luego</button></div>`}
+      ${typeof abrirLlevaste === 'function' && !(typeof modoCarta === 'function' && modoCarta()) ? `<button type="button" class="mz-link mz-llevaste" onclick="abrirLlevaste()">Lo que te llevaste esta semana →</button>` : ''}${pie}</article>`;
 }
 
 function renderMazo() {
@@ -263,6 +264,7 @@ async function mazoResponder(i, k) {
       ${otra ? `<div class="mz-acc"><button type="button" class="mz-btn ghost" onclick="mazoOtraPregunta(${i})">Otra pregunta</button></div>` : ''}`;
   }
   if (typeof track === 'function') track('ficha', { tipo: 'repaso', accion: ok ? 'acierto' : 'fallo' });
+  if (typeof semanaApuntarRespuesta === 'function') semanaApuntarRespuesta(r, ok);
   if (typeof srsContarDia === 'function') { try { srsContarDia(); } catch (e) {} }
   try { await srsRPC('registrar_repaso', { p_repaso_id: r.repaso_id, p_evaluacion: ok ? 'correcto' : 'fallo' }); }
   catch (e) { if (typeof toast === 'function') toast('No se pudo guardar la respuesta'); }
@@ -282,6 +284,7 @@ async function mazoGuardar(lecId, btn) {
   if (btn) { btn.disabled = true; btn.textContent = 'Guardando…'; }
   try {
     const n = await tarjetasDeLecciones([lecId], 0);
+    if (typeof semanaApuntar === 'function') semanaApuntar({ t: 'guardada', lec: lecId });
     if (btn) btn.textContent = n ? 'Guardada' : 'Ya estaba';
     if (typeof toast === 'function') toast(n ? 'Guardada: te la preguntaré mañana' : 'Ya estaba en tu repaso');
     if (typeof track === 'function') track('ficha', { tipo: 'idea', accion: 'me_quedo', peldano: 1 });

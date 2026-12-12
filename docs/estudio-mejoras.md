@@ -117,3 +117,8 @@ Se escribieron y aplicaron **50 ideas clave** (50 libros distintos) a lecciones 
 - La ficha de idea del mazo ya no tiene «Ampliar»: **Profundizar** abre el matiz (nivel 2) y, con un segundo toque, **Lección completa** (nivel 3). Una línea «Idea · Matiz · Lección» marca dónde estás.
 - **Un ejemplo** abre la aplicación práctica de la lección (existe en el 98 % de las lecciones). No se genera texto nuevo: es contenido ya escrito.
 - Eventos: `ficha {tipo:'idea', accion:'matiz'|'ejemplo'|'leer'}`.
+
+## 12 dic 2026 · «Lo que te llevaste» (resumen semanal)
+- En «Tú» (debajo de las cifras de la semana) y en la ficha final del mazo. Muestra contenido, no cifras: **la idea de la semana** (lo último que guardaste; si no, lo último que leíste) con «Un ejemplo», **Te quedaste con** («Me quedo con esto»), **Leíste** (lecciones terminadas) y **En el repaso** (aciertos, fallos y cada fallo con su respuesta y explicación). Se puede ver la semana anterior.
+- Fuentes: lo leído sale de `progreso` (tu cuenta); lo guardado y las respuestas se apuntan en el dispositivo (`scs2_semana_log`, nueve semanas, 400 entradas) desde el mazo, Repaso y la sesión.
+- Lógica y pruebas: `lib/semana.js`, `tests/semana.test.js`. Interfaz: `semana-ui.js`. Evento: `llevaste`.
