@@ -566,6 +566,7 @@ const usuarioParaGuardar = u => ({ ...u, fav: favCache, notas: notasCache });
 function pintarTodo(){
   renderStats(); renderEjes(); renderLibros(); renderAtril(); renderUltimosLibros(); renderRutas(); renderEsquemas();
   if (typeof renderMazo==='function') renderMazo();
+  if (typeof renderHilo==='function') renderHilo();
 }
 function quitarLoader(){
   clearInterval(msgTimer);

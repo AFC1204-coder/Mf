@@ -2987,6 +2987,24 @@ body.en-sesion .bottom-nav { display:none !important; }
 @media (min-width: 900px) { .mz-card { flex-basis: 46%; } }
 .mz-llevaste { align-self: flex-start; margin-top: 0.9rem; padding: 0; }
 
+/* ═══ El hilo de hoy (hilo-ui.js) ═══ */
+.hilo { margin: 0 0 1.8rem; }
+.hilo[hidden] { display: none; }
+.hilo-k { margin-bottom: 0.6rem; }
+.hilo-tema { text-transform: none; letter-spacing: 0.02em; }
+.hilo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0.4rem 1.15rem 0.9rem; max-width: 640px; }
+.hilo-voz { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+  font: inherit; color: inherit; padding: 0.8rem 0 0.8rem 1rem; position: relative; }
+.hilo-voz::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.hilo-voz + .hilo-voz { border-top: 1px solid var(--border); }
+.hilo-quien { font-family: var(--font-ui); font-size: 0.74rem; letter-spacing: 0.06em; color: var(--accent); }
+.hilo-libro { color: var(--text3); letter-spacing: 0; font-style: italic; }
+.hilo-idea { font-size: 0.95rem; line-height: 1.5; color: var(--text); }
+.hilo-voz:hover .hilo-idea { color: var(--accent); }
+.hilo-cruce { border-left: 2px solid var(--border); margin: 0.1rem 0 0.4rem 2px; padding: 0.2rem 0 0.4rem 0.9rem; }
+.hilo-cruce-txt { font-size: 0.88rem; line-height: 1.5; color: var(--text2); margin: 0; }
+.hilo-nota { font-size: 0.72rem; color: var(--text3); margin: 0.5rem 0 0; }
+
 /* ═══ Lo que te llevaste (semana-ui.js) ═══ */
 .ll-entrar { margin-top: 0.9rem; width: 100%; }
 .ll-h { font-family: var(--font-display); font-size: 1.5rem; margin: 0.6rem 0 0.2rem; color: var(--text); }
