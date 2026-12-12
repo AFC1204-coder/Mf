@@ -128,3 +128,8 @@ Se escribieron y aplicaron **50 ideas clave** (50 libros distintos) a lecciones 
 - Hay ~2.170 lecciones que dan para un hilo. Cambia cada día (orden determinista por fecha) y prefiere como punto de partida lecciones que no has leído.
 - Seguridad de las atribuciones: si un apellido lo llevan dos autores distintos y el cruce no cita el título de uno de sus libros, ese autor se descarta; si el cruce nombra un libro del autor que está en la biblioteca, la voz sale de ese libro. Revisados a mano los hilos de 8 días: las 16 voces son del autor citado.
 - Lógica y pruebas: `lib/hilo.js`, `tests/hilo.test.js`. Interfaz: `hilo-ui.js`. Evento: `hilo {accion:'vista'|'abrir'}`.
+
+## 12 dic 2026 · Cara a cara
+- En Hoy, debajo del hilo: la idea clave de un autor **frente a** otro enfoque, y eliges «A», «B» o «Depende del caso». Al votar se ve el matiz del primero y enlaces para leer a los dos (la lección de B si hay una de tema cercano; si no, su libro).
+- La postura de B es una **frase literal** de la «conexión cruzada» de la lección (texto ya revisado), aceptada solo si nombra a B en una construcción de contraste («contrastarse con B», «a diferencia de B», «B, … más optimista», «en sentido contrario»…) y con solo nombres entre la expresión y el apellido. Se descartan frases que dicen «no es una contradicción» o «complementaria». **Sin texto nuevo.** Salen ~85 duelos; uno al día, primero los no votados.
+- Votos en el dispositivo (`scs2_duelos`). Lógica y pruebas: `lib/duelo.js`, `tests/duelo.test.js`. Interfaz: `duelo-ui.js`. Evento: `cara_a_cara`.

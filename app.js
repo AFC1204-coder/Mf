@@ -567,6 +567,7 @@ function pintarTodo(){
   renderStats(); renderEjes(); renderLibros(); renderAtril(); renderUltimosLibros(); renderRutas(); renderEsquemas();
   if (typeof renderMazo==='function') renderMazo();
   if (typeof renderHilo==='function') renderHilo();
+  if (typeof renderDuelo==='function') renderDuelo();
 }
 function quitarLoader(){
   clearInterval(msgTimer);
