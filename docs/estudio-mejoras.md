@@ -112,3 +112,8 @@ Se escribieron y aplicaron **50 ideas clave** (50 libros distintos) a lecciones 
 - **Portada rota en la ficha de libro**: si la imagen externa falla, se pone el icono del eje.
 - **CI**: `.github/workflows/tests.yml` pasa los tests en cada PR.
 - **Seguridad** (`supabase/migrations/20261212_seguridad.sql`, con reversión): vistas de actividad con `security_invoker`, `search_path` fijo en las funciones de la app y `set_portada` solo para el administrador.
+
+## 12 dic 2026 · Ficha de idea en tres niveles y «Un ejemplo»
+- La ficha de idea del mazo ya no tiene «Ampliar»: **Profundizar** abre el matiz (nivel 2) y, con un segundo toque, **Lección completa** (nivel 3). Una línea «Idea · Matiz · Lección» marca dónde estás.
+- **Un ejemplo** abre la aplicación práctica de la lección (existe en el 98 % de las lecciones). No se genera texto nuevo: es contenido ya escrito.
+- Eventos: `ficha {tipo:'idea', accion:'matiz'|'ejemplo'|'leer'}`.

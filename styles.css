@@ -2921,7 +2921,7 @@ body.en-sesion .bottom-nav { display:none !important; }
 .mazo { margin: 0.4rem 0 1.6rem; }
 .mz-track {
   display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 2px 6px; align-items: flex-start;
   margin: 0 -2px;
 }
 .mz-track::-webkit-scrollbar { display: none; }
@@ -2953,8 +2953,12 @@ body.en-sesion .bottom-nav { display:none !important; }
 }
 .mz-btn.ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
 .mz-n { position: absolute; top: 1rem; right: 1.1rem; font-size: 0.66rem; color: var(--text3); font-family: var(--font-ui); }
-.mz-amp, .mz-oculto { display: none; }
-.mz-card.abierta .mz-amp { display: block; border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.mz-ej, .mz-mat, .mz-oculto { display: none; }
+.mz-card.ej .mz-ej, .mz-card.n2 .mz-mat { display: block; border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.mz-niv { display: flex; gap: 6px; margin: 0 0 0.55rem; }
+.mz-niv span { font-family: var(--font-ui); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3);
+  border-bottom: 2px solid var(--border); padding-bottom: 2px; flex: 0 0 auto; }
+.mz-niv span.on { color: var(--accent); border-color: var(--accent); }
 .mz-card.vista .mz-oculto { display: block; }
 .mz-card.vista .mz-ver, .mz-card.vista .mz-q { display: none; }
 .mz-amp-k { font-family: var(--font-ui); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); margin: 0.2rem 0 0.3rem; }
