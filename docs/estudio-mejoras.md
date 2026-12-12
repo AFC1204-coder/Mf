@@ -122,3 +122,9 @@ Se escribieron y aplicaron **50 ideas clave** (50 libros distintos) a lecciones 
 - En «Tú» (debajo de las cifras de la semana) y en la ficha final del mazo. Muestra contenido, no cifras: **la idea de la semana** (lo último que guardaste; si no, lo último que leíste) con «Un ejemplo», **Te quedaste con** («Me quedo con esto»), **Leíste** (lecciones terminadas) y **En el repaso** (aciertos, fallos y cada fallo con su respuesta y explicación). Se puede ver la semana anterior.
 - Fuentes: lo leído sale de `progreso` (tu cuenta); lo guardado y las respuestas se apuntan en el dispositivo (`scs2_semana_log`, nueve semanas, 400 entradas) desde el mazo, Repaso y la sesión.
 - Lógica y pruebas: `lib/semana.js`, `tests/semana.test.js`. Interfaz: `semana-ui.js`. Evento: `llevaste`.
+
+## 12 dic 2026 · El hilo de hoy
+- En Hoy, debajo del mazo: un tema contado por **tres autores** de la biblioteca. Parte de una lección con «conexión cruzada» (texto ya escrito y revisado), muestra ese texto como **Cómo se cruzan** y, para dos de los autores que cita, una lección suya de la biblioteca que comparte tema (`dominio_aplicacion`). **No se genera texto nuevo.**
+- Hay ~2.170 lecciones que dan para un hilo. Cambia cada día (orden determinista por fecha) y prefiere como punto de partida lecciones que no has leído.
+- Seguridad de las atribuciones: si un apellido lo llevan dos autores distintos y el cruce no cita el título de uno de sus libros, ese autor se descarta; si el cruce nombra un libro del autor que está en la biblioteca, la voz sale de ese libro. Revisados a mano los hilos de 8 días: las 16 voces son del autor citado.
+- Lógica y pruebas: `lib/hilo.js`, `tests/hilo.test.js`. Interfaz: `hilo-ui.js`. Evento: `hilo {accion:'vista'|'abrir'}`.
