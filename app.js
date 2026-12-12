@@ -3942,6 +3942,7 @@ async function srsResponderQuiz(idx, correcta, repasoId) {
   fb.innerHTML = `<div class="feedback-head">${ok?'✓ Correcto':'✗ Incorrecto'}</div>${esc(item.explicacion||'')}`;
   document.getElementById('srs-sig-btn').style.display = 'block';
   srsContarDia();
+  if (typeof semanaApuntarRespuesta==='function') semanaApuntarRespuesta(item, ok);
   try { await srsRPC('registrar_repaso', { p_repaso_id: repasoId, p_evaluacion: ok?'correcto':'fallo' }); } catch(e){}
 }
 

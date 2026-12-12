@@ -199,6 +199,7 @@ function renderTu() {
     <p class="sec-label">Esta semana</p>
     ${tuSemanaHtml()}
     ${tuResumenHtml()}
+    ${typeof abrirLlevaste === 'function' ? `<button type="button" class="tu-row ll-entrar" onclick="abrirLlevaste()"><span class="tu-row-t">Lo que te llevaste</span><span class="tu-row-s">Las ideas de tu semana, lo que guardaste y lo que fallaste</span></button>` : ''}
     <p class="tu-nota">Cuenta leer y repasar. El día acaba a las 04:00.</p>
     </div>
     <div class="tu-col tu-col-b">

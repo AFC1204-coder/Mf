@@ -2985,6 +2985,30 @@ body.en-sesion .bottom-nav { display:none !important; }
 .mz-hecho { font-size: 0.82rem; color: var(--text3); text-align: center; padding: 0.4rem 0 0.2rem; }
 .mz-link { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: 0.82rem; padding: 0 0 0 4px; text-decoration: underline; }
 @media (min-width: 900px) { .mz-card { flex-basis: 46%; } }
+.mz-llevaste { align-self: flex-start; margin-top: 0.9rem; padding: 0; }
+
+/* ═══ Lo que te llevaste (semana-ui.js) ═══ */
+.ll-entrar { margin-top: 0.9rem; width: 100%; }
+.ll-h { font-family: var(--font-display); font-size: 1.5rem; margin: 0.6rem 0 0.2rem; color: var(--text); }
+.ll-rango { font-size: 0.82rem; color: var(--text3); margin: 0 0 1.1rem; }
+.ll-idea { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.15rem 0.9rem; max-width: 640px; }
+.ll-idea-txt { font-family: var(--font-display); font-size: 1.08rem; line-height: 1.5; color: var(--text); margin: 0.2rem 0 0.7rem; }
+.ll-ej { border-top: 1px solid var(--border); padding-top: 0.6rem; }
+.ll-ej[hidden] { display: none; }
+.ll-sec { margin-top: 1.8rem; }
+.ll-nota { margin: -0.3rem 0 0.6rem; }
+.ll-lista { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+.ll-fila { display: flex; flex-direction: column; gap: 3px; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--border); padding: 0.55rem 0 0.7rem; cursor: pointer; font: inherit; color: inherit; }
+.ll-fila-t { font-size: 0.98rem; color: var(--text); }
+.ll-fila-i { font-size: 0.86rem; line-height: 1.45; color: var(--text2); }
+.ll-fila-s { font-size: 0.74rem; color: var(--text3); margin: 0; }
+.ll-cifras { font-size: 0.9rem; color: var(--text2); margin: 0 0 0.6rem; }
+.ll-cifras b { color: var(--text); }
+.ll-fallo { border-left: 2px solid #d0605a; padding: 0.15rem 0 0.2rem 0.8rem; margin-bottom: 0.6rem; }
+.ll-fallo-p { font-size: 0.92rem; color: var(--text); margin: 0 0 0.3rem; line-height: 1.4; }
+.ll-fallo-r { font-size: 0.88rem; color: #4caf7a; margin: 0 0 0.25rem; }
+.ll-fallo-e { font-size: 0.84rem; color: var(--text2); margin: 0 0 0.25rem; line-height: 1.45; }
+.ll-pie { margin-top: 1.6rem; }
 
 /* ═══ Ambiente · panel de sonido y volumen ═══ */
 .amb-panel { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: flex-end; justify-content: center; }
