@@ -3491,3 +3491,18 @@ img, video, iframe, canvas { max-width: 100%; }
 }
 /* Papel (Kindle y enlaces compartidos): margen lateral en las vistas que no son la hoja de lectura */
 body.kindle main > .view:not(#view-leccion):not(#view-cuaderno) { padding-left: 16px; padding-right: 16px; }
+
+/* Primera visita: mientras llega el resto de la biblioteca tras tocar algo que lo necesita, una línea dorada arriba */
+body.corpus-cargando::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100000;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent); background-size: 50% 100%;
+  background-repeat: no-repeat; animation: corpusCarga 1.1s linear infinite;
+}
+@keyframes corpusCarga { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+@media (prefers-reduced-motion: reduce) { body.corpus-cargando::before { animation: none; background: var(--accent); opacity: .6; } }
+
+/* Portadas: mientras llegan se ve el fondo del eje (no un hueco negro) y aparecen con un fundido */
+.libro-cover-wrap { background: linear-gradient(160deg, var(--surface3), var(--surface2)); }
+.libro-cover { opacity: 0; transition: opacity 0.35s ease, filter 0.4s ease, transform 0.5s ease; filter: grayscale(10%) brightness(0.92); }
+.libro-cover.cargada { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .libro-cover { transition: none; } }

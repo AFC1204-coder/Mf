@@ -375,9 +375,49 @@ function marcarDiaEstudiado(){
    PORTADAS
 ═══════════════════════════════════════════ */
 const coverCache = {};
+/* Portadas que no están en la base de datos: se buscan solo cuando la tarjeta va a verse (IntersectionObserver),
+   como mucho 3 a la vez, y lo que no existe se recuerda 14 días para no repetir búsquedas en cada visita. */
+const PORTADA_NO_K = 'scs2_portada_no', PORTADA_NO_TTL = 14 * 864e5;
+function portadaSinResultado(key){
+  const no = LS.get(PORTADA_NO_K, {}) || {};
+  return !!(no[key] && Date.now() - no[key] < PORTADA_NO_TTL);
+}
+function anotarPortadaSinResultado(key){
+  const no = LS.get(PORTADA_NO_K, {}) || {};
+  no[key] = Date.now();
+  const claves = Object.keys(no);
+  if (claves.length > 800) claves.sort((a, b) => no[a] - no[b]).slice(0, claves.length - 800).forEach(k => delete no[k]);
+  try { LS.set(PORTADA_NO_K, no); } catch(e) {}
+}
+const PortadasDiferidas = (() => {
+  const cola = []; let activos = 0, io = null;
+  const MAX = 3;
+  function siguiente(){
+    while (activos < MAX && cola.length) {
+      const t = cola.shift(); activos++;
+      getCover(t.libro.autor, t.libro.titulo, t.libro.id).then(url => { if (url) t.listo(url); }).catch(() => {}).finally(() => { activos--; siguiente(); });
+    }
+  }
+  /** Pide la portada de `libro` cuando `el` se acerque a la pantalla. */
+  function observar(el, libro, listo){
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') { cola.push({ libro, listo }); siguiente(); return; }
+    if (!io) io = new IntersectionObserver(ents => ents.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const t = e.target.__portada; e.target.__portada = null;
+      if (t) { cola.push(t); siguiente(); }
+    }), { rootMargin: '300px 0px' });
+    el.__portada = { libro, listo };
+    io.observe(el);
+  }
+  return { observar };
+})();
+
 async function getCover(autor, titulo, libroId) {
   const key = `${autor}___${titulo}`;
   if (coverCache[key] !== undefined) return coverCache[key];
+  if (portadaSinResultado(key)) { coverCache[key] = null; return null; }
 
   let url = null;
 
@@ -403,6 +443,7 @@ async function getCover(autor, titulo, libroId) {
   }
 
   coverCache[key] = url;
+  if (!url) anotarPortadaSinResultado(key);
 
   // 3. Persistir en Supabase para no volver a buscar
   if (url && libroId) {
@@ -537,6 +578,50 @@ async function descargarCorpus(){
   Corpus.fusionarImagenes(ls, conUrl, conSvg);
   return { v: Corpus.VERSION, ts: Date.now(), libros: lb, lecs: ls, preg: pr, dg, mp, vd, au };
 }
+/* ── Primera visita en dos fases (lib/corpus.js): primero lo que pinta Hoy y la biblioteca, luego el resto ── */
+let corpusCompleto = null;   // promesa mientras faltan el texto completo y las preguntas; null cuando ya está todo
+async function descargarBase(){
+  const [lb, ls, dg, mp, vd, au] = await Promise.all([
+    sb('libros?select=*&publico=eq.true&order=fecha_creacion.asc'),
+    sbAll(`lecciones?select=${Corpus.COLUMNAS_LECCION_BASE}&activa=eq.true&order=orden.asc`),
+    leerJSON('datos/diagramas.json'),
+    leerJSON('datos/mapas.json'),
+    leerJSON('datos/videos.json'),
+    leerJSON('datos/audios.json')
+  ]);
+  return { lb, ls, dg, mp, vd, au };
+}
+async function descargarResto(){
+  const [ps, pr, conUrl, conSvg] = await Promise.all([
+    sbAll(`lecciones?select=${Corpus.COLUMNAS_LECCION_RESTO}&activa=eq.true`),
+    sbAll('preguntas?select=*&activa=eq.true'),
+    sbAll('lecciones?select=id,imagen_principal&activa=eq.true&imagen_principal=not.like.data:*'),
+    sbAll('lecciones?select=id&activa=eq.true&imagen_principal=like.data:*')
+  ]);
+  return { ps, pr, conUrl, conSvg };
+}
+/** ¿Se puede arrancar con la base? No en los enlaces compartidos ni si la dirección abre ya una lección o un test. */
+function cargaPorFases(){
+  if (modoCarta()) return false;
+  return !/^#(leccion|cuaderno|test|resultados|repaso|sesion)\b/.test(location.hash || '');
+}
+/** Mientras llega el resto, las entradas que necesitan el texto completo o las preguntas esperan a tenerlo. */
+const NECESITAN_CORPUS = ['verLeccion','abrirCuaderno','iniciarTest','iniciarSesionSRS','comenzarRepasoRapido','sesionEmpezar',
+  'consultaEnviar','consultaEjemplo','consultaTema','onSpotlightSearch','buscarEnLecciones','abrirLlevaste','dueloAbrir',
+  'hiloAbrir','mazoLeer','verRuta','verLibro','renderTu','reanudarAlAbrir','sesPrecargar','despertarLeidasUnaVez'];
+function esperarCorpusEn(nombres){
+  nombres.forEach(n => {
+    const orig = window[n];
+    if (typeof orig !== 'function' || orig.__esperaCorpus) return;
+    const envuelta = function(...a){
+      if (!corpusCompleto) return orig.apply(this, a);
+      document.body.classList.add('corpus-cargando');
+      return corpusCompleto.then(() => orig.apply(this, a));
+    };
+    envuelta.__esperaCorpus = true;
+    window[n] = envuelta;
+  });
+}
 /** Datos del usuario (pequeños): se piden en cada apertura. */
 async function descargarUsuario(){
   const [pg, rv] = await Promise.all([
@@ -604,6 +689,51 @@ async function refrescarEnSegundoPlano(cache){
   }catch(e){ console.warn('Actualización en segundo plano:', e.message||e); }
 }
 
+/** Primera visita: pinta con la base (≈ 1/6 de los datos) y completa en segundo plano. */
+async function arrancarPorFases(){
+  const t0 = performance.now();
+  const [b, u] = await Promise.all([descargarBase(), descargarUsuario()]);
+  aplicarCorpus({ libros: b.lb, lecs: b.ls.map(l => ({ ...l, _parcial: true })), preg: [], dg: b.dg, mp: b.mp, vd: b.vd, au: b.au });
+  aplicarUsuario(u);
+  let resolver; corpusCompleto = new Promise(r => { resolver = r; });
+  esperarCorpusEn(NECESITAN_CORPUS);
+  await Promise.all([loadFavoritosFromDB(), loadNotasFromDB(), estadoSync()]);
+  arrancarUI();
+  try { performance.mark('mf-ui'); console.info(`Mente fría: interfaz en ${Math.round(performance.now() - t0)} ms (carga por fases)`); } catch(e) {}
+  migrateLocalStorageToDB();
+  let intentos = 0;
+  const completar = async () => {
+    try {
+      const r = await descargarResto();
+      const completas = Corpus.completarLecciones(b.ls, r.ps);
+      Corpus.fusionarImagenes(completas, r.conUrl, r.conSvg);
+      await Corpus.guardar('corpus', { v: Corpus.VERSION, ts: Date.now(), libros: b.lb, lecs: completas, preg: r.pr, dg: b.dg, mp: b.mp, vd: b.vd, au: b.au });
+      Corpus.hidratar(lecs, completas);
+      preg = r.pr;
+      await Corpus.guardar('usuario', usuarioParaGuardar(u));
+      corpusCompleto = null;
+      document.body.classList.remove('corpus-cargando');
+      resolver();
+      repintarTrasCompletar();
+      try { console.info(`Mente fría: biblioteca completa en ${Math.round(performance.now() - t0)} ms`); } catch(e) {}
+    } catch(e) {
+      console.warn('Carga del resto de la biblioteca:', e.message || e);
+      if (++intentos < 4) setTimeout(completar, 2000 * intentos);
+    }
+  };
+  completar();
+}
+/** Tras completar: repinta lo que enseña minutos o preguntas sin mover al usuario de donde está. */
+function repintarTrasCompletar(){
+  if (document.body.classList.contains('en-sesion')) return;
+  renderStats(); renderAtril(); renderRutas();
+  if (document.getElementById('view-biblioteca')?.classList.contains('active')) renderLibros();
+  const t = document.querySelector('#mazo .mz-track');
+  if (typeof renderMazo === 'function' && (!t || t.scrollLeft < 20)) renderMazo();
+  if (typeof renderHilo === 'function') renderHilo();
+  if (typeof renderDuelo === 'function') renderDuelo();
+}
+
 async function init() {
   try {
     const cache = await Corpus.leer('corpus');
@@ -616,7 +746,8 @@ async function init() {
       migrateLocalStorageToDB();
       return;
     }
-    // Primera vez (o versión nueva del formato): descarga completa.
+    // Primera vez (o versión nueva del formato).
+    if (cargaPorFases()) { await arrancarPorFases(); return; }
     const [c, u] = await Promise.all([descargarCorpus(), descargarUsuario()]);
     await Corpus.guardar('corpus', c);     // se guarda antes de fusionar los diagramas (IndexedDB copia al guardar)
     aplicarCorpus(c); aplicarUsuario(u);
@@ -1206,7 +1337,7 @@ function renderAtril(){
   const ord = lec.orden ? `Lección ${lec.orden}` : 'Lección';
   const nLib = lecsDeLibro(lec.libro_id).length;
   root.innerHTML = `${top}${intro}
-    <p class="atril-kicker">El atril está puesto · ${Didactica.minutosLectura(lec)} min</p>
+    <p class="atril-kicker">El atril está puesto${lec._parcial ? '' : ` · ${Didactica.minutosLectura(lec)} min`}</p>
     <h2 class="atril-title">${esc(lec.titulo)}</h2>
     <p class="atril-meta">${ord}${nLib?` de ${nLib}`:''} · <em>${esc(libro?libro.titulo:'')}</em>${libro?' — '+esc(libro.autor):''}</p>
     <p class="atril-excerpt${ex.more?' has-more':''}"><span class="drop">${drop}</span>${rest}</p>
@@ -1583,7 +1714,7 @@ function renderLibros(){
     const aHL=hl(libro.autor,searchQ);
     const subE=getSubEje(libro);
     const coverHTML=libro.portada_url
-      ?`<div class="libro-cover-wrap"><img class="libro-cover" src="${libro.portada_url}" alt="${esc(libro.titulo)}" loading="lazy" data-eje="${esc(subE)}" onload="if(this.naturalWidth<=1) handleCoverError(this, this.dataset.eje)" onerror="handleCoverError(this, this.dataset.eje)"></div>`
+      ?`<div class="libro-cover-wrap">${portadaImgHTML(libro.portada_url, libro.titulo, subE)}</div>`
       :`<div class="libro-cover-wrap" id="cover-${libro.id}">${makePlaceholder(ejeIcon(subE),subE||'')}</div>`;
     const isDone=pct===100&&lecsL.length>0;
     return `<div class="libro-card${isDone?' completado':''}" onclick="verLibro('${libro.id}')">
@@ -1609,14 +1740,16 @@ function renderLibros(){
   }).join('');
   renderPaginacion(total,paginaActual,totalPags);
   pagina.filter(libro=>!libro.portada_url).forEach(libro=>{
-    getCover(libro.autor,libro.titulo,libro.id).then(url=>{
-      if(!url)return;
-      const subE=getSubEje(libro);
-      const wrap=document.getElementById(`cover-${libro.id}`);
-      if(wrap)wrap.innerHTML=`<img class="libro-cover" src="${url}" alt="${esc(libro.titulo)}" loading="lazy" data-eje="${esc(subE)}" onload="if(this.naturalWidth<=1) handleCoverError(this, this.dataset.eje)" onerror="handleCoverError(this, this.dataset.eje)">`;
+    PortadasDiferidas.observar(document.getElementById(`cover-${libro.id}`), libro, url=>{
       libro.portada_url=url;
+      const wrap=document.getElementById(`cover-${libro.id}`);
+      if(wrap)wrap.innerHTML=portadaImgHTML(url, libro.titulo, getSubEje(libro));
     });
   });
+}
+/** Portada de tarjeta: carga diferida, decodificación asíncrona y aparición suave sobre el fondo del eje (sin hueco negro). */
+function portadaImgHTML(url, titulo, eje){
+  return `<img class="libro-cover" src="${escAttr(url)}" alt="${escAttr(titulo||'')}" loading="lazy" decoding="async" width="300" height="450" data-eje="${escAttr(eje||'')}" onload="if(this.naturalWidth<=1) handleCoverError(this, this.dataset.eje); else this.classList.add('cargada')" onerror="handleCoverError(this, this.dataset.eje)">`;
 }
 
 /* Descripción sencilla del libro sobre la carátula (botón «i») */
