@@ -1747,9 +1747,14 @@ function renderLibros(){
     });
   });
 }
+/** Fondo difuminado con la propia portada: la imagen se ve entera (object-fit: contain) sin bandas vacías. */
+function portadaFondoHTML(url){
+  const u = String(url || '').replace(/["'()\\\s]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'));
+  return `<span class="portada-fondo" aria-hidden="true" style="background-image:url(${escAttr(u)})"></span>`;
+}
 /** Portada de tarjeta: carga diferida, decodificación asíncrona y aparición suave sobre el fondo del eje (sin hueco negro). */
 function portadaImgHTML(url, titulo, eje){
-  return `<img class="libro-cover" src="${escAttr(url)}" alt="${escAttr(titulo||'')}" loading="lazy" decoding="async" width="300" height="450" data-eje="${escAttr(eje||'')}" onload="if(this.naturalWidth<=1) handleCoverError(this, this.dataset.eje); else this.classList.add('cargada')" onerror="handleCoverError(this, this.dataset.eje)">`;
+  return `${portadaFondoHTML(url)}<img class="libro-cover" src="${escAttr(url)}" alt="${escAttr(titulo||'')}" loading="lazy" decoding="async" width="300" height="450" data-eje="${escAttr(eje||'')}" onload="if(this.naturalWidth<=1) handleCoverError(this, this.dataset.eje); else this.classList.add('cargada')" onerror="handleCoverError(this, this.dataset.eje)">`;
 }
 
 /* Descripción sencilla del libro sobre la carátula (botón «i») */
@@ -1981,7 +1986,7 @@ function heroCoverFallo(img){
   if(!img||!img.parentNode) return;
   const d=document.createElement('div'); d.className='libro-hero-cover-ph';
   d.innerHTML=ejeIcon(libroActual&&libroActual.eje);
-  img.replaceWith(d);
+  (img.closest('.libro-hero-cover-box')||img).replaceWith(d);
 }
 const NOMBRE_DUENO='Alejandro'; // «X te ha enviado este libro» en la portada del invitado
 function renderLibroHero(){
@@ -1996,7 +2001,7 @@ function renderLibroHero(){
   const ctaLec=sigL||ordenadas[0];
   const ctaTxt=!lecsL.length?'':done===0?'Empezar a leer':sigL?`Continuar · lección ${ordenadas.findIndex(x=>x.id===sigL.id)+1}`:'Releer desde el principio';
   const coverHTML = l.portada_url
-    ? `<img class="libro-hero-cover" src="${escAttr(l.portada_url)}" alt="${escAttr(l.titulo)}" loading="lazy" onerror="heroCoverFallo(this)" onload="if(this.naturalWidth<=1)heroCoverFallo(this)">`
+    ? `<div class="libro-hero-cover-box">${portadaFondoHTML(l.portada_url)}<img class="libro-hero-cover" src="${escAttr(l.portada_url)}" alt="${escAttr(l.titulo)}" loading="lazy" decoding="async" onerror="heroCoverFallo(this)" onload="if(this.naturalWidth<=1)heroCoverFallo(this)"></div>`
     : `<div class="libro-hero-cover-ph" id="hero-cover-ph">${ejeIcon(l.eje)}</div>`;
   const ideasInv = modoCarta() ? Invitado.ideasDelLibro(lecsL,3) : [];
   const kickerInv = modoCarta() ? `<div class="invit-kicker">${esc(NOMBRE_DUENO)} te ha enviado este libro</div>` : '';
@@ -2034,7 +2039,7 @@ function renderLibroHero(){
       if(!url) return;
       l.portada_url=url;
       const ph=document.getElementById('hero-cover-ph');
-      if(ph) ph.outerHTML=`<img class="libro-hero-cover" src="${url}" alt="${l.titulo}" loading="lazy">`;
+      if(ph) ph.outerHTML=`<div class="libro-hero-cover-box">${portadaFondoHTML(url)}<img class="libro-hero-cover" src="${escAttr(url)}" alt="${escAttr(l.titulo)}" loading="lazy" decoding="async" onerror="heroCoverFallo(this)" onload="if(this.naturalWidth<=1)heroCoverFallo(this)"></div>`;
     });
   }
 }
