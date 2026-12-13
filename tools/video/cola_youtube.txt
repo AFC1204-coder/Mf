@@ -55,6 +55,19 @@ Las 48 Leyes del Poder
 The Structure of Scientific Revolutions
 Thinking in Systems
 #
+# Quinto lote (docs/auditoria/2026-12-12-videos-lote-5): errores y dudas corregidos en la biblioteca
+# (correcciones-aplicadas.json), audios regrabados y vídeos rehechos:
+El poder de los hábitos (The Power of Habit)
+The Obstacle Is the Way
+Zero to One
+The Intelligent Investor
+Cómo Ganar Amigos e Influir sobre las Personas
+Start With Why
+Skin in the Game
+Guns, Germs, and Steel
+The Righteous Mind
+Algorithms to Live By
+#
 # Fuera de la cola: la revisión de hechos (docs/auditoria/2026-12-05-videos-libros-originales-en-cola) deja cinco dudas
 # que no se pueden resolver sin el libro delante («cinco frases», «empatía táctica», «metafraseo»…):
 #   Verbal Judo
