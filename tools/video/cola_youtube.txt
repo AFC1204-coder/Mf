@@ -68,6 +68,19 @@ Guns, Germs, and Steel
 The Righteous Mind
 Algorithms to Live By
 #
+# Sexto lote (docs/auditoria/2026-12-13-videos-lote-6): errores y dudas corregidos en la biblioteca
+# (correcciones-aplicadas.json), audios regrabados y vídeos rehechos; Fooled by Randomness sin la lección 46366fe8:
+Drive
+Fooled by Randomness
+Extreme Ownership
+Digital Minimalism
+So Good They Can't Ignore You
+Getting to Yes: Negotiating Agreement Without Giving In
+Made to Stick
+Stumbling on Happiness
+Superforecasting
+The Lean Startup
+#
 # Fuera de la cola: la revisión de hechos (docs/auditoria/2026-12-05-videos-libros-originales-en-cola) deja cinco dudas
 # que no se pueden resolver sin el libro delante («cinco frases», «empatía táctica», «metafraseo»…):
 #   Verbal Judo
