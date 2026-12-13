@@ -201,5 +201,19 @@
   "campo": "activa",
   "antes": true,
   "despues": false
+ },
+ {
+  "tabla": "lecciones",
+  "id": "45e70eb3-1a71-4c54-ba43-4df69c353591",
+  "campo": "conexion_cruzada",
+  "antes": "El modelo TERA como mapa del estado cerebral durante la conversación conecta con la teoría polivagal de Van der Kolk (The Body Keeps the Score): el estado de engagement social — el modo vago ventral que permite la conexión, el aprendizaje y la colaboración — es exactamente el estado que las cuatro variables TERA en modo recompensa producen. Las conversaciones que activan la respuesta de amenaza desactivan el engagement social y activan el modo simpático de defensa, donde el pensamiento creativo y el aprendizaje son neurológicamente imposibles. Stanier está describiendo, desde la práctica del coaching, las condiciones para el estado que Van der Kolk describe desde la neurociencia del trauma.",
+  "despues": ""
+ },
+ {
+  "tabla": "lecciones",
+  "id": "125d5175-5a54-4f0c-9c88-dc6d6f57545e",
+  "campo": "conexion_cruzada",
+  "antes": "Los mecanismos de deshumanización conectan con la teoría polivagal de Van der Kolk (The Body Keeps the Score): el sistema de engagement social — el estado vago ventral que permite la conexión y la empatía — requiere ver al otro como persona completa para activarse. La deshumanización mediante símbolos (capuchas, uniformes, números) desactiva el reconocimiento de la humanidad del otro que el engagement social necesita, lo que produce el estado de defensa donde el daño al otro es fisiológicamente más fácil. Zimbardo describe el fenómeno a nivel psicológico-social; Van der Kolk proporciona el sustrato neurológico.",
+  "despues": ""
  }
 ]

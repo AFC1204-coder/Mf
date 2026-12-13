@@ -22,7 +22,7 @@ Las lecciones corregidas se regrabaron (24 audios, verificados con Whisper) y lo
 
 Criterios: los de `../2026-12-11-videos-lote-4/LEEME.md`. `cita_memorable` no se atribuye ni se entrecomilla: en dos casos se descartó la propuesta del redactor de añadirle una atribución o sustituirla por una cita traducida.
 
-## Lo que queda a decisión del dueño
+## Decisiones del dueño (13 dic 2026: «lo que mejor consideres»)
 
-- *Cómo Ganar Amigos*: la pregunta 65060aaf (lo que «añade» Dweck a Carnegie) no tiene arreglo mínimo; está desactivada hasta que se reescriba o se decida dejarla así.
-- *The Coaching Habit* (45e70eb3) y *The Lucifer Effect* (125d5175) atribuyen «la teoría polivagal» a Van der Kolk (es de Porges). Son otros libros; no se tocaron.
+- *Cómo Ganar Amigos*: la pregunta 65060aaf (lo que «añade» Dweck a Carnegie) sigue desactivada. Reescribirla sería contenido nuevo sin revisar.
+- *The Coaching Habit* (45e70eb3) y *The Lucifer Effect* (125d5175): su `conexion_cruzada` atribuía «la teoría polivagal» a Van der Kolk (es de Porges) y la presentaba como base neurológica establecida. Se retiró entera, con el mismo criterio que en *The Righteous Mind* (4a0a942a); queda vacía. Estos libros no tienen vídeos y la conexión no entra en el audio, así que no hubo que regrabar nada. Registro en `correcciones-aplicadas.json`.
