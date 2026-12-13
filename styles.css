@@ -3458,3 +3458,32 @@ body.tj-abierta { overflow: hidden; }
 .lst-b { width:36px; height:36px; border-radius:999px; border:1px solid var(--border); background:none; color:var(--text2); cursor:pointer; font-size:0.9rem; }
 .lst-b:disabled { opacity:0.3; cursor:default; }
 .lst-b:not(:disabled):hover { color:var(--accent); border-color:var(--accent-dim); }
+
+/* ═══════════════════════════════════════════
+   MÓVIL SIN DESBORDAMIENTO (360 px)
+   Nada se sale por la derecha: la página no se desplaza en horizontal, las filas de pestañas y
+   filtros saltan de línea en vez de quedar cortadas, y las palabras largas parten si no caben.
+═══════════════════════════════════════════ */
+html, body { max-width: 100%; overflow-x: clip; }
+img, video, iframe, canvas { max-width: 100%; }
+.view h1, .view h2, .view h3, .view p, .view li, .view blockquote, .fmt, .consulta-card, .libro-card { overflow-wrap: break-word; }
+/* Panel de avisos cerrado: fuera de la pantalla del todo (asomaban 4 px por la derecha) */
+.notif-panel:not(.open) { visibility: hidden; transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), visibility 0s linear 0.35s; }
+.notif-panel.open { visibility: visible; }
+.notif-filters { flex-wrap: wrap; overflow-x: visible; }
+/* Pestañas de la biblioteca y chips de Hoy: en varias líneas, todas visibles */
+.biblio-tabs { flex-wrap: wrap; overflow-x: visible; }
+.biblio-tabs .biblio-tab { flex: 0 0 auto; }
+.ie-chips { flex-wrap: wrap; overflow-x: visible; }
+@media (max-width: 899px) {
+  #eje-filters, #eje-filters-sub { flex-wrap: wrap; overflow-x: visible; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  #eje-filters .eje-pill, #eje-filters-sub .eje-pill { white-space: normal; }
+}
+/* Consulta: en pantallas estrechas la etiqueta «Encaja…» baja bajo el título en vez de estrujarlo */
+@media (max-width: 480px) {
+  .consulta-card-top { flex-wrap: wrap; }
+  .consulta-card-top .consulta-card-tit { flex: 1 1 calc(100% - 3.5rem); min-width: 0; }
+  .consulta-card-top .consulta-nivel { order: 3; margin-left: 3rem; }
+}
+/* Papel (Kindle y enlaces compartidos): margen lateral en las vistas que no son la hoja de lectura */
+body.kindle main > .view:not(#view-leccion):not(#view-cuaderno) { padding-left: 16px; padding-right: 16px; }
