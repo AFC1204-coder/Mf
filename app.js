@@ -934,7 +934,8 @@ const Lectura = (() => {
   const K = 'scs2_ereader';
   const TK = 'scs2_tipo';
   const STEPS = [0.92, 1, 1.14, 1.32, 1.52];
-  function on(){ return LS.get(K, true) !== false; }
+  // Tema único (oscuro y dorado, como Hoy): el papel del modo Kindle es una opción que se elige, no lo de serie.
+  function on(){ return LS.get(K, false) === true; }
   function tipoIdx(){
     const n = Number(LS.get(TK, 2));
     return Number.isFinite(n) ? Math.max(0, Math.min(STEPS.length-1, n)) : 2;

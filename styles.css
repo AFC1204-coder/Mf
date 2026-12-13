@@ -1069,6 +1069,7 @@ mark.hl { background:var(--hl); color:#000; border-radius:2px; padding:0 1px; }
   color: var(--fo-ink);
   padding: 2.2rem 1.7rem 2.4rem;
   box-shadow: 0 28px 80px rgba(0,0,0,.55), 0 0 0 1px var(--fo-rule);
+  border-radius: 4px;
   position: relative;
   margin: 0 auto;
   transform-origin: center center;
@@ -2207,16 +2208,19 @@ svg {
 }
 
 :root {
-  /* Folio (la hoja de la lección): tintas sobre fondo oscuro… */
+  /* Folio (la hoja de la lección). Tema único: oscuro y dorado como Hoy… */
   --fo-bg: #14120c; --fo-ink: #ede8df; --fo-ink2: #c9c0b2; --fo-title: #f3eee6; --fo-strong: #e8c56a;
   --fo-mute: #a8a094; --fo-acc: #c9a84c; --fo-on-acc: #14120c; --fo-rule: #3a3326; --fo-box: #1d190f;
   --fo-field: #0f0e0b; --fo-hover: #a08540;
+  --fo-ok: #4fae84; --fo-mal: #d9695f; --fo-info: #5aa6d8; --fo-psi: #b08fd6; --fo-cmute: #8a8478;
 }
-/* …y sobre papel (folio clásico y modo Kindle). Contraste ≥ 4,5:1 en todas (el dorado de texto pasa de #8a6a28, 4:1, a #6e5316). */
-.folio, body.kindle {
+/* …y papel solo si se elige el modo Kindle (o en los enlaces compartidos, que van en papel).
+   Contraste ≥ 4,5:1 en todas (el dorado de texto pasa de #8a6a28, 4:1, a #6e5316). */
+body.kindle {
   --fo-bg: #efe4cc; --fo-ink: #2a2218; --fo-ink2: #4a3c2c; --fo-title: #1f1810; --fo-strong: #6a4e1e;
   --fo-mute: #5d5039; --fo-acc: #6e5316; --fo-on-acc: #ffffff; --fo-rule: #cbb992; --fo-box: #ead9b8;
   --fo-field: #f3ead6; --fo-hover: #8a6a28;
+  --fo-ok: #3f7a52; --fo-mal: #9c4a3f; --fo-info: #3f6e8f; --fo-psi: #6f5a8a; --fo-cmute: #8a7d66;
   --text: #2a2218; --text2: #4f4a42; --text3: #625a4d; --accent-text: #6e5316;
 }
 body.kindle .lec-tab.active, body.kindle .ruta-sig, body.kindle .invit-kicker, body.kindle .libro-hero-stat span { color: var(--accent-text); }
@@ -2615,12 +2619,12 @@ body.page-out #view-cuaderno {
   cursor: zoom-in;
 }
 .folio .dg {
-  --dg-bg: #efe4cc;
-  --dg-ink: #2a2218;
-  --dg-ink2: #5d5039;
-  --dg-rule: #cbb992;
-  --c-a: #8a6a28; --c-ok: #3f7a52; --c-mal: #9c4a3f;
-  --c-info: #3f6e8f; --c-psi: #6f5a8a; --c-mute: #8a7d66;
+  --dg-bg: var(--fo-bg);
+  --dg-ink: var(--fo-ink);
+  --dg-ink2: var(--fo-mute);
+  --dg-rule: var(--fo-rule);
+  --c-a: var(--fo-acc); --c-ok: var(--fo-ok); --c-mal: var(--fo-mal);
+  --c-info: var(--fo-info); --c-psi: var(--fo-psi); --c-mute: var(--fo-cmute);
   background: transparent;
   border: 0;
   border-top: 1px solid var(--fo-rule);
