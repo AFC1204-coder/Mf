@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mente fría</title>
+<script>
+/* Enlace compartido de una lección cuya página (l/<id>.html) aún no se ha generado: lleva a la misma lección
+   en modo carta (sin vista previa). Lo demás muestra un aviso con enlace a la app. */
+(function () {
+  var U = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+  var m = location.pathname.match(new RegExp('^(.*/)l/(' + U + ')\\.html$', 'i'));
+  var b = new URLSearchParams(location.search).get('b');
+  if (m && b && new RegExp('^' + U + '$', 'i').test(b)) location.replace(m[1] + '?carta=1#leccion/' + b.toLowerCase() + '/' + m[2].toLowerCase());
+})();
+</script>
+<style>body{margin:0;padding:3rem 1.25rem;background:#080808;color:#e8e2d6;font:17px/1.55 Georgia,serif;text-align:center}a{color:#d4b25c}</style>
+</head>
+<body>
+<p>Esta página no existe.</p>
+<p><a id="volver" href="/Mf/">Ir a Mente fría →</a></p>
+<script>var p = location.pathname.split('/'); if (p[1]) document.getElementById('volver').href = '/' + p[1] + '/';</script>
+</body>
+</html>

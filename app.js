@@ -4344,12 +4344,24 @@ function copiarCarta(url){
     toast('Enlace copiado');
   }
 }
+/** Enlace directo a la lección: su página l/<id>.html trae la vista previa (la idea de la lección) y redirige al
+    enlace de carta de siempre. Los libros ocultos y las lecciones inactivas no tienen página: siguen con el de carta.
+    «b» (el libro) permite a 404.html llevar igualmente a la lección si su página aún no se ha generado. */
+function urlCompartirLeccion(lec, libro){
+  const carta = urlCarta(`leccion/${lec.libro_id}/${lec.id}`);
+  if (typeof PaginaLeccion === 'undefined' || !libro || libro.publico === false || lec.activa === false || !PaginaLeccion.UUID.test(lec.id)) return carta;
+  const u = new URL(PaginaLeccion.ruta(lec.id), window.location.origin + window.location.pathname);
+  u.searchParams.set('b', lec.libro_id);
+  return u.toString();
+}
 function compartirLeccion(){
   if(!lecActual) return;
   const libro = libros.find(l=>l.id===lecActual.libro_id);
-  const frase = ultimaFrase(lecActual.autocorreccion || lecActual.cuerpo);
-  const url = urlCarta(`leccion/${lecActual.libro_id}/${lecActual.id}`);
-  const text = [frase ? `«${frase}»` : lecActual.titulo, libro ? `${libro.titulo} — ${libro.autor}` : ''].filter(Boolean).join('\n');
+  const idea = typeof PaginaLeccion !== 'undefined' ? PaginaLeccion.idea(lecActual, Didactica.avance) : '';
+  // La idea la redacta la app (no es una cita): va sin comillas. Sin idea, la frase final de la lección, entre comillas.
+  const frase = idea ? '' : ultimaFrase(lecActual.autocorreccion || lecActual.cuerpo);
+  const url = urlCompartirLeccion(lecActual, libro);
+  const text = [idea ? `${lecActual.titulo}\n${idea}` : (frase ? `«${frase}»` : lecActual.titulo), libro ? `${libro.titulo} — ${libro.autor}` : ''].filter(Boolean).join('\n');
   enviarCarta({ title: lecActual.titulo, text, url });
 }
 function compartirLibro(){
