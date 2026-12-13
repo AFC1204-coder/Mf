@@ -3972,6 +3972,7 @@ async function srsRPC(fn, body) {
 
 async function initSRS() {
   if (srsSkipDash) { srsSkipDash = false; return; }
+  if (typeof SrsEstadUI !== 'undefined') SrsEstadUI.invalidar();   // al entrar en Repaso, estadísticas al día
   renderSRSDashboard();
   try {
     srsEstado = await srsRPC('estado_repaso', { p_usuario: SRS_USER });
@@ -4025,7 +4026,9 @@ function renderSRSDashboard() {
     </div>
     </div>
     </div>
+    <div id="srs-estad" class="srs-estad">${typeof SrsEstadUI!=='undefined'?'<p class="tu-nota">Calculando estadísticas…</p>':''}</div>
   `;
+  if (typeof SrsEstadUI !== 'undefined') SrsEstadUI.cargar();
 }
 
 function srsSetModo(m) { srsModo = m; renderSRSDashboard(); }
