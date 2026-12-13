@@ -12,6 +12,8 @@ const urlsToCache = [
   '/Mf/lib/filtros-biblio.js',
   '/Mf/app.js',
   '/Mf/lec-barra-ui.js',
+  '/Mf/lib/respaldo.js',
+  '/Mf/respaldo-ui.js',
   '/Mf/notifications.js',
   '/Mf/lib/corpus.js',
   '/Mf/lib/diagram.js',
