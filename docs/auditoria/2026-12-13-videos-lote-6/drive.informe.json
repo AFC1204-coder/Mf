@@ -1,0 +1,24 @@
+{
+  "libro": "Drive",
+  "hallazgos": [
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "03df1489-9997-408a-b8a7-d138b5870fdd",
+      "severidad": "ERROR",
+      "frase": "El experimento clásico es el de Mark Lepper con niños que dibujaban espontáneamente con crayones — actividad que realizaban con alta motivación intrínseca.",
+      "problema": "El estudio (Lepper, Greene y Nisbett, 1973) usó rotuladores (magic markers), no crayones; además es de tres autores, no solo de Lepper.",
+      "correcto": "Preescolares (3-5 años) que dibujaban espontáneamente con rotuladores; condiciones: premio esperado ('Good Player award'), premio inesperado y sin premio; 1-2 semanas después el grupo de premio esperado dibujaba aproximadamente la mitad que antes.",
+      "evidencia": "https://bingschool.stanford.edu/news/mark-lepper-intrinsic-motivation-extrinsic-motivation-and-process-learning"
+    },
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "03df1489-9997-408a-b8a7-d138b5870fdd",
+      "severidad": "DUDA",
+      "frase": "El efecto Sawyer es el mecanismo dopaminérgico de la destrucción de la motivación intrínseca — la actividad se convierte en comportamiento de búsqueda de recompensa, con el mismo patrón de dependencia y pérdida de disfrute intrínseco que Lembke documenta en las adicciones.",
+      "problema": "Se presenta como hecho establecido una especulación propia (ni Pink ni Lembke lo afirman): el efecto de socavamiento se explica en la literatura con la teoría de la evaluación cognitiva (Deci y Ryan); los estudios de neuroimagen (Murayama et al., 2010) muestran menor actividad estriatal tras retirar la recompensa, no un patrón de dependencia como en las adicciones.",
+      "correcto": "El efecto de socavamiento está documentado conductualmente (metaanálisis Deci, Koestner y Ryan, 1999); su base neural está poco estudiada y no se ha equiparado a la adicción.",
+      "evidencia": "https://www.pnas.org/doi/10.1073/pnas.1013305107"
+    }
+  ],
+  "comprobado": "Web: experimento Lepper-Greene-Nisbett (materiales, condiciones, plazo). Memoria: 4 T de autonomía, FedEx Days de Atlassian, tres leyes de la maestría (mindset, pain, asymptote), Dweck, Csikszentmihalyi, Deci y Ryan, efecto Sawyer."
+}
