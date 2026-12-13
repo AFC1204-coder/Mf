@@ -537,9 +537,9 @@ function ejeIcon(e){
   return'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
 }
 function ejeColor(e){
-  if(!e)return'#5c5650';
+  if(!e)return'#918a7e';
   for(const[p,cfg]of Object.entries(EJES_CONFIG)){if(e===p||(cfg.sub && cfg.sub[e] !== undefined))return cfg.color;}
-  return'#5c5650';
+  return'#918a7e';
 }
 function ejeClass(e){return'eje-'+(e||'').replace(/[^a-zA-Z0-9]/g,'_');}
 function getEjePrincipal(l){return l.eje_principal||l.eje||'';}
