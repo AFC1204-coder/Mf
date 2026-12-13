@@ -44,7 +44,7 @@ Prompt `tools/libros/prompts/verificador.md` sobre el JSON. Con búsqueda web. D
 4. **Puerta (fase publicar)** con `--huellas-ok`: debe decir `publicar`.
    **Modo actual: aprobación del dueño** (decisión del 5 nov 2026, hasta nuevo aviso). La rutina automática **NO publica**: deja el libro cargado y oculto, con la puerta en `publicar`, marca el candidato `en_revision` con `veredicto_puerta='publicar'` y el informe, y deja una notificación al dueño («Libro listo para revisar: …»). El dueño lo revisa (o pide a Claude que lo publique en una sesión) y entonces se publica:
    `update libros set publico=true, fecha_creacion=now() where id='<id>'; update lecciones set activa=true where libro_id='<id>'; update preguntas set activa=true where libro_id='<id>';`
-   (`node tools/libros/a-sql.js slug.json publicar` lo genera). La app muestra «Nuevo» 30 días. En una sesión con el dueño presente y su visto bueno explícito se puede publicar directamente.
+   (`node tools/libros/a-sql.js slug.json publicar` lo genera). La app muestra «Nuevo» 14 días (y el libro sale en el filtro «Novedades» de la Biblioteca). En una sesión con el dueño presente y su visto bueno explícito se puede publicar directamente.
 5. Al publicar (tras la aprobación) marca el candidato: `update libros_candidatos set estado='publicado', libro_id='<id>', publicado_en=now(), veredicto_puerta='publicar', informe='<json con hallazgos y motivos>'::jsonb, actualizado=now() where id='<id candidato>';`. En una sesión con el dueño, anota además el libro, la confianza y los hallazgos en `docs/libros-nuevos.md` (commit y PR). **La rutina automática no depende de poder escribir en el repositorio**: su registro es la fila de `libros_candidatos`.
 
 ## Revertir

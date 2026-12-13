@@ -1642,9 +1642,11 @@ function renderFiltrosExtra(){
   if(!c || typeof FiltrosBiblio==='undefined') return;
   const sel=(k,lista,val,lbl)=>`<label class="bf-sel${val?' on':''}" title="${lbl}"><select aria-label="${lbl}" onchange="cambiarFiltroBiblio('${k}',this.value)">${lista.map(o=>`<option value="${o.id}"${o.id===val?' selected':''}>${esc(o.etiqueta)}</option>`).join('')}</select></label>`;
   const hay=FiltrosBiblio.hayExtras(filtrosBiblio)||!!ejeActivo;
+  const nNuevos=libros.filter(l=>Novedad.esNuevo(l.fecha_creacion)).length;
   c.innerHTML=sel('estado',FiltrosBiblio.ESTADOS,filtrosBiblio.estado,'Estado de lectura')
     +sel('dur',FiltrosBiblio.DURACIONES,filtrosBiblio.dur,'Duración total del libro')
     +sel('orden',FiltrosBiblio.ORDENES,filtrosBiblio.orden,'Orden')
+    +(nNuevos||filtrosBiblio.nuevos?`<button type="button" class="bf-nuevos" aria-pressed="${filtrosBiblio.nuevos}" title="Libros añadidos en los últimos ${Novedad.DIAS} días, del más reciente al más antiguo" onclick="cambiarFiltroBiblio('nuevos',!filtrosBiblio.nuevos)">Novedades <span class="eje-n">${nNuevos}</span></button>`:'')
     +(hay?`<button type="button" class="bf-limpiar" onclick="limpiarFiltrosBiblio()">Quitar filtros</button>`:'');
 }
 function cambiarFiltroBiblio(k,v){
@@ -1770,7 +1772,7 @@ function renderLibros(){
   const pagina=f.slice((paginaActual-1)*PAGE_SIZE,paginaActual*PAGE_SIZE);
   const cont=document.getElementById('libros-container');
   const lbl=document.getElementById('libros-count-label');
-  const ejeLabel=subEjeActivo?`${ejeIcon(subEjeActivo)} ${subEjeActivo}`:ejeActivo?`${ejeIcon(ejeActivo)} ${ejeActivo}`:'Los tomos';
+  const ejeLabel=subEjeActivo?`${ejeIcon(subEjeActivo)} ${subEjeActivo}`:ejeActivo?`${ejeIcon(ejeActivo)} ${ejeActivo}`:filtrosBiblio.nuevos?'Novedades':'Los tomos';
   lbl.innerHTML=`${ejeLabel} <span style="font-size:0.9em">(${total})</span>`;
   if(!total){cont.innerHTML=`<div class="empty">Sin resultados</div>`;renderPaginacion(0,1,1);return;}
   const comp=completadasSet();
@@ -1793,7 +1795,7 @@ function renderLibros(){
       <div class="libro-body">
         <div class="libro-title">${tHL}</div>
         <div class="libro-autor">${aHL}</div>
-        ${Novedad.fechaCorta(libro.fecha_creacion)?`<div class="libro-fecha">Añadido ${Novedad.fechaCorta(libro.fecha_creacion)}</div>`:''}
+        ${Novedad.fechaCorta(libro.fecha_creacion)?`<div class="libro-fecha">Añadido el ${Novedad.fechaCorta(libro.fecha_creacion)}</div>`:''}
         <div class="libro-footer">
           <div class="libro-prog-wrap">
             <div class="libro-prog-bar"><div class="libro-prog-fill" style="width:${pct}%"></div></div>
