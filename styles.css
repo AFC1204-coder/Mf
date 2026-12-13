@@ -3562,3 +3562,32 @@ body.kindle .lec-barra { background: color-mix(in srgb, var(--kindle-paper, #efe
 body.kindle .lec-barra-prog i { background: var(--accent-dim); }
 @media (max-width: 480px) { .lec-barra-libro { font-size: 0.68rem; } .lec-barra-lec { font-size: 0.82rem; } }
 @media print { .lec-barra { display: none !important; } }
+
+/* ═══════════════════════════════════════════
+   BIBLIOTECA: FILTROS COMBINABLES (estado, duración, orden, novedades)
+═══════════════════════════════════════════ */
+.biblio-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.2rem 0 var(--sp-4, 1rem); }
+.bf-sel { position: relative; display: inline-flex; align-items: center; min-width: 0; }
+.bf-sel select {
+  appearance: none; -webkit-appearance: none; max-width: 100%;
+  font: 500 0.8rem/1.2 var(--font-ui); color: var(--text2);
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.5rem 2rem 0.5rem 0.9rem; min-height: 38px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.bf-sel select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bf-sel.on select { color: var(--accent-text); border-color: var(--accent-dim); background-color: color-mix(in srgb, var(--accent) 10%, var(--surface2)); }
+.bf-sel select option { color: var(--text); background: var(--surface); }
+.bf-nuevos {
+  font: 500 0.8rem/1.2 var(--font-ui); color: var(--text2); background: var(--surface2);
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.5rem 0.9rem; min-height: 38px; cursor: pointer;
+}
+.bf-nuevos[aria-pressed="true"] { color: var(--accent-text); border-color: var(--accent-dim); background: color-mix(in srgb, var(--accent) 10%, var(--surface2)); }
+.bf-limpiar { font: 500 0.8rem/1.2 var(--font-ui); color: var(--text2); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; padding: 0.5rem 0.4rem; min-height: 38px; cursor: pointer; }
+.bf-limpiar:hover, .bf-limpiar:focus-visible { color: var(--accent-text); }
+@media (max-width: 480px) {
+  .biblio-filtros { gap: 0.4rem; }
+  .bf-sel { flex: 1 1 calc(50% - 0.4rem); }
+  .bf-sel select { width: 100%; font-size: 0.78rem; }
+}

@@ -1591,30 +1591,71 @@ function contarSubEjes(eje){
   libros.filter(l=>getEjePrincipal(l)===eje).forEach(l=>{const s=getSubEje(l); if(s) c[s]=(c[s]||0)+1;});
   return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
 }
+/* Filtros de la Biblioteca: eje y sub-eje (pastillas) + estado, duración y orden (lib/filtros-biblio.js).
+   Se combinan y se conservan durante la sesión (sessionStorage), también al recargar. */
+const FILTROS_BIBLIO_K='scs2_biblio_filtros';
+let filtrosBiblio={estado:'',dur:'',orden:'',nuevos:false};
+function guardarFiltrosBiblio(){
+  try{ sessionStorage.setItem(FILTROS_BIBLIO_K, JSON.stringify({...filtrosBiblio, eje:ejeActivo||'', sub:subEjeActivo||''})); }catch(e){}
+}
+(function cargarFiltrosBiblio(){
+  try{
+    if(typeof FiltrosBiblio==='undefined') return;
+    const f=FiltrosBiblio.normalizar(JSON.parse(sessionStorage.getItem(FILTROS_BIBLIO_K)||'null'));
+    filtrosBiblio={estado:f.estado,dur:f.dur,orden:f.orden,nuevos:f.nuevos};
+    if(f.eje){ ejeActivo=f.eje; subEjeActivo=f.sub||null; }
+  }catch(e){}
+})();
 function renderEjes(){
   const cont=document.getElementById('eje-filters');
   const cuentas=contarEjes();
-  cont.innerHTML=`<button class="eje-pill active" onclick="filtrarEjePrincipal('',this)">Todos <span class="eje-n">${libros.length||''}</span></button>`+
-    Object.entries(EJES_CONFIG).filter(([n])=>cuentas[n]>0).map(([n,cfg])=>`<button class="eje-pill" onclick="filtrarEjePrincipal('${n}',this)">${cfg.icon} ${n} <span class="eje-n">${cuentas[n]}</span></button>`).join('');
-  document.getElementById('eje-filters-sub').innerHTML='';
+  // Un eje guardado que ya no existe (o sin libros) deja de filtrar.
+  if(libros.length && ejeActivo && !cuentas[ejeActivo]){ ejeActivo=null; subEjeActivo=null; guardarFiltrosBiblio(); }
+  cont.innerHTML=`<button class="eje-pill${ejeActivo?'':' active'}" onclick="filtrarEjePrincipal('',this)">Todos <span class="eje-n">${libros.length||''}</span></button>`+
+    Object.entries(EJES_CONFIG).filter(([n])=>cuentas[n]>0).map(([n,cfg])=>`<button class="eje-pill${n===ejeActivo?' active':''}" onclick="filtrarEjePrincipal('${n}',this)">${cfg.icon} ${n} <span class="eje-n">${cuentas[n]}</span></button>`).join('');
+  renderSubEjes();
+  renderFiltrosExtra();
+}
+function renderSubEjes(){
+  const subCont=document.getElementById('eje-filters-sub');
+  // Sub-ejes: solo los que tienen libros (con su número); si solo hay uno, no hay nada que filtrar
+  const subs=ejeActivo&&EJES_CONFIG[ejeActivo]?contarSubEjes(ejeActivo):[];
+  if(subEjeActivo && !subs.some(([n])=>n===subEjeActivo)) subEjeActivo=null;
+  subCont.innerHTML=subs.length>1?subs.map(([n,k])=>`<button class="eje-pill sub${n===subEjeActivo?' active':''}" data-sub="${escAttr(n)}" onclick="filtrarSubEje(this.dataset.sub,this)">${EJES_CONFIG[ejeActivo].sub[n]||EJES_CONFIG[ejeActivo].icon} ${esc(n)} <span class="eje-n">${k}</span></button>`).join(''):'';
 }
 function filtrarEjePrincipal(eje,btn){
   ejeActivo=eje||null;subEjeActivo=null;paginaActual=1;
   document.querySelectorAll('#eje-filters .eje-pill').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  const subCont=document.getElementById('eje-filters-sub');
-  // Sub-ejes: solo los que tienen libros (con su número); si solo hay uno, no hay nada que filtrar
-  const subs=eje&&EJES_CONFIG[eje]?contarSubEjes(eje):[];
-  if(subs.length>1){
-    subCont.innerHTML=subs.map(([n,k])=>`<button class="eje-pill sub" data-sub="${escAttr(n)}" onclick="filtrarSubEje(this.dataset.sub,this)">${EJES_CONFIG[eje].sub[n]||EJES_CONFIG[eje].icon} ${esc(n)} <span class="eje-n">${k}</span></button>`).join('');
-  }else{subCont.innerHTML='';}
+  renderSubEjes(); guardarFiltrosBiblio(); renderFiltrosExtra();
   renderLibros();
 }
 function filtrarSubEje(sub,btn){
   subEjeActivo=subEjeActivo===sub?null:sub;paginaActual=1;
   document.querySelectorAll('#eje-filters-sub .eje-pill').forEach(b=>b.classList.remove('active'));
   if(subEjeActivo)btn.classList.add('active');
+  guardarFiltrosBiblio();
   renderLibros();
+}
+function renderFiltrosExtra(){
+  const c=document.getElementById('biblio-filtros');
+  if(!c || typeof FiltrosBiblio==='undefined') return;
+  const sel=(k,lista,val,lbl)=>`<label class="bf-sel${val?' on':''}" title="${lbl}"><select aria-label="${lbl}" onchange="cambiarFiltroBiblio('${k}',this.value)">${lista.map(o=>`<option value="${o.id}"${o.id===val?' selected':''}>${esc(o.etiqueta)}</option>`).join('')}</select></label>`;
+  const hay=FiltrosBiblio.hayExtras(filtrosBiblio)||!!ejeActivo;
+  c.innerHTML=sel('estado',FiltrosBiblio.ESTADOS,filtrosBiblio.estado,'Estado de lectura')
+    +sel('dur',FiltrosBiblio.DURACIONES,filtrosBiblio.dur,'Duración total del libro')
+    +sel('orden',FiltrosBiblio.ORDENES,filtrosBiblio.orden,'Orden')
+    +(hay?`<button type="button" class="bf-limpiar" onclick="limpiarFiltrosBiblio()">Quitar filtros</button>`:'');
+}
+function cambiarFiltroBiblio(k,v){
+  if(!(k in filtrosBiblio)) return;
+  filtrosBiblio[k]=k==='nuevos'?!!v:String(v||'');
+  paginaActual=1; guardarFiltrosBiblio(); renderFiltrosExtra(); renderLibros();
+}
+function limpiarFiltrosBiblio(){
+  filtrosBiblio={estado:'',dur:'',orden:'',nuevos:false};
+  ejeActivo=null; subEjeActivo=null; paginaActual=1;
+  guardarFiltrosBiblio(); renderEjes(); renderLibros();
 }
 function filtrarEje(eje,btn){filtrarEjePrincipal(eje,btn);}
 
@@ -1668,10 +1709,31 @@ function hl(text,q){
 /* ═══════════════════════════════════════════
    LIBROS
 ═══════════════════════════════════════════ */
+/** Lecciones de cada libro (se rehace si cambia la lista de lecciones). */
+let _lecsPorLibro={ref:null,len:-1,map:null}, _minLibro=new Map();
+function lecsPorLibro(){
+  if(_lecsPorLibro.ref!==lecs || _lecsPorLibro.len!==lecs.length){
+    const m=new Map(); lecs.forEach(l=>{ const a=m.get(l.libro_id); if(a) a.push(l); else m.set(l.libro_id,[l]); });
+    _lecsPorLibro={ref:lecs,len:lecs.length,map:m}; _minLibro=new Map();
+  }
+  return _lecsPorLibro.map;
+}
+/** Minutos de lectura de todo el libro (solo fiable con el texto completo: ver renderLibros). */
+function minutosLibro(id){
+  if(_minLibro.has(id)) return _minLibro.get(id);
+  const m=(lecsPorLibro().get(id)||[]).reduce((s,x)=>s+Didactica.minutosLectura(x),0);
+  if(!corpusCompleto) _minLibro.set(id,m);
+  return m;
+}
 function filtrarLibrosActivos(){
-  let f=libros;
-  if(ejeActivo)f=f.filter(l=>getEjePrincipal(l)===ejeActivo);
-  if(subEjeActivo)f=f.filter(l=>getSubEje(l)===subEjeActivo);
+  const idx=lecsPorLibro(), comp=completadasSet();
+  let f=typeof FiltrosBiblio==='undefined'?libros:FiltrosBiblio.aplicar(libros,{...filtrosBiblio,eje:ejeActivo||'',sub:subEjeActivo||''},{
+    eje:getEjePrincipal, sub:getSubEje,
+    progreso:l=>{ const a=idx.get(l.id)||[]; let h=0; for(const x of a) if(comp.has(x.id)) h++; return {total:a.length,hechas:h}; },
+    minutos:l=>minutosLibro(l.id),
+    esNuevo:l=>Novedad.esNuevo(l.fecha_creacion),
+    fecha:l=>Date.parse(l.fecha_creacion),
+  });
   if(searchQ)f=f.filter(l=>l.titulo?.toLowerCase().includes(searchQ)||l.autor?.toLowerCase().includes(searchQ)||getEjePrincipal(l)?.toLowerCase().includes(searchQ));
   return f;
 }
@@ -1694,6 +1756,13 @@ function irPagina(p){
   history.replaceState({view:'biblioteca', libroId:null, lecId:null, pagina:p, eje:ejeActivo, subEje:subEjeActivo},'','#biblioteca');
 }
 function renderLibros(){
+  // La duración necesita el texto completo de las lecciones: si aún llega (carga por fases), se espera.
+  if(filtrosBiblio.dur && corpusCompleto){
+    const c=document.getElementById('libros-container');
+    if(c) c.innerHTML=`<div class="empty">Calculando la duración de cada libro…</div>`;
+    corpusCompleto.then(()=>renderLibros());
+    return;
+  }
   const f=filtrarLibrosActivos();
   const total=f.length;
   const totalPags=Math.max(1,Math.ceil(total/PAGE_SIZE));
