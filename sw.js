@@ -10,6 +10,7 @@ const urlsToCache = [
   '/Mf/styles.css',
   '/Mf/escritorio.css',
   '/Mf/app.js',
+  '/Mf/lec-barra-ui.js',
   '/Mf/notifications.js',
   '/Mf/lib/corpus.js',
   '/Mf/lib/diagram.js',

@@ -2061,7 +2061,7 @@ svg {
 /* 12. Fix Top Nav / Logo Bug on Mobile */
 @media (max-width: 720px) {
   /* Release the sticky trap on mobile, letting the logo scroll away to save space */
-  nav:not(.bottom-nav) {
+  nav:not(.bottom-nav):not(.lec-pasos) {
     position: relative !important; /* It won't stay stuck to the top covering text */
     height: 60px !important;
     padding-top: 1rem !important;
@@ -2734,6 +2734,8 @@ body.kindle .dg-zoom .dg { --dg-bg: var(--kindle-paper); background: var(--kindl
   font-family: var(--font-ui); color: var(--fo-acc);
 }
 .lec-pasos { display: flex; gap: 4px; margin: -0.9rem 0 1.7rem; flex-wrap: nowrap; }
+/* Es un <nav>: sin esto heredaba la barra superior (sticky, 60 px, blur) y al bajar tapaba los enlaces de navegación. */
+nav.lec-pasos { position: static; height: auto; padding: 0; background: none; box-shadow: none; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; z-index: auto; justify-content: flex-start; align-items: center; }
 .lec-paso {
   flex: 1 1 0; min-width: 6px; max-width: 44px; height: 6px; padding: 0; border: 0;
   border-radius: 3px; background: var(--fo-rule); cursor: pointer; position: relative; min-height: 0;
@@ -3527,3 +3529,36 @@ body.corpus-cargando::before {
 .ir-cov .portada-fondo { z-index: 1; }
 .ir-cov .ir-img { z-index: 2; object-fit: contain; object-position: center; }
 .ultimo-chip img { object-fit: contain; background: var(--surface3); }
+
+/* ═══════════════════════════════════════════
+   CABECERA FIJA DE LA LECCIÓN (lec-barra-ui.js)
+   Compacta: volver, libro y lección, porcentaje leído y una barra fina de progreso.
+═══════════════════════════════════════════ */
+.lec-barra {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 95;
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.45rem max(16px, calc((100vw - 52rem) / 2 + 16px)) 0.55rem;
+  background: color-mix(in srgb, var(--bg, #080808) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-120%); opacity: 0; visibility: hidden;
+  transition: transform 0.22s ease, opacity 0.22s ease, visibility 0s linear 0.22s;
+}
+.lec-barra.on { transform: none; opacity: 1; visibility: visible; transition: transform 0.22s ease, opacity 0.22s ease; }
+.lec-barra-back {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border2, var(--border));
+  font-size: 1.05rem; line-height: 1; cursor: pointer;
+}
+.lec-barra-back:hover, .lec-barra-back:focus-visible { color: var(--accent-text); border-color: var(--accent-dim); }
+.lec-barra-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.lec-barra-libro { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lec-barra-lec { font-size: 0.86rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lec-barra-pct { flex-shrink: 0; font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--text2); min-width: 2.6em; text-align: right; }
+.lec-barra-prog { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
+.lec-barra-prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.15s linear; }
+body.kindle .lec-barra { background: color-mix(in srgb, var(--kindle-paper, #efe6d0) 96%, transparent); }
+body.kindle .lec-barra-prog i { background: var(--accent-dim); }
+@media (max-width: 480px) { .lec-barra-libro { font-size: 0.68rem; } .lec-barra-lec { font-size: 0.82rem; } }
+@media print { .lec-barra { display: none !important; } }
