@@ -47,6 +47,11 @@ describe('Respaldo · construir y validar', () => {
     expect(R.validar({ ...base(), datos: { progreso: 'no' } }).ok).toBe(false);
     expect(R.validar({ ...base(), datos: {} }).errores[0]).toMatch(/nada que importar/);
   });
+  it('acepta los niveles 0 a 6 (los de registrar_repaso)', () => {
+    const f = base();
+    f.datos.repaso = [5, 6].map((nivel, i) => ({ modo: 'reflexion', leccion_id: U(20 + i), nivel, proxima_revision: '2027-02-01T00:00:00Z' }));
+    expect(R.validar(f).datos.repaso.map(r => r.nivel)).toEqual([5, 6]);
+  });
   it('descarta filas incorrectas y duplicadas sin rechazar el resto', () => {
     const f = base();
     f.datos.progreso.push({ tipo: 'leccion', item_id: 'no-uuid', resultado: 'correcta', fecha: '2026-12-01' });
