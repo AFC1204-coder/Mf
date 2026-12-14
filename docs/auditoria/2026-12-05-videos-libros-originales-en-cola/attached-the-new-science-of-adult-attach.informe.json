@@ -1,0 +1,15 @@
+{
+ "libro": "Attached (Amir Levine, Rachel Heller)",
+ "hallazgos": [
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "5439dd88-2261-4ff7-8700-9626fee8000d",
+   "severidad": "DUDA",
+   "frase": "Los autores insisten en que no se trata de defectos de carácter, sino de maneras aprendidas de regular la cercanía.",
+   "problema": "Simplificación de lo que dicen los autores. Levine y Heller dicen que los estilos no son patológicos, pero los presentan como parte de nuestra biología, con raíz evolutiva y un componente innato además de la experiencia. No los presentan como solo 'aprendidos'.",
+   "correcto": "Levine: 'Attachment styles are not pathological'; los estilos son parte de nuestra biología, con ventajas evolutivas, y no solo un aprendizaje.",
+   "evidencia": "https://getpocket.com/explore/item/how-your-attachment-style-affects-your-relationships"
+  }
+ ],
+ "comprobado": "Web: el porcentaje del estilo ansioso-evitativo (3-5 %, citado al libro), la frase de Levine sobre 'no patológicos' y la biología, Hazan y Shaver, edición 'Maneras de amar'. De memoria: el resto del contenido del libro (conductas de protesta, efecto de una pareja segura). Sin acceso al texto (WebFetch bloqueado)."
+}

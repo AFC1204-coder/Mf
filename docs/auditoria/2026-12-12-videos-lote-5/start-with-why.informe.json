@@ -1,0 +1,24 @@
+{
+  "libro": "Start With Why",
+  "hallazgos": [
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "41273901-731c-47c4-b06c-e0c392ab2d34",
+      "severidad": "DUDA",
+      "frase": "Sinek documenta que el cerebro procesa estas dos secuencias de comunicación en regiones distintas: el Qué y el Cómo activan el neocórtex, la región del pensamiento racional y el lenguaje. El Por Qué activa el sistema límbico — la región del cerebro responsable de las emociones, la confianza y la toma de decisiones — que carece de capacidad lingüística. Esta diferencia neurológica explica",
+      "problema": "Se presenta como hecho neurológico ('documenta', 'esta diferencia neurológica explica') un esquema de Sinek que no aporta estudios: es una simplificación del cerebro triuno de MacLean. La neurociencia actual no respalda un reparto Qué/Cómo=neocórtex y Por Qué=límbico, y el propio concepto de 'sistema límbico' como unidad funcional está cuestionado.",
+      "correcto": "Atribución a Sinek correcta, pero el mecanismo es una metáfora divulgativa sin respaldo experimental; emoción, decisión y lenguaje dependen de redes distribuidas e integradas.",
+      "evidencia": "https://www.shortform.com/blog/lizard-brain-myth/ ; https://how-emotions-are-made.com/notes/Limbic-2"
+    },
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "41273901-731c-47c4-b06c-e0c392ab2d34",
+      "severidad": "DUDA",
+      "frase": "el elefante — el sistema emocional e intuitivo — es exactamente el sistema límbico al que el Por Qué apela. El jinete — el neocórtex racional — procesa el Qué y el Cómo.",
+      "problema": "Haidt no identifica el elefante con el sistema límbico ni el jinete con el neocórtex: el elefante son los procesos automáticos/intuitivos (muchos corticales). La equivalencia anatómica es una interpretación propia que refuerza el mito anterior y se atribuye implícitamente a Haidt ('Haidt explica el mecanismo').",
+      "correcto": "En The Righteous Mind el jinete es el razonamiento controlado y el elefante el procesamiento automático (intuiciones, emociones), sin mapeo a estructuras cerebrales concretas.",
+      "evidencia": "https://www.scientificamerican.com/blog/guest-blog/jonathan-haidt-the-moral-matrix-breaking-out-of-our-righteous-minds/"
+    }
+  ],
+  "comprobado": "Con web: crítica neurocientífica al modelo límbico de Sinek y concepto de sistema límbico. De memoria: cifras de la ley de difusión de Rogers (2,5/13,5/34/34/16, umbral 15-18% citado por Sinek), iPod 2001, plantilla 'To ___ so that ___', principios de Cialdini; sin incidencias."
+}

@@ -1,0 +1,15 @@
+{
+  "libro": "Nudge",
+  "hallazgos": [
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "ab1e1db4-56f3-485b-8b0c-cb699200c059",
+      "severidad": "DUDA",
+      "frase": "Sunstein amplía estas ideas en otros libros, como Noise.",
+      "problema": "Ejemplo mal elegido que puede inducir a error: Noise (Kahneman, Sibony y Sunstein, 2021) trata de la variabilidad indeseada de los juicios profesionales y de la «higiene de las decisiones», no del paternalismo libertario ni de los nudges, y Sunstein es allí tercer coautor. Los libros en que Sunstein amplía las ideas de Nudge son otros. Contrastado de memoria.",
+      "correcto": "Sunstein desarrolla el paternalismo libertario en Why Nudge? (2014), Simpler (2013), The Ethics of Influence (2016) o Sludge (2021).",
+      "evidencia": "https://en.wikipedia.org/wiki/Noise:_A_Flaw_in_Human_Judgment"
+    }
+  ],
+  "comprobado": "Con web: definición amplia de Sunstein y el ejemplo del cartel del río frente a la definición estrecha de «la mayoría de comentaristas», elección obligatoria en la edición de 2008 y existencia de la edición final de 2021; solo de memoria: escena inicial del comedor, Madrian y Shea (QJE 2001, cambio en 1998), Johnson y Goldstein (Science 2003), Maier y cols. (PNAS 2022), DellaVigna y Linos (126 ensayos, 1,4 puntos), elección inducida en la edición de 2021 y modelo español de trasplantes, todo coincidente con el guion."
+}

@@ -1,0 +1,87 @@
+{
+  "libro": "Meditaciones",
+  "hallazgos": [
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "152546c5-69d1-4097-8c6e-a444a537c5e1",
+      "severidad": "ERROR",
+      "frase": "Dyer en Tus Zonas Sagradas describe el mismo principio desde la psicología popular: las zonas erróneas son exactamente los territorios donde el individuo aplica energía a lo que no controla.",
+      "problema": "Se mezclan dos libros distintos de Wayne Dyer. El concepto de «zonas erróneas» pertenece a «Tus zonas erróneas» (Your Erroneous Zones, 1976), no a «Tus zonas sagradas» (Your Sacred Self, 1995). Además Dyer define las zonas erróneas como conductas autodestructivas que paralizan (culpa, preocupación, necesidad de aprobación…), no como «territorios donde se aplica energía a lo que no se controla».",
+      "correcto": "«Tus zonas sagradas» es la traducción de Your Sacred Self; «Tus zonas erróneas» es Your Erroneous Zones, que es el libro donde se definen las zonas erróneas. Si se quiere citar ese concepto, el libro es «Tus zonas erróneas».",
+      "evidencia": "https://www.penguinrandomhouse.com/books/607653/tus-zonas-sagradas--your-sacred-self-by-wayne-w-dyer ; https://en.wikipedia.org/wiki/Your_Erroneous_Zones"
+    },
+    {
+      "pieza": "fondo-04",
+      "lesson_id": "74705a99-2d9d-445c-9604-787867ccd90b",
+      "severidad": "ERROR",
+      "frase": "Bezos lo llama el \"marco de los 80 años\" —imaginar cómo evaluarías la decisión actual desde el lecho de muerte.",
+      "problema": "Nombre incorrecto y descripción inexacta. Bezos lo llama «regret minimization framework» (marco de minimización del arrepentimiento); no usa la expresión «marco de los 80 años» ni habla del lecho de muerte: se proyecta a los 80 años y busca minimizar el número de arrepentimientos.",
+      "correcto": "Bezos (entrevista de 2001, Academy of Achievement): «regret minimization framework»: «project myself forward to age 80 and say… I want to have minimized the number of regrets I have».",
+      "evidencia": "https://awealthofcommonsense.com/2016/10/the-jeff-bezos-regret-minimization-framework/ ; https://www.inc.com/jessica-stillman/jeff-bezos-this-is-how-to-avoid-regret.html"
+    },
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "152546c5-69d1-4097-8c6e-a444a537c5e1",
+      "severidad": "DUDA",
+      "frase": "Tienes poder sobre tu mente, no sobre los eventos externos. Cuando entiendas esto, encontrarás tu fuerza.",
+      "problema": "Se lee como cita de Marco Aurelio (también en la presentación), pero esa redacción no aparece en ninguna traducción estándar de las Meditaciones; circula sin referencia de libro y sección y hay sitios de citas que la catalogan como frase que no es suya. Es una paráfrasis moderna de ideas del texto (p. ej. 8.47, 12.22).",
+      "correcto": "Lo más cercano en el texto: 8.47 («si te aflige algo externo, no es eso lo que te molesta, sino tu juicio sobre ello, y está en tu poder borrarlo»). Presentarla como paráfrasis, no como cita literal.",
+      "evidencia": "https://en.wikiquote.org/wiki/Talk:Marcus_Aurelius ; https://graciousquotes.com/library/meditations-quotes/"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "c1074a40-2d5d-4462-8680-ef6426180e3b",
+      "severidad": "DUDA",
+      "frase": "Confina tu atención al presente. El pasado ya no es tuyo. El futuro aún no lo es.",
+      "problema": "Solo la primera frase es localizable en el texto (7.29, «Confine thyself to the present»). Las dos siguientes («El pasado ya no es tuyo. El futuro aún no lo es») no se encuentran en ninguna traducción consultada; parecen un añadido (la idea sí está en 3.10, 8.36 o 12.26, con otras palabras). También se lee en la presentación como cita.",
+      "correcto": "Meditaciones 7.29: «Borra la imaginación. Detén el tirón de los hilos. Cíñete al presente.» El resto es glosa, no cita.",
+      "evidencia": "https://lexundria.com/m_aur_med/7.29/lg"
+    },
+    {
+      "pieza": "presentacion",
+      "lesson_id": "",
+      "severidad": "DUDA",
+      "frase": "La felicidad de tu vida depende de la calidad de tus pensamientos.",
+      "problema": "Cita muy difundida pero de origen discutido: no figura literalmente en las traducciones modernas de las Meditaciones. Unas fuentes la remontan a la versión libre de Jeremy Collier (1701), otras la listan como mal atribuida (primera aparición en una traducción de Tolstói). El pasaje real más próximo es 5.16.",
+      "correcto": "Meditaciones 5.16: «Tal como sean tus pensamientos habituales, así será el carácter de tu mente, pues el alma se tiñe de sus pensamientos.»",
+      "evidencia": "https://quotepark.com/authors/marcus-aurelius/quotes-about-life/ ; https://neurolaunch.com/the-happiness-of-your-life-depends-on-the-quality-of-your-thoughts/"
+    },
+    {
+      "pieza": "presentacion",
+      "lesson_id": "",
+      "severidad": "DUDA",
+      "frase": "Muy poco se necesita para una vida feliz; todo está dentro de ti, en tu forma de pensar.",
+      "problema": "La primera mitad corresponde a 7.67; la segunda («todo está dentro de ti, en tu forma de pensar») es un añadido de recopilaciones de citas que no está en el pasaje y que no aparece ligado a ninguna traducción identificable.",
+      "correcto": "Meditaciones 7.67 (Long): «ten siempre presente que muy poco es necesario para vivir una vida feliz» (sin la coletilla).",
+      "evidencia": "https://lexundria.com/m_aur_med/7.67/lg"
+    },
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "152546c5-69d1-4097-8c6e-a444a537c5e1",
+      "severidad": "DUDA",
+      "frase": "De nosotros dependen nuestros juicios, impulsos, deseos y aversiones — la actividad interior de la mente. No dependen de nosotros el cuerpo, la reputación, el cargo, la fortuna, la opinión ajena, la muerte.",
+      "problema": "Esta formulación (y la lista) es casi literal del Enquiridión 1 de Epicteto, no de Marco Aurelio. La lección y su pregunta («¿Cuál es el principio fundacional del estoicismo según Marco Aurelio en las Meditaciones?») la presentan como doctrina enunciada por Marco Aurelio; él aplica la idea, pero no la formula así ni la declara «principio fundacional». El oyente puede quedarse con una atribución equivocada (Epicteto solo aparece en el matiz como alguien que «aplicó la misma dicotomía»).",
+      "correcto": "Epicteto, Enquiridión 1: «De lo que existe, unas cosas dependen de nosotros y otras no: dependen de nosotros el juicio, el impulso, el deseo, la aversión…; no dependen el cuerpo, la hacienda, la reputación, los cargos». Marco Aurelio la hereda de Epicteto.",
+      "evidencia": "https://en.wikisource.org/wiki/Encheiridion_of_Epictetus_(George_Long) ; https://dcc.dickinson.edu/node/27113"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "c1074a40-2d5d-4462-8680-ef6426180e3b",
+      "severidad": "DUDA",
+      "frase": "Dyer en Tus Zonas Sagradas dedica un capítulo entero al momento presente desde la psicología popular — Marco Aurelio llega al mismo principio desde la filosofía práctica dos mil años antes.",
+      "problema": "No se ha podido confirmar que «Tus zonas sagradas» (Your Sacred Self) tenga un capítulo dedicado al momento presente; el tema del «ahora» se asocia sobre todo a «Tus zonas erróneas» (misma confusión de títulos que en fondo-01). Además «dos mil años antes» exagera: las Meditaciones son de c. 170-180 d. C. y los libros de Dyer de 1976/1995, unos 1.800 años.",
+      "correcto": "Unos 1.800 años; y comprobar con el libro delante qué obra de Dyer y qué capítulo se citan.",
+      "evidencia": "https://en.wikipedia.org/wiki/Your_Erroneous_Zones"
+    },
+    {
+      "pieza": "fondo-04",
+      "lesson_id": "74705a99-2d9d-445c-9604-787867ccd90b",
+      "severidad": "DUDA",
+      "frase": "Rees-Mogg y Davidson en El Individuo Soberano añaden la dimensión histórica: las civilizaciones que ignoran su propia mortalidad toman decisiones que aceleran su declive, exactamente como los individuos que ignoran la suya.",
+      "problema": "No se ha encontrado esa tesis en el libro. «El individuo soberano» trata de cómo la tecnología de la información cambia la «lógica de la violencia» y debilita al Estado-nación; no plantea una analogía entre civilizaciones e individuos que ignoran su mortalidad. Parece una interpretación del redactor atribuida a los autores (verificado solo de memoria y por sinopsis).",
+      "correcto": "Tesis del libro: las transiciones «megapolíticas» (aquí, la era de la información) hacen declinar al Estado-nación y dan poder al individuo.",
+      "evidencia": "https://en.wikipedia.org/wiki/The_Sovereign_Individual"
+    }
+  ],
+  "comprobado": "Con web: procedencia de las cuatro citas dudosas (7.29, 7.67, 5.16 y la de «poder sobre tu mente»), 6.54 (colmena/abeja, correcta en la versión de Hays), títulos de Dyer, el marco de Bezos y el Enquiridión 1. Solo de memoria: 7.56 y 3.7 (citas correctas), ejemplo de Alejandro/César/Augusto, peste antonina y Danubio, contenido de El individuo soberano y capítulos de los libros de Dyer."
+}

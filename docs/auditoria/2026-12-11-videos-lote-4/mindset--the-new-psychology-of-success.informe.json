@@ -1,0 +1,15 @@
+{
+  "libro": "Mindset: The New Psychology of Success",
+  "hallazgos": [
+    {
+      "pieza": "fondo-02-elogiar-la-inteligencia-puede-salir-caro",
+      "lesson_id": "c6de5266-d0c5-4457-8115-8507447bdbc5",
+      "severidad": "DUDA",
+      "frase": "Tras resolver una tarea sencilla, a unos se les elogiaba por su inteligencia («qué listo eres») y a otros por su esfuerzo («te has esforzado mucho»).",
+      "problema": "La primera tanda no se describe como «sencilla» en la fuente principal; las fuentes secundarias no coinciden.",
+      "correcto": "Dweck, en Mindset, habla de «diez problemas bastante difíciles de un test de CI no verbal» y Mueller y Dweck (1998, 128 alumnos de 5.º curso, matrices de Raven) de problemas de dificultad moderada (ambos de memoria); un resumen docente consultado dice en cambio «fairly easy». No se pudo abrir el artículo original.",
+      "evidencia": "https://courses.lumenlearning.com/waymaker-psychology/chapter/psychology-in-real-life-growth-mindsets/"
+    }
+  ],
+  "comprobado": "Web: diseño de Mueller y Dweck 1998 (5.º curso, Raven, elección de tareas fáciles tras elogio de inteligencia); Li y Bates 2019 no replicaron y existe réplica de Dweck y Yeager cuestionando la adecuación del estudio (vía Yeager y Dweck 2020 y comentarios secundarios). De memoria: ~40 % de los elogiados por inteligencia falsearon su nota, charla «The power of yet» (2014), metaanálisis de Sisk et al. 2018 con efectos pequeños, que Dweck dice que todos somos mezcla de ambas mentalidades, y las referencias a Kegan y Lahey, Deci, Godin, Hayes y Burkeman."
+}

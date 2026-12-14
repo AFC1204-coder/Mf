@@ -1,0 +1,105 @@
+{
+  "libro": "El Cisne Negro",
+  "hallazgos": [
+    {
+      "pieza": "fondo-05-la-distribucion-de-cola-gruesa-por-que-la-ca",
+      "lesson_id": "6bf94fd3-357a-4ed8-8d7d-1a529f258eec",
+      "severidad": "ERROR",
+      "frase": "Weinstein (Secretos para Ganar en Mercados Alcistas y Bajistas): la regla de Weinstein de cortar la pérdida de cada posición en torno a un 7-8% por debajo del precio de compra es una heurística de limitación de pérdidas —aunque Weinstein no lo formule en esos términos.",
+      "problema": "La regla del 7-8 % por debajo del precio de compra es de William O'Neil (CAN SLIM, «How to Make Money in Stocks»), no de Stan Weinstein.",
+      "correcto": "Weinstein coloca el stop según el gráfico: por debajo del soporte/mínimo previo y de la media móvil de 30 semanas, y lo va subiendo; expresamente no usa porcentajes fijos. El 7-8 % es la regla de venta de O'Neil.",
+      "evidencia": "https://www.thepatternsite.com/WeinsteinStops.html ; https://www.chartmill.com/documentation/trading-and-investing/methodologies/527-William-ONeils-7-8-Sell-Rule-Explained"
+    },
+    {
+      "pieza": "fondo-04-el-pais-de-los-ciegos-la-episteme-del-expert",
+      "lesson_id": "571b7a45-65e8-4ee4-8de9-5455a7ca3058",
+      "severidad": "DUDA",
+      "frase": "El estudio de Tetlock sobre la precisión predictiva de los expertos políticos y económicos proporciona a Taleb su munición empírica central: los expertos predicen apenas mejor que el azar en horizontes de más de un año, y los más mediáticos —los que hablan con más confianza— son sistemáticamente peores que los más cautelosos.",
+      "problema": "El umbral «más de un año» no aparece en las fuentes consultadas; la misma cifra se repite en la respuesta («horizontes superiores a un año»). «Sistemáticamente peores» también endurece el resultado.",
+      "correcto": "Tetlock (Expert Political Judgment, 2005; ~284 expertos, ~28.000 predicciones, 1984-2003): el experto medio fue solo algo mejor que el azar y peor que algoritmos simples de extrapolación, sobre todo en preguntas de largo plazo (el propio Tetlock habla en Superforecasting de 3-5 años; esto último de memoria). Los expertos más famosos lo hicieron «algo peor» que los menos mediáticos.",
+      "evidencia": "https://en.wikipedia.org/wiki/Expert_Political_Judgment ; https://en.wikipedia.org/wiki/Philip_E._Tetlock"
+    },
+    {
+      "pieza": "fondo-04-el-pais-de-los-ciegos-la-episteme-del-expert",
+      "lesson_id": "571b7a45-65e8-4ee4-8de9-5455a7ca3058",
+      "severidad": "DUDA",
+      "frase": "El mecanismo es lo que Taleb llama el problema de la episteme: el experto sabe lo que sabe pero no puede saber lo que no sabe.",
+      "problema": "No se ha podido confirmar que Taleb use la expresión «problema de la episteme» (ni «el país de los ciegos») en el libro; parece terminología del guion atribuida al autor.",
+      "correcto": "Los términos de Taleb son «arrogancia epistémica», «el problema del experto / el traje vacío» y «el escándalo de la predicción» (cap. 10). (De memoria; la búsqueda no confirmó ni refutó.)",
+      "evidencia": "https://en.wikipedia.org/wiki/The_Black_Swan:_The_Impact_of_the_Highly_Improbable"
+    },
+    {
+      "pieza": "fondo-04-el-pais-de-los-ciegos-la-episteme-del-expert",
+      "lesson_id": "571b7a45-65e8-4ee4-8de9-5455a7ca3058",
+      "severidad": "DUDA",
+      "frase": "Mises (La Acción Humana): Mises anticipó el argumento de Taleb sobre el experto desde la praxeología — el conocimiento necesario para predecir la acción humana está disperso, tácito y cambia en respuesta a las predicciones mismas, haciendo imposible en principio la predicción centralizada.",
+      "problema": "La tesis del conocimiento disperso y tácito es de Hayek («The Use of Knowledge in Society», 1945), no de Mises; y es a Hayek a quien Taleb cita en El Cisne Negro (apartado «They still ignore Hayek»). Atribución probablemente cruzada.",
+      "correcto": "El argumento de Mises es el del cálculo económico (sin precios no hay cálculo); el del conocimiento disperso es de Hayek, y Taleb se apoya explícitamente en Hayek.",
+      "evidencia": "https://en.wikipedia.org/wiki/The_Use_of_Knowledge_in_Society ; https://archive.org/download/el-cisne-negro-nassim-taleb/el-cisne-negro-nassim-taleb.pdf"
+    },
+    {
+      "pieza": "fondo-05-la-distribucion-de-cola-gruesa-por-que-la-ca",
+      "lesson_id": "6bf94fd3-357a-4ed8-8d7d-1a529f258eec",
+      "severidad": "DUDA",
+      "frase": "Siguen distribuciones de cola gruesa —también llamadas distribuciones de potencia o power laws— donde los eventos extremos son mucho más frecuentes de lo que la campana de Gauss predice.",
+      "problema": "«Cola gruesa» y «ley de potencia» no son sinónimos: las leyes de potencia son un tipo de distribución de cola gruesa (también lo son la lognormal, la t de Student, etc.). Además la «varianza infinita» solo vale para exponentes bajos (α≤2) y la media inexistente para α≤1; el guion lo generaliza a toda cola gruesa. El propio matiz de la lección lo contradice.",
+      "correcto": "Las leyes de potencia son un subconjunto de las distribuciones de cola pesada; no toda cola gruesa tiene varianza infinita.",
+      "evidencia": "https://en.wikipedia.org/wiki/Fat-tailed_distribution ; https://en.wikipedia.org/wiki/Heavy-tailed_distribution"
+    },
+    {
+      "pieza": "fondo-05-la-distribucion-de-cola-gruesa-por-que-la-ca",
+      "lesson_id": "6bf94fd3-357a-4ed8-8d7d-1a529f258eec",
+      "severidad": "DUDA",
+      "frase": "La arquitectura del cerebro es Extremistán, no Mediocristán, lo que explica parcialmente por qué el cerebro es tan malo calibrando probabilidades de eventos extremos.",
+      "problema": "Salto sin respaldo: que las avalanchas neuronales sigan leyes de potencia (Beggs y Plenz, 2003) no «explica» la mala calibración de probabilidades; ni Buzsáki ni Taleb lo sostienen, que se sepa.",
+      "correcto": "Las avalanchas neuronales con distribución de ley de potencia son un hallazgo de Beggs y Plenz (2003), sin relación establecida con el juicio probabilístico. (De memoria.)",
+      "evidencia": "https://en.wikipedia.org/wiki/Neuronal_avalanche"
+    },
+    {
+      "pieza": "fondo-06-el-problema-de-la-confirmacion-por-que-busca",
+      "lesson_id": "015b406e-6a38-4258-8f85-362c0ea62392",
+      "severidad": "DUDA",
+      "frase": "La solución de Taleb no es eliminar el sesgo —eso es cognitivamente imposible— sino diseñar sistemas que lo contrarresten estructuralmente. El más poderoso: buscar activamente las personas y los datos que más fuertemente contradicen tu tesis, y darles acceso privilegiado a tu atención.",
+      "problema": "No se pudo confirmar que Taleb proponga esto en esos términos («diseño estructural», «personas», «acceso privilegiado a tu atención»); la pregunta del vídeo lo presenta como «la solución estructural que propone Taleb».",
+      "correcto": "En el cap. 5 Taleb defiende el «empirismo negativo»: buscar casos que refuten (cita a Popper, a Soros y a los grandes maestros de ajedrez). Es una disciplina de búsqueda de contraejemplos, no un sistema de personas con acceso privilegiado. (De memoria.)",
+      "evidencia": "https://en.wikipedia.org/wiki/The_Black_Swan:_The_Impact_of_the_Highly_Improbable"
+    },
+    {
+      "pieza": "fondo-06-el-problema-de-la-confirmacion-por-que-busca",
+      "lesson_id": "015b406e-6a38-4258-8f85-362c0ea62392",
+      "severidad": "DUDA",
+      "frase": "Sapolsky (Compórtate): el sesgo de confirmación tiene base neurobiológica en el sistema de recompensa dopaminérgico —la evidencia confirmatoria activa el circuito de recompensa; la evidencia refutatoria activa el circuito de amenaza. Buscar la refutación requiere literalmente inhibir una respuesta de estrés, lo que explica por qué es tan difícil incluso cuando se entiende intelectualmente su valor.",
+      "problema": "Afirmación neurocientífica rotunda atribuida a Sapolsky que no se pudo localizar en «Behave»; como hecho establecido es una simplificación fuerte («literalmente inhibir una respuesta de estrés»).",
+      "correcto": "No se encontró fuente que respalde esta formulación ni que Sapolsky la haga. (Sin confirmar tras buscar; de memoria no consta en el libro.)",
+      "evidencia": "https://en.wikipedia.org/wiki/Behave_(book)"
+    },
+    {
+      "pieza": "fondo-07-el-silencioso-reino-de-los-cementerios-el-se",
+      "lesson_id": "4cf0c8eb-ab0c-4532-98b5-30137d63fa6b",
+      "severidad": "DUDA",
+      "frase": "El ejemplo más poderoso de Taleb es el del trader exitoso. Imagina 10.000 traders que siguen una estrategia aleatoria. Por pura probabilidad estadística, tras diez años de mercados favorables, un subconjunto habrá tenido rendimientos extraordinarios. Ese subconjunto será entrevistado en medios, escribirá libros, dará conferencias sobre su metodología. Los 9.000 que quebraron no escribirán libros.",
+      "problema": "El experimento de los 10.000 gestores es de «Fooled by Randomness» (¿Existe la suerte?), no del capítulo de la evidencia silenciosa de El Cisne Negro, y sus cifras son otras; «diez años» y «los 9.000 que quebraron» no proceden de la fuente (se repite en la última respuesta).",
+      "correcto": "En Fooled by Randomness: 10.000 gestores con 50 % de probabilidad de ganar cada año; el que pierde sale de la muestra; a los 5 años quedan 313 que han ganado todos los años por puro azar (5.000, 2.500, 1.250, 625, 313). En El Cisne Negro (cap. 8) los ejemplos son Diágoras y los fieles ahogados, el «cementerio de las letras» y Casanova.",
+      "evidencia": "https://en.wikipedia.org/wiki/Fooled_by_Randomness ; https://the7circles.uk/?p=28313"
+    },
+    {
+      "pieza": "fondo-07-el-silencioso-reino-de-los-cementerios-el-se",
+      "lesson_id": "4cf0c8eb-ab0c-4532-98b5-30137d63fa6b",
+      "severidad": "DUDA",
+      "frase": "Taleb introduce el concepto de \"los cementerios silenciosos\" para describir uno de los sesgos más persistentes e invisibles del razonamiento humano: el sesgo de supervivencia.",
+      "problema": "El nombre del concepto en el libro no es «cementerios silenciosos».",
+      "correcto": "Taleb lo llama «el problema de la evidencia silenciosa» (silent evidence; cap. 8, «La suerte a toda prueba de Giacomo Casanova: el problema de la evidencia silenciosa»); «el cementerio de las letras» es solo un apartado.",
+      "evidencia": "https://johnaugust.com/2007/silent-evidence ; https://archive.org/download/el-cisne-negro-nassim-taleb/el-cisne-negro-nassim-taleb.pdf"
+    },
+    {
+      "pieza": "presentacion",
+      "lesson_id": "",
+      "severidad": "DUDA",
+      "frase": "Fragilidad, Robustez y Antifrágil — El Espectro de la Respuesta al Desorden. Lo frágil se rompe con el desorden. Lo robusto resiste. Lo antifrágil mejora. La mayoría de los sistemas importantes son frágiles, y nadie lo sabe hasta que se rompen.",
+      "problema": "Se presenta como idea «del libro El Cisne Negro» (y «Antifragilidad» figura entre sus cinco ideas), pero el concepto y la palabra «antifrágil» son del libro posterior «Antifrágil» (2012).",
+      "correcto": "Taleb acuñó «antifragile» para su libro de 2012; El Cisne Negro (2007; 2.ª ed. 2010) habla de robustez y fragilidad, no de antifragilidad. (La ausencia del término en El Cisne Negro, de memoria.)",
+      "evidencia": "https://en.wikipedia.org/wiki/Antifragile_(book) ; https://fs.blog/antifragile-a-definition/"
+    }
+  ],
+  "comprobado": "Web: regla de stops de Weinstein frente al 7-8 % de O'Neil; Tetlock (EPJ: periodo, nº de predicciones, expertos famosos algo peores); experimento de los 10.000 gestores en Fooled by Randomness (313 a los 5 años); cap. 8 «evidencia silenciosa» y apartado sobre Hayek en el índice del libro; acuñación de «antifrágil» en 2012. De memoria: probabilidad de 6 sigmas (~1 entre mil millones a una cola, correcta), tarea 2-4-6 de Wason, capítulo «La curva de campana, ese gran fraude intelectual», contenido exacto del cap. 5 y del cap. 10, y que Sapolsky/Buzsáki no dicen lo que se les atribuye. No se pudo abrir el texto del libro (WebFetch bloqueado por la red de la sesión)."
+}

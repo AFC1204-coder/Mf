@@ -1,0 +1,142 @@
+[
+ {
+  "id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+  "libro": "Dopamine Nation",
+  "antes": "cada activación del lado del placer produce una respuesta compensatoria del lado del dolor de magnitud equivalente",
+  "ahora": "cada activación del lado del placer produce, según la metáfora de la balanza de Lembke, una respuesta compensatoria del lado del dolor",
+  "problema": "Se presenta como «propiedad homeostática fundamental» del cerebro, cuando es la metáfora de la balanza de Lembke («equal and opposite»). Según el modelo del proceso oponente, la respuesta compensatoria crece con la repetición, así que no es de magnitud equivalente. La autocorrección no lo corrige."
+ },
+ {
+  "id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+  "libro": "Dopamine Nation",
+  "antes": "cuando el consumo de un estímulo placentero se vuelve crónico o compulsivo, el balance se inclina permanentemente hacia el lado del dolor",
+  "ahora": "cuando el consumo de un estímulo placentero se vuelve crónico o compulsivo, el balance se inclina de forma persistente hacia el lado del dolor",
+  "problema": "«Permanentemente» contradice la tesis central de Lembke (y la lección siguiente sobre el ayuno de 4 semanas): según ella, el desequilibrio es persistente pero reversible con la abstinencia."
+ },
+ {
+  "id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+  "libro": "Dopamine Nation",
+  "antes": "las tasas de depresión, ansiedad, suicidio y adicción van en aumento, sobre todo en los países ricos",
+  "ahora": "las tasas de depresión, ansiedad y adicción van en aumento, sobre todo en los países ricos",
+  "problema": "No se presenta como causa: la frase siguiente habla de correlación, así que la objeción del reparo no se aplica. El problema está en el suicidio: la tasa mundial estandarizada por edad bajó un 36% entre 2000 y 2019, y también bajó en Europa. Solo la región de las Américas (EE. UU.) subió."
+ },
+ {
+  "id": "150d1661-90bb-4b63-add7-f24e40ac6a79",
+  "libro": "Dopamine Nation",
+  "antes": "el cerebro gradualmente upregula los receptores de dopamina en respuesta al déficit",
+  "ahora": "el cerebro, según el modelo de Lembke, recupera gradualmente la sensibilidad del sistema de recompensa",
+  "problema": "Se da como mecanismo comprobado en un plazo de 2-4 semanas. En estudios PET con consumidores de cocaína, en cambio, la reducción de receptores D2 sigue presente al mes y a los 4 meses, y en monos persiste hasta un año. La recuperación de receptores en 4 semanas no está demostrada."
+ },
+ {
+  "id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+  "libro": "Range",
+  "antes": "los estudios de científicos Nobel, fundadores de empresas tecnológicas exitosas y artistas con carreras largas muestran consistentemente mayor amplitud de intereses y experiencias previas que la media de sus campos, no mayor especialización temprana",
+  "ahora": "los estudios de científicos Nobel, fundadores de empresas tecnológicas exitosas y artistas con carreras largas muestran a menudo mayor amplitud de intereses y experiencias previas que la media de sus campos, no mayor especialización temprana",
+  "problema": "Solo los Nobel tienen un estudio sistemático de amplitud (Root-Bernstein: más aficiones artísticas que otros científicos de élite). En los fundadores, lo que Epstein cita es la edad (fundadores de más edad), no la amplitud, y los propios autores advierten de que sus datos son heterogéneos. «Consistentemente» exagera. La autocorrección apunta al sesgo de supervivencia, pero no corrige la descripción de la evidencia."
+ },
+ {
+  "id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+  "libro": "Range",
+  "antes": "Epstein documenta que los problemas que definen el siglo XXI — cambio climático, inteligencia artificial, pandemias, crisis financieras — son problemas perversos donde la expertise profunda en un solo dominio no solo es insuficiente sino potencialmente engañosa",
+  "ahora": "Epstein sostiene que muchos de los grandes problemas actuales son problemas perversos donde la expertise profunda en un solo dominio no solo es insuficiente sino potencialmente engañosa",
+  "problema": "No he encontrado esta tesis ni esta lista en Range. Además, «documenta» presenta como dato lo que en todo caso sería una opinión. La autocorrección matiza la superioridad del generalista, pero no esta atribución."
+ },
+ {
+  "id": "41f05242-20f1-4120-ac90-a1edcf6a6558",
+  "libro": "The Evolution of Cooperation",
+  "antes": "Las consecuencias se ven en deterioro de relaciones comerciales, especulación destructiva, y degradación de la calidad de servicios donde antes había accountability reputacional.",
+  "ahora": "Según esta lectura, las consecuencias podrían verse en deterioro de relaciones comerciales, especulación destructiva, y degradación de la calidad de servicios donde antes había accountability reputacional.",
+  "problema": "Afirma como hecho observado unas consecuencias causales sin ninguna fuente. La autocorrección no lo matiza."
+ },
+ {
+  "id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+  "libro": "The Evolution of Cooperation",
+  "antes": "En diseño de plataformas digitales, ha guiado el diseño de sistemas reputacionales (eBay, Uber, Airbnb) que extienden la sombra del futuro y visibilidad para sostener cooperación entre extraños anónimos.",
+  "ahora": "En diseño de plataformas digitales, ha servido para analizar sistemas reputacionales (eBay, Uber, Airbnb) que extienden la sombra del futuro y visibilidad para sostener cooperación entre extraños anónimos.",
+  "problema": "No hay constancia de que eBay, Uber o Airbnb diseñaran sus sistemas siguiendo a Axelrod. Lo que existe es literatura académica (Resnick y Zeckhauser) que analiza esos sistemas con su concepto de «sombra del futuro»."
+ },
+ {
+  "id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+  "libro": "The Evolution of Cooperation",
+  "antes": "Los mercados con participantes anónimos efímeros (algunos mercados crypto, mercados spot puros) muestran más comportamiento defector y manipulación porque la sombra del futuro es corta.",
+  "ahora": "Los mercados con participantes anónimos efímeros (algunos mercados crypto, mercados spot puros) pueden mostrar más comportamiento defector y manipulación si la sombra del futuro es corta.",
+  "problema": "La manipulación en criptomercados está documentada, pero la causa («porque la sombra del futuro es corta») y la comparación con los mercados spot no tienen fuente. Es una hipótesis presentada como hecho."
+ },
+ {
+  "id": "a7a5358f-33db-4ebd-8c79-ca34a3849502",
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "antes": "Sus Reflexiones sobre la formación y distribución de las riquezas (1766) anticiparon prácticamente toda la economía austriaca",
+  "ahora": "Sus Reflexiones sobre la formación y distribución de las riquezas (1766) anticiparon, según Rothbard, buena parte de la economía austriaca",
+  "problema": "Es un juicio de Rothbard, pero en esta frase aparece sin atribuir. Turgot hizo aportes reales (capital, interés, preferencia temporal), pero «prácticamente toda» es una valoración partidista. Además, el texto se escribió en 1766 pero se publicó en 1769-1770."
+ },
+ {
+  "id": "afe09100-3582-4d8a-bcca-12cf4800a98b",
+  "libro": "Confesiones",
+  "antes": "Los experimentos de Milgram y Zimbardo confirman que la estructura social puede activar comportamientos que la voluntad individual no habría elegido.",
+  "ahora": "Los experimentos de psicología social sobre obediencia y desindividuación sugieren que la estructura social puede activar comportamientos que la voluntad individual no habría elegido.",
+  "problema": "Milgram estudia la obediencia a la autoridad, no la desindividuación en grupo, y el experimento de la cárcel de Stanford de Zimbardo está muy cuestionado por fallos metodológicos (instrucciones a los guardias, demand characteristics). Usarlos como confirmación de la desindividuación induce a error."
+ },
+ {
+  "id": "afe09100-3582-4d8a-bcca-12cf4800a98b",
+  "libro": "Confesiones",
+  "antes": "los neurocientíficos lo localizan en circuitos subcorticales que operan independientemente de la evaluación prefrontal",
+  "ahora": "los neurocientíficos lo relacionan con circuitos subcorticales",
+  "problema": "No existe un consenso neurocientífico que «localice» el deseo del mal por el mal en circuitos subcorticales. Es una simplificación sin fuente."
+ },
+ {
+  "id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+  "libro": "Confesiones",
+  "antes": "Agustín llegó a una conclusión compatible por vía filosófica: el tiempo es relativo al alma que lo experimenta.",
+  "ahora": "Agustín llegó, por vía filosófica, a una conclusión que solo superficialmente recuerda a la de Einstein: el tiempo, tal como lo medimos, está en el alma que lo experimenta.",
+  "problema": "Equipara dos sentidos de «relativo» que no tienen relación. En la relatividad, el tiempo depende del sistema de referencia físico, no de la mente, y la teoría mantiene invariantes objetivos. Agustín habla de la medición mental del tiempo (distentio animi). El lector puede creer que hay una convergencia sustantiva, y la autocorrección no lo aclara."
+ },
+ {
+  "id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+  "libro": "Confesiones",
+  "antes": "las adicciones raramente se superan mediante acumulación gradual de razones para dejarlo",
+  "ahora": "las adicciones a menudo no se superan mediante acumulación gradual de razones para dejarlo",
+  "problema": "Es una generalización excesiva. Hay evidencia de cambios súbitos (en tabaco, cerca de la mitad de los intentos de dejarlo no se planifican y duran más), pero la otra mitad son planificados, y el cambio gradual está bien documentado (modelo de etapas)."
+ },
+ {
+  "id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+  "libro": "Confesiones",
+  "antes": "el primer paso es admitir la impotencia, que es exactamente lo que Agustín hace bajo la higuera antes de que la gracia actúe",
+  "ahora": "el primer paso es admitir la impotencia, algo parecido a lo que Agustín hace bajo la higuera antes de que la gracia actúe",
+  "problema": "El primer paso de AA es correcto («admitimos que éramos impotentes ante el alcohol»), y en Conf. VIII.12 Agustín se lamenta de su incapacidad («¿hasta cuándo?»). Pero «exactamente» convierte un paralelo interpretativo en identidad."
+ },
+ {
+  "id": "038c8b64-5ca7-4b0f-97ff-eec2a035fd56",
+  "libro": "Confesiones",
+  "antes": "la mayoría de las personas no fracasan por falta de capacidad sino por desorden en sus prioridades",
+  "ahora": "muchas personas no fracasan por falta de capacidad sino por desorden en sus prioridades",
+  "problema": "Es una afirmación empírica sobre «la mayoría de las personas» sin ninguna fuente, y no hay estudios que la sostengan. La autocorrección cuestiona otra cosa (que la jerarquía de bienes sea cognoscible)."
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "libro": "Confesiones",
+  "antes": "El mecanismo tiene respaldo experimental sólido. La investigación de James Pennebaker demostró que escribir sobre experiencias traumáticas produce mejoras medibles en salud física y psicológica",
+  "ahora": "El mecanismo tiene cierto respaldo experimental. La investigación de James Pennebaker mostró que escribir sobre experiencias traumáticas puede producir mejoras medibles, aunque modestas, en salud física y psicológica",
+  "problema": "El paradigma de Pennebaker es real, pero el metaanálisis de 146 estudios aleatorizados (Frattaroli, 2006) encuentra un efecto medio pequeño (r = 0,075) y muy variable. «Respaldo sólido» y «demostró» exageran."
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "libro": "Confesiones",
+  "antes": "Agustín describió exactamente este mecanismo 1.600 años antes de que Pennebaker lo midiera experimentalmente.",
+  "ahora": "Agustín intuyó algo parecido a este mecanismo 1.600 años antes de que Pennebaker lo midiera experimentalmente.",
+  "problema": "Es anacrónico. Agustín no describe un mecanismo de procesamiento narrativo del trauma con efectos sobre la salud. «Exactamente» convierte un paralelo en identidad."
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "libro": "Confesiones",
+  "antes": "Agustín confesó el robo de las peras y la adicción sexual",
+  "ahora": "Agustín confesó el robo de las peras y su esclavitud a la concupiscencia",
+  "problema": "«Adicción sexual» es un concepto clínico moderno (y discutido) que Agustín no usa. Él habla de concupiscencia y de la «costumbre» (consuetudo) de la carne (Conf. VIII.5.10). Aplicar la etiqueta induce a error."
+ },
+ {
+  "id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+  "libro": "Confesiones",
+  "antes": "el influencer confiesa la ansiedad y el síndrome del impostor. La primera es dolorosa y transformadora; la segunda es cómoda y autopromocionante.",
+  "ahora": "un influencer puede confesar la ansiedad o el síndrome del impostor de forma estratégica. La primera es dolorosa y transformadora; la segunda puede ser cómoda y autopromocionante.",
+  "problema": "Es una generalización sin fuente sobre «el influencer» presentada como hecho. Es opinión y puede estigmatizar a quien habla de ansiedad."
+ }
+]

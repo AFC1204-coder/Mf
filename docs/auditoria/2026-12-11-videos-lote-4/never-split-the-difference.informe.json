@@ -1,0 +1,24 @@
+{
+  "libro": "Never Split the Difference",
+  "hallazgos": [
+    {
+      "pieza": "libro",
+      "lesson_id": "",
+      "severidad": "DUDA",
+      "frase": "Regla del 7-38-55. El poder del tono.",
+      "problema": "Voss sí cita la regla 7-38-55 de Mehrabian en el libro (atribución correcta), pero como «regla» general de la comunicación es una mala lectura conocida de los experimentos originales; presentarla sin matiz puede fijar un dato falso (que solo el 7 % del mensaje son las palabras).",
+      "correcto": "Los porcentajes de Mehrabian (1967) proceden de experimentos con palabras sueltas y solo se refieren a la comunicación de sentimientos/actitudes cuando palabras y tono son incongruentes; el propio Mehrabian advierte que no son generalizables. (De memoria; no buscado en esta sesión.)",
+      "evidencia": "https://en.wikipedia.org/wiki/Albert_Mehrabian"
+    },
+    {
+      "pieza": "fondo-02-mirroring-y-labeling-las-tecnicas-de-espejo",
+      "lesson_id": "bb382ec4-2762-4d11-92c7-b43f2c381657",
+      "severidad": "DUDA",
+      "frase": "El mirroring activa en el interlocutor el instinto de elaborar — cuando alguien repite tus palabras, experimentas el impulso neurológico de explicar, ampliar, clarificar.",
+      "problema": "Se da como mecanismo «neurológico» lo que en el libro es una observación práctica; no hay evidencia neurocientífica citada para el mirroring (sí la hay, y el guion la cita bien, para el labeling: Lieberman 2007). Lo mismo ocurre en fondo-04 con «la respuesta neurológica que activa» el «por qué».",
+      "correcto": "Voss explica el mirroring por la tendencia a sentirse cómodo con lo similar (isopraxis) y por experiencia de campo, no por un «impulso neurológico» demostrado. (De memoria.)",
+      "evidencia": "https://www.masterclass.com/articles/negotiation-strategies-from-former-hostage-negotiator-chris-voss"
+    }
+  ],
+  "comprobado": "Web: preguntas calibradas con «cómo/qué» y accusation audit (resúmenes del libro y Shortform). De memoria: repetir «las últimas tres palabras o las una a tres críticas», «How am I supposed to do that?», evitar «why», estudio de neuroimagen de Lieberman sobre etiquetar emociones y amígdala, que Voss cita la regla 7-38-55. No se pudo confirmar en el libro que el mirror se diga con tono «ligeramente ascendente» (Voss lo enseña así en sus cursos); no se informa como hallazgo."
+}

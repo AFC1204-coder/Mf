@@ -1,0 +1,1042 @@
+[
+ {
+  "tabla": "lecciones",
+  "id": "6bf94fd3-357a-4ed8-8d7d-1a529f258eec",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "la regla de Weinstein de cortar la pérdida de cada posición en torno a un 7-8% por debajo del precio de compra es una heurística de limitación de pérdidas",
+    "la disciplina de Weinstein de fijar un stop de pérdidas en cada posición es una heurística de limitación de pérdidas"
+   ],
+   [
+    " La arquitectura del cerebro es Extremistán, no Mediocristán, lo que explica parcialmente por qué el cerebro es tan malo calibrando probabilidades de eventos extremos.",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "571b7a45-65e8-4ee4-8de9-5455a7ca3058",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "apenas mejor que el azar en horizontes de más de un año",
+    "apenas mejor que el azar"
+   ],
+   [
+    "son sistemáticamente peores que los más cautelosos",
+    "lo hacen algo peor que los menos mediáticos"
+   ],
+   [
+    "El mecanismo es lo que Taleb llama el problema de la episteme:",
+    "El mecanismo es lo que aquí llamamos el problema de la episteme:"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "7535ed36-37e7-4cfa-a7a3-a87297e57e9f",
+  "campo": "opciones",
+  "cambios": [
+   [
+    "Los expertos predicen apenas mejor que el azar en horizontes de más de un año, y los más mediáticos son sistemáticamente peores",
+    "Los expertos predicen apenas mejor que el azar, y los más mediáticos lo hacen algo peor"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "7535ed36-37e7-4cfa-a7a3-a87297e57e9f",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "apenas mejor que el azar en horizontes superiores a un año",
+    "apenas mejor que el azar"
+   ],
+   [
+    "son sistemáticamente peores que los más cautelosos",
+    "lo hacen algo peor que los menos mediáticos"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "571b7a45-65e8-4ee4-8de9-5455a7ca3058",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    " Mises (La Acción Humana): Mises anticipó el argumento de Taleb sobre el experto desde la praxeología — el conocimiento necesario para predecir la acción humana está disperso, tácito y cambia en respuesta a las predicciones mismas, haciendo imposible en principio la predicción centralizada.",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "571b7a45-65e8-4ee4-8de9-5455a7ca3058",
+  "campo": "autores_relacionados",
+  "cambios": [
+   [
+    ", \"Mises\"",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "6bf94fd3-357a-4ed8-8d7d-1a529f258eec",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "—también llamadas distribuciones de potencia o power laws—",
+    "—entre ellas las distribuciones de potencia o power laws—"
+   ],
+   [
+    "El problema técnico es que las distribuciones de cola gruesa tienen momentos estadísticos que no convergen",
+    "El problema técnico es que algunas distribuciones de cola gruesa tienen momentos estadísticos que no convergen"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "a9d595ac-cd24-46cd-851a-d3e76e83a999",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "En distribuciones de cola gruesa (power laws), los momentos",
+    "En algunas distribuciones de cola gruesa (como las power laws), los momentos"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "015b406e-6a38-4258-8f85-362c0ea62392",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "La solución de Taleb no es eliminar el sesgo —eso es cognitivamente imposible— sino diseñar sistemas que lo contrarresten estructuralmente. El más poderoso: buscar activamente",
+    "La salida que defiende Taleb no es eliminar el sesgo, sino buscar deliberadamente lo que refuta. Lectura nuestra de cómo llevarlo a la práctica: buscar activamente"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "d7a8da9d-a2e3-4048-a462-60e54ba5eded",
+  "campo": "texto",
+  "cambios": [
+   [
+    "¿Qué solución estructural propone Taleb para contrarrestar el sesgo de confirmación?",
+    "¿Qué práctica propone esta lección, a partir de Taleb, para contrarrestar el sesgo de confirmación?"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "d7a8da9d-a2e3-4048-a462-60e54ba5eded",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "Taleb propone un diseño estructural, no una disciplina cognitiva: buscar",
+    "La lección propone, como lectura propia a partir de Taleb, un diseño estructural: buscar"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "015b406e-6a38-4258-8f85-362c0ea62392",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    " Sapolsky (Compórtate): el sesgo de confirmación tiene base neurobiológica en el sistema de recompensa dopaminérgico —la evidencia confirmatoria activa el circuito de recompensa; la evidencia refutatoria activa el circuito de amenaza. Buscar la refutación requiere literalmente inhibir una respuesta de estrés, lo que explica por qué es tan difícil incluso cuando se entiende intelectualmente su valor.",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "015b406e-6a38-4258-8f85-362c0ea62392",
+  "campo": "autores_relacionados",
+  "cambios": [
+   [
+    ", \"Sapolsky\"",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "e2143a1e-1664-4b4b-a5b2-71c552dfc640",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    " —lo que es consistente con la afirmación de Sapolsky de que el sesgo tiene base neurobiológica que el conocimiento intelectual no elimina",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "4cf0c8eb-ab0c-4532-98b5-30137d63fa6b",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "El ejemplo más poderoso de Taleb es el del trader exitoso.",
+    "Un ejemplo poderoso, que Taleb plantea en otro de sus libros, es el del trader exitoso."
+   ],
+   [
+    "tras diez años de mercados favorables",
+    "tras varios años de mercados favorables"
+   ],
+   [
+    "Los 9.000 que quebraron no escribirán libros.",
+    "Los que quebraron no escribirán libros."
+   ],
+   [
+    "Taleb introduce el concepto de \"los cementerios silenciosos\" para describir",
+    "Taleb habla del problema de la evidencia silenciosa para describir"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "f34dff33-43bf-4c49-bfe5-2b0628e8d3ab",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "el cementerio de los 9.000 que aplicaron",
+    "el cementerio de los que aplicaron"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "f0888119-7e21-4fe4-9ff1-27a84619761b",
+  "campo": "texto",
+  "cambios": [
+   [
+    "¿Qué son los \"cementerios silenciosos\" de Taleb?",
+    "¿Qué es la evidencia silenciosa de la que habla Taleb?"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "f0888119-7e21-4fe4-9ff1-27a84619761b",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "Los cementerios silenciosos son todos los que no sobrevivieron",
+    "La evidencia silenciosa son todos los que no sobrevivieron"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "12e55803-16e1-42a7-9d74-84bd63998425",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Un grupo de leyes que Greene llama leyes de la corte describe",
+    "Un grupo de leyes que esta lección reúne como leyes de la corte describe"
+   ],
+   [
+    "La ley de no confiar completamente en nadie — usar a todos mientras te haces indispensable para los que mandan — es la más cínica del libro y también la que más desconfianza genera en lectores con valores relacionales fuertes. Greene la documenta",
+    "Dos leyes distintas — no confiar demasiado en los amigos y aprender a utilizar a los enemigos (ley 2), y mantener a la gente dependiente de ti (ley 11) — resultan especialmente cínicas para lectores con valores relacionales fuertes. Greene las documenta"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "La ley de actuar como si nada estuviera hecho — hacer que",
+    "La ley de hacer que tus logros parezcan no requerir esfuerzo (ley 30) — hacer que"
+   ],
+   [
+    "La ley de ocultar las intenciones no propone mentir como táctica general sino como gestión estratégica de la información:",
+    "La ley de ocultar las intenciones (ley 3) no se limita a callar: Greene recomienda también señuelos y cortinas de humo para despistar. Su lógica de fondo es la gestión estratégica de la información:"
+   ],
+   [
+    " Los negociadores y estrategas más efectivos que Greene documenta compartían información sobre sus métodos pero raramente sobre sus objetivos finales hasta tener ventaja suficiente para no importar.",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "7c5b8115-fac0-4a7d-8d6e-31c096b55b36",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "puede leerse, en una lectura propia, como un antecedente de la idea",
+    "es el ejemplo en que el propio Covey apoya, dentro de este hábito, la idea"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "17b07cff-84b1-4444-844f-586db9d4ee97",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "el libro distingue entre ser eficiente haciendo las cosas bien y ser eficaz haciendo las cosas correctas",
+    "el libro distingue entre la gestión, que es hacer las cosas bien, y el liderazgo, que es hacer las cosas correctas"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "c6de5266-d0c5-4457-8115-8507447bdbc5",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Tras resolver una tarea sencilla,",
+    "Tras resolver una primera tanda de problemas,"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "91d77357-576b-4e73-b380-9ef2306a9071",
+  "campo": "imagen_caption",
+  "cambios": [
+   [
+    "El tono de voz representa el 38% del impacto",
+    "Según la regla que cita Voss, el tono de voz representa el 38% del impacto"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "bb382ec4-2762-4d11-92c7-b43f2c381657",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "experimentas el impulso neurológico de explicar",
+    "experimentas el impulso de explicar"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "b7da5f7a-bebc-4b3c-8caf-c80ac13a5c66",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "enorme en la respuesta neurológica que activa",
+    "enorme en la respuesta que provoca"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "2a05216d-645c-4b67-9ae8-d9bdc9a57126",
+  "campo": "texto",
+  "cambios": [
+   [
+    "¿Cuál es el mecanismo neurológico del mirroring según Voss?",
+    "¿Cuál es el mecanismo del mirroring según Voss?"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "2a05216d-645c-4b67-9ae8-d9bdc9a57126",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "experimentas el impulso neurológico de ampliar",
+    "experimentas el impulso de ampliar"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "7171961d-a3dc-49bb-a700-7b1043f2f760",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "La diferencia es neurológica antes que semántica:",
+    "La diferencia está en la reacción que provoca, más que en el significado:"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "641060c1-0c3b-4357-be12-9a43d731acee",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    " Y dentro de ese 7%, un puñado diminuto (Apple, Amazon, Microsoft) explica la mayor parte de la rentabilidad total del índice.",
+    " Ese 7% explica prácticamente toda la rentabilidad del índice."
+   ],
+   [
+    "De ellas, el 40% pierde valor de forma permanente.",
+    "Según los datos que cita, el 40% de las que han pasado por él perdió la mayor parte de su valor y no lo recuperó."
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "7b182f79-d9e3-422c-9e0e-6b839bc75285",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "Un puñado diminuto dentro de ese 7% explica la mayor parte del retorno total del índice",
+    "Ese 7% explica prácticamente todo el retorno del índice"
+   ],
+   [
+    "mientras que el 40% pierde valor permanentemente",
+    "mientras que el 40% perdió la mayor parte de su valor y no lo recuperó"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "641060c1-0c3b-4357-be12-9a43d731acee",
+  "campo": "detalles",
+  "cambios": [
+   [
+    "si 7 de cada 10 inversiones son mediocres",
+    "si la mayoría de las inversiones son mediocres"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "ca22a4ea-4754-4042-80b8-10f7a2a29e1c",
+  "campo": "opciones",
+  "cambios": [
+   [
+    "Porque si 7 de cada 10 inversiones son mediocres",
+    "Porque si la mayoría de las inversiones son mediocres"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+  "campo": "autocorreccion",
+  "cambios": [
+   [
+    "Además, la investigación de Kahneman muestra que el efecto del ingreso sobre el bienestar tiene un techo (aproximadamente 75.000 USD en su estudio original, ajustado por inflación) — por encima del cual más dinero no compra más felicidad, pero por debajo del cual menos dinero sí genera sufrimiento real.",
+    "Además, la investigación de Kahneman indica que con ingresos bajos la falta de dinero genera sufrimiento real; el techo que su estudio original encontró solo para el bienestar emocional diario lo matizó él mismo después: para la mayoría de la gente, el bienestar sigue subiendo con el ingreso."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "El mecanismo psicológico subyacente está documentado por la investigación en bienestar subjetivo: el factor que más consistentemente predice la felicidad reportada no es el ingreso absoluto sino el sentido de autonomía y control. Las personas con altos ingresos pero sin control sobre su agenda reportan niveles de estrés y satisfacción similares a personas con ingresos mucho menores.",
+    "Housel se apoya en investigación sobre bienestar según la cual la sensación de controlar la propia vida predice la felicidad mejor que las condiciones objetivas de vida."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+  "campo": "detalles",
+  "cambios": [
+   [
+    "La investigación en bienestar muestra que la autonomía percibida es el predictor más robusto de satisfacción vital, por encima del ingreso absoluto.",
+    "Según la investigación que cita Housel, la sensación de controlar la propia vida predice el bienestar mejor que las condiciones objetivas de vida."
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "4328aa54-df0a-48e9-b83e-79643085ddc8",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "La investigación en bienestar confirma que la autonomía percibida es el predictor más robusto de satisfacción vital, por encima del ingreso absoluto.",
+    "Según la investigación que cita Housel, la sensación de controlar la propia vida predice el bienestar mejor que las condiciones objetivas de vida."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    " Mihaly Csikszentmihalyi (Fluir) complementa desde la psicología: el flow — la experiencia óptima — requiere autonomía en la elección de actividades, confirmando que el control sobre el tiempo no es solo un lujo sino una condición necesaria para el rendimiento psicológico óptimo.",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+  "campo": "autores_relacionados",
+  "cambios": [
+   [
+    "\"Mihaly Csikszentmihalyi\", ",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "3b6f775d-b7e2-47f7-a06c-83e771503067",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "El mecanismo que Housel identifica es la asimetría narrativa:",
+    "El mecanismo que Housel identifica es lo que aquí llamamos asimetría narrativa:"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "6c34361d-9176-4668-b298-0b85c74abf81",
+  "campo": "texto",
+  "cambios": [
+   [
+    "¿Qué es la \"asimetría narrativa\" que Housel identifica respecto al éxito y el fracaso?",
+    "¿Qué es lo que esta lección llama asimetría narrativa, a partir de Housel, respecto al éxito y el fracaso?"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "3672335f-7670-4871-8e05-d1a84c961564",
+  "campo": "texto",
+  "cambios": [
+   [
+    "¿Por qué Housel argumenta que el ahorro sin objetivo definido es superior al ahorro planificado por metas?",
+    "¿Por qué Housel defiende que también merece la pena ahorrar sin un objetivo definido?"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "4fc01613-6e70-42a4-b10e-d90ff8b21ebf",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Housel desafía la ortodoxia financiera que insiste en ahorrar con un objetivo definido: para la jubilación, para una casa, para la educación de los hijos. Su argumento es que el ahorro más valioso es el que se hace sin destino asignado",
+    "Housel sostiene que no hace falta un objetivo definido para ahorrar. Ahorrar para la jubilación, para una casa o para la educación de los hijos está bien, pero su argumento es que uno de los ahorros más valiosos es el que se hace sin destino asignado"
+   ],
+   [
+    "La persona que tiene 50.000 euros sin asignar está mejor posicionada",
+    "Un ejemplo nuestro: la persona que tiene 50.000 euros sin asignar está mejor posicionada"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "4fc01613-6e70-42a4-b10e-d90ff8b21ebf",
+  "campo": "detalles",
+  "cambios": [
+   [
+    "El ahorro más valioso es el que no tiene destino asignado.",
+    "Según Housel, uno de los ahorros más valiosos es el que no tiene destino asignado."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "9accba07-c15a-4a1e-9f1d-8cb8789802c6",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "que prefieren hablar de atractores cognitivos",
+    "que prefieren hablar de atractores culturales"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "fddf1ef5-285a-4f59-9662-a27b9a09948a",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "atractores cognitivos",
+    "atractores culturales"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "1cc7a604-79f5-415f-bf40-6a1ea4de7a85",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "con la distinción de Kahneman entre dominios amables y dominios perversos (Thinking, Fast and Slow, Lección 9)",
+    "con la distinción de Hogarth entre dominios amables y dominios perversos, cercana a lo que Kahneman plantea sobre la intuición experta (Thinking, Fast and Slow, Lección 9)"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "70b3dd9a-2911-4d03-be2d-df8ccc6cec5c",
+  "campo": "cita_memorable",
+  "cambios": [
+   [
+    "Se completan cuando se jubilan.",
+    "A menudo se completan cuando una nueva generación los releva."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "e35b4abe-87c4-46fc-9dc5-11643981819a",
+  "campo": "cita_memorable",
+  "cambios": [
+   [
+    "No puedo evitar la impresión de que la ciencia no se dirige hacia nada — que evoluciona",
+    "La ciencia no se dirige hacia nada: evoluciona"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "que el universo es determinista, que las causas son locales y mecánicas, que la matemática",
+    "que el universo es determinista, que la matemática"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Las revoluciones que Kuhn documenta como casos paradigmáticos son la revolución copernicana (de geocentrismo a heliocentrismo), la revolución de Lavoisier (de flogisto a oxígeno), la revolución darwiniana (de diseño a selección natural), la revolución einsteiniana (de mecánica newtoniana a relatividad), y la revolución cuántica (de determinismo a probabilismo).",
+    "Las revoluciones que Kuhn toma como casos principales son las asociadas a Copérnico (de geocentrismo a heliocentrismo), Newton, Lavoisier (de flogisto a oxígeno) y Einstein (de mecánica newtoniana a relatividad)."
+   ],
+   [
+    "(masa, elemento, especie)",
+    "(masa, elemento)"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "Deutsch (El Comienzo del Infinito) se opone directamente:",
+    "Deutsch se opone directamente:"
+   ],
+   [
+    "El cambio de paradigma kuhniano es, en el marco de McGilchrist, un cambio en cuál hemisferio domina la percepción de la comunidad.",
+    "Lectura nuestra: el cambio de paradigma kuhniano podría verse, en el marco de McGilchrist, como un cambio en qué hemisferio domina la percepción de la comunidad."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
+  "campo": "autocorreccion",
+  "cambios": [
+   [
+    "algunos filósofos de la ciencia (Lakatos, Laudan) argumentaron",
+    "algunos filósofos de la ciencia argumentaron"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "McGilchrist (The Master and His Emissary) argumenta que la dominancia del hemisferio izquierdo en la modernidad es un paradigma en el sentido kuhniano:",
+    "Lectura nuestra: la dominancia del hemisferio izquierdo en la modernidad que describe McGilchrist (The Master and His Emissary) puede leerse como un paradigma en el sentido kuhniano:"
+   ],
+   [
+    "su obra es un intento de precipitar una revolución kuhniana",
+    "su obra puede leerse como un intento de precipitar una revolución kuhniana"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "4cb8bf9c-9c8d-46a9-b195-7580cce25c47",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Meadows introduce el concepto de que los sistemas tienen fronteras naturales determinadas por la estructura de sus bucles de retroalimentación más importantes. Un sistema con un bucle",
+    "Meadows sostiene que los sistemas no tienen fronteras naturales: el mundo es un continuo y dónde trazar la frontera depende del propósito del análisis. Lectura nuestra: un sistema con un bucle"
+   ],
+   [
+    "es el acto de modelado más importante y más silencioso — y Meadows argumenta que la mayoría de fallos de comprensión sistémica provienen de fronteras mal trazadas",
+    "es uno de los actos de modelado más importantes y más silenciosos — y Meadows señala las fronteras mal trazadas como una de las razones por las que los sistemas nos sorprenden"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "4cb8bf9c-9c8d-46a9-b195-7580cce25c47",
+  "campo": "autocorreccion",
+  "cambios": [
+   [
+    "Meadows no resuelve el problema que identifica: si las fronteras correctas son las que incluyen todos los bucles relevantes, el sistema completo del mundo es siempre el modelo correcto",
+    "Meadows no resuelve del todo el problema que identifica: si hubiera que incluir todos los bucles relevantes, el sistema completo del mundo sería siempre el modelo correcto"
+   ],
+   [
+    "Meadows ofrece el diagnóstico del problema pero no criterios operativos para saber",
+    "Meadows ofrece el diagnóstico y un criterio general —el propósito del análisis—, pero no reglas operativas para saber"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "d08d6315-3a46-4456-b782-fcf276458e3a",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "Meadows identifica correctamente el problema pero la solución práctica (\"expande la frontera hasta incluir todos los bucles relevantes\") lleva al absurdo de modelar todo el sistema mundial.",
+    "Meadows identifica correctamente el problema y da un criterio general (el propósito del análisis), pero no reglas operativas: llevar al límite la idea de incluir todos los bucles relevantes conduciría al absurdo de modelar todo el sistema mundial."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "218d9ac1-efd0-4cd5-9590-f009b07399d2",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "Taleb (El Cisne Negro) describe los cambios de dominancia de bucles como el mecanismo generador de Cisnes Negros:",
+    "Lectura nuestra: los cambios de dominancia de bucles pueden leerse como un mecanismo generador de los Cisnes Negros de Taleb:"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "La trampa de la adicción de Meadows es estructuralmente idéntica al concepto de escalada del compromiso que Kahneman documenta — ambos describen mecanismos donde las inversiones pasadas distorsionan las decisiones presentes creando dependencia. ",
+    ""
+   ],
+   [
+    "La trampa de la deriva hacia bajo rendimiento conecta con el fragilismo de Taleb:",
+    "Lectura nuestra: la trampa de la deriva hacia bajo rendimiento puede leerse junto a la tesis de Taleb de que privar a un sistema de estresores lo fragiliza:"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "39a951e1-9aa3-4317-b4b7-4c9c1d10576a",
+  "campo": "texto",
+  "cambios": [
+   [
+    "y el fragilismo de Taleb?",
+    "y la fragilización de la que habla Taleb?"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "39a951e1-9aa3-4317-b4b7-4c9c1d10576a",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "La isomorfía estructural es completa: el fragilismo suprime el estrés moderado",
+    "La semejanza es de estructura y es lectura nuestra: la intervención que critica Taleb suprime el estrés moderado"
+   ],
+   [
+    "Son el mismo patrón sistémico en dominios distintos.",
+    "Son patrones parecidos en dominios distintos."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "84e35f90-dbf2-4894-a5f7-c1836e0d330e",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "los stocks actúan como buffers de antifragilidad",
+    "los stocks actúan como buffers frente a la fragilidad"
+   ],
+   [
+    "La diferencia entre un sistema frágil y uno antifrágil frecuentemente es simplemente el nivel de sus stocks de reserva — Taleb lo llama optionalidad; Meadows lo llama resiliencia.",
+    "La diferencia entre un sistema frágil y uno robusto frecuentemente está en el nivel de sus stocks de reserva — lo que Taleb llama redundancia."
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "eadeb5f7-6191-4f01-838a-09e21b09f96b",
+  "campo": "texto",
+  "cambios": [
+   [
+    "con el concepto de antifragilidad de Taleb?",
+    "con la redundancia de la que habla Taleb?"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "eadeb5f7-6191-4f01-838a-09e21b09f96b",
+  "campo": "opciones",
+  "cambios": [
+   [
+    "lo que es la base estructural de la resiliencia y la antifragilidad",
+    "lo que es la base estructural de la robustez"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "eadeb5f7-6191-4f01-838a-09e21b09f96b",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "La optionalidad de Taleb y los stocks de Meadows",
+    "La redundancia de Taleb y los stocks de Meadows"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "97dacd71-b4b5-4cb3-84cd-8189790278ca",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Durante la vigilia, las células gliales se contraen y el fluido cefalorraquídeo tiene acceso limitado al espacio intersticial del cerebro. Durante el sueño profundo, esas células se contraen más de un 60%, abriendo canales",
+    "Durante la vigilia, el fluido cefalorraquídeo tiene acceso limitado al espacio intersticial del cerebro. Durante el sueño profundo, según el estudio con ratones en que se apoya Walker, ese espacio se amplía de forma notable, abriendo canales"
+   ],
+   [
+    "beta-amiloide, el precursor del Alzheimer",
+    "beta-amiloide, una proteína asociada al Alzheimer"
+   ],
+   [
+    "La beta-amiloide, las proteínas tau y otros desechos neurotóxicos se eliminan en proporciones que la vigilia no puede igualar. La privación crónica de sueño acumula estos residuos —un mecanismo directo que conecta el déficit de sueño con el riesgo de Alzheimer que Walker documenta epidemiológicamente.",
+    "Según Walker, la beta-amiloide, las proteínas tau y otros desechos se eliminan así mejor que en vigilia, y la privación crónica de sueño los acumula —un mecanismo posible que conectaría el déficit de sueño con el riesgo de Alzheimer. Es una hipótesis discutida: procede sobre todo de estudios con ratones, y la relación entre sueño y Alzheimer es por ahora correlacional."
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "187ed3eb-90b5-47e4-a60c-05b4895eea01",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "las células gliales se contraen hasta un 60%, ampliando los espacios intercelulares y permitiendo",
+    "el espacio entre las células se amplía de forma notable (dato obtenido en ratones), lo que permite"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "187ed3eb-90b5-47e4-a60c-05b4895eea01",
+  "campo": "texto",
+  "cambios": [
+   [
+    "y por qué solo funciona durante el sueño?",
+    "y por qué Walker lo vincula al sueño?"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "suprime la melatonina hasta en un 50% con solo dos horas de exposición",
+    "reduce la melatonina de forma apreciable con solo dos horas de exposición"
+   ],
+   [
+    "mantener la misma hora de despertar todos los días, incluyendo fines de semana, es la intervención más poderosa para anclar el ritmo circadiano. La hora de acostarse puede variar — la de despertar no.",
+    "acostarse y despertarse a la misma hora todos los días, incluyendo fines de semana, es el consejo que Walker destaca por encima de los demás para anclar el ritmo circadiano."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+  "campo": "aplicacion_practica",
+  "cambios": [
+   [
+    "Walker predice que la regularidad del despertar es la intervención de mayor impacto porque ancla todo el sistema circadiano.",
+    "Walker destaca la regularidad del horario, al acostarse y al despertar, como su consejo prioritario."
+   ],
+   [
+    "Implementa los tres cambios con mayor impacto según Walker en este orden: (1) fija una hora de despertar invariable durante 21 días incluyendo fines de semana;",
+    "Propuesta nuestra a partir de los consejos de Walker: prueba tres cambios en este orden: (1) fija una hora invariable para acostarte y para despertar, incluyendo fines de semana;"
+   ],
+   [
+    "(3) elimina las pantallas 60 minutos antes de dormir",
+    "(3) deja las pantallas un rato antes de dormir"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "—incluida la de pantallas a baja intensidad— puede suprimir la melatonina en un 50% incluso",
+    "—incluida la de las pantallas— puede reducir la melatonina de forma apreciable incluso"
+   ],
+   [
+    "células ganglionares de la retina sensibles a la melanopsina",
+    "células ganglionares de la retina que contienen melanopsina"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "227a60a3-6db8-4234-b74d-746700306fc8",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "el proceso es aún más específico: la práctica física instala la secuencia motora en el hipocampo, y el sueño la transfiere a los ganglios basales donde opera de forma automática",
+    "el proceso es parecido: tras dormir, la secuencia practicada pasa a circuitos donde opera de forma automática"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "975413e2-71b8-4f5a-a450-f4e07b21e388",
+  "campo": "opciones",
+  "cambios": [
+   [
+    "en el hipocampo y la corteza motora como representación explícita; el sueño NREM la transfiere a los ganglios basales donde opera automáticamente",
+    "como representación que exige atención consciente; el sueño la traslada a circuitos donde opera automáticamente"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "975413e2-71b8-4f5a-a450-f4e07b21e388",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "La transferencia hipocampo-ganglios basales durante el NREM produce la automatización",
+    "El sueño produce la automatización"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "227a60a3-6db8-4234-b74d-746700306fc8",
+  "campo": "aplicacion_practica",
+  "cambios": [
+   [
+    "Walker demuestra que el material estudiado más próximo al sueño tiene mayor probabilidad de ser consolidado esa noche.",
+    "Es una propuesta nuestra: lo que Walker sostiene es que dormir esa misma noche tras aprender consolida lo aprendido."
+   ]
+  ]
+ },
+ {
+  "tabla": "diagramas",
+  "id": "6bf94fd3-357a-4ed8-8d7d-1a529f258eec",
+  "campo": "datos",
+  "cambios": [
+   [
+    "\"Cola gruesa (power law)\"",
+    "\"Cola gruesa\""
+   ]
+  ]
+ },
+ {
+  "tabla": "mapas",
+  "id": "0e19630b-dafc-4bdf-9df3-491848e93983",
+  "campo": "nodos",
+  "cambios": [
+   [
+    "\"Del frágil al antifrágil\"",
+    "\"Idea que desarrolla su libro posterior\""
+   ]
+  ]
+ },
+ {
+  "tabla": "diagramas",
+  "id": "91d77357-576b-4e73-b380-9ef2306a9071",
+  "campo": "pie",
+  "cambios": [
+   [
+    "\"Mehrabian, adoptado por Voss, en situaciones emocionales.\"",
+    "\"Mehrabian, adoptado por Voss; no es una ley general de la comunicación.\""
+   ]
+  ]
+ },
+ {
+  "tabla": "diagramas",
+  "id": "641060c1-0c3b-4357-be12-9a43d731acee",
+  "campo": "pie",
+  "cambios": [
+   [
+    "\"Un puñado de empresas explica la mayor parte de la rentabilidad del índice.\"",
+    "\"El 7 % de las empresas explica prácticamente toda la rentabilidad del índice.\""
+   ]
+  ]
+ },
+ {
+  "tabla": "diagramas",
+  "id": "641060c1-0c3b-4357-be12-9a43d731acee",
+  "campo": "datos",
+  "cambios": [
+   [
+    "\"pierde valor de forma permanente\"",
+    "\"perdió la mayor parte de su valor y no lo recuperó\""
+   ]
+  ]
+ },
+ {
+  "tabla": "diagramas",
+  "id": "4fc01613-6e70-42a4-b10e-d90ff8b21ebf",
+  "campo": "pie",
+  "cambios": [
+   [
+    "\"Housel desafía la ortodoxia financiera.\"",
+    "\"Housel: no hace falta un motivo concreto para ahorrar.\""
+   ]
+  ]
+ },
+ {
+  "tabla": "diagramas",
+  "id": "4cb8bf9c-9c8d-46a9-b195-7580cce25c47",
+  "campo": "pie",
+  "cambios": [
+   [
+    "\"Meadows: el acto de modelado más importante y más silencioso.\"",
+    "\"Lo que queda fuera del modelo sigue afectando al sistema real.\""
+   ]
+  ]
+ },
+ {
+  "tabla": "diagramas",
+  "id": "218d9ac1-efd0-4cd5-9590-f009b07399d2",
+  "campo": "datos",
+  "cambios": [
+   [
+    "\"Lineal y predecible\"",
+    "\"Más predecible\""
+   ]
+  ]
+ },
+ {
+  "tabla": "diagramas",
+  "id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+  "campo": "datos",
+  "cambios": [
+   [
+    "\"Misma hora de despertar todos los días\"",
+    "\"Misma hora de acostarse y de despertar todos los días\""
+   ],
+   [
+    "\"Puede variar; la de despertar, no\"",
+    "\"También fija\""
+   ]
+  ]
+ }
+]

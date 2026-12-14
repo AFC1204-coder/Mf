@@ -1,0 +1,250 @@
+[
+ {
+  "tabla": "lecciones",
+  "id": "ab1e1db4-56f3-485b-8b0c-cb699200c059",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "Sunstein amplía estas ideas en otros libros, como Noise.",
+    "Sunstein amplía estas ideas en otros libros, como Simpler."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "a059f5da-3a4f-4c94-9afc-b828f7c2c992",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "como un círculo sin principio ni fin: lo que es inesperado una vez, se vuelve ortodoxo y debe cambiarse.",
+    "como un círculo sin principio ni fin. Los comentaristas posteriores lo leen así: lo que es inesperado una vez, se vuelve ortodoxo y debe cambiarse."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "a059f5da-3a4f-4c94-9afc-b828f7c2c992",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "Greene (La maestría) trabaja",
+    "Greene (Las 33 estrategias de la guerra) trabaja"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "16e2bc33-9336-4eb3-a4e8-74781a4db119",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    " Schelling destaca el valor de la opción de esperar.",
+    ""
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "d887e5b3-2cc9-4657-96ae-3b45cfd9fc21",
+  "campo": "idea_clave",
+  "cambios": [
+   [
+    "se ataca primero su plan, luego sus alianzas y, solo al final, su ejército.",
+    "se ataca primero su plan, luego sus alianzas, después su ejército y, como peor opción, sus ciudades amuralladas."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "1a21d94c-bd12-4a65-9177-0a47b9238b7d",
+  "campo": "titulo",
+  "cambios": [
+   [
+    "Trilogía de la Fragilidad: Frágil, Robusto, Antifrágil",
+    "La Tríada: Frágil, Robusto, Antifrágil"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "93d08a22-6c27-4165-8d09-8ca0e8505c27",
+  "campo": "autocorreccion",
+  "cambios": [
+   [
+    "Taleb trata el desorden como inherentemente beneficioso, pero esto es parcialmente falso. El desorden extremo destruye capital, mata gente, y anula instituciones de valor real. La tesis correcta es que cierto nivel de desorden moderado es antifrágil; desorden extremo es simplemente destructivo. Taleb confunde antifragilidad con resiliencia a la destrucción total, cuando la realidad es que hay umbrales de daño más allá de los cuales incluso lo antifrágil quiebra.",
+    "La lección puede leerse como si el desorden fuera bueno sin más, y no es lo que Taleb sostiene: para él lo antifrágil se beneficia de los golpes solo hasta cierto punto. El desorden extremo destruye capital, mata gente, y anula instituciones de valor real. Hay umbrales de daño más allá de los cuales incluso lo antifrágil quiebra. La crítica que sí cabe hacerle es que el libro no ofrece criterios operativos para saber dónde está ese umbral."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "93d08a22-6c27-4165-8d09-8ca0e8505c27",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "es que la mayoría de sistemas naturales y sociales NO funcionan optimalmente en orden. Funcionan mejor en desorden.",
+    "es que muchos sistemas naturales y sociales NO funcionan optimalmente en orden perfecto. Se debilitan si se les priva de toda variabilidad y, hasta cierto punto, funcionan mejor con cierto desorden."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "58b8c949-5984-4edc-9839-3aef0eb0f4c4",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "los arquitectos romanos tenían que vivir bajo los puentes que diseñaban. Los capitanes fenicios navegaban en los barcos que construían.",
+    "según él, los romanos hacían que los ingenieros pasaran un tiempo bajo el puente que habían construido."
+   ],
+   [
+    "lo que Taleb llama fragilización silenciosa:",
+    "lo que Taleb llama transferencia de fragilidad:"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "8c22850b-77a2-46ae-b2a1-dcc5e08bad86",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Los ingenieros intentan eliminar la variabilidad, estandarizar las partes, crear redundancia mínima.",
+    "El diseño optimizado intenta eliminar la variabilidad, estandarizar las partes y dejar la redundancia mínima."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "McGilchrist añade que el hemisferio izquierdo, especializado en sistemas simbólicos abstractos, tiene capacidad de foco sostenido que el derecho no puede mantener.",
+    "McGilchrist añade que el hemisferio izquierdo, más ligado a los sistemas simbólicos abstractos, aporta una atención estrecha y focalizada en el detalle, mientras que la atención sostenida y vigilante corresponde sobre todo al derecho."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Csikszentmihalyi descubrió algo que contradice la intuición popular: las actividades con mayor potencial de flujo no son físicas ni sensoriales, sino simbólicas.",
+    "Lectura nuestra de Csikszentmihalyi, que trata el flujo del cuerpo y el del pensamiento como vías paralelas: las actividades simbólicas tienen un potencial de flujo que la intuición popular suele pasar por alto."
+   ],
+   [
+    "pueden generar estados de absorción más duraderos e intensos que el deporte o el entretenimiento pasivo.",
+    "pueden generar estados de absorción duraderos e intensos."
+   ],
+   [
+    "A diferencia de correr (donde el límite es biológico), la complejidad de un sistema",
+    "La complejidad de un sistema"
+   ],
+   [
+    "Esto explica por qué los mejores especialistas en campos cognitivos reportan una calidad de vida subjetiva superior: no porque tengan vidas más fáciles, sino porque sus actividades centrales tienen la arquitectura perfecta para generar flujo continuo.",
+    "Lectura nuestra: esto ayudaría a entender por qué algunos especialistas en campos cognitivos encuentran tanta satisfacción en su trabajo: no porque tengan vidas más fáciles, sino porque sus actividades centrales tienen una arquitectura propicia para generar flujo."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+  "campo": "autocorreccion",
+  "cambios": [
+   [
+    "Csikszentmihalyi sobrerepresenta a expertos y artistas en sus estudios — personas con años de práctica deliberada.",
+    "Las primeras entrevistas de Csikszentmihalyi fueron a expertos y artistas — personas con años de práctica deliberada —, aunque después estudió también a trabajadores y adolescentes."
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "9533ddc4-08d4-49fd-9954-75176278901a",
+  "campo": "texto",
+  "cambios": [
+   [
+    "¿Por qué las actividades simbólicas tienen mayor potencial de flujo sostenido que las físicas?",
+    "¿Por qué las actividades simbólicas tienen, según la lección, un gran potencial de flujo sostenido?"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "9533ddc4-08d4-49fd-9954-75176278901a",
+  "campo": "opciones",
+  "cambios": [
+   [
+    "Porque permiten gradaciones infinitas de complejidad sin límites biológicos",
+    "Porque permiten gradaciones infinitas de complejidad"
+   ]
+  ]
+ },
+ {
+  "tabla": "preguntas",
+  "id": "9533ddc4-08d4-49fd-9954-75176278901a",
+  "campo": "explicacion",
+  "cambios": [
+   [
+    "A diferencia de correr, donde el límite es biológico, la complejidad simbólica no tiene techo.",
+    "La complejidad simbólica no tiene techo."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "214fec01-5759-4384-b034-416970d48ee3",
+  "campo": "conexion_cruzada",
+  "cambios": [
+   [
+    "con el ikigai japonés (la intersección entre lo que amas, lo que haces bien y lo que el mundo necesita)",
+    "con el ikigai japonés (aquello por lo que merece la pena vivir)"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "214fec01-5759-4384-b034-416970d48ee3",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Las personas que reportan mayor satisfacción con su vida completa (no solo con momentos puntuales) son las que",
+    "Según su tesis, que argumenta con casos y no con mediciones, las personas más satisfechas con su vida completa (no solo con momentos puntuales) son las que"
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
+  "campo": "cuerpo",
+  "cambios": [
+   [
+    "Csikszentmihalyi documenta que las familias",
+    "Csikszentmihalyi propone que las familias"
+   ],
+   [
+    "reportan mayor satisfacción relacional que las familias que optimizan para la comodidad.",
+    "tienen relaciones más satisfactorias que las familias que optimizan para la comodidad; es una propuesta del autor, no una medición."
+   ]
+  ]
+ },
+ {
+  "tabla": "lecciones",
+  "id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
+  "campo": "detalles",
+  "cambios": [
+   [
+    "La mayoría de las interacciones sociales modernas son",
+    "Lectura nuestra (el libro es de 1990, anterior a las redes sociales): la mayoría de las interacciones sociales modernas son"
+   ],
+   [
+    "La cantidad de interacciones sociales y la profundidad de la conexión son variables con correlación débil o negativa en muchos contextos.",
+    "Tener muchas interacciones sociales no garantiza una conexión profunda."
+   ],
+   [
+    "Csikszentmihalyi observa que las familias que resuelven",
+    "Csikszentmihalyi propone que las familias que resuelven"
+   ]
+  ]
+ }
+]

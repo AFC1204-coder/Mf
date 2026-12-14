@@ -1,0 +1,42 @@
+{
+  "libro": "El arte de la guerra",
+  "hallazgos": [
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "a059f5da-3a4f-4c94-9afc-b828f7c2c992",
+      "severidad": "DUDA",
+      "frase": "Sun Tzu añade que las dos se transforman continuamente una en otra, como un círculo sin principio ni fin: lo que es inesperado una vez, se vuelve ortodoxo y debe cambiarse.",
+      "problema": "La primera mitad es del texto (cheng y qi se engendran mutuamente como un círculo sin fin). La segunda («lo que es inesperado una vez, se vuelve ortodoxo y debe cambiarse») no está en el capítulo 5: es una glosa de la tradición comentarista (p. ej. el comentario atribuido al emperador Tang Taizong que recoge Giles: una maniobra es cheng o qi según cómo la perciba el enemigo). Se atribuye a Sun Tzu lo que es interpretación posterior. Se repite en el esquema: «Se transforma en cheng, sin principio ni fin: lo inesperado una vez se vuelve ortodoxo.»",
+      "correcto": "Texto (Giles, V.11): «The direct and the indirect lead on to each other in turn. It is like moving in a circle—you never come to an end». La idea de que lo sorpresivo deja de serlo al repetirse procede de los comentaristas.",
+      "evidencia": "https://standardebooks.org/ebooks/sun-tzu/the-art-of-war/lionel-giles/text/chapter-5 ; https://ctext.org/art-of-war/energy"
+    },
+    {
+      "pieza": "presentacion",
+      "lesson_id": "",
+      "severidad": "DUDA",
+      "frase": "La suprema excelencia es doblegar al enemigo sin combatir: se ataca primero su plan, luego sus alianzas y, solo al final, su ejército.",
+      "problema": "Simplificación de la gradación del capítulo 3: el ejército no es el último escalón. El texto da cuatro: los planes, las alianzas, el ejército en campaña y, como peor opción, sitiar ciudades amuralladas.",
+      "correcto": "Giles, III.3: «the highest form of generalship is to baulk the enemy's plans; the next best is to prevent the junction of the enemy's forces; the next in order is to attack the enemy's army in the field; and the worst policy of all is to besiege walled cities».",
+      "evidencia": "https://standardebooks.org/ebooks/sun-tzu/the-art-of-war/lionel-giles/text/chapter-3"
+    },
+    {
+      "pieza": "fondo-04",
+      "lesson_id": "16e2bc33-9336-4eb3-a4e8-74781a4db119",
+      "severidad": "DUDA",
+      "frase": "Schelling destaca el valor de la opción de esperar.",
+      "problema": "No se ha podido confirmar la atribución. El «valor de la opción de esperar» es un concepto de la teoría de opciones reales (Dixit y Pindyck, McDonald y Siegel); la aportación característica de Schelling es la contraria en muchos casos: el compromiso creíble y atarse las manos. Sin localizar un pasaje de Schelling que lo sostenga, conviene retirarla. Contrastado solo de memoria.",
+      "correcto": "Schelling (The Strategy of Conflict): compromiso, amenaza creíble, puntos focales. Valor de la opción de esperar: Dixit y Pindyck, Investment under Uncertainty (1994).",
+      "evidencia": "https://en.wikipedia.org/wiki/The_Strategy_of_Conflict"
+    },
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "a059f5da-3a4f-4c94-9afc-b828f7c2c992",
+      "severidad": "DUDA",
+      "frase": "Greene (La maestría) trabaja la acumulación de impulso y la sorpresa.",
+      "problema": "Atribución dudosa de libro: Mastery (La maestría) trata del aprendizaje, los mentores y la práctica hasta el dominio de un campo, no de la sorpresa. La sorpresa y lo indirecto los trata Greene en Las 33 estrategias de la guerra y Las 48 leyes del poder. Contrastado solo de memoria.",
+      "correcto": "Greene, Las 33 estrategias de la guerra (estrategias sobre lo ordinario/extraordinario, inspiradas precisamente en cheng/qi).",
+      "evidencia": "https://en.wikipedia.org/wiki/Mastery_(book)"
+    }
+  ],
+  "comprobado": "Con web (traducción de Giles y texto chino en ctext): gradación del capítulo 3, imágenes y círculo cheng/qi del capítulo 5; solo de memoria: citas de los capítulos 2 y 4 (grano 1 por 20, «ningún país se ha beneficiado de una guerra prolongada», invencibilidad, defensa/ataque), Tilly, Axelrod, Voss y las atribuciones a Schelling y Greene."
+}

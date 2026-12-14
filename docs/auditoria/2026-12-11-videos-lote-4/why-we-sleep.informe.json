@@ -1,0 +1,87 @@
+{
+  "libro": "Why We Sleep",
+  "hallazgos": [
+    {
+      "pieza": "fondo-01-el-sueno-no-es-pasivo-es-el-proceso-activo-m",
+      "lesson_id": "97dacd71-b4b5-4cb3-84cd-8189790278ca",
+      "severidad": "ERROR",
+      "frase": "Durante la vigilia, las células gliales se contraen y el fluido cefalorraquídeo tiene acceso limitado al espacio intersticial del cerebro. Durante el sueño profundo, esas células se contraen más de un 60%, abriendo canales por los que el fluido fluye activamente, arrastrando los residuos metabólicos acumulados durante la vigilia.",
+      "problema": "Doble error. (1) Contradicción interna: en vigilia las células no «se contraen» (es justo cuando ocupan más volumen y el espacio intersticial es menor). (2) La cifra está mal: el estudio (Xie et al., Science 2013, en ratones) midió que el ESPACIO INTERSTICIAL aumenta alrededor de un 60 % (del 13-14 % al 22-23 % del volumen), no que las células se encojan «más de un 60 %». El libro de Walker dice que las células gliales se encogen «hasta un 60 %» (ya de por sí una versión deformada del estudio); el guion lo empeora con «más de».",
+      "correcto": "Durante el sueño (o anestesia) el espacio intersticial del cerebro del ratón aumenta ~60 %, posiblemente por reducción del volumen de las células; en vigilia ese espacio es menor.",
+      "evidencia": "https://www.nih.gov/news-events/news-releases/brain-may-flush-out-toxins-during-sleep ; https://pmc.ncbi.nlm.nih.gov/articles/3880190"
+    },
+    {
+      "pieza": "fondo-01-el-sueno-no-es-pasivo-es-el-proceso-activo-m",
+      "lesson_id": "97dacd71-b4b5-4cb3-84cd-8189790278ca",
+      "severidad": "DUDA",
+      "frase": "La beta-amiloide, las proteínas tau y otros desechos neurotóxicos se eliminan en proporciones que la vigilia no puede igualar. La privación crónica de sueño acumula estos residuos —un mecanismo directo que conecta el déficit de sueño con el riesgo de Alzheimer que Walker documenta epidemiológicamente.",
+      "problema": "El libro lo dice (atribución correcta), pero el guion lo da como hecho establecido y «mecanismo directo». La limpieza glinfática durante el sueño es hoy una hipótesis discutida: procede de ratones y un estudio de 2024 halló lo contrario. La relación sueño-Alzheimer es correlacional. También «beta-amiloide, el precursor del Alzheimer» (misma lección) es impreciso: es una proteína asociada a la enfermedad, no su «precursor».",
+      "correcto": "Miao et al., Nature Neuroscience 2024: la eliminación de un trazador en el cerebro del ratón se redujo ~30 % durante el sueño y ~50 % bajo anestesia respecto a la vigilia (resultado a su vez contestado por los defensores de la hipótesis). El punto sigue abierto.",
+      "evidencia": "https://www.nature.com/articles/s41593-024-01638-y.pdf ; https://www.imperial.ac.uk/news/253273/scientists-find-sleep-clear-brain-toxins/"
+    },
+    {
+      "pieza": "fondo-10-higiene-del-sueno-los-principios-de-interven",
+      "lesson_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+      "severidad": "ERROR",
+      "frase": "Oscuridad: la luz artificial nocturna, especialmente la azul de las pantallas, suprime la melatonina hasta en un 50% con solo dos horas de exposición.",
+      "problema": "Mezcla dos datos distintos del libro. El estudio de dos horas de tableta dio un 23 %, no un 50 %.",
+      "correcto": "Walker: usar un iPad durante dos horas antes de acostarse redujo la subida de melatonina un 23 % (estudio de Figueiro, 13 voluntarios, brillo máximo). El «más del 50 %» que cita el libro es de otro estudio (lectura en iPad varias horas durante cinco noches frente a libro impreso; Chang et al., PNAS 2015).",
+      "evidencia": "https://www.goodreads.com/notes/36294636-why-we-sleep/70243354-benjamin/f49707d4-d37c-48d3-9be5-029d4cc7f9a7 ; https://www.scientificamerican.com/article/bright-screens-could-delay-bedtime/"
+    },
+    {
+      "pieza": "fondo-10-higiene-del-sueno-los-principios-de-interven",
+      "lesson_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+      "severidad": "ERROR",
+      "frase": "La hora de acostarse puede variar — la de despertar no.",
+      "problema": "Atribución falsa: el libro pide regularidad en las dos horas, y hasta recomienda poner una alarma para acostarse. (Se repite en el esquema: «Hora de acostarse. Puede variar; la de despertar, no.»)",
+      "correcto": "Consejo n.º 1 del apéndice de Walker («Twelve Tips for Healthy Sleep»): «Stick to a sleep schedule. Go to bed and wake up at the same time each day» y sugiere una alarma para la hora de acostarse; es el consejo que el libro señala como prioritario.",
+      "evidencia": "https://bopann.github.io/boread-stuffs/why-we-sleep/tips-for-sleep.html ; https://medium.com/@maaz.zulf/12-tips-for-a-healthy-sleep-from-the-book-why-we-sleep-701d489874e1"
+    },
+    {
+      "pieza": "fondo-03-el-ritmo-circadiano-el-reloj-que-gobierna-to",
+      "lesson_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
+      "severidad": "DUDA",
+      "frase": "La luz artificial nocturna —incluida la de pantallas a baja intensidad— puede suprimir la melatonina en un 50% incluso en condiciones de iluminación que subjetivamente parecen tenues.",
+      "problema": "El 50 % no corresponde a «pantallas a baja intensidad»: los datos de pantallas del libro son 23 % (dos horas de iPad a brillo máximo) y >50 % (lectura prolongada en iPad frente a papel).",
+      "correcto": "En el libro (de memoria): una luz muy tenue de 8-10 lux ya retrasa la melatonina, y un salón con luz normal (~200 lux) la suprime en torno al 50 %. El 50 % es de la iluminación ambiental del hogar, no de pantallas atenuadas. No se pudo confirmar el pasaje exacto por web.",
+      "evidencia": "https://www.goodreads.com/notes/36294636-why-we-sleep/70243354-benjamin/f49707d4-d37c-48d3-9be5-029d4cc7f9a7"
+    },
+    {
+      "pieza": "fondo-03-el-ritmo-circadiano-el-reloj-que-gobierna-to",
+      "lesson_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
+      "severidad": "DUDA",
+      "frase": "El marcapasos central está en el núcleo supraquiasmático del hipotálamo, que se sincroniza con la luz ambiental a través de las células ganglionares de la retina sensibles a la melanopsina —un tipo de fotopigmento especialmente sensible a la luz azul de longitud de onda corta, exactamente la que emiten las pantallas LED modernas.",
+      "problema": "Redacción incorrecta: las células no son «sensibles a la melanopsina»; contienen melanopsina, que es el fotopigmento que las hace sensibles a la luz (pico ~480 nm).",
+      "correcto": "Células ganglionares de la retina intrínsecamente fotosensibles, que contienen melanopsina. (De memoria.)",
+      "evidencia": "https://en.wikipedia.org/wiki/Intrinsically_photosensitive_retinal_ganglion_cell"
+    },
+    {
+      "pieza": "fondo-04-el-sueno-y-la-memoria-consolidacion-seleccio",
+      "lesson_id": "227a60a3-6db8-4234-b74d-746700306fc8",
+      "severidad": "DUDA",
+      "frase": "Para el aprendizaje motor, el proceso es aún más específico: la práctica física instala la secuencia motora en el hipocampo, y el sueño la transfiere a los ganglios basales donde opera de forma automática y sin esfuerzo consciente.",
+      "problema": "No se pudo confirmar que el libro diga «del hipocampo a los ganglios basales». La investigación del propio Walker liga la mejora motora nocturna al sueño NREM de fase 2 y a los husos del final de la noche, con cambios en la corteza motora.",
+      "correcto": "Walker (libro, de memoria): tras dormir, la memoria motora pasa a «circuitos que operan por debajo del nivel de la consciencia»; no nombra esa ruta anatómica. Walker et al., Neuron 2002 y Nishida y Walker 2007: mejora ligada a NREM-2/husos y a plasticidad en la corteza motora contralateral.",
+      "evidencia": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1828623/"
+    },
+    {
+      "pieza": "fondo-04-el-sueno-y-la-memoria-consolidacion-seleccio",
+      "lesson_id": "227a60a3-6db8-4234-b74d-746700306fc8",
+      "severidad": "DUDA",
+      "frase": "Walker demuestra que el material estudiado más próximo al sueño tiene mayor probabilidad de ser consolidado esa noche.",
+      "problema": "No se pudo confirmar que el libro haga esa recomendación (estudiar lo difícil justo antes de dormir y no por la mañana) ni que Walker lo «demuestre»; hay estudios de otros autores en esa línea, pero el guion lo da como resultado de Walker.",
+      "correcto": "Lo que el libro sostiene es que dormir después de aprender (esa misma noche) consolida, y dormir antes prepara el hipocampo para aprender. Sin confirmar el resto.",
+      "evidencia": "https://en.wikipedia.org/wiki/Why_We_Sleep"
+    },
+    {
+      "pieza": "fondo-10-higiene-del-sueno-los-principios-de-interven",
+      "lesson_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+      "severidad": "DUDA",
+      "frase": "Implementa los tres cambios con mayor impacto según Walker en este orden: (1) fija una hora de despertar invariable durante 21 días incluyendo fines de semana; (2) baja la temperatura del dormitorio a 18-19°C; (3) elimina las pantallas 60 minutos antes de dormir.",
+      "problema": "Walker no ordena esos tres cambios como «los de mayor impacto», ni habla de 21 días ni de 60 minutos; solo destaca uno (horario regular de acostarse y levantarse). Se atribuye al autor un protocolo que es del guion.",
+      "correcto": "El apéndice son doce consejos (adaptados de los NIH) sin jerarquía, salvo que el primero —acostarse y levantarse a la misma hora— es el prioritario.",
+      "evidencia": "https://bopann.github.io/boread-stuffs/why-we-sleep/tips-for-sleep.html"
+    }
+  ],
+  "comprobado": "Web: Xie 2013 (espacio intersticial +60 %) y cita del libro sobre glía vía notas de lectores; Miao 2024 contra la limpieza glinfática en sueño; iPad 2 h = 23 % (Figueiro) y «más del 50 %» en notas de lectores del libro; consejo n.º 1 del apéndice (acostarse y levantarse a la misma hora); investigación motora de Walker (NREM-2, husos); existencia de la crítica de Guzey y respuesta parcial de Walker. De memoria: 200 lux/50 % y 8-10 lux, descenso de ~1 °C y dormitorio a ~18,3 °C, regla de los 20 minutos, gen del sueño corto (el libro cita BHLHE41/DEC2; ADRB1 es de 2019), Van Dongen sobre no percibir el propio deterioro. No se pudo abrir el texto del libro (WebFetch bloqueado por la red de la sesión)."
+}

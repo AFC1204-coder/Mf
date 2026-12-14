@@ -1,0 +1,78 @@
+{
+  "libro": "Fluir",
+  "hallazgos": [
+    {
+      "pieza": "fondo-07",
+      "lesson_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+      "severidad": "ERROR",
+      "frase": "McGilchrist añade que el hemisferio izquierdo, especializado en sistemas simbólicos abstractos, tiene capacidad de foco sostenido que el derecho no puede mantener.",
+      "problema": "Atribución invertida. En McGilchrist (y en la literatura que cita) la atención sostenida, la alerta y la vigilancia corresponden sobre todo al hemisferio derecho; el izquierdo aporta atención estrecha y focalizada al detalle, no «foco sostenido que el derecho no puede mantener».",
+      "correcto": "«Alertness, sustained attention, and vigilance are better maintained by the right hemisphere: whereas focussed attention is generally better maintained by the left hemisphere». El izquierdo presta atención estrecha al detalle; el derecho, amplia y vigilante.",
+      "evidencia": "https://bjgp.org/content/66/642/44 ; https://en.wikipedia.org/wiki/The_Master_and_His_Emissary"
+    },
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "214fec01-5759-4384-b034-416970d48ee3",
+      "severidad": "ERROR",
+      "frase": "con el ikigai japonés (la intersección entre lo que amas, lo que haces bien y lo que el mundo necesita)",
+      "problema": "Esa definición no es el concepto japonés de ikigai sino el diagrama de Venn occidental: un gráfico del «propósito» creado por el astrólogo español Andrés Zuzunaga (hacia 2011) al que el bloguero Marc Winn cambió en 2014 la palabra central por «ikigai», sin conocimiento de la cultura japonesa según él mismo. En Japón ikigai significa «aquello por lo que merece la pena vivir» y suele referirse a cosas cotidianas, sin esa intersección (que además, en el diagrama, tiene cuatro círculos: falta «por lo que te pueden pagar»).",
+      "correcto": "Ikigai: razón de vivir, lo que hace que la vida merezca la pena. El diagrama de las intersecciones es una adaptación occidental de 2014 que el propio Winn reconoció que no refleja el sentido japonés.",
+      "evidencia": "https://ikigaitribe.com/ikigai/ikigai-misunderstood/ ; https://nesslabs.com/ikigai ; https://ikigaitribe.com/ikigai/podcast05/"
+    },
+    {
+      "pieza": "fondo-07",
+      "lesson_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+      "severidad": "DUDA",
+      "frase": "Csikszentmihalyi descubrió algo que contradice la intuición popular: las actividades con mayor potencial de flujo no son físicas ni sensoriales, sino simbólicas.",
+      "problema": "No se ha podido confirmar que el libro afirme tal jerarquía, y lo localizable apunta en contra: Fluir dedica un capítulo entero al cuerpo (deporte, danza, sexo, yoga, artes marciales, sentidos) y otro al pensamiento sin situar uno por encima de otro, y los estudios con muestreo de experiencia encuentran flujo sobre todo en el trabajo, y en deportes, aficiones y relaciones. Presentarlo como un «descubrimiento» de Csikszentmihalyi parece una interpretación de la lección. Lo mismo afecta a la pregunta «¿Por qué las actividades simbólicas tienen mayor potencial de flujo sostenido que las físicas?» y a «A diferencia de correr (donde el límite es biológico)»: el libro sostiene que hasta caminar o correr admiten metas y retos crecientes.",
+      "correcto": "El libro trata el flujo corporal (cap. 5) y el del pensamiento (cap. 6) como vías paralelas; lo decisivo es la estructura de la actividad (metas, retroalimentación, equilibrio reto-habilidad), no que sea simbólica. Contenido de los capítulos, de memoria.",
+      "evidencia": "https://en.wikipedia.org/wiki/Flow_(psychology) ; https://link.springer.com/doi/10.1007/s10902-024-00776-1"
+    },
+    {
+      "pieza": "fondo-07",
+      "lesson_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+      "severidad": "DUDA",
+      "frase": "Esto explica por qué los mejores especialistas en campos cognitivos reportan una calidad de vida subjetiva superior: no porque tengan vidas más fáciles, sino porque sus actividades centrales tienen la arquitectura perfecta para generar flujo continuo.",
+      "problema": "Se presenta como dato empírico («reportan») algo para lo que no se ha encontrado estudio alguno, ni en el libro ni fuera. Sin fuente no debería afirmarse como hecho.",
+      "correcto": "No se ha localizado evidencia de que los especialistas en campos cognitivos declaren mayor calidad de vida subjetiva que otros grupos.",
+      "evidencia": "https://en.wikipedia.org/wiki/Flow_(psychology)"
+    },
+    {
+      "pieza": "fondo-06",
+      "lesson_id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
+      "severidad": "DUDA",
+      "frase": "Csikszentmihalyi documenta que las familias con mayor frecuencia de experiencias de flujo compartido — proyectos conjuntos, conversaciones intelectualmente estimulantes, actividades físicas o creativas desafiantes realizadas juntos — reportan mayor satisfacción relacional que las familias que optimizan para la comodidad.",
+      "problema": "No se ha encontrado ese estudio comparativo. Lo que el libro recoge (trabajo con Kevin Rathunde) es otra cosa: los adolescentes de familias con cinco rasgos —claridad, centramiento, elección, compromiso y desafío— se declaraban más felices, satisfechos y fuertes. No es una medición de «satisfacción relacional» de familias según su frecuencia de flujo compartido, ni una comparación con familias «que optimizan para la comodidad». El propio matiz de la lección admite «escasa evidencia empírica específica», lo que contradice el «documenta». También afecta a «Csikszentmihalyi observa que las familias que resuelven problemas juntas […] tienen vínculos más sólidos que aquellas que simplemente conviven».",
+      "correcto": "Contexto familiar «autotélico» (Rathunde): claridad, centramiento, elección, compromiso y desafío; los adolescentes de esas familias informaban de mejor experiencia. El resto es propuesta del autor, no dato.",
+      "evidencia": "https://gdmoney.github.io/reading/flow.html ; https://dx.doi.org/10.1007/bf01537720"
+    },
+    {
+      "pieza": "fondo-06",
+      "lesson_id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
+      "severidad": "DUDA",
+      "frase": "La cantidad de interacciones sociales y la profundidad de la conexión son variables con correlación débil o negativa en muchos contextos.",
+      "problema": "Afirmación estadística sin fuente, que no procede del libro (de 1990, anterior a las redes sociales, igual que todo el párrafo «La ilusión de conexión en la era digital», que suena atribuido al autor). No se ha podido confirmar ni refutar.",
+      "correcto": "Sin fuente localizada; si se mantiene, debería marcarse como lectura propia y sin lenguaje de correlaciones.",
+      "evidencia": "https://en.wikipedia.org/wiki/Flow_(psychology)"
+    },
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "214fec01-5759-4384-b034-416970d48ee3",
+      "severidad": "DUDA",
+      "frase": "Las personas que reportan mayor satisfacción con su vida completa (no solo con momentos puntuales) son las que pueden articular un tema vital que organiza sus actividades de flujo en una dirección con significado personal.",
+      "problema": "Formulado como resultado empírico. El capítulo 10 («The Making of Meaning», sección sobre la unificación del sentido en temas vitales) argumenta que el flujo aislado no garantiza una vida plena y que hace falta un propósito unificador, pero lo ilustra con casos biográficos; no se ha encontrado que presente datos de satisfacción vital comparando a quienes articulan un tema vital con quienes no.",
+      "correcto": "Tesis del autor, argumentada con casos, no hallazgo medido. Contrastado con resúmenes del capítulo; el texto, de memoria.",
+      "evidencia": "https://www.supersummary.com/flow-csikszentmihalyi/chapters-9-10-summary"
+    },
+    {
+      "pieza": "fondo-07",
+      "lesson_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+      "severidad": "DUDA",
+      "frase": "Csikszentmihalyi sobrerepresenta a expertos y artistas en sus estudios — personas con años de práctica deliberada.",
+      "problema": "Crítica solo parcialmente exacta. Sus primeras entrevistas fueron a artistas, ajedrecistas, escaladores y cirujanos, pero el libro se apoya también en muestreo de experiencia con trabajadores de fábrica, oficinistas, adolescentes y personas de distintas culturas y niveles socioeconómicos. No se ha localizado una crítica publicada en esos términos.",
+      "correcto": "Reseñas y la propia Universidad de Chicago describen datos de «various cultures, professions, socio-economic conditions and stages of life»; con ESM, los sujetos estaban en flujo sobre todo en el trabajo.",
+      "evidencia": "https://mag.uchicago.edu/education-social-service/whats-game"
+    }
+  ],
+  "comprobado": "Con web: McGilchrist y la atención hemisférica, origen del diagrama de ikigai, estudio de Rathunde sobre familias, estructura del capítulo 10 y datos de muestreo de experiencia; solo de memoria: contenido de los capítulos 5 y 6 del libro, complejidad del yo (diferenciación/integración), placer frente a disfrute, Gottman, Fromm, Frankl, McAdams, Hofstadter y Deutsch."
+}

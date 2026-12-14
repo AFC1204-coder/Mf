@@ -1,0 +1,51 @@
+{
+ "libro": "Made to Stick",
+ "hallazgos": [
+  {
+   "pieza": "fondo-03-concrete-y-credible-por-que-el-cerebro-recue",
+   "lesson_id": "43700332-49a8-4add-ad05-fc99128447b5",
+   "severidad": "ERROR",
+   "frase": "Los Heath distinguen entre credibilidad externa (autoridad, estadísticas, endorsements) y credibilidad interna (detalles concretos que demuestran conocimiento de primera mano).",
+   "problema": "Coloca las estadísticas entre las fuentes de credibilidad externa; en el libro son una fuente de credibilidad interna.",
+   "correcto": "Los Heath separan credibilidad externa (autoridades y antiautoridades) de credibilidad interna (detalles, estadísticas a escala humana, el test de Sinatra y credenciales comprobables).",
+   "evidencia": "https://www.shortform.com/blog/credible-communication/"
+  },
+  {
+   "pieza": "fondo-02-simple-y-unexpected-la-brecha-de-curiosidad",
+   "lesson_id": "2097deb8-b1d6-41e8-89ff-23d97d5d3014",
+   "severidad": "DUDA",
+   "frase": "El ejemplo más desarrollado es el de los mejores profesores: los estudios de los Heath muestran que los profesores más efectivos no son los que explican mejor — son los que crean más hábilmente la sensación de que algo importante está a punto de revelarse.",
+   "problema": "No se localizan «estudios de los Heath» sobre profesores eficaces; el ejemplo desarrollado del capítulo Unexpected sobre misterios es el de la divulgación científica (los anillos de Saturno, relatado por Cialdini) y la teoría de la brecha de Loewenstein.",
+   "correcto": "El libro ilustra la brecha de curiosidad con un texto de divulgación que abre con el misterio de qué son los anillos de Saturno; no presenta estudios propios sobre profesores.",
+   "evidencia": "https://www.shortform.com/blog/create-interest"
+  },
+  {
+   "pieza": "fondo-03-concrete-y-credible-por-que-el-cerebro-recue",
+   "lesson_id": "43700332-49a8-4add-ad05-fc99128447b5",
+   "severidad": "DUDA",
+   "frase": "El ejemplo paradigmático de los Heath es la diferencia entre \"Tenemos que mejorar la precisión de la cadena de suministro\" y \"Vamos a lograr que las zapatillas correctas estén en la tienda correcta en el momento en que el cliente llega a buscarlas.\"",
+   "problema": "No se encuentra este ejemplo en el libro ni en resúmenes; los ejemplos conocidos del capítulo Concrete son otros (el hombre en la Luna, el Boeing 727 que lleva 131 pasajeros de Miami a Nueva York sin escalas, las fábulas de Esopo, el Velcro de la memoria). Parece un ejemplo inventado presentado como «paradigmático» de los autores.",
+   "correcto": "Ejemplos del capítulo Concrete: el objetivo de Kennedy de llevar un hombre a la Luna, el encargo del Boeing 727, «Sour grapes» de Esopo.",
+   "evidencia": "https://en.wikipedia.org/wiki/Made_to_Stick"
+  },
+  {
+   "pieza": "fondo-04-emotional-apelar-al-individuo-no-a-las-masas",
+   "lesson_id": "78682247-294a-4ed5-89d0-0efe85701884",
+   "severidad": "DUDA",
+   "frase": "La investigación del neurocientífico Antonio Damasio que los Heath citan — pacientes con daño en la corteza prefrontal ventromedial que pierden la capacidad de sentir emociones y simultáneamente pierden la capacidad de tomar decisiones — establece que la emoción no es el opuesto de la razón sino una condición necesaria para la acción.",
+   "problema": "No se ha podido confirmar que Made to Stick cite a Damasio; el capítulo Emotional se apoya en el estudio de Rokia (Small, Loewenstein y Slovic), el principio de Madre Teresa, la campaña Truth y el interés propio/identidad.",
+   "correcto": "Las fuentes sobre el capítulo Emotional mencionan el estudio de Rokia y la cita de Madre Teresa, no a Damasio.",
+   "evidencia": "https://www.supersummary.com/made-to-stick/chapter-5-epilogue-summary"
+  },
+  {
+   "pieza": "fondo-04-emotional-apelar-al-individuo-no-a-las-masas",
+   "lesson_id": "78682247-294a-4ed5-89d0-0efe85701884",
+   "severidad": "DUDA",
+   "frase": "\"Un millón de muertos es una estadística; una muerte es una tragedia\" (atribuida a Stalin, usada por los Heath para ilustrar la psicología, no la moral).",
+   "problema": "No se confirma que los Heath usen esta frase (la cita que usan es la de Madre Teresa: «Si miro a la masa, nunca actuaré; si miro al uno, lo haré»). Además la atribución a Stalin es apócrifa: la primera vinculación conocida es una columna de 1947.",
+   "correcto": "Quote Investigator no encuentra prueba de que Stalin lo dijera; el libro usa la cita de Madre Teresa.",
+   "evidencia": "https://quoteinvestigator.com/2010/05/21/death-statistic/"
+  }
+ ],
+ "comprobado": "Verificados con web: fuentes de credibilidad interna/externa, ejemplo de Saturno y Loewenstein, estudio de Rokia y cita de Madre Teresa, origen de la cita de Stalin; Commander's Intent y Damasio/Buzsáki solo de memoria y búsqueda sin resultado."
+}

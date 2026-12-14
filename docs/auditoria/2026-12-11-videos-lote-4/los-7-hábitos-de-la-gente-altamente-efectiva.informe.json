@@ -1,0 +1,24 @@
+{
+ "libro": "Los 7 hábitos de la gente altamente efectiva",
+ "hallazgos": [
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "7c5b8115-fac0-4a7d-8d6e-31c096b55b36",
+   "severidad": "DUDA",
+   "frase": "Esto conecta con Frankl, cuya reflexión sobre la libertad interior ante circunstancias que no se eligen puede leerse, en una lectura propia, como un antecedente de la idea del espacio entre estímulo y respuesta.",
+   "problema": "Se presenta como «lectura propia» de la lección una conexión que hace el propio libro: Covey cuenta el caso de Viktor Frankl en los campos dentro del Hábito 1 (apartado «Between Stimulus and Response») como fundamento de la proactividad. El oyente entiende que Covey no menciona a Frankl.",
+   "correcto": "Covey cita expresamente a Frankl en el Hábito 1; la conexión es del libro, no de la lección. (Aparte: la frase célebre «entre estímulo y respuesta hay un espacio» no es de Frankl; el Instituto Viktor Frankl la cataloga como «alleged quote».)",
+   "evidencia": "https://en.wikibooks.org/wiki/Seven_Habits_Study_Guide/Private_victory ; https://viktorfrankl.org/quote_stimulus.html"
+  },
+  {
+   "pieza": "fondo-02",
+   "lesson_id": "17b07cff-84b1-4444-844f-586db9d4ee97",
+   "severidad": "DUDA",
+   "frase": "el libro distingue entre ser eficiente haciendo las cosas bien y ser eficaz haciendo las cosas correctas",
+   "problema": "La formulación del libro en el Hábito 2 no es eficiente/eficaz sino gestión/liderazgo: «Management is doing things right; leadership is doing the right things», que Covey atribuye a Drucker y Bennis, con la imagen de la escalera apoyada en la pared correcta. La pareja eficiencia/eficacia es la versión de Drucker, no la del libro.",
+   "correcto": "Covey: la gestión es hacer las cosas bien; el liderazgo es hacer las cosas correctas (cita de Drucker y Bennis). Convendría decir «gestión frente a liderazgo» o no atribuir la fórmula literal al libro.",
+   "evidencia": "https://quoteinvestigator.com/?p=439442 ; https://barrypopik.com/blog/management_is_doing_things_right_leadership_is_doing_the_right_things"
+  }
+ ],
+ "comprobado": "Con web: presencia de Frankl en el Hábito 1 y origen de la fórmula gestión/liderazgo (Drucker/Bennis). Solo de memoria (sin el libro delante): círculos de influencia/preocupación, ejercicio del funeral, «todo se crea dos veces», matriz y cuadrante II, planificación semanal, cuenta bancaria emocional, continuo dependencia-interdependencia y las posiciones de Burkeman, Newport y Clear; no se halló nada erróneo en ello."
+}
