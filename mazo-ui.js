@@ -87,7 +87,7 @@ function mazoComponer() {
   let reanudar = null;
   if (Mazo.decidirReanudar(l, Date.now(), comp)) {
     const lec = lecs.find(x => x.id === l.lecId);
-    if (lec) reanudar = { lec, restante: Mazo.minutosRestantes(Didactica.minutosLectura(lec), l.y) };
+    if (lec) reanudar = { lec, restante: lec._parcial ? 0 : Mazo.minutosRestantes(Didactica.minutosLectura(lec), l.y) };
   }
   return Mazo.componer({
     lecs, completadas: comp, reanudar,
@@ -103,7 +103,7 @@ const mazoFuente = lec => { const b = mazoLibro(lec); return b ? `<em>${esc(b.ti
 function mazoFichaHtml(f, i, n) {
   const lec = f.lecId ? lecs.find(x => x.id === f.lecId) : null;
   const pie = `<div class="mz-n">${i + 1} / ${n}</div>` + (i < n - 1 ? `<button type="button" class="mz-pasar" onclick="mazoPasar(${i})" aria-label="Pasar a la siguiente ficha">Pasar</button>` : '');
-  const leer = lec ? `<button type="button" class="mz-btn" onclick="mazoLeer('${lec.id}','${f.tipo}')">Leer · ${Didactica.minutosLectura(lec)} min</button>` : '';
+  const leer = lec ? `<button type="button" class="mz-btn" onclick="mazoLeer('${lec.id}','${f.tipo}')">Leer${lec._parcial ? '' : ` · ${Didactica.minutosLectura(lec)} min`}</button>` : '';
   if (f.tipo === 'reanudar' && lec) return `<article class="mz-card mz-reanudar">
       <p class="mz-k">Seguías aquí${f.restante ? ` · quedan ${f.restante} min` : ''}</p>
       <h3 class="mz-t">${esc(lec.titulo)}</h3><p class="mz-src">${mazoFuente(lec)}</p>
@@ -146,7 +146,7 @@ function mazoFichaHtml(f, i, n) {
   const min = lec ? Didactica.minutosLectura(lec) : 0;
   return `<article class="mz-card mz-cierre">
       <p class="mz-k">Has terminado por ahora</p>
-      ${lec ? `<h3 class="mz-t">¿Tienes ${min} minutos?</h3><p class="mz-txt">${esc(lec.titulo)} — ${mazoFuente(lec)}</p>
+      ${lec ? `<h3 class="mz-t">${lec._parcial ? '¿Tienes unos minutos?' : `¿Tienes ${min} minutos?`}</h3><p class="mz-txt">${esc(lec.titulo)} — ${mazoFuente(lec)}</p>
       <div class="mz-acc"><button type="button" class="mz-btn" onclick="mazoLeer('${lec.id}','cierre')">Leer ahora</button>
       <button type="button" class="mz-btn ghost" onclick="mazoCerrar()">Hasta luego</button></div>`
       : `<div class="mz-acc"><button type="button" class="mz-btn ghost" onclick="mazoCerrar()">Hasta luego</button></div>`}
@@ -204,7 +204,8 @@ function mazoProfundizar(i, lecId) {
   if (c.classList.contains('n2')) return mazoLeer(lecId, 'idea');
   c.classList.add('n2');
   const niv = c.querySelectorAll('.mz-niv span'); if (niv[1]) niv[1].classList.add('on');
-  const b = c.querySelector('.mz-prof'); if (b) b.textContent = `Lección completa · ${b.dataset.min} min`;
+  const lec = lecs.find(x => x.id === lecId);
+  const b = c.querySelector('.mz-prof'); if (b) b.textContent = lec && !lec._parcial ? `Lección completa · ${Didactica.minutosLectura(lec)} min` : 'Lección completa';
   if (typeof track === 'function') track('ficha', { tipo: 'idea', accion: 'matiz', peldano: 1 });
 }
 function mazoEjemplo(i) {

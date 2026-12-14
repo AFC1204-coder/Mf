@@ -51,7 +51,7 @@ function inicioLibrosHtml() {
     const color = (typeof ejeColor === 'function' ? ejeColor(eje) : '') || '#c9a84c';
     const marco = `<span class="ir-pl" style="background:linear-gradient(160deg,${color}33,${color}0d)"><span>${esc(b.titulo)}</span></span>`;
     const img = b.portada_url
-      ? `<img class="ir-img" src="${esc(b.portada_url)}" alt="" loading="lazy" onerror="this.remove()" onload="if(this.naturalWidth<=1)this.remove()">` : '';
+      ? `${typeof portadaFondoHTML === 'function' ? portadaFondoHTML(b.portada_url) : ''}<img class="ir-img" src="${esc(b.portada_url)}" alt="" loading="lazy" decoding="async" onerror="this.previousElementSibling?.classList.contains('portada-fondo')&&this.previousElementSibling.remove();this.remove()" onload="if(this.naturalWidth<=1){this.previousElementSibling?.classList.contains('portada-fondo')&&this.previousElementSibling.remove();this.remove()}">` : '';
     return `<button type="button" class="ir-lib" onclick="verLibro('${b.id}')" aria-label="${esc(b.titulo)}">
       <span class="ir-cov">${marco}${img}</span>
       <span class="ir-t">${esc(b.titulo)}</span>
