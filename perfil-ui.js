@@ -213,6 +213,10 @@ function renderTu() {
       ${fila('Listas', `${typeof ListasUI !== 'undefined' ? ListasUI.cargar().length : 0} listas · para ordenar o compartir`, "showView('listas')")}
       ${fila('Guardados', `${favLecs().length} lecciones · ${favLibros().length} libros`, "showView('favoritos')")}
       ${typeof Cuenta !== 'undefined' ? fila('Cuenta', Cuenta.activa() ? esc(Cuenta.email()) + ' · Cerrar sesión' : 'Inicia sesión para tener lo mismo en todos tus dispositivos', 'Cuenta.abrir()') : ''}
+      ${typeof RespaldoUI !== 'undefined' && !(typeof modoCarta === 'function' && modoCarta()) ? fila('Copia de seguridad', 'Exporta o importa tu progreso en un archivo', "document.getElementById('respaldo-panel').hidden=!document.getElementById('respaldo-panel').hidden") + `<div id="respaldo-panel" class="respaldo-panel" hidden>
+        <p>Un archivo JSON con tus lecciones leídas, el repaso espaciado, favoritos, ideas guardadas, notas y listas. Importarlo combina con lo que ya tienes: no borra nada y te pide confirmación antes de sobrescribir.</p>
+        <div class="respaldo-btns"><button type="button" class="respaldo-btn" onclick="RespaldoUI.exportar(this)">Exportar</button><button type="button" class="respaldo-btn" onclick="RespaldoUI.elegir()">Importar…</button></div>
+      </div>` : ''}
       ${fila('Avisos', 'Recordatorio diario y ajustes', 'toggleNotifPanel()')}
       ${fila('Mapa de conexiones', 'Autores y tesis cruzadas', "location.href='mapa.html'")}
     </div>`;

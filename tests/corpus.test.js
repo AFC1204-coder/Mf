@@ -54,3 +54,25 @@ describe('Corpus · caducidad y huella', () => {
     expect(Corpus.huella(a)).toBe(Corpus.huella({ ...a }));
   });
 });
+
+describe('Corpus · carga en dos fases', () => {
+  it('base + resto cubren exactamente las columnas de siempre', () => {
+    const todas = new Set(Corpus.COLUMNAS_LECCION.split(','));
+    const base = Corpus.COLUMNAS_LECCION_BASE.split(','), resto = Corpus.COLUMNAS_LECCION_RESTO.split(',');
+    expect(new Set([...base, ...resto])).toEqual(todas);
+    expect(base).not.toContain('cuerpo');
+    expect(resto).toContain('cuerpo');
+  });
+  it('completa sin mutar la base y respeta las que no tienen resto', () => {
+    const base = [{ id: 'a', titulo: 'A' }, { id: 'b', titulo: 'B' }];
+    const out = Corpus.completarLecciones(base, [{ id: 'a', cuerpo: 'texto', detalles: [] }]);
+    expect(out[0]).toEqual({ id: 'a', titulo: 'A', cuerpo: 'texto', detalles: [] });
+    expect(out[1]).toEqual({ id: 'b', titulo: 'B' });
+    expect(base[0].cuerpo).toBeUndefined();
+  });
+  it('hidrata las lecciones vivas y quita la marca de parcial', () => {
+    const viva = { id: 'a', titulo: 'A', _parcial: true, figuras: [1] };
+    Corpus.hidratar([viva], [{ id: 'a', titulo: 'A', cuerpo: 'x', imagen_principal: 'u' }]);
+    expect(viva).toEqual({ id: 'a', titulo: 'A', figuras: [1], cuerpo: 'x', imagen_principal: 'u' });
+  });
+});
