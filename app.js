@@ -682,11 +682,29 @@ async function refrescarEnSegundoPlano(cache){
       descargarUsuario()
     ]);
     if(c){ await Corpus.guardar('corpus', c); aplicarCorpus(c); }
+    else await refrescarIndicesMedios();
     aplicarUsuario(u);
     const [, , cambioEstado] = await Promise.all([loadFavoritosFromDB(), loadNotasFromDB(), estadoSync()]);
     await Corpus.guardar('usuario', usuarioParaGuardar(u));
     if((cambioEstado || Corpus.huella({ libros, lecs, preg, prog, revisiones }) !== antes) && !document.body.classList.contains('en-sesion')) pintarTodo();
   }catch(e){ console.warn('Actualización en segundo plano:', e.message||e); }
+}
+
+/** Los índices de audio y vídeo cambian sin que cambie el texto (p. ej. una voz nueva): se piden en cada apertura,
+ *  no cada 6 horas con el resto del contenido; si no, se oiría la grabación antigua hasta que caducase la copia local. */
+async function refrescarIndicesMedios(){
+  const [au, vd] = await Promise.all([leerJSON('datos/audios.json'), leerJSON('datos/videos.json')]);
+  const cambia = (nuevo, viejo) => nuevo && JSON.stringify(nuevo) !== JSON.stringify(viejo || null);
+  const cAu = cambia(au, audiosIdx), cVd = cambia(vd, videosIdx);
+  if(!cAu && !cVd) return;
+  if(cAu) audiosIdx = au;
+  if(cVd) videosIdx = vd;
+  const guardado = await Corpus.leer('corpus');          // copia limpia (sin los diagramas ya fusionados)
+  if(Corpus.utilizable(guardado)){
+    if(cAu) guardado.au = au;
+    if(cVd) guardado.vd = vd;
+    await Corpus.guardar('corpus', guardado);
+  }
 }
 
 /** Primera visita: pinta con la base (≈ 1/6 de los datos) y completa en segundo plano. */
