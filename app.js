@@ -375,9 +375,49 @@ function marcarDiaEstudiado(){
    PORTADAS
 ═══════════════════════════════════════════ */
 const coverCache = {};
+/* Portadas que no están en la base de datos: se buscan solo cuando la tarjeta va a verse (IntersectionObserver),
+   como mucho 3 a la vez, y lo que no existe se recuerda 14 días para no repetir búsquedas en cada visita. */
+const PORTADA_NO_K = 'scs2_portada_no', PORTADA_NO_TTL = 14 * 864e5;
+function portadaSinResultado(key){
+  const no = LS.get(PORTADA_NO_K, {}) || {};
+  return !!(no[key] && Date.now() - no[key] < PORTADA_NO_TTL);
+}
+function anotarPortadaSinResultado(key){
+  const no = LS.get(PORTADA_NO_K, {}) || {};
+  no[key] = Date.now();
+  const claves = Object.keys(no);
+  if (claves.length > 800) claves.sort((a, b) => no[a] - no[b]).slice(0, claves.length - 800).forEach(k => delete no[k]);
+  try { LS.set(PORTADA_NO_K, no); } catch(e) {}
+}
+const PortadasDiferidas = (() => {
+  const cola = []; let activos = 0, io = null;
+  const MAX = 3;
+  function siguiente(){
+    while (activos < MAX && cola.length) {
+      const t = cola.shift(); activos++;
+      getCover(t.libro.autor, t.libro.titulo, t.libro.id).then(url => { if (url) t.listo(url); }).catch(() => {}).finally(() => { activos--; siguiente(); });
+    }
+  }
+  /** Pide la portada de `libro` cuando `el` se acerque a la pantalla. */
+  function observar(el, libro, listo){
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') { cola.push({ libro, listo }); siguiente(); return; }
+    if (!io) io = new IntersectionObserver(ents => ents.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const t = e.target.__portada; e.target.__portada = null;
+      if (t) { cola.push(t); siguiente(); }
+    }), { rootMargin: '300px 0px' });
+    el.__portada = { libro, listo };
+    io.observe(el);
+  }
+  return { observar };
+})();
+
 async function getCover(autor, titulo, libroId) {
   const key = `${autor}___${titulo}`;
   if (coverCache[key] !== undefined) return coverCache[key];
+  if (portadaSinResultado(key)) { coverCache[key] = null; return null; }
 
   let url = null;
 
@@ -403,6 +443,7 @@ async function getCover(autor, titulo, libroId) {
   }
 
   coverCache[key] = url;
+  if (!url) anotarPortadaSinResultado(key);
 
   // 3. Persistir en Supabase para no volver a buscar
   if (url && libroId) {
@@ -485,7 +526,7 @@ function fmt(raw) {
 ═══════════════════════════════════════════ */
 const EJES_CONFIG={
   'Neurociencia y Biología':{icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v13.5l-4 5.5h12l-4-5.5V3"/><path d="M6 18h12"/></svg>',color:'#1abc9c',sub:{'Neurociencia':null,'Biología y Longevidad':null,'Neurológico-Biológico':null}},
-  'Psicología y Conducta':{icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>',color:'#9b59b6',sub:{'Cognitiva':null,'Social':null,'Interpersonal':null,'Influencia':null,'Psicología Cognitiva':null,'Psicología Interpersonal':null,'Psicología Relacional':null,'Psicología Social':null,'Influencia y Relaciones':null}},
+  'Psicología y Conducta':{icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>',color:'#b08fd6',sub:{'Cognitiva':null,'Social':null,'Interpersonal':null,'Influencia':null,'Psicología Cognitiva':null,'Psicología Interpersonal':null,'Psicología Relacional':null,'Psicología Social':null,'Influencia y Relaciones':null}},
   'Pensamiento y Civilización':{icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 7h18"/><path d="m3 7 3 9a4 4 0 0 0 8 0V7"/><path d="m21 7-3 9a4 4 0 0 1-8 0V7"/></svg>',color:'#5dade2',sub:{'Epistemología':null,'Filosofía':null,'Historia':null,'Civilizacional':null,'Epistemológico':null,'Historia y Civilización':null}},
   'Economía y Mercados':{icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',color:'#c9a84c',sub:{'Economía':null}},
   'Desarrollo Humano':{icon:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>',color:'#e67e22',sub:{'Mentalidad':null,'Crecimiento Personal':null,'Individual':null}}
@@ -496,9 +537,9 @@ function ejeIcon(e){
   return'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
 }
 function ejeColor(e){
-  if(!e)return'#5c5650';
+  if(!e)return'#918a7e';
   for(const[p,cfg]of Object.entries(EJES_CONFIG)){if(e===p||(cfg.sub && cfg.sub[e] !== undefined))return cfg.color;}
-  return'#5c5650';
+  return'#918a7e';
 }
 function ejeClass(e){return'eje-'+(e||'').replace(/[^a-zA-Z0-9]/g,'_');}
 function getEjePrincipal(l){return l.eje_principal||l.eje||'';}
@@ -537,6 +578,50 @@ async function descargarCorpus(){
   Corpus.fusionarImagenes(ls, conUrl, conSvg);
   return { v: Corpus.VERSION, ts: Date.now(), libros: lb, lecs: ls, preg: pr, dg, mp, vd, au };
 }
+/* ── Primera visita en dos fases (lib/corpus.js): primero lo que pinta Hoy y la biblioteca, luego el resto ── */
+let corpusCompleto = null;   // promesa mientras faltan el texto completo y las preguntas; null cuando ya está todo
+async function descargarBase(){
+  const [lb, ls, dg, mp, vd, au] = await Promise.all([
+    sb('libros?select=*&publico=eq.true&order=fecha_creacion.asc'),
+    sbAll(`lecciones?select=${Corpus.COLUMNAS_LECCION_BASE}&activa=eq.true&order=orden.asc`),
+    leerJSON('datos/diagramas.json'),
+    leerJSON('datos/mapas.json'),
+    leerJSON('datos/videos.json'),
+    leerJSON('datos/audios.json')
+  ]);
+  return { lb, ls, dg, mp, vd, au };
+}
+async function descargarResto(){
+  const [ps, pr, conUrl, conSvg] = await Promise.all([
+    sbAll(`lecciones?select=${Corpus.COLUMNAS_LECCION_RESTO}&activa=eq.true`),
+    sbAll('preguntas?select=*&activa=eq.true'),
+    sbAll('lecciones?select=id,imagen_principal&activa=eq.true&imagen_principal=not.like.data:*'),
+    sbAll('lecciones?select=id&activa=eq.true&imagen_principal=like.data:*')
+  ]);
+  return { ps, pr, conUrl, conSvg };
+}
+/** ¿Se puede arrancar con la base? No en los enlaces compartidos ni si la dirección abre ya una lección o un test. */
+function cargaPorFases(){
+  if (modoCarta()) return false;
+  return !/^#(leccion|cuaderno|test|resultados|repaso|sesion)\b/.test(location.hash || '');
+}
+/** Mientras llega el resto, las entradas que necesitan el texto completo o las preguntas esperan a tenerlo. */
+const NECESITAN_CORPUS = ['verLeccion','abrirCuaderno','iniciarTest','iniciarSesionSRS','comenzarRepasoRapido','sesionEmpezar',
+  'consultaEnviar','consultaEjemplo','consultaTema','onSpotlightSearch','buscarEnLecciones','abrirLlevaste','dueloAbrir',
+  'hiloAbrir','mazoLeer','verRuta','verLibro','renderTu','reanudarAlAbrir','sesPrecargar','despertarLeidasUnaVez'];
+function esperarCorpusEn(nombres){
+  nombres.forEach(n => {
+    const orig = window[n];
+    if (typeof orig !== 'function' || orig.__esperaCorpus) return;
+    const envuelta = function(...a){
+      if (!corpusCompleto) return orig.apply(this, a);
+      document.body.classList.add('corpus-cargando');
+      return corpusCompleto.then(() => orig.apply(this, a));
+    };
+    envuelta.__esperaCorpus = true;
+    window[n] = envuelta;
+  });
+}
 /** Datos del usuario (pequeños): se piden en cada apertura. */
 async function descargarUsuario(){
   const [pg, rv] = await Promise.all([
@@ -566,6 +651,8 @@ const usuarioParaGuardar = u => ({ ...u, fav: favCache, notas: notasCache });
 function pintarTodo(){
   renderStats(); renderEjes(); renderLibros(); renderAtril(); renderUltimosLibros(); renderRutas(); renderEsquemas();
   if (typeof renderMazo==='function') renderMazo();
+  if (typeof renderHilo==='function') renderHilo();
+  if (typeof renderDuelo==='function') renderDuelo();
 }
 function quitarLoader(){
   clearInterval(msgTimer);
@@ -602,6 +689,51 @@ async function refrescarEnSegundoPlano(cache){
   }catch(e){ console.warn('Actualización en segundo plano:', e.message||e); }
 }
 
+/** Primera visita: pinta con la base (≈ 1/6 de los datos) y completa en segundo plano. */
+async function arrancarPorFases(){
+  const t0 = performance.now();
+  const [b, u] = await Promise.all([descargarBase(), descargarUsuario()]);
+  aplicarCorpus({ libros: b.lb, lecs: b.ls.map(l => ({ ...l, _parcial: true })), preg: [], dg: b.dg, mp: b.mp, vd: b.vd, au: b.au });
+  aplicarUsuario(u);
+  let resolver; corpusCompleto = new Promise(r => { resolver = r; });
+  esperarCorpusEn(NECESITAN_CORPUS);
+  await Promise.all([loadFavoritosFromDB(), loadNotasFromDB(), estadoSync()]);
+  arrancarUI();
+  try { performance.mark('mf-ui'); console.info(`Mente fría: interfaz en ${Math.round(performance.now() - t0)} ms (carga por fases)`); } catch(e) {}
+  migrateLocalStorageToDB();
+  let intentos = 0;
+  const completar = async () => {
+    try {
+      const r = await descargarResto();
+      const completas = Corpus.completarLecciones(b.ls, r.ps);
+      Corpus.fusionarImagenes(completas, r.conUrl, r.conSvg);
+      await Corpus.guardar('corpus', { v: Corpus.VERSION, ts: Date.now(), libros: b.lb, lecs: completas, preg: r.pr, dg: b.dg, mp: b.mp, vd: b.vd, au: b.au });
+      Corpus.hidratar(lecs, completas);
+      preg = r.pr;
+      await Corpus.guardar('usuario', usuarioParaGuardar(u));
+      corpusCompleto = null;
+      document.body.classList.remove('corpus-cargando');
+      resolver();
+      repintarTrasCompletar();
+      try { console.info(`Mente fría: biblioteca completa en ${Math.round(performance.now() - t0)} ms`); } catch(e) {}
+    } catch(e) {
+      console.warn('Carga del resto de la biblioteca:', e.message || e);
+      if (++intentos < 4) setTimeout(completar, 2000 * intentos);
+    }
+  };
+  completar();
+}
+/** Tras completar: repinta lo que enseña minutos o preguntas sin mover al usuario de donde está. */
+function repintarTrasCompletar(){
+  if (document.body.classList.contains('en-sesion')) return;
+  renderStats(); renderAtril(); renderRutas();
+  if (document.getElementById('view-biblioteca')?.classList.contains('active')) renderLibros();
+  const t = document.querySelector('#mazo .mz-track');
+  if (typeof renderMazo === 'function' && (!t || t.scrollLeft < 20)) renderMazo();
+  if (typeof renderHilo === 'function') renderHilo();
+  if (typeof renderDuelo === 'function') renderDuelo();
+}
+
 async function init() {
   try {
     const cache = await Corpus.leer('corpus');
@@ -614,7 +746,8 @@ async function init() {
       migrateLocalStorageToDB();
       return;
     }
-    // Primera vez (o versión nueva del formato): descarga completa.
+    // Primera vez (o versión nueva del formato).
+    if (cargaPorFases()) { await arrancarPorFases(); return; }
     const [c, u] = await Promise.all([descargarCorpus(), descargarUsuario()]);
     await Corpus.guardar('corpus', c);     // se guarda antes de fusionar los diagramas (IndexedDB copia al guardar)
     aplicarCorpus(c); aplicarUsuario(u);
@@ -932,7 +1065,8 @@ const Lectura = (() => {
   const K = 'scs2_ereader';
   const TK = 'scs2_tipo';
   const STEPS = [0.92, 1, 1.14, 1.32, 1.52];
-  function on(){ return LS.get(K, true) !== false; }
+  // Tema único (oscuro y dorado, como Hoy): el papel del modo Kindle es una opción que se elige, no lo de serie.
+  function on(){ return LS.get(K, false) === true; }
   function tipoIdx(){
     const n = Number(LS.get(TK, 2));
     return Number.isFinite(n) ? Math.max(0, Math.min(STEPS.length-1, n)) : 2;
@@ -1203,7 +1337,7 @@ function renderAtril(){
   const ord = lec.orden ? `Lección ${lec.orden}` : 'Lección';
   const nLib = lecsDeLibro(lec.libro_id).length;
   root.innerHTML = `${top}${intro}
-    <p class="atril-kicker">El atril está puesto · ${Didactica.minutosLectura(lec)} min</p>
+    <p class="atril-kicker">El atril está puesto${lec._parcial ? '' : ` · ${Didactica.minutosLectura(lec)} min`}</p>
     <h2 class="atril-title">${esc(lec.titulo)}</h2>
     <p class="atril-meta">${ord}${nLib?` de ${nLib}`:''} · <em>${esc(libro?libro.titulo:'')}</em>${libro?' — '+esc(libro.autor):''}</p>
     <p class="atril-excerpt${ex.more?' has-more':''}"><span class="drop">${drop}</span>${rest}</p>
@@ -1457,30 +1591,73 @@ function contarSubEjes(eje){
   libros.filter(l=>getEjePrincipal(l)===eje).forEach(l=>{const s=getSubEje(l); if(s) c[s]=(c[s]||0)+1;});
   return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
 }
+/* Filtros de la Biblioteca: eje y sub-eje (pastillas) + estado, duración y orden (lib/filtros-biblio.js).
+   Se combinan y se conservan durante la sesión (sessionStorage), también al recargar. */
+const FILTROS_BIBLIO_K='scs2_biblio_filtros';
+let filtrosBiblio={estado:'',dur:'',orden:'',nuevos:false};
+function guardarFiltrosBiblio(){
+  try{ sessionStorage.setItem(FILTROS_BIBLIO_K, JSON.stringify({...filtrosBiblio, eje:ejeActivo||'', sub:subEjeActivo||''})); }catch(e){}
+}
+(function cargarFiltrosBiblio(){
+  try{
+    if(typeof FiltrosBiblio==='undefined') return;
+    const f=FiltrosBiblio.normalizar(JSON.parse(sessionStorage.getItem(FILTROS_BIBLIO_K)||'null'));
+    filtrosBiblio={estado:f.estado,dur:f.dur,orden:f.orden,nuevos:f.nuevos};
+    if(f.eje){ ejeActivo=f.eje; subEjeActivo=f.sub||null; }
+  }catch(e){}
+})();
 function renderEjes(){
   const cont=document.getElementById('eje-filters');
   const cuentas=contarEjes();
-  cont.innerHTML=`<button class="eje-pill active" onclick="filtrarEjePrincipal('',this)">Todos <span class="eje-n">${libros.length||''}</span></button>`+
-    Object.entries(EJES_CONFIG).filter(([n])=>cuentas[n]>0).map(([n,cfg])=>`<button class="eje-pill" onclick="filtrarEjePrincipal('${n}',this)">${cfg.icon} ${n} <span class="eje-n">${cuentas[n]}</span></button>`).join('');
-  document.getElementById('eje-filters-sub').innerHTML='';
+  // Un eje guardado que ya no existe (o sin libros) deja de filtrar.
+  if(libros.length && ejeActivo && !cuentas[ejeActivo]){ ejeActivo=null; subEjeActivo=null; guardarFiltrosBiblio(); }
+  cont.innerHTML=`<button class="eje-pill${ejeActivo?'':' active'}" onclick="filtrarEjePrincipal('',this)">Todos <span class="eje-n">${libros.length||''}</span></button>`+
+    Object.entries(EJES_CONFIG).filter(([n])=>cuentas[n]>0).map(([n,cfg])=>`<button class="eje-pill${n===ejeActivo?' active':''}" onclick="filtrarEjePrincipal('${n}',this)">${cfg.icon} ${n} <span class="eje-n">${cuentas[n]}</span></button>`).join('');
+  renderSubEjes();
+  renderFiltrosExtra();
+}
+function renderSubEjes(){
+  const subCont=document.getElementById('eje-filters-sub');
+  // Sub-ejes: solo los que tienen libros (con su número); si solo hay uno, no hay nada que filtrar
+  const subs=ejeActivo&&EJES_CONFIG[ejeActivo]?contarSubEjes(ejeActivo):[];
+  if(subEjeActivo && !subs.some(([n])=>n===subEjeActivo)) subEjeActivo=null;
+  subCont.innerHTML=subs.length>1?subs.map(([n,k])=>`<button class="eje-pill sub${n===subEjeActivo?' active':''}" data-sub="${escAttr(n)}" onclick="filtrarSubEje(this.dataset.sub,this)">${EJES_CONFIG[ejeActivo].sub[n]||EJES_CONFIG[ejeActivo].icon} ${esc(n)} <span class="eje-n">${k}</span></button>`).join(''):'';
 }
 function filtrarEjePrincipal(eje,btn){
   ejeActivo=eje||null;subEjeActivo=null;paginaActual=1;
   document.querySelectorAll('#eje-filters .eje-pill').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  const subCont=document.getElementById('eje-filters-sub');
-  // Sub-ejes: solo los que tienen libros (con su número); si solo hay uno, no hay nada que filtrar
-  const subs=eje&&EJES_CONFIG[eje]?contarSubEjes(eje):[];
-  if(subs.length>1){
-    subCont.innerHTML=subs.map(([n,k])=>`<button class="eje-pill sub" data-sub="${escAttr(n)}" onclick="filtrarSubEje(this.dataset.sub,this)">${EJES_CONFIG[eje].sub[n]||EJES_CONFIG[eje].icon} ${esc(n)} <span class="eje-n">${k}</span></button>`).join('');
-  }else{subCont.innerHTML='';}
+  renderSubEjes(); guardarFiltrosBiblio(); renderFiltrosExtra();
   renderLibros();
 }
 function filtrarSubEje(sub,btn){
   subEjeActivo=subEjeActivo===sub?null:sub;paginaActual=1;
   document.querySelectorAll('#eje-filters-sub .eje-pill').forEach(b=>b.classList.remove('active'));
   if(subEjeActivo)btn.classList.add('active');
+  guardarFiltrosBiblio();
   renderLibros();
+}
+function renderFiltrosExtra(){
+  const c=document.getElementById('biblio-filtros');
+  if(!c || typeof FiltrosBiblio==='undefined') return;
+  const sel=(k,lista,val,lbl)=>`<label class="bf-sel${val?' on':''}" title="${lbl}"><select aria-label="${lbl}" onchange="cambiarFiltroBiblio('${k}',this.value)">${lista.map(o=>`<option value="${o.id}"${o.id===val?' selected':''}>${esc(o.etiqueta)}</option>`).join('')}</select></label>`;
+  const hay=FiltrosBiblio.hayExtras(filtrosBiblio)||!!ejeActivo;
+  const nNuevos=libros.filter(l=>Novedad.esNuevo(l.fecha_creacion)).length;
+  c.innerHTML=sel('estado',FiltrosBiblio.ESTADOS,filtrosBiblio.estado,'Estado de lectura')
+    +sel('dur',FiltrosBiblio.DURACIONES,filtrosBiblio.dur,'Duración total del libro')
+    +sel('orden',FiltrosBiblio.ORDENES,filtrosBiblio.orden,'Orden')
+    +(nNuevos||filtrosBiblio.nuevos?`<button type="button" class="bf-nuevos" aria-pressed="${filtrosBiblio.nuevos}" title="Libros añadidos en los últimos ${Novedad.DIAS} días, del más reciente al más antiguo" onclick="cambiarFiltroBiblio('nuevos',!filtrosBiblio.nuevos)">Novedades <span class="eje-n">${nNuevos}</span></button>`:'')
+    +(hay?`<button type="button" class="bf-limpiar" onclick="limpiarFiltrosBiblio()">Quitar filtros</button>`:'');
+}
+function cambiarFiltroBiblio(k,v){
+  if(!(k in filtrosBiblio)) return;
+  filtrosBiblio[k]=k==='nuevos'?!!v:String(v||'');
+  paginaActual=1; guardarFiltrosBiblio(); renderFiltrosExtra(); renderLibros();
+}
+function limpiarFiltrosBiblio(){
+  filtrosBiblio={estado:'',dur:'',orden:'',nuevos:false};
+  ejeActivo=null; subEjeActivo=null; paginaActual=1;
+  guardarFiltrosBiblio(); renderEjes(); renderLibros();
 }
 function filtrarEje(eje,btn){filtrarEjePrincipal(eje,btn);}
 
@@ -1534,10 +1711,31 @@ function hl(text,q){
 /* ═══════════════════════════════════════════
    LIBROS
 ═══════════════════════════════════════════ */
+/** Lecciones de cada libro (se rehace si cambia la lista de lecciones). */
+let _lecsPorLibro={ref:null,len:-1,map:null}, _minLibro=new Map();
+function lecsPorLibro(){
+  if(_lecsPorLibro.ref!==lecs || _lecsPorLibro.len!==lecs.length){
+    const m=new Map(); lecs.forEach(l=>{ const a=m.get(l.libro_id); if(a) a.push(l); else m.set(l.libro_id,[l]); });
+    _lecsPorLibro={ref:lecs,len:lecs.length,map:m}; _minLibro=new Map();
+  }
+  return _lecsPorLibro.map;
+}
+/** Minutos de lectura de todo el libro (solo fiable con el texto completo: ver renderLibros). */
+function minutosLibro(id){
+  if(_minLibro.has(id)) return _minLibro.get(id);
+  const m=(lecsPorLibro().get(id)||[]).reduce((s,x)=>s+Didactica.minutosLectura(x),0);
+  if(!corpusCompleto) _minLibro.set(id,m);
+  return m;
+}
 function filtrarLibrosActivos(){
-  let f=libros;
-  if(ejeActivo)f=f.filter(l=>getEjePrincipal(l)===ejeActivo);
-  if(subEjeActivo)f=f.filter(l=>getSubEje(l)===subEjeActivo);
+  const idx=lecsPorLibro(), comp=completadasSet();
+  let f=typeof FiltrosBiblio==='undefined'?libros:FiltrosBiblio.aplicar(libros,{...filtrosBiblio,eje:ejeActivo||'',sub:subEjeActivo||''},{
+    eje:getEjePrincipal, sub:getSubEje,
+    progreso:l=>{ const a=idx.get(l.id)||[]; let h=0; for(const x of a) if(comp.has(x.id)) h++; return {total:a.length,hechas:h}; },
+    minutos:l=>minutosLibro(l.id),
+    esNuevo:l=>Novedad.esNuevo(l.fecha_creacion),
+    fecha:l=>Date.parse(l.fecha_creacion),
+  });
   if(searchQ)f=f.filter(l=>l.titulo?.toLowerCase().includes(searchQ)||l.autor?.toLowerCase().includes(searchQ)||getEjePrincipal(l)?.toLowerCase().includes(searchQ));
   return f;
 }
@@ -1560,6 +1758,13 @@ function irPagina(p){
   history.replaceState({view:'biblioteca', libroId:null, lecId:null, pagina:p, eje:ejeActivo, subEje:subEjeActivo},'','#biblioteca');
 }
 function renderLibros(){
+  // La duración necesita el texto completo de las lecciones: si aún llega (carga por fases), se espera.
+  if(filtrosBiblio.dur && corpusCompleto){
+    const c=document.getElementById('libros-container');
+    if(c) c.innerHTML=`<div class="empty">Calculando la duración de cada libro…</div>`;
+    corpusCompleto.then(()=>renderLibros());
+    return;
+  }
   const f=filtrarLibrosActivos();
   const total=f.length;
   const totalPags=Math.max(1,Math.ceil(total/PAGE_SIZE));
@@ -1567,8 +1772,8 @@ function renderLibros(){
   const pagina=f.slice((paginaActual-1)*PAGE_SIZE,paginaActual*PAGE_SIZE);
   const cont=document.getElementById('libros-container');
   const lbl=document.getElementById('libros-count-label');
-  const ejeLabel=subEjeActivo?`${ejeIcon(subEjeActivo)} ${subEjeActivo}`:ejeActivo?`${ejeIcon(ejeActivo)} ${ejeActivo}`:'Los tomos';
-  lbl.innerHTML=`${ejeLabel} <span style="opacity:0.6;font-size:0.9em">(${total})</span>`;
+  const ejeLabel=subEjeActivo?`${ejeIcon(subEjeActivo)} ${subEjeActivo}`:ejeActivo?`${ejeIcon(ejeActivo)} ${ejeActivo}`:filtrosBiblio.nuevos?'Novedades':'Los tomos';
+  lbl.innerHTML=`${ejeLabel} <span style="font-size:0.9em">(${total})</span>`;
   if(!total){cont.innerHTML=`<div class="empty">Sin resultados</div>`;renderPaginacion(0,1,1);return;}
   const comp=completadasSet();
   cont.innerHTML=pagina.map(libro=>{
@@ -1580,7 +1785,7 @@ function renderLibros(){
     const aHL=hl(libro.autor,searchQ);
     const subE=getSubEje(libro);
     const coverHTML=libro.portada_url
-      ?`<div class="libro-cover-wrap"><img class="libro-cover" src="${libro.portada_url}" alt="${esc(libro.titulo)}" loading="lazy" data-eje="${esc(subE)}" onload="if(this.naturalWidth<=1) handleCoverError(this, this.dataset.eje)" onerror="handleCoverError(this, this.dataset.eje)"></div>`
+      ?`<div class="libro-cover-wrap">${portadaImgHTML(libro.portada_url, libro.titulo, subE)}</div>`
       :`<div class="libro-cover-wrap" id="cover-${libro.id}">${makePlaceholder(ejeIcon(subE),subE||'')}</div>`;
     const isDone=pct===100&&lecsL.length>0;
     return `<div class="libro-card${isDone?' completado':''}" onclick="verLibro('${libro.id}')">
@@ -1590,7 +1795,7 @@ function renderLibros(){
       <div class="libro-body">
         <div class="libro-title">${tHL}</div>
         <div class="libro-autor">${aHL}</div>
-        ${Novedad.fechaCorta(libro.fecha_creacion)?`<div class="libro-fecha">Añadido ${Novedad.fechaCorta(libro.fecha_creacion)}</div>`:''}
+        ${Novedad.fechaCorta(libro.fecha_creacion)?`<div class="libro-fecha">Añadido el ${Novedad.fechaCorta(libro.fecha_creacion)}</div>`:''}
         <div class="libro-footer">
           <div class="libro-prog-wrap">
             <div class="libro-prog-bar"><div class="libro-prog-fill" style="width:${pct}%"></div></div>
@@ -1606,14 +1811,21 @@ function renderLibros(){
   }).join('');
   renderPaginacion(total,paginaActual,totalPags);
   pagina.filter(libro=>!libro.portada_url).forEach(libro=>{
-    getCover(libro.autor,libro.titulo,libro.id).then(url=>{
-      if(!url)return;
-      const subE=getSubEje(libro);
-      const wrap=document.getElementById(`cover-${libro.id}`);
-      if(wrap)wrap.innerHTML=`<img class="libro-cover" src="${url}" alt="${esc(libro.titulo)}" loading="lazy" data-eje="${esc(subE)}" onload="if(this.naturalWidth<=1) handleCoverError(this, this.dataset.eje)" onerror="handleCoverError(this, this.dataset.eje)">`;
+    PortadasDiferidas.observar(document.getElementById(`cover-${libro.id}`), libro, url=>{
       libro.portada_url=url;
+      const wrap=document.getElementById(`cover-${libro.id}`);
+      if(wrap)wrap.innerHTML=portadaImgHTML(url, libro.titulo, getSubEje(libro));
     });
   });
+}
+/** Fondo difuminado con la propia portada: la imagen se ve entera (object-fit: contain) sin bandas vacías. */
+function portadaFondoHTML(url){
+  const u = String(url || '').replace(/["'()\\\s]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'));
+  return `<span class="portada-fondo" aria-hidden="true" style="background-image:url(${escAttr(u)})"></span>`;
+}
+/** Portada de tarjeta: carga diferida, decodificación asíncrona y aparición suave sobre el fondo del eje (sin hueco negro). */
+function portadaImgHTML(url, titulo, eje){
+  return `${portadaFondoHTML(url)}<img class="libro-cover" src="${escAttr(url)}" alt="${escAttr(titulo||'')}" loading="lazy" decoding="async" width="300" height="450" data-eje="${escAttr(eje||'')}" onload="if(this.naturalWidth<=1) handleCoverError(this, this.dataset.eje); else this.classList.add('cargada')" onerror="handleCoverError(this, this.dataset.eje)">`;
 }
 
 /* Descripción sencilla del libro sobre la carátula (botón «i») */
@@ -1840,6 +2052,13 @@ function infografiaLibroHtml(l){
   </figure>`;
 }
 
+/** Portada que no carga (sitio externo caído o bloqueado): el marcador del eje en vez de una imagen rota. */
+function heroCoverFallo(img){
+  if(!img||!img.parentNode) return;
+  const d=document.createElement('div'); d.className='libro-hero-cover-ph';
+  d.innerHTML=ejeIcon(libroActual&&libroActual.eje);
+  (img.closest('.libro-hero-cover-box')||img).replaceWith(d);
+}
 const NOMBRE_DUENO='Alejandro'; // «X te ha enviado este libro» en la portada del invitado
 function renderLibroHero(){
   const l=libroActual;
@@ -1853,7 +2072,7 @@ function renderLibroHero(){
   const ctaLec=sigL||ordenadas[0];
   const ctaTxt=!lecsL.length?'':done===0?'Empezar a leer':sigL?`Continuar · lección ${ordenadas.findIndex(x=>x.id===sigL.id)+1}`:'Releer desde el principio';
   const coverHTML = l.portada_url
-    ? `<img class="libro-hero-cover" src="${l.portada_url}" alt="${l.titulo}" loading="lazy">`
+    ? `<div class="libro-hero-cover-box">${portadaFondoHTML(l.portada_url)}<img class="libro-hero-cover" src="${escAttr(l.portada_url)}" alt="${escAttr(l.titulo)}" loading="lazy" decoding="async" onerror="heroCoverFallo(this)" onload="if(this.naturalWidth<=1)heroCoverFallo(this)"></div>`
     : `<div class="libro-hero-cover-ph" id="hero-cover-ph">${ejeIcon(l.eje)}</div>`;
   const ideasInv = modoCarta() ? Invitado.ideasDelLibro(lecsL,3) : [];
   const kickerInv = modoCarta() ? `<div class="invit-kicker">${esc(NOMBRE_DUENO)} te ha enviado este libro</div>` : '';
@@ -1891,7 +2110,7 @@ function renderLibroHero(){
       if(!url) return;
       l.portada_url=url;
       const ph=document.getElementById('hero-cover-ph');
-      if(ph) ph.outerHTML=`<img class="libro-hero-cover" src="${url}" alt="${l.titulo}" loading="lazy">`;
+      if(ph) ph.outerHTML=`<div class="libro-hero-cover-box">${portadaFondoHTML(url)}<img class="libro-hero-cover" src="${escAttr(url)}" alt="${escAttr(l.titulo)}" loading="lazy" decoding="async" onerror="heroCoverFallo(this)" onload="if(this.naturalWidth<=1)heroCoverFallo(this)"></div>`;
     });
   }
 }
@@ -2312,7 +2531,7 @@ function guardarNota(id){const ta=document.getElementById(`nota-${id}`);if(ta){s
 function toggleFavLecDetalle(id,btn){toggleFavLec(id,btn);btn.textContent=favLecs().includes(id)?'Guardada':'Guardar';}
 function volverDeLeccion(){if(libroActual)showView('lecciones');else showView('home');}
 
-let folioGestosBound=false, folioLock=false, folioX0=0, folioY0=0, folioAcc=0;
+let folioGestosBound=false, folioLock=false, folioX0=0, folioY0=0, folioAcc=0, folioToque=false;
 function irLeccionFolio(dir){
   const cont=document.getElementById('leccion-contenido');
   if(!cont||folioLock) return;
@@ -2342,11 +2561,14 @@ function bindFolioGestos(){
   if(!view||folioGestosBound) return;
   folioGestosBound=true;
   view.addEventListener('touchstart', e=>{
-    if(!folioTargetOK(e.target)) return;
-    const t=e.changedTouches[0]; folioX0=t.clientX; folioY0=t.clientY;
+    folioToque=false;
+    if(e.touches.length>1||!folioTargetOK(e.target)) return;   // un toque en un botón (p. ej. reproducir) no es un gesto de pasar hoja
+    const t=e.changedTouches[0]; folioX0=t.clientX; folioY0=t.clientY; folioToque=true;
   }, {passive:true});
+  view.addEventListener('touchcancel', ()=>{ folioToque=false; }, {passive:true});
   view.addEventListener('touchend', e=>{
-    if(!document.getElementById('view-leccion').classList.contains('active')) return;
+    const valido=folioToque; folioToque=false;
+    if(!valido||!document.getElementById('view-leccion').classList.contains('active')) return;
     const t=e.changedTouches[0];
     const dx=t.clientX-folioX0, dy=t.clientY-folioY0;
     if(Math.abs(dx)<72||Math.abs(dx)<Math.abs(dy)*1.25) return;
@@ -3750,6 +3972,7 @@ async function srsRPC(fn, body) {
 
 async function initSRS() {
   if (srsSkipDash) { srsSkipDash = false; return; }
+  if (typeof SrsEstadUI !== 'undefined') SrsEstadUI.invalidar();   // al entrar en Repaso, estadísticas al día
   renderSRSDashboard();
   try {
     srsEstado = await srsRPC('estado_repaso', { p_usuario: SRS_USER });
@@ -3803,7 +4026,9 @@ function renderSRSDashboard() {
     </div>
     </div>
     </div>
+    <div id="srs-estad" class="srs-estad">${typeof SrsEstadUI!=='undefined'?'<p class="tu-nota">Calculando estadísticas…</p>':''}</div>
   `;
+  if (typeof SrsEstadUI !== 'undefined') SrsEstadUI.cargar();
 }
 
 function srsSetModo(m) { srsModo = m; renderSRSDashboard(); }
@@ -3932,6 +4157,7 @@ async function srsResponderQuiz(idx, correcta, repasoId) {
   fb.innerHTML = `<div class="feedback-head">${ok?'✓ Correcto':'✗ Incorrecto'}</div>${esc(item.explicacion||'')}`;
   document.getElementById('srs-sig-btn').style.display = 'block';
   srsContarDia();
+  if (typeof semanaApuntarRespuesta==='function') semanaApuntarRespuesta(item, ok);
   try { await srsRPC('registrar_repaso', { p_repaso_id: repasoId, p_evaluacion: ok?'correcto':'fallo' }); } catch(e){}
 }
 
@@ -4121,12 +4347,24 @@ function copiarCarta(url){
     toast('Enlace copiado');
   }
 }
+/** Enlace directo a la lección: su página l/<id>.html trae la vista previa (la idea de la lección) y redirige al
+    enlace de carta de siempre. Los libros ocultos y las lecciones inactivas no tienen página: siguen con el de carta.
+    «b» (el libro) permite a 404.html llevar igualmente a la lección si su página aún no se ha generado. */
+function urlCompartirLeccion(lec, libro){
+  const carta = urlCarta(`leccion/${lec.libro_id}/${lec.id}`);
+  if (typeof PaginaLeccion === 'undefined' || !libro || libro.publico === false || lec.activa === false || !PaginaLeccion.UUID.test(lec.id)) return carta;
+  const u = new URL(PaginaLeccion.ruta(lec.id), window.location.origin + window.location.pathname);
+  u.searchParams.set('b', lec.libro_id);
+  return u.toString();
+}
 function compartirLeccion(){
   if(!lecActual) return;
   const libro = libros.find(l=>l.id===lecActual.libro_id);
-  const frase = ultimaFrase(lecActual.autocorreccion || lecActual.cuerpo);
-  const url = urlCarta(`leccion/${lecActual.libro_id}/${lecActual.id}`);
-  const text = [frase ? `«${frase}»` : lecActual.titulo, libro ? `${libro.titulo} — ${libro.autor}` : ''].filter(Boolean).join('\n');
+  const idea = typeof PaginaLeccion !== 'undefined' ? PaginaLeccion.idea(lecActual, Didactica.avance) : '';
+  // La idea la redacta la app (no es una cita): va sin comillas. Sin idea, la frase final de la lección, entre comillas.
+  const frase = idea ? '' : ultimaFrase(lecActual.autocorreccion || lecActual.cuerpo);
+  const url = urlCompartirLeccion(lecActual, libro);
+  const text = [idea ? `${lecActual.titulo}\n${idea}` : (frase ? `«${frase}»` : lecActual.titulo), libro ? `${libro.titulo} — ${libro.autor}` : ''].filter(Boolean).join('\n');
   enviarCarta({ title: lecActual.titulo, text, url });
 }
 function compartirLibro(){

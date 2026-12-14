@@ -241,11 +241,11 @@ describe('ejeColor', () => {
   });
 
   it('devuelve color por defecto si no existe', () => {
-    expect(ejeColor('Inexistente', config)).toBe('#5c5650');
+    expect(ejeColor('Inexistente', config)).toBe('#918a7e');
   });
 
   it('devuelve color por defecto para null', () => {
-    expect(ejeColor(null, config)).toBe('#5c5650');
+    expect(ejeColor(null, config)).toBe('#918a7e');
   });
 
   it('no crash si cfg.sub no existe', () => {
@@ -253,6 +253,6 @@ describe('ejeColor', () => {
   });
 
   it('no crash buscando sub en eje sin sub definido', () => {
-    expect(ejeColor('Algo', config)).toBe('#5c5650');
+    expect(ejeColor('Algo', config)).toBe('#918a7e');
   });
 });

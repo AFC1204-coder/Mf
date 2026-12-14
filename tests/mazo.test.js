@@ -120,3 +120,37 @@ describe('Mazo.componer · fichas con esquema', () => {
     expect(m[m.length - 1].tipo).toBe('cierre');
   });
 });
+
+describe('Mazo · repaso dentro del mazo', () => {
+  const rep = { repaso_id: 'r1', pregunta_texto: '¿Qué?', opciones: ['x', 'y', 'z', 'w'], correcta: 2, explicacion: 'Porque sí.' };
+  it('con una pregunta vencida, va la segunda y sustituye al «¿Lo recuerdas?»', () => {
+    const m = Mazo.componer({ lecs, completadas: new Set(['a', 'd']), siguiente: lecs[1], semilla: 2, repaso: rep });
+    expect(m[1]).toMatchObject({ tipo: 'repaso', rep });
+    expect(m.some(f => f.tipo === 'recuerda')).toBe(false);
+    expect(m.length).toBeLessThanOrEqual(Mazo.TAM);
+    expect(m[m.length - 1].tipo).toBe('cierre');
+  });
+  it('aunque el mazo vaya lleno, el cierre no se pierde', () => {
+    const reanudar = { lec: lecs[2], restante: 3 };
+    const m = Mazo.componer({ lecs, completadas: new Set(['a', 'd']), siguiente: lecs[1], reanudar, semilla: 3, repaso: rep });
+    expect(m.length).toBe(Mazo.TAM);
+    expect(m[0].tipo).toBe('reanudar');
+    expect(m[1].tipo).toBe('repaso');
+    expect(m[m.length - 1].tipo).toBe('cierre');
+  });
+  it('corpus vacío con pregunta: la pregunta y el cierre', () => {
+    const m = Mazo.componer({ lecs: [], semilla: 1, repaso: rep });
+    expect(m.map(f => f.tipo)).toEqual(['repaso', 'cierre']);
+  });
+  it('una pregunta sin opciones no entra', () => {
+    const m = Mazo.componer({ lecs, completadas: new Set(['a', 'd']), siguiente: lecs[1], semilla: 2, repaso: { repaso_id: 'r', opciones: [] } });
+    expect(m.some(f => f.tipo === 'repaso')).toBe(false);
+  });
+  it('tope diario de preguntas en el mazo', () => {
+    let c = null;
+    for (let i = 0; i < Mazo.REPASO_DIA; i++) { expect(Mazo.cabeRepaso(c, '2026-12-12')).toBe(true); c = Mazo.contarRepaso(c, '2026-12-12'); }
+    expect(Mazo.cabeRepaso(c, '2026-12-12')).toBe(false);
+    expect(Mazo.cabeRepaso(c, '2026-12-13')).toBe(true);
+    expect(Mazo.contarRepaso(c, '2026-12-13')).toEqual({ dia: '2026-12-13', n: 1 });
+  });
+});

@@ -105,3 +105,31 @@ Se escribieron y aplicaron **50 ideas clave** (50 libros distintos) a lecciones 
 - **Hallazgo:** el control mecánico por sí solo no basta (el 30 % necesitó corrección humana o de verificador): la crítica de la lección aparecía sin atribuir, se daba más certeza de la que da la lección, se fundían dos cosas distintas o quedaba jerga sin explicar.
 - **Coste:** ≈ 360.000 tokens por 50 lecciones (≈ 7.000 por lección); las 1.555 restantes serían ≈ 11 millones. Decisión del dueño: parar aquí y no ampliar por ahora.
 - Las ideas salen de ≈ 200 caracteres de media (máximo 220) porque llevan la tesis y su salvedad; para fichas del mazo quizá convenga ≤ 160 si se continúa.
+
+## 12 dic 2026 · Repaso dentro del mazo y arreglos rápidos
+- **Repaso en el mazo** (`lib/mazo.js`, `mazo-ui.js`): si tienes tarjetas vencidas, la 2.ª ficha del mazo es una pregunta de algo que ya leíste (sustituye a «Recuerda»). Responder llama a `registrar_repaso` (correcto/fallo). Tope: 5 al día (`Mazo.REPASO_DIA`). En el enlace compartido no aparece.
+- **«Me quedo con esto»** en las fichas de idea: crea/despierta las tarjetas de esa lección para mañana (`tarjetasDeLecciones`).
+- **Portada rota en la ficha de libro**: si la imagen externa falla, se pone el icono del eje.
+- **CI**: `.github/workflows/tests.yml` pasa los tests en cada PR.
+- **Seguridad** (`supabase/migrations/20261212_seguridad.sql`, con reversión): vistas de actividad con `security_invoker`, `search_path` fijo en las funciones de la app y `set_portada` solo para el administrador.
+
+## 12 dic 2026 · Ficha de idea en tres niveles y «Un ejemplo»
+- La ficha de idea del mazo ya no tiene «Ampliar»: **Profundizar** abre el matiz (nivel 2) y, con un segundo toque, **Lección completa** (nivel 3). Una línea «Idea · Matiz · Lección» marca dónde estás.
+- **Un ejemplo** abre la aplicación práctica de la lección (existe en el 98 % de las lecciones). No se genera texto nuevo: es contenido ya escrito.
+- Eventos: `ficha {tipo:'idea', accion:'matiz'|'ejemplo'|'leer'}`.
+
+## 12 dic 2026 · «Lo que te llevaste» (resumen semanal)
+- En «Tú» (debajo de las cifras de la semana) y en la ficha final del mazo. Muestra contenido, no cifras: **la idea de la semana** (lo último que guardaste; si no, lo último que leíste) con «Un ejemplo», **Te quedaste con** («Me quedo con esto»), **Leíste** (lecciones terminadas) y **En el repaso** (aciertos, fallos y cada fallo con su respuesta y explicación). Se puede ver la semana anterior.
+- Fuentes: lo leído sale de `progreso` (tu cuenta); lo guardado y las respuestas se apuntan en el dispositivo (`scs2_semana_log`, nueve semanas, 400 entradas) desde el mazo, Repaso y la sesión.
+- Lógica y pruebas: `lib/semana.js`, `tests/semana.test.js`. Interfaz: `semana-ui.js`. Evento: `llevaste`.
+
+## 12 dic 2026 · El hilo de hoy
+- En Hoy, debajo del mazo: un tema contado por **tres autores** de la biblioteca. Parte de una lección con «conexión cruzada» (texto ya escrito y revisado), muestra ese texto como **Cómo se cruzan** y, para dos de los autores que cita, una lección suya de la biblioteca que comparte tema (`dominio_aplicacion`). **No se genera texto nuevo.**
+- Hay ~2.170 lecciones que dan para un hilo. Cambia cada día (orden determinista por fecha) y prefiere como punto de partida lecciones que no has leído.
+- Seguridad de las atribuciones: si un apellido lo llevan dos autores distintos y el cruce no cita el título de uno de sus libros, ese autor se descarta; si el cruce nombra un libro del autor que está en la biblioteca, la voz sale de ese libro. Revisados a mano los hilos de 8 días: las 16 voces son del autor citado.
+- Lógica y pruebas: `lib/hilo.js`, `tests/hilo.test.js`. Interfaz: `hilo-ui.js`. Evento: `hilo {accion:'vista'|'abrir'}`.
+
+## 12 dic 2026 · Cara a cara
+- En Hoy, debajo del hilo: la idea clave de un autor **frente a** otro enfoque, y eliges «A», «B» o «Depende del caso». Al votar se ve el matiz del primero y enlaces para leer a los dos (la lección de B si hay una de tema cercano; si no, su libro).
+- La postura de B es una **frase literal** de la «conexión cruzada» de la lección (texto ya revisado), aceptada solo si nombra a B en una construcción de contraste («contrastarse con B», «a diferencia de B», «B, … más optimista», «en sentido contrario»…) y con solo nombres entre la expresión y el apellido. Se descartan frases que dicen «no es una contradicción» o «complementaria». **Sin texto nuevo.** Salen ~85 duelos; uno al día, primero los no votados.
+- Votos en el dispositivo (`scs2_duelos`). Lógica y pruebas: `lib/duelo.js`, `tests/duelo.test.js`. Interfaz: `duelo-ui.js`. Evento: `cara_a_cara`.

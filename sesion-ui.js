@@ -226,6 +226,7 @@ async function sesionTarjetaQuiz(idx) {
   fb.innerHTML = `<div class="feedback-head">${ok ? 'Correcto' : 'No era esa'}</div>${esc(t.explicacion || '')} ${(() => { const pq = (typeof preg !== 'undefined' ? preg : []).find(x => x.texto === t.pregunta_texto); return pq ? Reportar.enlace('pregunta', pq.id) : ''; })()}`;
   document.getElementById('ses-sig').style.display = 'block';
   sesionContarRepaso({ modo: 'quiz', ok });
+  if (typeof semanaApuntarRespuesta === 'function') semanaApuntarRespuesta(t, ok);
   try { await srsRPC('registrar_repaso', { p_repaso_id: t.repaso_id, p_evaluacion: ok ? 'correcto' : 'fallo' }); } catch (e) {}
 }
 
