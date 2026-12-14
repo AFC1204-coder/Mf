@@ -3,7 +3,7 @@
 ═══════════════════════════════════════════ */
 
 const SCS_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23080808'/%3E%3Ctext x='96' y='125' text-anchor='middle' font-family='Georgia,serif' font-size='90' font-weight='700' fill='%23c9a84c'%3E§%3C/text%3E%3C/svg%3E";
-const CACHE_NAME = 'scs-cache-v174';
+const CACHE_NAME = 'scs-cache-v175';
 const urlsToCache = [
   '/Mf/',
   '/Mf/index.html',
@@ -103,6 +103,15 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
   // Los audios de las lecciones pesan: no entran en esta caché (la app guarda aparte los que se han escuchado).
   if (/\/audio\/[^/]+\.mp3$/.test(new URL(e.request.url).pathname)) return;
+  // Índices de datos (audios, vídeos, diagramas…): red primero y la copia solo sin conexión. Si no, tras publicar
+  // un índice nuevo la app seguiría con el anterior (p. ej. lecciones sonando con la voz antigua).
+  if (/\/datos\/[^/]+\.json$/.test(new URL(e.request.url).pathname)) {
+    e.respondWith(fetch(e.request).then((response) => {
+      if (response && response.ok) { const clone = response.clone(); caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone)); }
+      return response;
+    }).catch(() => caches.match(e.request).then((r) => r || new Response('Offline', { status: 503, statusText: 'Service Unavailable' }))));
+    return;
+  }
   const red = fetch(e.request).then((response) => {
     if (response && response.ok) {
       const clone = response.clone();
