@@ -1,0 +1,4487 @@
+{
+ "6fdea7dd-6ca8-451d-8702-73ebdc6c3928": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "titulo",
+    "antiguo": "De la cocina a la pareja: una cadena",
+    "nuevo": "Wrangham: de la cocina a la pareja, una hipótesis",
+    "motivo": "La lección presenta la cadena como hipótesis de Wrangham, la parte más especulativa."
+   },
+   {
+    "ruta": "datos.pasos[2].t",
+    "antiguo": "Hace falta protección",
+    "nuevo": "La protección se vuelve valiosa",
+    "motivo": "El texto dice «si ese riesgo hizo valiosa la protección», no que hiciera falta."
+   },
+   {
+    "ruta": "datos.pasos[3].tono",
+    "antiguo": "mal",
+    "nuevo": "mute",
+    "motivo": "La lección no condena el paso; solo dice que tiene poca evidencia directa."
+   }
+  ],
+  "nota": "Matiz. Estructura y pie fieles (cadena de eslabones, inferencia del autor). Falta atribuir a Wrangham en el título, el paso de protección se presenta como necesidad en vez de «pudo ser valiosa» y el tono mal no lo condena la lección."
+ },
+ "dea260b0-b451-4b46-998a-8e533330f1c1": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: mapa con tres nodos sin descripción; no muestra qué es cada fase ni el orden ni la idea central (fase 3 contraintuitiva, nivel vs tasa de cambio). Las fases tienen orden: pasos.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Las tres fases del ciclo según Ferrer",
+   "pie": "Simplificación útil con falsos positivos; Ferrer pide la convergencia de varios indicadores, no uno solo.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Expansión",
+      "d": "La economía crece y los beneficios mejoran; la bolsa sube con baja volatilidad"
+     },
+     {
+      "t": "Contracción acelerada",
+      "d": "Recesión y beneficios que colapsan; la bolsa cae con fuerza y alta volatilidad"
+     },
+     {
+      "t": "Contracción desacelerada",
+      "d": "La recesión sigue, pero el deterioro se frena; la bolsa empieza a subir",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ },
+ "778d9032-cdf4-4990-bc5d-8d5713e09f18": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: el lado «vivido» solo tiene frases vacías («Otra realidad religiosa», «Distinta de la imaginada»); falta todo el contenido de la lección y el pie no recoge la autocorrección (Cioccolanti idealiza el cristianismo igual).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Budismo occidental frente a budismo vivido",
+   "pie": "Tesis de Cioccolanti; la lección señala que él idealiza el cristianismo de forma análoga.",
+   "datos": {
+    "izq": {
+     "t": "Budismo occidental",
+     "tono": "mute",
+     "items": [
+      "Mindfulness, paz interior y tolerancia",
+      "Armonía cósmica",
+      "Según el autor, Buda no lo reconocería"
+     ]
+    },
+    "der": {
+     "t": "Budismo vivido en Tailandia",
+     "tono": "info",
+     "items": [
+      "Rituales de espíritus y temor a fantasmas",
+      "Estrictas jerarquías sociales",
+      "Karma sin «borrón y cuenta nueva»",
+      "Según el autor, genera ansiedad y fatalismo"
+     ]
+    }
+   }
+  }
+ },
+ "1c1fe897-7e3b-4d52-8094-496e33291f19": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: cadena Winnicott/Storr, pie con la salvedad de hipótesis clínica. Matiz menor: «Si no se formó» es una rama alternativa más que un cuarto paso, pero está rotulada con claridad."
+ },
+ "d494d4e5-626e-40aa-8db9-7903d4c2a7d6": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.items[2]",
+    "antiguo": "Siguen siendo morfológicamente sencillas",
+    "nuevo": "En general, morfológicamente sencillas",
+    "motivo": "La autocorrección: es una simplificación, algunas bacterias tienen compartimentos o tamaños grandes."
+   }
+  ],
+  "nota": "Matiz. Comparar fiel y pie con la tesis de Lane y las escuelas alternativas. La autocorrección dice que «siguen siendo sencillas» es una simplificación y el bloque la da sin reservas."
+ },
+ "3c182b8d-96fa-4b9e-8f06-0d4ea7ad2bd4": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la pirámide no es una jerarquía; las razones de duda son una secuencia escalonada (pasos). Además «aritmética y geometría» no es una razón de duda sino lo que queda en pie, el tono mal del genio no lo valora la lección y falta la idea central (derribar cimientos y quedarse con lo que resiste).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "La duda metódica de la Primera Meditación",
+   "pie": "Duda de método, no escepticismo. Criticada por irreal (Peirce, Hume); el genio maligno es inverificable.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Echar abajo lo recibido",
+      "d": "Basta una razón para dudar de los principios: al caer, cae lo construido"
+     },
+     {
+      "t": "Los sentidos nos han engañado",
+      "d": "No conviene fiarse de quien nos ha engañado aunque sea una vez"
+     },
+     {
+      "t": "El argumento del sueño",
+      "d": "Sin indicios seguros que separen la vigilia del sueño"
+     },
+     {
+      "t": "El genio maligno",
+      "d": "Alcanza hasta la aritmética y la geometría, que valen dormido o despierto"
+     },
+     {
+      "t": "Quedarse con lo que resiste",
+      "d": "Lo que sobrevive a la peor hipótesis tiene un estatus distinto",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ },
+ "e0edb32e-70f8-44c7-b2e6-be0baad32098": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.tono",
+    "antiguo": "mal",
+    "nuevo": "mute",
+    "motivo": "La lección habla de simplificación incorrecta, no de un mal moral."
+   },
+   {
+    "ruta": "datos.der.t",
+    "antiguo": "Neuroimagen",
+    "nuevo": "Según Barrett",
+    "motivo": "Es la tesis de Barrett, cuya generalización la autocorrección limita."
+   },
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "ok",
+    "nuevo": "info",
+    "motivo": "Valorar ok esta tesis choca con la autocorrección."
+   },
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "El cerebro es una red distribuida",
+    "nuevo": "Emociones de patrones distribuidos en redes",
+    "motivo": "Redacción fiel al texto: emergen de patrones distribuidos de activación."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Barrett contra la idea popular.",
+    "nuevo": "Tesis de Barrett; la lección advierte que exagera: hay áreas modulares (caras, lenguaje, recompensa).",
+    "motivo": "La autocorrección distingue emociones (distribuido) de otras funciones (modulares)."
+   }
+  ],
+  "nota": "Matiz (con algo de fuerza). Estructura correcta, pero el lado derecho presenta la tesis de Barrett como hallazgo («Neuroimagen», tono ok) y el pie no recoge la autocorrección de que lleva la crítica más lejos de lo que la evidencia sustenta (hay áreas modulares)."
+ },
+ "42467791-74ce-4143-9143-2424aef3e445": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: los pasos 2-4 están inventados («Quitar anclajes», «Bajar sus defensas», «Hasta la rendición / El destino del arco»); se pierden las fases reales (placer y confusión, profundización). Pie sin la autocorrección (modelo unidireccional y reduccionista).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Las cuatro fases de la seducción según Greene",
+   "pie": "Modelo de Greene; la lección señala que trata al objetivo como pasivo, y la seducción real es bidireccional.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Separación del rebaño",
+      "d": "Aislar al objetivo de su entorno, sus referencias y sus defensas habituales"
+     },
+     {
+      "t": "Placer y confusión",
+      "d": "Alternar esperanza y duda, cercanía y distancia: la previsibilidad mata"
+     },
+     {
+      "t": "Profundización",
+      "d": "Vulnerabilidad selectiva que crea la ilusión de conexión profunda"
+     },
+     {
+      "t": "Rendición",
+      "d": "La resistencia se disuelve por acumulación de tensión emocional, no por la fuerza"
+     }
+    ]
+   }
+  }
+ },
+ "f3aec68a-c9f2-49c3-8f88-041f4748cef1": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave (estructura inventada): el espectro coloca «Deseo de huir» a medio camino entre descanso y retirada, y la identificación con el ave en el extremo, algo que la lección no dice. La lección cuenta un proceso (dolor, fantasía, proyección, aislamiento, reconocer la señal).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Del dolor al deseo de volverse salvaje",
+   "pie": "Lectura de la lección, no tesis del libro (la proyección es nuestra); retrato subjetivo, no una guía para el duelo o la depresión.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Dolor intenso",
+      "d": "Lo humano parece agotador o insuficiente"
+     },
+     {
+      "t": "Fantasía de volverse salvaje",
+      "d": "Dejar atrás el lenguaje y los vínculos resulta atractivo"
+     },
+     {
+      "t": "El ave como pantalla",
+      "d": "Proyección: allí se deposita el deseo de una vida sin palabras ni culpa",
+      "tono": "info"
+     },
+     {
+      "t": "El aislamiento se endurece",
+      "d": "Se confunde con autenticidad y puede alejar de quienes podrían ayudar",
+      "tono": "mal"
+     },
+     {
+      "t": "Leerlo como señal del dolor",
+      "d": "No como verdad sobre uno mismo: permite tratarlo con más cuidado",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "3611d6c0-2d67-44cd-b5d6-7959d533c2d4": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Cada uno reacciona al mundo heredado del anterior y produce el siguiente giro.",
+    "nuevo": "Tesis de Strauss y Howe, circular y difícil de falsificar: casi cualquier generación encaja a posteriori.",
+    "motivo": "La autocorrección señala la circularidad de arquetipos y turnings."
+   }
+  ],
+  "nota": "Matiz. Ciclo fiel (secuencia fija de arquetipos). El pie presenta el mecanismo como hecho y omite la autocorrección (circularidad, difícil de falsificar) y la atribución a Strauss y Howe."
+ },
+ "31f09035-473b-41e9-a0e4-6f4a78e53bb2": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: estructura incoherente. «Otros vicios» incluye «Formas de orgullo» y el orgullo «no es tener más», cuando la lección dice que avaricia, lujuria y crueldad SON formas de orgullo. Falta la idea central (placer del trabajo bien hecho frente a placer de ser mejor que otros) y la salvedad del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Orgullo frente a placer legítimo, según Lewis",
+   "pie": "Tesis de Lewis; la lección señala que no distingue bien entre orgullo destructivo y ambición productiva.",
+   "datos": {
+    "izq": {
+     "t": "Placer legítimo",
+     "tono": "ok",
+     "items": [
+      "Placer de un trabajo bien hecho",
+      "No requiere la inferioridad de nadie"
+     ]
+    },
+    "der": {
+     "t": "Orgullo",
+     "tono": "mal",
+     "items": [
+      "Placer de hacerlo mejor que otros",
+      "Requiere la inferioridad ajena",
+      "Invisible para quien lo tiene",
+      "Avaricia, lujuria y crueldad serían formas suyas"
+     ]
+    }
+   }
+  }
+ },
+ "582056d3-9576-4cef-84f6-9ae746b56b26": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: cribas institucionales sin cifras, pie con hipótesis discutida y sin conspiración. Matiz menor: «Noticias posibles» es interpretación del embudo, no cifra de la lección."
+ },
+ "bb2549ce-840e-431e-8611-7eec20d86f09": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: «Qué es / Para qué sirve» con frases vacías («Usar esa información»); falta la estructura real de la lección (tres niveles de empatía) y el pie omite la salvedad (el libro no examina el uso manipulador).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Tres niveles de conciencia social",
+   "pie": "Según Bradberry y Greaves, exige atención total; el libro no examina su posible uso manipulador.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Empatía básica",
+      "d": "Reconocer que el otro siente algo distinto de lo que dicen sus palabras"
+     },
+     {
+      "t": "Empatía precisa",
+      "d": "Identificar con exactitud lo que siente, hasta poder nombrarlo"
+     },
+     {
+      "t": "Empatía estratégica",
+      "d": "Usar esa comprensión para adaptar tu comunicación"
+     }
+    ]
+   }
+  }
+ },
+ "bea32d0f-5137-460d-a6a3-36007be60ef1": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.items[0]",
+    "antiguo": "Rendimientos decrecientes",
+    "nuevo": "Costes marginales crecientes con la producción",
+    "motivo": "La lección: más producción, costes marginales y retornos que disminuyen."
+   },
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "Predice un equilibrio único",
+    "nuevo": "Tiende al equilibrio: gana el mejor producto",
+    "motivo": "La lección: tiende al equilibrio, no «único»."
+   },
+   {
+    "ruta": "datos.der.items[0]",
+    "antiguo": "Rendimientos crecientes",
+    "nuevo": "Costes bajan y la red gana valor con más usuarios",
+    "motivo": "El mecanismo de los rendimientos crecientes."
+   },
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Dependencia del camino: el primero no siempre es el mejor",
+    "nuevo": "Con umbral crítico de adopción, el primero puede ganar sin ser el mejor",
+    "motivo": "Path-dependence según Arthur."
+   },
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "ok",
+    "nuevo": "info",
+    "motivo": "La lección no valora este modelo como correcto sin más."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Brian Arthur.",
+    "nuevo": "Tesis de Arthur; el caso QWERTY está matizado y es más fácil ver bloqueo a posteriori que predecirlo.",
+    "motivo": "Autocorrección: debate Liebowitz-Margolis y narrativización post-hoc."
+   }
+  ],
+  "nota": "Matiz con un dato sin respaldo: «Predice un equilibrio único» (la lección dice «tendiendo al equilibrio», no «único»). Bloques demasiado vacíos y pie sin la salvedad del caso QWERTY. El tono ok del lado Arthur no lo valora la lección."
+ },
+ "c5137de3-2063-4971-a60e-3a6e52727de7": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: ítems en el lado equivocado o sin sentido («Una pregunta empírica precisa» como propiedad de la fórmula; «Diagnóstico, éxito, recidiva…» son los ámbitos, no del experto). Falta la idea central (el experto pondera inconsistentemente, la fórmula siempre igual; 20 estudios) y la salvedad de límites del pie.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Experto clínico frente a fórmula (Meehl)",
+   "pie": "Meehl, 1954. La ventaja vale con estructura estadística y datos medibles; no está clara en casos inéditos.",
+   "datos": {
+    "izq": {
+     "t": "Experto clínico",
+     "tono": "a",
+     "items": [
+      "Examina cada caso individualmente",
+      "Pondera las señales sin consistencia",
+      "Pesos distintos según el día, el orden o el ánimo"
+     ]
+    },
+    "der": {
+     "t": "Fórmula estadística",
+     "tono": "info",
+     "items": [
+      "Regla cuantitativa sobre los mismos datos",
+      "Aplica siempre los mismos pesos",
+      "Igualó o superó al experto en todos los estudios menos uno de veinte"
+     ]
+    }
+   }
+  }
+ },
+ "c63a5c5d-7b1f-4093-8ee1-48abb6e60cad": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Hipótesis discutida: la mano ausente puede seguir representada en la corteza; lo discutido es el mecanismo.",
+    "nuevo": "Hipótesis discutida: trabajos posteriores sugieren que la mano ausente sigue representada; lo discutido es el mecanismo.",
+    "motivo": "La invasión cortical es lo propuesto por Ramachandran; que la representación persista es la objeción (Makin)."
+   },
+   {
+    "ruta": "datos.pasos[2].tono",
+    "antiguo": "ok",
+    "nuevo": "info",
+    "motivo": "La lección no valora la consecuencia como favorable."
+   },
+   {
+    "ruta": "datos.pasos[3].tono",
+    "antiguo": "mal",
+    "nuevo": "mute",
+    "motivo": "La lección no condena lo discutido."
+   }
+  ],
+  "nota": "Matiz. Estructura hecho-interpretación-consecuencia-debate fiel. El pie, tal como está, parece decir que la hipótesis es que la mano ausente sigue representada, cuando es la objeción posterior; los tonos ok/mal no los valora la lección."
+ },
+ "a2ee9d37-4abf-4cda-801a-ef64891f280a": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura solo muestra el sesgo de autoservicio; falta la idea central, la técnica de Duke (en éxitos busca la suerte, en fracasos la decisión mejorable) y la revisión orientada al ego frente a la orientada al aprendizaje. Pie sin la salvedad de que separar suerte y habilidad es difícil.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Dos formas de revisar un resultado, según Duke",
+   "pie": "Según Duke; separar suerte y habilidad es más viable en póker que en emprendimiento o inversión a largo plazo.",
+   "datos": {
+    "izq": {
+     "t": "Revisión orientada al ego",
+     "tono": "mute",
+     "items": [
+      "Ganar: mérito; perder: mala suerte",
+      "Protege la autoestima a costa de la precisión"
+     ]
+    },
+    "der": {
+     "t": "Revisión para aprender",
+     "tono": "info",
+     "items": [
+      "Tras ganar: busca la suerte que ayudó",
+      "Tras perder: busca la decisión mejorable",
+      "Más incómoda, pero la que mejora a largo plazo"
+     ]
+    }
+   }
+  }
+ },
+ "b6da2ed4-022f-496d-b10b-2f1b5268b541": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: pasos engañosos; el último («Deutsch lo resuelve: nunca aprendemos del pasado como creemos») no muestra el mecanismo (conjetura creativa, refutación, asimetría confirmación/refutación) y el orden de los pasos 2-3 no es el del texto. Pie sin la salvedad (para práctica estadística los métodos inductivos siguen siendo útiles).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Inducción frente a conjetura y refutación",
+   "pie": "Tesis de Deutsch; la lección añade que fuera de la ciencia formal los métodos estadísticos siguen siendo útiles.",
+   "datos": {
+    "izq": {
+     "t": "Mito inductivo",
+     "tono": "mute",
+     "items": [
+      "Observar hasta que emergen patrones",
+      "El conocimiento fluye de los datos a la teoría",
+      "Justificarla «en la práctica» es circular"
+     ]
+    },
+    "der": {
+     "t": "Según Deutsch",
+     "tono": "info",
+     "items": [
+      "Conjeturas creativas sometidas a la experiencia",
+      "Los datos solo eliminan las teorías erróneas",
+      "Una observación contradictoria refuta; ninguna confirma del todo"
+     ]
+    }
+   }
+  }
+ },
+ "b06b69ee-6051-4a19-8253-53adf53400cc": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: aporte de Franklin y coste moral/límites tomados de la autocorrección; pie con las salvedades. Matiz: el título no menciona a Franklin."
+ },
+ "f28316cf-c2d1-4d8e-8ebf-5f3617437b34": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[2]",
+    "antiguo": "Exigir eficiencia temprana confunde las fases",
+    "nuevo": "Producción y ventas de la especie, según la imagen de Gopnik",
+    "motivo": "La lección: niños como I+D, adultos como producción y ventas."
+   },
+   {
+    "ruta": "datos.izq.items[2]",
+    "antiguo": "Juego y ensayo y error",
+    "nuevo": "I+D de la especie, según la imagen de Gopnik",
+    "motivo": "Misma imagen de la autora; el juego ya está en el ítem 1."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Analogía sin límites nítidos; el origen evolutivo de la infancia larga es una hipótesis difícil de contrastar.",
+    "nuevo": "Exigir eficiencia temprana confunde las fases. Analogía sin límites nítidos; el origen evolutivo es una hipótesis.",
+    "motivo": "La implicación va en el pie; la autocorrección limita la analogía."
+   }
+  ],
+  "nota": "Matiz. Comparar correcto y pie con la salvedad; pero un ítem del lado adulto («Exigir eficiencia temprana confunde las fases») es la implicación de la lección, no una propiedad de la adultez."
+ },
+ "84fde271-0c1e-450b-85e3-8344f8f67480": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la comparación «escala humana / escala del cosmos» coloca en el cosmos la entrada de la Guía sobre la Tierra, y falta la idea central (la respuesta es el humor y el lema «no entrar en pánico»). Ford «logra» la frase tras años de investigación.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Insignificancia cósmica y no entrar en pánico",
+   "pie": "Lectura de la lección: la novela practica el humor ante la insignificancia, no argumenta; es una interpretación posible.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Un cosmos vasto",
+      "d": "Contraste de escalas: guerras y preocupaciones diarias pasan a nota a pie de página"
+     },
+     {
+      "t": "La Tierra, una línea",
+      "d": "La Guía la resume en «inofensiva»; Ford solo consigue «mayormente inofensiva»"
+     },
+     {
+      "t": "La respuesta es la ironía",
+      "d": "La vastedad se vuelve chiste en lugar de abismo",
+      "tono": "info"
+     },
+     {
+      "t": "«No entrar en pánico»",
+      "d": "El lema del libro: ligereza ante algo abrumador, sin dejar de actuar",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ },
+ "a015d2ed-ed4b-48b1-9625-14f150d78775": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: «Efecto neuroquímico real» afirma de más; el último paso («Reinterpretar la incomodidad») no es un resultado y falta el mecanismo central (balance placer-dolor invertido). El pie omite la advertencia (no es universal; riesgo con trauma, restricción alimentaria o autocastigo).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "El balance placer-dolor según Lembke",
+   "pie": "Tesis de Lembke; no es una herramienta universal: puede ser contraproducente con trauma, restricción alimentaria o autocastigo.",
+   "datos": {
+    "izq": {
+     "t": "Placer excesivo",
+     "tono": "mal",
+     "items": [
+      "Inclina el balance hacia el dolor",
+      "El sistema compensa el placer con dolor"
+     ]
+    },
+    "der": {
+     "t": "Incomodidad deliberada",
+     "tono": "info",
+     "items": [
+      "Inclina el balance hacia el placer",
+      "El sistema compensa el dolor con placer",
+      "Ejemplos: ejercicio intenso, frío, ayuno intermitente"
+     ]
+    }
+   }
+  }
+ },
+ "d0fee68a-567a-4c7a-8098-05d405811ab1": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz-grave: el mapa sin descripciones pierde lo esencial, que los ciclos se retroalimentan en cadena (cada eslabón empuja al siguiente y la subida alimenta más optimismo). La estructura es un ciclo.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "ciclo",
+   "titulo": "Cómo se encadenan los ciclos en la subida",
+   "pie": "En la caída, el recorrido inverso. Relato a posteriori: no explicaba cuándo llegaría ni con qué violencia; hay otras causas.",
+   "datos": {
+    "centro": "Ciclo de mercado",
+    "nodos": [
+     {
+      "t": "Mejoran economía y beneficios"
+     },
+     {
+      "t": "Se anima el ánimo"
+     },
+     {
+      "t": "Baja la aversión al riesgo"
+     },
+     {
+      "t": "Se abre el crédito"
+     },
+     {
+      "t": "Suben los precios"
+     },
+     {
+      "t": "Más optimismo"
+     }
+    ]
+   }
+  }
+ },
+ "fb9a9370-3479-4448-805d-4daaad0978c4": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz: contenido fiel y pie correcto, pero la plantilla tabla es cuantitativa y la lección es cualitativa; encaja un mapa de tres piezas de un mismo argumento. Se añade que ninguno actúa solo.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Los otros tres filtros del modelo de propaganda",
+   "pie": "Interpretación de Herman y Chomsky, no hallazgo incontrovertible; el quinto filtro, reformulable, es discutido.",
+   "datos": {
+    "centro": "Filtros 3 a 5",
+    "nodos": [
+     {
+      "t": "Fuentes oficiales",
+      "d": "Dan noticias cómodas y ordenadas; crean dependencia y fijan la agenda"
+     },
+     {
+      "t": "Críticas organizadas (flak)",
+      "d": "Cartas, campañas y demandas que encarecen ciertas informaciones"
+     },
+     {
+      "t": "Enemigo común",
+      "d": "Anticomunismo en origen; descalifica a quien disiente"
+     }
+    ]
+   }
+  }
+ },
+ "c0736198-a28a-4eeb-b1c2-b9c1f938ebd0": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "Los límites impiden la racionalidad ideal",
+    "nuevo": "Los límites impiden la racionalidad ideal y generan sesgos",
+    "motivo": "La lección: atajos que producen sesgos sistemáticos."
+   },
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "La caja de herramientas adaptativa",
+    "nuevo": "Pocos parámetros: más robustos frente al sobreajuste",
+    "motivo": "El mecanismo estadístico de la lección."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Deficiencia o diseño.",
+    "nuevo": "«Menos es más» depende del entorno: con datos abundantes y entorno estable, los modelos complejos vuelven a ganar.",
+    "motivo": "Autocorrección y tensión central."
+   }
+  ],
+  "nota": "Matiz. Estructura correcta (dos lecturas) pero bloques vacíos («La caja de herramientas adaptativa») y pie sin la salvedad de que «menos es más» depende del entorno."
+ },
+ "36b239c8-2926-45db-a7ec-bc7dc1152f4c": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: los pasos son el problema, no el método; el último («Dominar la historia») no es un paso y se pierde la idea central: separar hechos de historia, considerar alternativas y anclar la conversación en los hechos. Pie sin la autocorrección.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Revisar tu historia antes de confrontar",
+   "pie": "Propuesta del libro; con mucha activación emocional esta revisión puede fallar, y el libro no lo aborda.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Ya has contado una historia",
+      "d": "Antes de hablar interpretas qué pasó, por qué y qué dice del otro"
+     },
+     {
+      "t": "Separa hechos e historia",
+      "d": "«Llegó 20 minutos tarde» es un hecho; «no le importa el equipo», una historia"
+     },
+     {
+      "t": "Piensa explicaciones alternativas",
+      "d": "¿Qué otras causas darían cuenta de los mismos hechos?"
+     },
+     {
+      "t": "Ancla la conversación en los hechos",
+      "d": "Explora tu historia con curiosidad en lugar de presentarla como verdad",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "9c44c7c0-fc7c-4a88-8c40-cf49926092e7": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.impulsan[1].d",
+    "antiguo": "Debilita al aparato que exige adhesión unánime",
+    "nuevo": "Puede debilitar al aparato que exige adhesión unánime",
+    "motivo": "Lectura de la lección, no formulación del autor."
+   }
+  ],
+  "nota": "Matiz. Fuerzas fiel, con frenos de la autocorrección y pie con la atribución. Un efecto está en indicativo cuando la lección lo da como lectura propia."
+ },
+ "02a74484-db4d-49e3-88ec-5841e6c0ea67": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: mecanismos de Cain, formato concreto criticado y pie con las limitaciones. Matiz: no atribuye a Cain en el título."
+ },
+ "1ed76a39-a23e-4b0b-a781-f33b87390cba": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: el lado derecho («Complementariedad y sustitución», «La gran transición») no es de Kurzweil (el marco complementariedad/sustitución es la aplicación para el lector) y está vacío. Falta el argumento histórico, las diferencias de la transición actual y la crítica de la autocorrección.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "IA y empleo según Kurzweil",
+   "pie": "Kurzweil reconoce las diferencias, pero su argumento histórico es una inducción y su certeza no se justifica con sus datos.",
+   "datos": {
+    "izq": {
+     "t": "Argumento histórico",
+     "tono": "a",
+     "items": [
+      "Cada revolución creó más empleos de los que destruyó",
+      "Industrial, fábrica e informática",
+      "Los trabajos nuevos eran inimaginables antes"
+     ]
+    },
+    "der": {
+     "t": "Por qué esta vez puede diferir",
+     "tono": "info",
+     "items": [
+      "La sustitución puede superar la adaptación",
+      "La IA penetra en trabajos cognitivos cualificados",
+      "Transición de duración e intensidad sin precedente"
+     ]
+    }
+   }
+  }
+ },
+ "4299df95-cd7a-4034-a20f-c3741c030aae": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: mapa con cuatro nodos vacíos, «Diversificación radical» es intensificación propia, falta «sistemas políticos» y los principios reales (no concentrar moneda o jurisdicción, activos reales, liquidez, productividad propia) y la salvedad del sesgo de clase.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Principios de posicionamiento de Dalio",
+   "pie": "Principios de Dalio; la lección ve en ellos un sesgo de clase: presuponen patrimonio suficiente para diversificar.",
+   "datos": {
+    "centro": "Supervivencia sistémica",
+    "nodos": [
+     {
+      "t": "Monedas y jurisdicciones",
+      "d": "No concentrar la riqueza en una sola moneda ni jurisdicción"
+     },
+     {
+      "t": "Activos reales",
+      "d": "Oro, tierra productiva e infraestructura frente a la degradación monetaria"
+     },
+     {
+      "t": "Liquidez",
+      "d": "Suficiente para no vender forzado en el peor momento"
+     },
+     {
+      "t": "Productividad propia",
+      "d": "Conocimiento y habilidades que valen sea cual sea la moneda o potencia dominante"
+     }
+    ]
+   }
+  }
+ },
+ "dd886265-14d3-4f8c-9942-2f7ad1cc649b": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Indicadores no verbales de Houston",
+   "pie": "Indican activación, no mentira: han de surgir en cinco segundos tras un estímulo concreto y tienen causas múltiples.",
+   "datos": {
+    "centro": "Cuatro categorías",
+    "nodos": [
+     {
+      "t": "Confort",
+      "d": "Tocarse cara, cuello o cabello; frotarse las manos; ajustarse la ropa",
+      "tono": "info"
+     },
+     {
+      "t": "Acicalamiento",
+      "d": "Ajustar papeles, limpiar una superficie, arreglar objetos cercanos",
+      "tono": "info"
+     },
+     {
+      "t": "Barreras físicas",
+      "d": "Interponer un bolígrafo o una taza entre uno y el evaluador",
+      "tono": "info"
+     },
+     {
+      "t": "Orientación",
+      "d": "Reorientar el cuerpo lejos del evaluador ante una pregunta",
+      "tono": "info"
+     }
+    ]
+   }
+  },
+  "nota": "GRAVE. La figura era una cadena 'pregunta, ventana, comportamiento, indicador de engaño' sin las cuatro categorías (idea central ausente). El último paso 'Indicador de engaño' sobreafirma: la lección dice que no son señales de mentira sino de activación del sistema nervioso. Pie sin la salvedad del autocorreccion (causas múltiples, falsos positivos)."
+ },
+ "b0416b80-07a7-4a06-8ae1-e0e4e6c1d656": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: ventana y Sinaí con posiciones, intereses y salida como dicen el cuerpo; pie con la salvedad (no todo conflicto se traduce en intereses compatibles). Matiz menor: muestra la idea por dos casos y no por la distinción posición/interés en abstracto, aceptable."
+ },
+ "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Cambio de mundo según Kuhn",
+   "pie": "Tesis de Kuhn, muy discutida (inconmensurabilidad); él la matizó: hay criterios comunes, pero imprecisos.",
+   "datos": {
+    "izq": {
+     "t": "Paradigma anterior",
+     "tono": "mute",
+     "items": [
+      "Ve desflogistización en la combustión (Priestley)",
+      "Ciertos fenómenos le resultan invisibles"
+     ]
+    },
+    "der": {
+     "t": "Paradigma nuevo",
+     "tono": "a",
+     "items": [
+      "Ve otro fenómeno: la combustión con oxígeno (Lavoisier)",
+      "Dirige la atención a lo antes invisible",
+      "No se puede ver a la vez, como el pato-conejo"
+     ]
+    }
+   }
+  },
+  "nota": "GRAVE. El lado izquierdo 'Descubrimiento normal / Resuelve problemas dentro del marco' no está en la lección (estructura inventada; la lección contrapone paradigma viejo y nuevo, no ciencia normal y revolución); el tono ok en 'Revolución' valora lo que el autocorreccion presenta como tesis muy controvertida; pie 'Kuhn: un cambio de mundo' sin la salvedad (inconmensurabilidad discutida, matizada por Kuhn)."
+ },
+ "bf69816e-6449-4871-9b79-e2c33e165471": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Greif: las self-enforcing son las más estables.",
+    "nuevo": "Distinción de Greif; la frontera con lo coercitivo es porosa y exige condiciones (información, paciencia, sustituibilidad).",
+    "motivo": "El cuerpo presenta como tesis de Greif que son las más estables y económicas, pero el cuerpo y el autocorreccion limitan: requieren condiciones específicas, son locales y la frontera con lo coercitivo es porosa."
+   }
+  ],
+  "nota": "Matiz. Estructura correcta (con ejecutor externo / self-enforcing). Pie sin la salvedad del autocorreccion. La figura es muy escueta (no muestra el equilibrio de Nash ni las tres condiciones) pero no falsea."
+ },
+ "521cc38a-fc44-4a93-81f5-ef9654c529f1": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.niveles[0].tono",
+    "antiguo": "ok",
+    "nuevo": "a",
+    "motivo": "La lección no valora el anillo interior como correcto o favorable; solo dice que queda para después."
+   },
+   {
+    "ruta": "datos.niveles[2].d",
+    "antiguo": "Una idea por cada uno de los 19 canales; se eligen unas tres",
+    "nuevo": "Al menos una idea por cada uno de los 19 canales; se eligen en torno a tres",
+    "motivo": "La lección dice «al menos una idea» por canal y «en torno a tres»."
+   }
+  ],
+  "nota": "Matiz. Los tres anillos, sus preguntas y el contenido son fieles; la pirámide (interior arriba) es una forma discutible de dibujar anillos (el orden del texto es de fuera adentro) pero no inventa nada. Pie con la salvedad correcta."
+ },
+ "b598c021-07c4-4f17-8f95-cf53a539e412": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: tres esferas con las definiciones que la lección da, pie que reconoce que son lectura de la lección y que la frontera moral/mental es difusa. Matiz menor: un Venn sugiere solapamientos que el texto no desarrolla, pero la lección dice que se libran 'a la vez' y que no se reducen entre sí."
+ },
+ "35a572f8-749f-455b-82d8-ebdb28ad2993": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Tesis de Carroll, discutida (Hoekstra y Coyne, 2007). Lo de Chan (2010) es posterior al libro; no consta que lo trate.",
+    "nuevo": "Tesis de Carroll, discutida: Hoekstra y Coyne la criticaron en 2007 y Carroll la defendió en 2008.",
+    "motivo": "El autocorreccion dice que la tesis es discutida (crítica 2007, defensa 2008); la nota sobre Chan es un asunto lateral que la figura ni muestra."
+   },
+   {
+    "ruta": "datos.izq.tono",
+    "antiguo": "ok",
+    "nuevo": "a",
+    "motivo": "La lección no valora como correcta la vía del interruptor; es una tesis discutida."
+   }
+  ],
+  "nota": "Matiz. Estructura (interruptor frente a proteína) y contenido fieles. El pie dedicaba su espacio a un detalle lateral (Chan) y dejaba fuera la defensa de Carroll; tono ok en una tesis discutida."
+ },
+ "ec003775-9b80-4fb6-8325-bfd0caea4b0a": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: tres términos con la definición del texto, pie con la salvedad (vocabulario de la conferencia, no estados clínicos) y atribución a Sartre. Sin cifras ni nombres ajenos."
+ },
+ "8c283dd2-2751-467e-8fcb-f4001d1d000f": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Dos lecturas de la política monetaria",
+   "pie": "Contraposición de la biblioteca; sin consenso sobre tipos negativos. Congdon objeta que Chancellor cite a Keynes selectivamente.",
+   "datos": {
+    "izq": {
+     "t": "Chancellor",
+     "tono": "a",
+     "items": [
+      "Tipos negativos: desenlace de décadas de dinero barato",
+      "Riesgo que teme: burbujas y zombis",
+      "Un precio del tiempo negativo desdibuja el coste de esperar"
+     ]
+    },
+    "der": {
+     "t": "Enfoque keynesiano",
+     "tono": "info",
+     "items": [
+      "Riesgo que teme: deflación de deudas y recesión larga",
+      "Fisher (1933): depresiones por endeudamiento y deflación de deudas",
+      "Keynes (1936): un tipo bajo favorece la inversión"
+     ]
+    }
+   }
+  },
+  "nota": "GRAVE (estructura). El espectro colocaba como tercera 'marca' en el centro «La pregunta útil» (la moraleja de la lección, no una postura entre los polos) con tono ok, e inventaba una posición intermedia que nadie ocupa. Además atribuye a Keynes y Fisher temer la deflación como hecho, cuando es 'lectura nuestra' de la biblioteca. Se rehace como comparar de dos lecturas con la salvedad en el pie."
+ },
+ "7639d152-dcad-4822-8e44-ede43f0913fc": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "mal",
+    "nuevo": "a",
+    "motivo": "La lección no condena poner un límite: dice que puede ser razonable ante abuso, manipulación o monólogo."
+   }
+  ],
+  "nota": "Matiz (tono). Estructura y pie fieles (escuchar sin aprobar frente a poner límite; salvedades del autocorreccion). Solo el tono mal sobre 'Poner un límite' contradice a la lección."
+ },
+ "e983b03c-9275-44d0-9e37-7a4b65ddff15": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Dinero + psicología = tendencia",
+   "pie": "Marco heurístico de Kostolany, no un algoritmo: dinero y psicología son difíciles de medir en tiempo real.",
+   "datos": {
+    "izq": {
+     "t": "Bolsa al alza",
+     "tono": "info",
+     "items": [
+      "Hay dinero en busca de rentabilidad",
+      "El ánimo de los participantes es optimista",
+      "Los tipos bajan y la liquidez aumenta"
+     ]
+    },
+    "der": {
+     "t": "Bolsa a la baja",
+     "tono": "info",
+     "items": [
+      "El dinero escasea (subidas de tipos)",
+      "Domina el pesimismo",
+      "Los bonos atraen el dinero con rentabilidad atractiva"
+     ]
+    }
+   }
+  },
+  "nota": "GRAVE (estructura). Los 'pasos' encadenaban 'dinero disponible, ánimo optimista, tendencia' y un cuarto paso 'escasea el dinero o domina el miedo, la bolsa baja', que no es un paso siguiente sino el caso contrario: invita a leer una secuencia que no existe. 'Miedo' no está en la lección (dice pesimismo). Pie sin la salvedad (fórmula más heurística que algoritmo)."
+ },
+ "33be0ed9-294f-42b1-9219-fe52f27ad66a": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Autocontrol sin yo según Wright",
+   "pie": "Tesis de Wright; no vale igual para todo impulso: con miedo o trauma, observar puede reactivar en vez de extinguir.",
+   "datos": {
+    "izq": {
+     "t": "Suprimir con voluntad",
+     "tono": "mute",
+     "items": [
+      "El yo cortical intenta frenar el impulso subcortical",
+      "El módulo suele ganar: tiene más energía y velocidad"
+     ]
+    },
+    "der": {
+     "t": "Observar sin actuar",
+     "tono": "a",
+     "items": [
+      "Se observa el sentimiento con ecuanimidad",
+      "El módulo reduce progresivamente su intensidad",
+      "Análogo a la exposición en terapia cognitivo-conductual"
+     ]
+    }
+   }
+  },
+  "nota": "GRAVE. La figura planteaba la paradoja y terminaba en «Wright la resuelve: se explica la acción desidentificada», sin decir la solución (idea central ausente; los pasos 2 y 3 repiten la misma pregunta). Se rehace con la resolución de Wright (debilitar el módulo observando) y el pie con la salvedad."
+ },
+ "43db919c-465f-4091-8d72-a9d69151d8a7": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Carbohidratos refinados y enfermedades",
+   "pie": "Hipótesis de Taubes: la evidencia es correlacional y hay factores confusores (sedentarismo, estrés), no una prueba causal.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Dietas tradicionales",
+      "d": "Poblaciones libres de estas enfermedades, con grasa animal o con vegetales"
+     },
+     {
+      "t": "Llegan los carbohidratos refinados",
+      "d": "Azúcar refinado, harina blanca y alimentos procesados"
+     },
+     {
+      "t": "Unos veinte años después",
+      "d": "La «regla de los veinte años» de Cleave, aproximada"
+     },
+     {
+      "t": "Aparecen las enfermedades",
+      "d": "Obesidad, diabetes y enfermedades cardiovasculares"
+     }
+    ]
+   }
+  },
+  "nota": "GRAVE. Un mapa con centro «Carbohidratos» (la lección dice carbohidratos REFINADOS y azúcar) y cuatro enfermedades como si fuera un hecho; pie «Taubes: la hipótesis de los carbohidratos» sin la salvedad capital del autocorreccion (evidencia correlacional, confusores). Además no mostraba el patrón de la lección (introducción, ~20 años, enfermedad)."
+ },
+ "e949cf92-bbc8-403e-8661-1a0f22bae1e4": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "La estrategia como práctica diaria",
+   "pie": "Idea del libro; sin pruebas de que su método supere a otros. Aplicarla a reuniones o exámenes es lectura propia.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Práctica constante",
+      "d": "Parte de lo cotidiano, no reservada a ocasiones especiales"
+     },
+     {
+      "t": "Lo repetido se vuelve natural",
+      "d": "El entrenamiento ordinario fija el repertorio"
+     },
+     {
+      "t": "No hace falta deliberar",
+      "d": "Cuando llega la prisa"
+     },
+     {
+      "t": "El momento decisivo",
+      "d": "Sale lo que se ha ejercitado en los días corrientes"
+     }
+    ]
+   }
+  },
+  "nota": "GRAVE (estructura). El bucle cerraba 'no hace falta deliberar' sobre 'práctica diaria' con cuatro signos + que la lección no establece (es una cadena hacia el momento decisivo, no un círculo) y los dos primeros nodos son casi sinónimos. El pie no recogía el límite del autocorreccion (sin pruebas de que funcione mejor que otros métodos)."
+ },
+ "56774570-0ec1-4f4b-8244-eb6a146441f6": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Modelo por fases: fuerza y límite",
+   "pie": "Objeción no unánime: la economía de crisis no admite experimentos. Reforzarlo con indicadores previos es lectura nuestra.",
+   "datos": {
+    "izq": {
+     "t": "Fuerza: entender",
+     "tono": "ok",
+     "items": [
+      "Amplitud: un mismo vocabulario para episodios muy distintos",
+      "Sirve como marco de lectura y lista de preguntas"
+     ]
+    },
+    "der": {
+     "t": "Límite: predecir",
+     "tono": "mal",
+     "items": [
+      "Sin parámetros estimables ni definiciones operativas previas",
+      "Se adapta a casi cualquier desenlace",
+      "Débil para pronosticar fechas o caídas concretas"
+     ]
+    }
+   }
+  },
+  "nota": "GRAVE. Idea central (útil para entender, débil para predecir) desplazada: el espectro dibujaba el refuerzo propuesto por la biblioteca (dos de tres marcas 'lectura nuestra') y etiquetaba como mal toda la 'narración flexible', cuando la lección le reconoce una virtud (amplitud). Se rehace como fuerza frente a límite."
+ },
+ "f13f5604-d195-431d-851a-0b3e9fe40223": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: esperar otro momento frente a volver al ahora, con tesis del autor tratada como tal en el pie (ideal que puede volverse eslogan; tesis filosófica, no empírica). Tono mal en 'Esperar otro lugar' aceptable: la lección dice que así nos perdemos la vida."
+ },
+ "e73c7d52-4e1e-4950-bd7f-86ef65523106": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Pink: justo en el borde de la capacidad.",
+    "nuevo": "Según Pink; el flujo no es siempre positivo (también aparece en actividades destructivas) y no se aplica igual a todo trabajo.",
+    "motivo": "El autocorreccion limita la tesis: Csikszentmihalyi documentó flujo en actividades destructivas y la aplicabilidad a trabajos con restricciones es limitada."
+   }
+  ],
+  "nota": "Matiz (pie incompleto). Espectro aburrimiento-flujo-ansiedad fiel al texto. Omite el mecanismo (dopamina) y los ejemplos, aceptable."
+ },
+ "fae9499d-f388-427e-849e-1910f0c20c91": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "No desarrolla cuándo abandonar: persistir con un método que no funciona no es virtud (sesgo del coste hundido).",
+    "nuevo": "Hasta donde se ha podido comprobar, el libro no da criterio para abandonar; persistir con un método que no funciona no es virtud.",
+    "motivo": "El autocorreccion lo formula con cautela («hasta donde hemos podido comprobar»); la figura lo afirmaba sin cautela."
+   }
+  ],
+  "nota": "Matiz. Ciclo paso pequeño, observar, corregir tal como dice el cuerpo («una especie de ciclo corto»). Solo el pie afirmaba sin la cautela del texto."
+ },
+ "419954c3-96e8-4dbe-8a94-3645ed379794": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.items[0].t",
+    "antiguo": "Adultos en TREAT: el peso bajó, pero sin diferencia significativa con el control",
+    "nuevo": "Adultos en TREAT, 12 semanas: el peso bajó, sin diferencia significativa con el control",
+    "motivo": "Dato de la lección (12 semanas, 116 adultos)."
+   },
+   {
+    "ruta": "datos.items[2].t",
+    "antiguo": "Más riesgo cardiovascular asociado en un resumen observacional de 2024",
+    "nuevo": "Más riesgo de muerte cardiovascular: resumen observacional de 2024, sin revisión por pares",
+    "motivo": "El 91 % era un resumen observacional, no revisado por pares y criticado; es riesgo de muerte cardiovascular, no un riesgo genérico."
+   },
+   {
+    "ruta": "datos.items[2].tono",
+    "antiguo": "mal",
+    "nuevo": "mute",
+    "motivo": "La lección no lo da por un daño real: es una señal discordante no concluyente."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Los ensayos duraron semanas o un año y midieron peso y marcadores; si el momento de comer importa por sí solo sigue abierto.",
+    "nuevo": "Sin base hoy para una conclusión firme (lectura nuestra); los ensayos midieron peso y marcadores durante semanas o un año.",
+    "motivo": "La lección concluye, como lectura nuestra, que no hay base para una conclusión firme."
+   }
+  ],
+  "nota": "Matiz. Cifras literales y correctas (116, 1,8 kg, 91 %). Mejorable: el 91 % se presentaba con tono mal y sin decir que no estaba revisado por pares; el pie no recogía la conclusión de la lección. Elegir 116 (tamaño de muestra) como cifra es débil pero no falso."
+ },
+ "7e2538a4-4e5a-4a63-8b87-30aa8f0dfe09": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: cadena cambio de tarea, residuo, ocupa espacio, retomar el hilo ('ese coste se paga cada vez' justifica el ciclo), pie con las salvedades del autocorreccion (sin cifra fiable, cerrar antes reduce el residuo, a veces cambiar es razonable). Matiz: 'pasos' sería igual de válido; no hay cierre explícito del círculo, pero la repetición sí está en el texto."
+ },
+ "a5273766-1133-40e3-bb13-24ccacdae20f": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Hongos y biorremediación",
+   "pie": "Según Sheldrake; la mayoría de experimentos son pequeños y controlados, y a escala masiva es una pregunta abierta.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Enzimas para la lignina",
+      "d": "Evolucionaron para descomponer la molécula más resistente de la madera"
+     },
+     {
+      "t": "Estructuras parecidas",
+      "d": "Rompen también muchos contaminantes sintéticos, de estructura parcialmente similar"
+     },
+     {
+      "t": "Hongos que descontaminan",
+      "d": "Hidrocarburos del petróleo, pesticidas y plásticos"
+     },
+     {
+      "t": "Caso de Stamets",
+      "d": "Micelio de hongo ostra: diesel en suelo descompuesto en semanas"
+     }
+    ]
+   }
+  },
+  "nota": "GRAVE. Figura circular y vacía (residuos, hongos los descomponen, 'organismos que descontaminan: biorremediación', 'reparación planetaria') sin el mecanismo de la lección (enzimas de lignina) ni el caso de Stamets; 'Reparación planetaria' con tono ok sobreafirma lo que el autocorreccion llama optimismo que excede la evidencia a escala. Pie sin salvedad."
+ },
+ "18772ea8-7b6b-4842-8cb6-8121dbd1d0d5": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Donde se hacen las grandes fortunas especulativas.",
+    "nuevo": "Según Kostolany; en retrospectiva parece obvio, pero anticipar qué sectores triunfan es difícil y muchos no llegan a nada.",
+    "motivo": "El pie presentaba como hecho una tesis de Kostolany; el autocorreccion advierte del sesgo retrospectivo y de superviviente."
+   }
+  ],
+  "nota": "Matiz. Los tres ejemplos de sector (años 50, 80, 90) son fieles y literales, pero la figura recoge solo una faceta de la lección (omite ave fénix, precio adecuado, escepticismo ante el análisis técnico) y el pie lo daba como hecho. Se deja como CORREGIR por ser la faceta principal del texto."
+ },
+ "c6e612ed-d37a-407a-87d8-da1ad3cc5634": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Qué aporta y qué no un relato novelado",
+   "pie": "Sin edición crítica que separe lo documentado de lo inventado; no se confirmó cada episodio con fuentes independientes.",
+   "datos": {
+    "izq": {
+     "t": "Qué puede aportar",
+     "tono": "ok",
+     "items": [
+      "Retrato del oficio y de la psicología del especulador",
+      "Cómo se describen el miedo, la esperanza, la impaciencia o la obstinación"
+     ]
+    },
+    "der": {
+     "t": "Qué no aporta",
+     "tono": "mal",
+     "items": [
+      "Registro verificado: los diálogos y escenas no son actas",
+      "Método probado: es un testimonio, sin registros auditados",
+      "Falta la muestra de quienes no sobrevivieron al mercado"
+     ]
+    }
+   }
+  },
+  "nota": "GRAVE. El mapa listaba datos bibliográficos (1923, primera persona, nombre ficticio, Livermore) y reducía la idea central de la lección (qué puede y qué no puede aportar el libro) a un solo nodo, 'Testimonio, no método'. Pie bien."
+ },
+ "c4cc23a7-12db-4265-8a0c-4569e008a6fe": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.t",
+    "antiguo": "Lo que propone",
+    "nuevo": "Lo que propone Seyfried",
+    "motivo": "Es la tesis de Seyfried, no un hecho."
+   },
+   {
+    "ruta": "datos.izq.items[0]",
+    "antiguo": "Cáncer como enfermedad del metabolismo energético",
+    "nuevo": "Cáncer, sobre todo, enfermedad metabólica",
+    "motivo": "La lección dice «sobre todo» (no exclusivamente)."
+   },
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "Mutaciones como efecto secundario",
+    "nuevo": "Mutaciones serían un efecto, no el origen",
+    "motivo": "El texto lo formula en condicional («serían»)."
+   },
+   {
+    "ruta": "datos.der.items[0]",
+    "antiguo": "Posible complemento; ninguna idea sustituye al tratamiento",
+    "nuevo": "Posible complemento; ninguna ha demostrado sustituirlo",
+    "motivo": "El texto dice «ninguna ha demostrado sustituirlos», no que ninguna lo pueda sustituir."
+   },
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "mal",
+    "nuevo": "a",
+    "motivo": "La lección pide leer con cautela; no es un problema o riesgo."
+   }
+  ],
+  "nota": "Matiz. Estructura y pie fieles (hipótesis minoritaria, cautelas). Se afloja la fuerza de dos items (condicional, «sobre todo», «no ha demostrado») y se atribuye a Seyfried el lado izquierdo."
+ },
+ "5c1780c4-ccfb-4307-bd48-1eb67b2a1fde": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Alemania y Japón frente a Gran Bretaña",
+   "pie": "Interpretación de Olson; el milagro tuvo también factores no institucionales (Plan Marshall, mercados exportadores, mano de obra).",
+   "datos": {
+    "izq": {
+     "t": "Alemania y Japón",
+     "tono": "a",
+     "items": [
+      "Destrucción masiva de coaliciones e instituciones",
+      "Empresas nuevas crecen sin incumbentes protegidos",
+      "Crecimiento excepcional en las décadas siguientes"
+     ]
+    },
+    "der": {
+     "t": "Gran Bretaña",
+     "tono": "mute",
+     "items": [
+      "Instituciones intactas tras ganar la guerra",
+      "Las coaliciones distributivas persistieron",
+      "Estancamiento relativo: la «British disease»"
+     ]
+    }
+   }
+  },
+  "nota": "GRAVE. La figura no decía el resultado de la comparación (milagro frente a estancamiento), que es el núcleo del argumento; tono ok en la destrucción de instituciones, que la lección califica de indeseable ('nadie desea ese reset'); pie sin la salvedad del autocorreccion (factores no institucionales)."
+ },
+ "e5259fcc-6474-4c38-8388-151e371a73c4": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Reglas de bolsillo frente al nutricionismo",
+   "pie": "Lectura nuestra; reglas no validadas una a una y la crítica al nutricionismo puede simplificar. No es consejo dietético.",
+   "datos": {
+    "izq": {
+     "t": "Nutricionismo",
+     "tono": "mute",
+     "items": [
+      "Entiende la comida por nutrientes separados",
+      "Calcula cuánto aporta cada componente",
+      "Exige tablas y formación previa"
+     ]
+    },
+    "der": {
+     "t": "Reglas de bolsillo",
+     "tono": "a",
+     "items": [
+      "Preguntan por rasgos visibles del alimento y la situación",
+      "Se aplican en una tienda, sin tablas",
+      "Pagan el atajo con precisión: dejan fuera casos particulares"
+     ]
+    }
+   }
+  },
+  "nota": "GRAVE (estructura invertida). Los pasos ponían primero 'médicos piden algo breve' y luego 'Pollan cuestiona el nutricionismo', al revés de la lección (los médicos pidieron reglas tras leer In Defense of Food, que ya contenía la crítica). Tono mal en el nutricionismo, que es la posición de Pollan y no una valoración de la lección. Se rehace con el contraste que da título a la lección."
+ },
+ "e217074a-b0fb-4b20-8a86-11300cefab5f": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Cómo la sencillez crea refugio",
+   "pie": "Ideal de Okakura; la sobriedad también puede teatralizarse y volverse exhibición, y no todos pueden elegirla.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Reducir lo superfluo",
+      "d": "Un espacio pequeño y austero"
+     },
+     {
+      "t": "Elegir con criterio",
+      "d": "Qué merece estar y qué sobra"
+     },
+     {
+      "t": "Cada elemento cuenta",
+      "d": "No se esconde la falta de gusto"
+     },
+     {
+      "t": "Favorecer el encuentro",
+      "d": "Conversar y mirar con calma"
+     }
+    ]
+   }
+  },
+  "nota": "Matiz. Contenido fiel, pero un embudo implica pérdida por etapas (muchos a pocos) y la lección describe un mecanismo causal, no un filtrado; plantilla pasos. Pie decía 'Según la lección' en vez de atribuir a Okakura y omitía la salvedad de quién puede permitirse la austeridad."
+ },
+ "ffe671b0-15d1-4c6b-8ee8-cf5b3a34526a": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: mismos ratones y dieta, acceso libre frente a ventana de ocho horas, resultados tal como los da Hatori 2012; pie con la salvedad (mismo grupo, ratones nocturnos de laboratorio, otra pregunta en humanos). Tono mal/ok defendible por el resultado del estudio."
+ },
+ "c43d2361-6306-4ff3-8150-c0ae2adb8a78": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: elegir un cambio, observarlo con un indicador, ajustar (el cuerpo lo da como mecanismo); pie con la salvedad (sin control ni cegado, pista no prueba). Matiz menor: no atribuye explícitamente a Greenfield, aunque el título lo plantea como autoexperimento."
+ },
+ "5be05d13-d096-4b0c-858d-88f5f4b829be": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: 1976, 1982 y 1989 literales en la lección, orden cronológico correcto, pie con las salvedades (mutaciones no lo explican todo, Seyfried minoritaria, mayoría no viral). Matiz menor: «carcinoma de vejiga humano» era una línea celular."
+ },
+ "a60c18ac-98f2-4059-ba14-938b051146de": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[0]",
+    "antiguo": "Es sistemáticamente inconsistente",
+    "nuevo": "Aplica pocas variables sin consistencia",
+    "motivo": "La lección: el experto aplica inconsistentemente unas pocas variables clave, contaminadas por irrelevantes."
+   },
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "Cree ver patrones complejos",
+    "nuevo": "Cree hacer un juicio holístico",
+    "motivo": "La lección habla de juicio holístico, no de «patrones complejos»."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Meehl: por qué pierde el experto.",
+    "nuevo": "Tesis de Meehl; con feedback rápido y fiable (ajedrez, urgencias) la pericia sí funciona.",
+    "motivo": "Autocorrección: la crítica se sobreextiende donde hay feedback rápido y válido."
+   }
+  ],
+  "nota": "Matiz: el pie solo atribuye, no recoge la salvedad del autocorreccion (feedback rápido). Un ítem (\"Cree ver patrones complejos\") es paráfrasis vaga y el segundo de la derecha no recoge el mecanismo (pocas variables aplicadas con inconsistencia). Estructura y lados correctos."
+ },
+ "ee677a45-4f64-492f-8208-22f26aa4a594": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: hipótesis por analogía, lo que no se sigue, pie con la salvedad y aviso médico. Sin cifras ni nombres ajenos."
+ },
+ "a4bf788d-5b75-4573-8b40-c4f48d6de858": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Platón escribe diálogos y mitos: hace lo que censura. Se discute si pide censura literal o una advertencia.",
+    "nuevo": "Los comentaristas notan que Platón escribe diálogos y mitos; se discute si pide censura literal o solo advierte.",
+    "motivo": "Autocorrección: «algo que los comentaristas señalan» y se discute si es censura literal."
+   }
+  ],
+  "nota": "Matiz: el pie presenta como hecho que Platón «hace lo que censura»; la lección lo da como algo que señalan los comentaristas. Estructura (II-III frente a X) y contenido fieles."
+ },
+ "b73bcc36-312e-4a3c-848e-c03df24a9b55": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: urgencia frente a tiempo para escuchar; pie con la base débil y el aviso clínico. Matiz menor: la columna derecha mezcla escucha y prácticas corporales, ambas del texto."
+ },
+ "c71537fd-c93a-4078-80a7-910407d94e11": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: usa `arbol` (plantilla cuantitativa, para probabilidades) en una lección cualitativa y el hijo «Priva de» inventa una relación en árbol; además omite la idea central de la lección: contar es resistencia que el régimen no elimina. Se rehace como mapa con las facetas que el texto nombra.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Quitar las palabras: poder y lenguaje",
+   "pie": "Lectura filosófica de la lección; la relación entre lenguaje y pensamiento es discutida y la novela no la prueba.",
+   "datos": {
+    "centro": "El poder sobre el lenguaje",
+    "nodos": [
+     {
+      "t": "Restringe leer y escribir",
+      "d": "A las mujeres: se les priva de analizar, guardar información y comunicarse",
+      "tono": "mal"
+     },
+     {
+      "t": "Impone fórmulas rituales",
+      "d": "La obediencia se dice en voz alta cada día, hasta hacerse hábito",
+      "tono": "mal"
+     },
+     {
+      "t": "Controla los nombres",
+      "d": "El de las criadas deriva del de un hombre: nombrar es poseer o borrar",
+      "tono": "mal"
+     },
+     {
+      "t": "Contar es resistir",
+      "d": "La narradora conserva su voz interior y su ironía",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ },
+ "c9c8592c-c414-4561-8ce0-60acf724fd79": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[0]",
+    "antiguo": "Segundo dulce al volver a la mesa",
+    "nuevo": "Personal e inesperado: otro dulce al volver",
+    "motivo": "El segundo dulce se ofrecía como gesto personalizado e inesperado."
+   },
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Las propinas subieron más en el estudio",
+    "nuevo": "Propinas más altas que con dulces sin gesto",
+    "motivo": "Las propinas subían con la cantidad y más con el gesto personalizado e inesperado."
+   },
+   {
+    "ruta": "datos.izq.tono",
+    "antiguo": "mal",
+    "nuevo": "mute",
+    "motivo": "La lección no condena el gesto genérico; solo dice que obliga menos."
+   }
+  ],
+  "nota": "Matiz: falta «inesperado» (rasgo central de la lección) en el lado del gesto personal; el lado genérico se pinta como «mal» sin que la lección lo condene; el segundo ítem de la derecha es vago."
+ },
+ "96c4aa6c-aa55-40bc-8056-6fbc077f7435": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura (mapa de tres funciones del maestro) omite la idea central de la lección (por qué no se puede entrenar solo al inicio: problema de bootstrapping de las representaciones mentales y la internalización posterior) y añade «a tiempo», que el texto no dice (dice «preciso y accionable»). Pie sin la salvedad del sesgo del maestro.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Por qué al inicio hace falta un maestro",
+   "pie": "Según Ericsson; un maestro puede transmitir sus sesgos. Sin maestro, el feedback autodiseñado supera a ninguno.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Ver tus errores exige un modelo",
+      "d": "Necesitas representaciones mentales que sepan qué debe verse correcto"
+     },
+     {
+      "t": "Pero eso es lo que construyes",
+      "d": "Problema de bootstrapping: aún no las tienes",
+      "tono": "mal"
+     },
+     {
+      "t": "El maestro las aporta desde fuera",
+      "d": "Diseña tareas, señala errores que no ves y da feedback preciso y accionable",
+      "tono": "info"
+     },
+     {
+      "t": "El experto internaliza esa función",
+      "d": "Monitoriza su rendimiento y diseña su propia práctica",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "bb382ec4-2762-4d11-92c7-b43f2c381657": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "Con tono ligeramente ascendente",
+    "nuevo": "Mueve al otro a elaborar y revelar más",
+    "motivo": "Mecanismo: repetir activa el instinto de elaborar."
+   },
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Se dice lo que sientes en el otro",
+    "nuevo": "El otro confirma o corrige; baja su defensividad",
+    "motivo": "Mecanismo del labeling según la lección."
+   },
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "ok",
+    "nuevo": "info",
+    "motivo": "La lección valora ambas técnicas por igual."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Las dos herramientas tácticas más simples de Voss.",
+    "nuevo": "Según Voss; pueden percibirse como manipulación y perder efecto si el otro las conoce.",
+    "motivo": "Autocorrección."
+   }
+  ],
+  "nota": "Matiz: la figura no muestra el mecanismo (mirroring→elabora; labeling→confirma o corrige), el ítem «Se dice lo que sientes en el otro» es relleno, el tono ok/info es asimétrico sin base, y el pie omite la salvedad (puede percibirse como manipulación; menos útil si el otro las conoce)."
+ },
+ "bfacc412-584f-496a-805d-213b86ba27b3": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: usa `pasos` para un contraste y presenta como cadena causal («se gana → título → público → defender → juego infinito») lo que son dos orientaciones alternativas; el último paso no es consecuencia de los anteriores. El pie dice «Lectura del libro» cuando la lección dice «Una lectura de esta idea» (de la biblioteca). Se rehace como comparar.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Títulos frente a juego infinito",
+   "pie": "Según Carse, en parte lectura nuestra; los títulos tienen funciones sociales reales y la crítica es a la identificación total.",
+   "datos": {
+    "izq": {
+     "t": "Vivir de títulos",
+     "tono": "mute",
+     "items": [
+      "Un título reconoce algo ya ocurrido",
+      "Necesita un público que lo certifique",
+      "Lectura nuestra: hay que defenderlo",
+      "Orienta hacia el pasado"
+     ]
+    },
+    "der": {
+     "t": "Jugador infinito",
+     "tono": "info",
+     "items": [
+      "No busca un título, sino seguir jugando",
+      "No necesita público: el juego lo ocupa",
+      "Orienta hacia el futuro",
+      "No desprecia logros ni se define por ellos"
+     ]
+    }
+   }
+  }
+ },
+ "1d968af8-907e-4dda-856f-7d55d7005f50": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura recoge solo una faceta secundaria (los disfraces) y deja fuera la idea central del título y de la lección (la Resistencia crece con la importancia de la obra; el miedo como indicio, no prueba), con los tres nodos en `mal`. Se rehace como comparar con la lectura de Pressfield y su cautela.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "La Resistencia y la importancia de la obra",
+   "pie": "Tesis de Pressfield no contrastada empíricamente: una brújula, no una ley.",
+   "datos": {
+    "izq": {
+     "t": "Lectura de Pressfield",
+     "tono": "info",
+     "items": [
+      "La Resistencia crece con la importancia",
+      "Se alimenta del miedo a fracasar",
+      "Miedo y aplazamiento: indicio de que importa"
+     ]
+    },
+    "der": {
+     "t": "Cautela",
+     "tono": "mute",
+     "items": [
+      "También puede ser inviable o no convenirte",
+      "Sentirlo no basta para saberlo",
+      "Combinar con juicio sobre costes y viabilidad"
+     ]
+    }
+   }
+  }
+ },
+ "2aaac4b3-374c-4a90-80c6-bc3bc3a506af": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Opiniones de reseñistas concretos, no veredicto de la disciplina; cambiar de centro no prueba que el nuevo sea el correcto.",
+    "nuevo": "Según las reseñas; opiniones de reseñistas concretos, y cambiar de centro no prueba que el nuevo sea el correcto.",
+    "motivo": "La tesis se conoce por reseñas; la autocorrección cita críticas de reseñistas."
+   }
+  ],
+  "nota": "Matiz: el pie recoge las críticas pero no atribuye la tesis («según las reseñas», que es como la lección la da)."
+ },
+ "210fade8-2bc7-4b5d-8929-430d8b4c63cd": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.decisiones[0].no",
+    "antiguo": "Nadie lo decide: para Hayek, no es justo ni injusto",
+    "nuevo": "Nadie lo decide: para Hayek, llamarlo justo carece de sentido",
+    "motivo": "Hayek: la justicia se aplica a la conducta, no a resultados que nadie decide."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Crítica de Hayek; «error de categoría» es etiqueta de la lección, no término suyo.",
+    "nuevo": "Crítica de Hayek, discutida: el reparto depende de reglas elegidas. «Error de categoría» es etiqueta de la lección.",
+    "motivo": "Autocorrección."
+   }
+  ],
+  "nota": "Matiz: el flujo cubre solo el argumento de la justicia (la crítica a la palabra «social» queda fuera del cuerpo de la figura); el pie omite que los críticos replican que el reparto depende de reglas elegidas; la salida «no» dice «no es justo ni injusto» donde la lección dice que llamarlo justo o injusto carece de sentido."
+ },
+ "4ba91d5b-178d-4cb2-8b98-5c8ff5eaac81": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "titulo",
+    "antiguo": "Cómo el mercado protege la libertad política",
+    "nuevo": "Según Friedman: mercado y libertad política",
+    "motivo": "La lección: «Friedman sostiene…»."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Condición necesaria, no suficiente: hay mercados sin libertad política.",
+    "nuevo": "Tesis discutida: condición necesaria, no suficiente (hay mercados sin libertad política).",
+    "motivo": "Autocorrección: la tesis es discutida."
+   }
+  ],
+  "nota": "Matiz: título y pie presentan como hecho una tesis que la lección da como de Friedman y como discutida."
+ },
+ "0587f567-739c-4e56-818e-3be231520dd4": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Gresham solo opera bajo curso legal forzoso.",
+    "nuevo": "Tesis de Hayek; el curso legal también reduce costes de transacción, que él minimiza.",
+    "motivo": "Autocorrección y párrafo de tensión práctica."
+   }
+  ],
+  "nota": "Matiz: el pie y los pasos presentan como hecho la tesis de Hayek (Gresham solo bajo curso legal) y omiten la salvedad de la lección (el curso legal tiene una función de coordinación que Hayek minimiza)."
+ },
+ "aeac74d9-0e37-4f3d-8ab8-d9870afb6fb8": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "El arrepentimiento anticipado se mide en escenarios hipotéticos y puede estar sobrestimado; también orienta.",
+    "nuevo": "Según Schwartz; el arrepentimiento anticipado se mide en escenarios hipotéticos y puede sobrestimarse.",
+    "motivo": "Autocorrección."
+   }
+  ],
+  "nota": "Matiz: el pie no atribuye la tesis a Schwartz («Schwartz sostiene»)."
+ },
+ "fd48a102-1d90-493c-85e3-86a6cd7ab01d": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: el bucle de rumiar → aislamiento → más material para el rencor lo enuncia la lección («cuanto más se rumia… cuanto más aislado…»); el cierre es implícito pero apoyado («el rencor se alimenta de repetirse»). Pie con la salvedad del narrador. Matiz menor: no muestra el goce como identidad."
+ },
+ "775e72b1-a4de-4daa-8bab-b8dd7ba30d67": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.pasos[2].d",
+    "antiguo": "Dice qué toca después y ahorra decisiones",
+    "nuevo": "Lectura nuestra: dice qué toca después y ahorra decisiones",
+    "motivo": "La lección rotula como «Lectura nuestra» que el guion ahorra decisiones."
+   }
+  ],
+  "nota": "Matiz: el paso 3 incluye «Dice qué toca después y ahorra decisiones», que es «lectura nuestra» según la lección y no va rotulado."
+ },
+ "1e2d0587-6e70-40fb-ac03-d4ffa8a564ec": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "No depende de la fuerza de voluntad",
+    "nuevo": "Reduce la carga sobre la voluntad",
+    "motivo": "La lección: los rituales reducen la carga sobre la voluntad, no la eliminan."
+   },
+   {
+    "ruta": "datos.der.items[0]",
+    "antiguo": "Diseñar las condiciones del deep work",
+    "nuevo": "Dónde y cuánto, cómo y con qué apoyo",
+    "motivo": "Los tres componentes del ritual de la lección."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Newport: la voluntad es limitada para sostener el deep work.",
+    "nuevo": "Según Newport; la concentración también se entrena gradualmente: el ritual no basta por sí solo.",
+    "motivo": "Autocorrección."
+   }
+  ],
+  "nota": "Matiz-grave: «No depende de la fuerza de voluntad» intensifica el texto (reducen la carga sobre la voluntad); «Diseñar las condiciones» es vago y no recoge los tres componentes del ritual; el pie omite la salvedad (la concentración se entrena gradualmente)."
+ },
+ "281c9362-8431-48e3-8ca5-9447723da19a": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: experimento de lectura en cuatro pasos tomados del texto; pie con las salvedades de la biblioteca. Solo el tono ok del último paso es generoso pero aceptable."
+ },
+ "8dc4d20c-7db2-4c26-bec5-fa8295665ff9": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura describe solo el diseño de los mazos y omite la idea central (el cuerpo anticipa antes que la mente declarativa; los pacientes VMPFC no desarrollan la respuesta anticipatoria) y no recoge las críticas metodológicas. Se rehace como comparar sanos frente a lesión VMPFC.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Iowa Gambling Task: sanos y lesión VMPFC",
+   "pie": "Según Damasio; críticas metodológicas del IGT debilitan la versión fuerte del aprendizaje somático inconsciente.",
+   "datos": {
+    "izq": {
+     "t": "Sujetos sanos",
+     "tono": "info",
+     "items": [
+      "Al principio, atraídos por los mazos malos",
+      "Cambian gradualmente a los buenos",
+      "Respuesta anticipatoria antes de poder explicarlo"
+     ]
+    },
+    "der": {
+     "t": "Lesión VMPFC",
+     "tono": "mute",
+     "items": [
+      "Responden normal a las pérdidas reales",
+      "Nunca desarrollan la respuesta anticipatoria",
+      "Siguen con mazos malos aunque describan el patrón"
+     ]
+    }
+   }
+  }
+ },
+ "28c6cc8d-63a2-4aa3-81c0-885eb31575db": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "No hay evidencia sólida de que mejore comprensión o persuasión; un chiste fallido resta, y depende de la cultura.",
+    "nuevo": "Lectura nuestra, no hallazgo del libro; sin evidencia sólida de mejora en comprensión o persuasión; depende de la cultura.",
+    "motivo": "Lectura nuestra y autocorrección."
+   }
+  ],
+  "nota": "Matiz: el pie no dice que las tres funciones del humor son lectura de la biblioteca y no hallazgo del libro."
+ },
+ "972d0fcf-db76-4b6c-9b5b-fcea233fe2ad": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz: el mapa omite uno de los cinco patrones de la lección (silencio punitivo) y la idea de que cada patrón necesita la cooperación inconsciente del receptor; el pie no recoge la salvedad (ignora la manipulación estructural). Contenido presente fiel.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Patrones de control según Dyer",
+   "pie": "Según Dyer; se centra en la manipulación entre personas, no en la estructural (publicidad, plataformas).",
+   "datos": {
+    "centro": "Patrones de control",
+    "nodos": [
+     {
+      "t": "Culpa",
+      "d": "«Después de todo lo que he hecho por ti»"
+     },
+     {
+      "t": "Lástima",
+      "d": "«Mira cuánto sufro»"
+     },
+     {
+      "t": "Ira",
+      "d": "«Si no haces lo que quiero, exploto»"
+     },
+     {
+      "t": "Seducción",
+      "d": "Te doy lo que quieres a cambio de tu obediencia"
+     },
+     {
+      "t": "Silencio punitivo",
+      "d": "Te retiro la atención hasta que cedas"
+     },
+     {
+      "t": "Anclaje en el receptor",
+      "d": "Solo funcionan si el receptor coopera sin saberlo",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ },
+ "6a63b229-8a1c-4764-8858-81e8ce3288e9": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura (cuatro pasos genéricos) no muestra la idea central: las condiciones que hicieron racional la cooperación y cómo los mandos las rompieron; «Ilustra sus principios» es relleno. El pie omite la salvedad (caso específico, no generalizable). Se rehace como comparar.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "La paz de trincheras según Axelrod",
+   "pie": "Caso ilustrativo, no regla general: surgió con culturas militares similares y posiciones estáticas de meses.",
+   "datos": {
+    "izq": {
+     "t": "Qué la sostenía",
+     "tono": "ok",
+     "items": [
+      "Mismas unidades enfrentadas durante meses",
+      "Cada lado veía lo que hacía el otro",
+      "Represalias fáciles y proporcionales",
+      "Acciones reconocibles: disparar o no"
+     ]
+    },
+    "der": {
+     "t": "Cómo los mandos la rompieron",
+     "tono": "mal",
+     "items": [
+      "Rotación masiva: acorta la sombra del futuro",
+      "Ataques sorpresa: reducen la visibilidad",
+      "Unidades de élite: incentivos distintos"
+     ]
+    }
+   }
+  }
+ },
+ "cce58ebb-87a4-4a6c-895e-4862521a2e15": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Apoyada en el capital riesgo; extendida a vidas con poca evidencia. Concentrar sin saber qué casos serán extremos es apostar.",
+    "nuevo": "Según Thiel; apoyada en el capital riesgo, con poca evidencia en vidas. Concentrar sin saber qué casos serán extremos es apostar.",
+    "motivo": "Autocorrección."
+   },
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "ok",
+    "nuevo": "a",
+    "motivo": "La lección discute la tesis fuera del capital riesgo."
+   }
+  ],
+  "nota": "Matiz: pie sin atribución («Thiel sostiene») y tono ok en una tesis que la autocorrección discute."
+ },
+ "c4d4bb59-50f7-4a1c-a68f-d75aba7c4b75": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Hay azar y adversarios",
+    "nuevo": "Azar: puedes decidir bien y perder",
+    "motivo": "En el póker puedes tomar la decisión perfecta y perder."
+   },
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "No hay azar",
+    "nuevo": "Sin azar: si pierdes, el rival jugó mejor",
+    "motivo": "Texto de la lección sobre el ajedrez."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Duke: la vida se parece más al póker.",
+    "nuevo": "Duke: no juzgar la decisión por el resultado (resulting); útil sobre todo con feedback repetido, menos en decisiones únicas.",
+    "motivo": "Autocorrección."
+   }
+  ],
+  "nota": "Matiz-grave: la figura solo contrapone juegos y omite la consecuencia que da título y cita a la lección (resulting: juzgar la decisión por el resultado); «y adversarios» en el póker no está en el texto (el ajedrez también los tiene); pie sin la salvedad de las decisiones únicas."
+ },
+ "b49146cf-2212-43aa-8ac2-13ef2e575232": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Cuán diferenciada",
+    "nuevo": "Un espectro continuo, no binario",
+    "motivo": "La lección: consciencia como espectro continuo, sin umbral mágico."
+   },
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "ok",
+    "nuevo": "a",
+    "motivo": "Es una hipótesis discutida."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Strømme: no si lo es, sino cuán diferenciada.",
+    "nuevo": "Hipótesis de Strømme, sin mecanismo de combinación ni forma de medir las excitaciones de Φ.",
+    "motivo": "Autocorrección."
+   }
+  ],
+  "nota": "Matiz-grave: el pie presenta como marco aceptado una hipótesis sin mecanismo de combinación ni operacionalización; el último ítem duplica el anterior en vez de recoger la idea de espectro continuo; tono ok sobre una hipótesis."
+ },
+ "520ce62b-8ca8-4d51-8e2a-30bf6ff76052": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: `comparar` enfrenta a Sapolsky y Marmot como si fueran opuestos (el propio ítem dice «llegan a la misma conclusión»): estructura inventada; se omite el mecanismo central (subordinación, imprevisibilidad, falta de control, no la falta de recursos) y la salvedad sobre la desigualdad de ingresos. Se rehace como pasos.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Cómo la jerarquía entra en el cuerpo",
+   "pie": "Robusto en primates, con correlatos humanos; que la desigualdad de ingresos por sí sola lo cause es más discutido.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Posición baja en la jerarquía",
+      "d": "Babuinos de Sapolsky y funcionarios del Whitehall Study"
+     },
+     {
+      "t": "Subordinación y falta de control",
+      "d": "Pesa el estatus relativo y la imprevisibilidad, no la falta de recursos",
+      "tono": "info"
+     },
+     {
+      "t": "Cambios fisiológicos",
+      "d": "Glucocorticoides elevados, más inflamación, peor función inmune",
+      "tono": "mal"
+     },
+     {
+      "t": "Menor esperanza de vida",
+      "d": "Efecto medible, no solo psicológico",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "88a4af2b-9549-4696-aea6-33989cb525fc": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "Daño prefrontal: pierden capacidad decisional",
+    "nuevo": "Marcadores somáticos: reacciones corporales que guían la elección",
+    "motivo": "Para Damasio los somatic markers son reacciones emocionales corporales."
+   },
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Reinterpreta el mecanismo desde su marco constructivo",
+    "nuevo": "Marcadores: predicciones interoceptivas construidas",
+    "motivo": "Para Barrett son predicciones interoceptivas que el cerebro construye."
+   },
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "ok",
+    "nuevo": "info",
+    "motivo": "La autocorrección la llama prometedora pero sin recetas claras."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Ambos: la emoción es necesaria para decidir.",
+    "nuevo": "Barrett acepta el fenómeno y cambia el mecanismo; su marco es prometedor pero aún sin recetas claras.",
+    "motivo": "Autocorrección."
+   }
+  ],
+  "nota": "Matiz-grave: la figura no muestra la diferencia que da título a la lección (marcadores somáticos como reacciones corporales frente a predicciones interoceptivas construidas); tono ok para Barrett sin base; pie sin la salvedad."
+ },
+ "765b8c0d-402e-4bf3-b9a5-8ae3993cfa8c": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura recoge solo la dicotomía inicial con ítems circulares («El resto del mundo», «Lo que no controlamos») y «impulsos», ausente del texto; omite la idea que la lección atribuye a Irvine (tricotomía, control parcial, objetivo internalizado) y la salvedad de que la frontera es borrosa. Se rehace como espectro.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "espectro",
+   "titulo": "La tricotomía del control de Irvine",
+   "pie": "Irvine refina la dicotomía de Epicteto; la frontera interno/externo es más borrosa de lo que sugiere (biología, cultura).",
+   "datos": {
+    "polos": [
+     "Bajo mi control",
+     "Fuera de mi control"
+    ],
+    "tonoA": "ok",
+    "tonoB": "mute",
+    "marcas": [
+     {
+      "pos": 0.05,
+      "t": "Juicios y decisiones internas",
+      "d": "Completamente bajo nuestro control"
+     },
+     {
+      "pos": 0.4,
+      "t": "Resultados de nuestras acciones",
+      "d": "Parcial: conviene fijar el objetivo en el proceso"
+     },
+     {
+      "pos": 0.6,
+      "t": "Reputación y salud",
+      "d": "También parcialmente bajo nuestro control"
+     },
+     {
+      "pos": 0.95,
+      "t": "Tiempo, otros y pasado",
+      "d": "Completamente fuera de nuestro control"
+     }
+    ]
+   }
+  }
+ },
+ "d21fb34f-3d92-4925-869d-3d2c8fb5d837": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: dos formas de progreso con los ejemplos y tipos del texto; pie con la salvedad de la autocorrección."
+ },
+ "c2abb444-bd69-420d-a48a-79d402c0b035": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura omite la idea central (planificación inversa: capacidades a los 80 convertidas en requisitos hoy, con el ejemplo del VO2 max). Los pasos 1-2 son genéricos e inventados («Vivir bien muchos años», «Planificación inversa» como descripción), el paso 4 («lo usa con todos sus pacientes», tono ok) no es un paso del método, y el pie no recoge la salvedad del autocorreccion (precisión predictiva a 40 años cuestionable).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "El Decatlón del Centenario",
+   "pie": "Método de Attia; su precisión predictiva a 40 años es cuestionable, porque las preferencias cambian con las décadas.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Imaginar los 80 años",
+      "d": "Actividades concretas: levantarse del suelo, subir escaleras, cargar a los nietos"
+     },
+     {
+      "t": "Pasar a requisitos físicos",
+      "d": "Fuerza, VO2 max, movilidad y equilibrio, medibles"
+     },
+     {
+      "t": "Calcular hacia atrás",
+      "d": "VO2 max baja un 10% por década: para 25 a los 80 hacen falta unos 35-40 ml/kg/min a los 50"
+     },
+     {
+      "t": "Entrenar desde ahora",
+      "d": "Hay que ser más capaz de lo que se suele asumir para llegar a esa capacidad"
+     }
+    ]
+   }
+  }
+ },
+ "831e4518-7229-43f5-84dd-d88345e5e344": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel y útil: contrapone lo que sugiere la evidencia y lo que conviene vigilar, con cifras/grados del texto y pie con la salvedad del autocorreccion. Sin fallos."
+ },
+ "70ecbd0d-90ea-4baa-87d8-774047c87c27": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: contrapone problema de ingeniería y psico-lógico con el ejemplo del puente, atribuido al autor, y el pie recoge que es poco falsable y no verificado. Sin fallos."
+ },
+ "0c20f041-b4e0-403f-8d8e-ffcee9074072": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: el título dice «cuatro pilares» pero solo hay tres nodos (falta la capacidad del experto central para reorganizar lo producido por la historia): figura incompleta/inexacta. El pie «multiplica el daño» presenta como hecho la tesis de Scott y no recoge la salvedad del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Los cuatro elementos del alto modernismo",
+   "pie": "Tesis de Scott; tiene ancestros más antiguos, sigue hoy y no da criterios para separarlo de la modernización legítima.",
+   "datos": {
+    "centro": "Alto modernismo (Scott)",
+    "nodos": [
+     {
+      "t": "Progreso técnico",
+      "d": "Motor universal de bienestar"
+     },
+     {
+      "t": "Dominio racional",
+      "d": "Sobre la naturaleza, incluida la humana"
+     },
+     {
+      "t": "Diseño de sociedades",
+      "d": "Desde principios abstractos"
+     },
+     {
+      "t": "Experto central",
+      "d": "Reorganiza lo que la historia produjo caóticamente"
+     }
+    ]
+   }
+  }
+ },
+ "628f51cb-d02f-4386-8ca1-49790e9fdb1f": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "titulo",
+    "antiguo": "Inteligencia y fines son ejes distintos",
+    "nuevo": "Ortogonalidad según Bostrom",
+    "motivo": "La lección presenta la ortogonalidad como tesis de Bostrom, no como hecho."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Tesis de posibilidad en principio, no de probabilidad; el ejemplo de los clips es deliberadamente extremo.",
+    "nuevo": "Tesis de Bostrom, de posibilidad en principio y discutida; el ejemplo de los clips es deliberadamente extremo.",
+    "motivo": "El autocorreccion recoge objeciones serias (reflexión sobre los fines)."
+   },
+   {
+    "ruta": "datos.celdas[0].tono",
+    "antiguo": "ok",
+    "nuevo": "info",
+    "motivo": "La lección no valora ese cuadrante como correcto, solo dice que es combinable."
+   },
+   {
+    "ruta": "datos.celdas[1].tono",
+    "antiguo": "mal",
+    "nuevo": "a",
+    "motivo": "La lección no condena el fin trivial; solo ilustra que la rareza del fin no resta eficacia."
+   }
+  ],
+  "nota": "Matiz: estructura correcta (2x2 inteligencia x fin, las cuatro celdas combinables). Fallos de matiz: la tesis aparece como hecho en el título, el pie no menciona que está discutida y los tonos ok/mal no están respaldados."
+ },
+ "d812b883-05c4-4a84-8927-e58e9d2ddf24": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.eventos[1].t",
+    "antiguo": "Publica remisiones temporales en una parte de ellos",
+    "nuevo": "Publica remisiones breves, de meses, en una parte de ellos",
+    "motivo": "Fueron remisiones breves, de meses; la idea central es la prueba de concepto."
+   },
+   {
+    "ruta": "datos.eventos[2].t",
+    "antiguo": "Campaña con Mary Lasker; contribuyó a la ley contra el cáncer",
+    "nuevo": "Ley contra el cáncer (National Cancer Act); la campaña de Farber y Lasker contribuyó",
+    "motivo": "1971 es la ley, no la campaña; el evento fechaba mal la campaña."
+   }
+  ],
+  "nota": "Matiz: cronología correcta y pie con la salvedad (breves, reseñas, no terapéutico). Faltaba la idea central (prueba de concepto, remisiones breves) en el cuerpo de los eventos y el evento de 1971 atribuía a esa fecha la campaña en vez de la ley."
+ },
+ "87ed621f-0c12-45bc-8244-8d2fd094bb3e": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: cimientos frente a accesorios, con la salvedad de evidencia más limitada y el entorno comercial; sin cifras ni nombres ajenos. Sin fallos."
+ },
+ "d8eee793-8b94-4854-8e3f-12cf9751f69b": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura se detiene en la crisis y omite el punto «crucial» de la lección (la crisis no produce por sí sola la revolución: hace falta un paradigma alternativo). Además el tono mal sobre la crisis no está respaldado y el pie no recoge la salvedad del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Anomalías, crisis y revolución",
+   "pie": "Según Kuhn; qué cuenta como anomalía es en parte construcción social, no un hecho objetivo.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Aparecen anomalías",
+      "d": "Resultados que el paradigma no explica; al principio se ignoran o se toman por error"
+     },
+     {
+      "t": "Se acumulan",
+      "d": "Los mejores practicantes no las resuelven y afectan al núcleo del paradigma"
+     },
+     {
+      "t": "Crisis",
+      "d": "Pérdida de confianza, versiones ad hoc, debates de fundamentos y facciones"
+     },
+     {
+      "t": "Surge un candidato creíble",
+      "d": "Resuelve las anomalías y abre líneas de investigación prometedoras"
+     },
+     {
+      "t": "Revolución",
+      "d": "Solo entonces se abandona el paradigma; la anomalía sola no lo derroca"
+     }
+    ]
+   }
+  }
+ },
+ "a0ac5d5e-292c-4af9-957b-b8e737eb7434": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura presenta como «solución» correcta (tono ok, «matemática elegante») un modelo que la lección declara especulativo y empíricamente vacío; omite la idea central (estado atemporal en superposición, tiempo emergente del colapso) y no recoge la salvedad del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Estado inicial según Strømme",
+   "pie": "Hipótesis especulativa de Strømme sin respaldo empírico; la elegancia matemática no equivale a validación.",
+   "datos": {
+    "centro": "Estado inicial del campo Φ",
+    "nodos": [
+     {
+      "t": "Atemporal",
+      "d": "No es un t=0: no hay un antes, el tiempo emerge del colapso"
+     },
+     {
+      "t": "Superposición cuántica",
+      "d": "|Φ₀⟩ = Σcₖ|Φₖ⟩: cada |Φₖ⟩ es un universo posible"
+     },
+     {
+      "t": "Colapso",
+      "d": "Dirigido por Universal Thought; genera espacio-tiempo y estructura física"
+     },
+     {
+      "t": "Coeficientes cₖ",
+      "d": "Strømme no da un mecanismo para calcularlos: sin contenido empírico ahí",
+      "tono": "mal"
+     },
+     {
+      "t": "Crítica",
+      "d": "La decoherencia explica el colapso aparente sin consciencia",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "114a017c-8a6d-4bde-8df4-359da157a3cd": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "titulo",
+    "antiguo": "El impuesto negativo sobre la renta",
+    "nuevo": "El impuesto negativo según Friedman",
+    "motivo": "Es la propuesta de Friedman, no un hecho."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Es discutido: fijar la transferencia y su tasa de reducción es un equilibrio difícil.",
+    "nuevo": "Propuesta de Friedman, discutida: fijar la transferencia y su tasa de reducción es un equilibrio difícil.",
+    "motivo": "Atribución de la tesis."
+   },
+   {
+    "ruta": "datos.pasos[3].tono",
+    "antiguo": "ok",
+    "nuevo": "a",
+    "motivo": "La lección presenta la ventaja como argumento de Friedman, no como valoración propia."
+   }
+  ],
+  "nota": "Matiz: orden y contenido fieles (transferencia decreciente, quien trabaja más acaba con más, un programa en lugar de muchos). Falta atribución a Friedman y el último paso lleva tono ok no respaldado."
+ },
+ "08c3b1ad-9e1a-4bed-8fd3-19c4a6440682": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel y útil: lo que aporta el testimonio frente a lo que no prueba, con el pie recogiendo la diversidad del duelo. Matiz menor: el tono mal en «Lo que no prueba» no lo valora así la lección, aceptable."
+ },
+ "dc8f7c1c-aae9-46c1-bef7-fe6c3b166f93": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura es trivial y vacía (columna «Suplementos: Menos potentes / Que el sueño» partida en dos items sin sentido) y omite los contenidos centrales (efectos en atletas, sensibilidad prefrontal, privación invisible) y la salvedad del autocorreccion (muestras pequeñas, déficit acumulado) en el pie.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Sueño y rendimiento de élite",
+   "pie": "Según Walker; muestras pequeñas, sin buenos controles: la mejora puede ser recuperar un déficit previo.",
+   "datos": {
+    "centro": "Sueño y rendimiento (Walker)",
+    "nodos": [
+     {
+      "t": "Atletas",
+      "d": "Dormir 10 horas durante semanas mejoró sprint, lanzamiento y tiempo de reacción"
+     },
+     {
+      "t": "Cognición de precisión",
+      "d": "La corteza prefrontal es muy sensible a la privación de sueño"
+     },
+     {
+      "t": "Una noche de 6 horas",
+      "d": "Deteriora la función prefrontal sin que el sujeto lo note"
+     },
+     {
+      "t": "Cultura del sacrificio",
+      "d": "Según Walker, dormir menos para trabajar más es auto-derrotante"
+     },
+     {
+      "t": "Límite de la evidencia",
+      "d": "Estudios pequeños; la mejora puede reflejar recuperar un déficit",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "325fd9d3-77a1-4b41-9715-db994152a718": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.t",
+    "antiguo": "Lo que es",
+    "nuevo": "Lo que es, según Harpur",
+    "motivo": "Es el concepto que Harpur rescata, no un hecho."
+   },
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "ok",
+    "nuevo": "a",
+    "motivo": "La lección no valora el daimon como correcto."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Harpur rescata el concepto griego.",
+    "nuevo": "Concepto que Harpur rescata; valor heurístico y poético, no explicación causal.",
+    "motivo": "El autocorreccion limita el uso causal del concepto."
+   }
+  ],
+  "nota": "Matiz: la comparación es fiel pero presenta el daimon como realidad (tono ok, «Lo que es») sin atribución y sin la salvedad heurística del autocorreccion."
+ },
+ "7c0a0840-669d-48cc-92ea-accc10a13630": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la lección trata de «Crítica y Legado», pero la figura solo recoge el legado y omite por completo las críticas y la tensión central (rigor frente a exhaustividad); el pie solo dice «seis décadas» sin reconocer las limitaciones que el autocorreccion subraya.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Public choice: legado y críticas",
+   "pie": "Rigor frente a exhaustividad; usado también políticamente y con supuestos no neutrales.",
+   "datos": {
+    "izq": {
+     "t": "Lo que aportó",
+     "tono": "ok",
+     "items": [
+      "Votante mediano (Downs)",
+      "Grupos de interés y rent-seeking (Olson, Tullock)",
+      "Ciclos electorales y políticos (Nordhaus)",
+      "Burocracias (Niskanen)",
+      "Constitutional political economy (Buchanan)"
+     ]
+    },
+    "der": {
+     "t": "Lo que le falta",
+     "tono": "mal",
+     "items": [
+      "Predicciones egoístas que no se cumplen (paradoja del votante racional)",
+      "Preferencias tomadas como dadas, pero se forman socialmente",
+      "Requiere deliberación, identidad y cultura política",
+      "Supuestos no neutrales, usados para posiciones concretas"
+     ]
+    }
+   }
+  }
+ },
+ "6909d706-d54d-4edb-87b3-ad590f761708": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Contraste forzado: otros trabajos también tienen veredicto, y el manual sufre supervisión arbitraria y sesgo de supervivencia.",
+    "nuevo": "Según Crawford, contraste forzado: otros trabajos tienen veredicto el manual sufre supervisión arbitraria y sesgo de supervivencia",
+    "motivo": "Atribución de la tesis a Crawford; el autocorreccion limita el contraste."
+   }
+  ],
+  "nota": "Matiz: pasos fieles al texto (criterio externo, sin excusas, humildad y responsabilidad, agencia). Solo falta atribuir la tesis a Crawford."
+ },
+ "be7b90b6-89cd-4a41-8e86-66c94062f235": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: pasos del ejercicio tal como los describe la lección, con el pie recogiendo ansiedad y efectos adversos. Sin fallos."
+ },
+ "ca452739-fb67-48a6-82c1-6a3683b32ec6": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura reproduce solo el modelo de tres capas (que la propia lección y su autocorreccion señalan como simplificado y revisado) y omite la idea central del título: el secuestro amigdalar y su recuperación. El pie no recoge la salvedad.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "El secuestro amigdalar",
+   "pie": "Modelo de Bradberry y Greaves; simplifica la neurociencia actual (tres capas de MacLean, muy revisadas).",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Amenaza real o percibida",
+      "d": "Incluye críticas, emails hostiles o sentirse no respetado"
+     },
+     {
+      "t": "La amígdala se adelanta",
+      "d": "Procesa la información antes de que llegue al córtex prefrontal"
+     },
+     {
+      "t": "Lucha, huida o congelación",
+      "d": "En milisegundos, sin evaluar si la amenaza es real"
+     },
+     {
+      "t": "Conducta impulsiva",
+      "d": "El actor suele lamentarla después"
+     },
+     {
+      "t": "El córtex recupera el control",
+      "d": "Tarda de 6 minutos a varias horas, según intensidad y entrenamiento"
+     }
+    ]
+   }
+  }
+ },
+ "0057e7a0-b111-4a8a-831d-0273bdd78dfa": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: los tres grandes errores nombrados en el texto, tesis atribuida a los autores y pie con la salvedad (universidades de élite de EE. UU.). Sin fallos."
+ },
+ "ea33e022-779f-419b-9a08-8bef78566fee": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura omite la cadena de transmisión (idea central) y reduce la lección a una oposición; presenta la narrativa estándar como «distorsión histórica» (tono mal) y la tesis de Chafuen como «realidad» (tono ok), cuando es una tesis con problemas de falsificabilidad que el pie no menciona.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Cadena de transmisión según Chafuen",
+   "pie": "Tesis de Chafuen con evidencia variable; ningún resultado podría refutarla y no responde a la pregunta de Weber.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Escolásticos tardíos",
+      "d": "Vitoria, Molina, Covarrubias y Lessio, citados por Grocio en 1625"
+     },
+     {
+      "t": "Grocio y Pufendorf",
+      "d": "Iusnaturalistas protestantes: secularizan la ley natural; llegan a universidades del norte"
+     },
+     {
+      "t": "Fisiócratas franceses",
+      "d": "Turgot compartía libre comercio y teoría subjetiva del valor"
+     },
+     {
+      "t": "Adam Smith",
+      "d": "Estudió con Hutcheson, discípulo de Pufendorf, y con literatura escolástica en Oxford"
+     }
+    ]
+   }
+  }
+ },
+ "8b3bf20b-fe2a-483d-83d1-5096a794ff0a": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: el lado derecho está vacío de contenido («Distinto del préstamo») y omite lo esencial (la disponibilidad no se transfiere, 100% de tantundem, apropiación indebida); el pie no reconoce que el argumento jurídico es polémico (autocorreccion) y el tono ok respalda la tesis.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Mutuo y depósito irregular",
+   "pie": "Tesis jurídica de Huerta de Soto, polémica: la mayoría de los sistemas legales han legitimado la reserva fraccionaria.",
+   "datos": {
+    "izq": {
+     "t": "Mutuo (préstamo)",
+     "tono": "info",
+     "items": [
+      "El prestatario recibe propiedad y disponibilidad",
+      "Durante un plazo y a cambio de intereses",
+      "Al vencer devuelve el tantundem"
+     ]
+    },
+    "der": {
+     "t": "Depósito irregular",
+     "tono": "a",
+     "items": [
+      "Se entrega dinero para custodia",
+      "La disponibilidad nunca se transfiere",
+      "Debe mantenerse el tantundem completo, reclamable sin aviso",
+      "Usarlo sin mantenerlo íntegro sería apropiación indebida"
+     ]
+    }
+   }
+  }
+ },
+ "2e14af71-62c7-4ade-857e-77e09d9b325c": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Lectura de la lección: la mala fe no se combate con culpa. Sartre dio más peso después a las condiciones materiales.",
+    "nuevo": "Lectura de la lección; la responsabilidad plena es discutible y Sartre dio después más peso a las condiciones materiales.",
+    "motivo": "El autocorreccion discute la tesis de plena responsabilidad."
+   }
+  ],
+  "nota": "Matiz: estructura fiel (mala fe frente a descripción exacta). El pie no recoge que la plena responsabilidad es discutible."
+ },
+ "fd0ccba4-09b9-40d0-afce-313f39ea7b30": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura es pobre y deja fuera la mayor parte de la lección (filosofía, régimen de mercado, el argumento del value); atribuye al value «vender en máximos», que el texto describe como práctica criticada por Driehaus, y el pie «Comprar alto, vender más alto» presenta su método con tono ok sin la salvedad de que no controla por régimen.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Driehaus frente al value investing",
+   "pie": "Según Driehaus; sus mejores años coincidieron con un mercado alcista y no controla por régimen de mercado.",
+   "datos": {
+    "izq": {
+     "t": "Value investing",
+     "tono": "info",
+     "items": [
+      "Compra «barato»; Driehaus ve ahí empresas en declive",
+      "Comprar «caro» comprime retornos futuros, según sus defensores",
+      "Funciona mejor en reversiones"
+     ]
+    },
+    "der": {
+     "t": "Driehaus (momentum)",
+     "tono": "a",
+     "items": [
+      "Compra lo que ya sube con earnings acelerando",
+      "Retornos de mantener ganadores, no de hallar gangas",
+      "Una filosofía interiorizada permite aguantar caídas",
+      "Funciona mejor en mercados de expansión"
+     ]
+    }
+   }
+  }
+ },
+ "d914daa1-ef9d-48e5-8274-046e1c8615f1": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel y útil: mentalidad fija y de crecimiento ante una misma tarea, todo del texto, con pie que recoge que es un marco y que el vínculo con el rendimiento es modesto. Sin fallos."
+ },
+ "5b75f277-e8cc-418e-8978-8ec496b4a350": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz fuerte de plantilla: se usó `embudo`, pensada para pérdidas por etapas de muchos a pocos (docs/esquemas-estructurales.md); aquí es una cadena causal de evitación, que corresponde a `pasos`. Además el cuerpo central (agendas encubiertas, título de la lección) no aparecía. El contenido del pie y de las etapas era fiel y se conserva.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Una misma lógica de evitación",
+   "pie": "Según Glover; generaliza mucho: muchos hombres amables no tienen agenda oculta y no hay estudios controlados.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Evitar el rechazo",
+      "d": "Cree que debe ser perfecto para ser aceptado"
+     },
+     {
+      "t": "Evitar el conflicto",
+      "d": "Calla enfado y desacuerdo; recurre a agendas encubiertas"
+     },
+     {
+      "t": "Evitar la sinceridad",
+      "d": "Oculta emociones y defectos: control indirecto en lugar de pedir directo"
+     },
+     {
+      "t": "Nadie lo conoce de verdad",
+      "d": "Para Glover, reconocer esta lógica es el primer paso para interrumpirla"
+     }
+    ]
+   }
+  }
+ },
+ "ea37d19b-6c83-4a2c-8c93-dcc2ba674318": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: pasos del mecanismo tal como los describe la lección, con el efecto agudo frente al largo plazo y pie con las salvedades. Sin fallos."
+ },
+ "b1ef2dd0-8998-48e0-b758-7b71c3ca6d2e": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura omite la idea central (distinción entre emociones involuntarias y pasiones sostenidas por juicios); «Realidad: sentir sin ser arrastrado» y «un estoicismo que sí puede ayudar» son vaguedades que no están en el texto, y el pie no recoge la salvedad clínica del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Emociones involuntarias y pasiones",
+   "pie": "Distinción estoica según Irvine; más limpia en teoría que en la clínica, y no sustituye la intervención clínica.",
+   "datos": {
+    "izq": {
+     "t": "Emociones involuntarias",
+     "tono": "info",
+     "items": [
+      "Reacciones automáticas ante los eventos",
+      "Un sobresalto de miedo, tristeza ante una pérdida",
+      "Inevitables: no son objeto de práctica estoica"
+     ]
+    },
+    "der": {
+     "t": "Pasiones",
+     "tono": "a",
+     "items": [
+      "Emociones amplificadas y sostenidas por juicios",
+      "Los juicios sí dependen de nosotros",
+      "El estoicismo entrena a examinarlos y corregirlos"
+     ]
+    }
+   }
+  }
+ },
+ "253213e9-5c52-46e6-8a16-54e1ccd0aee2": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: dos prácticas con su mecanismo y su centro común tomados de la lección; el pie recoge que la evidencia son testimonios y que depende de la constancia. Sin fallos."
+ },
+ "89825548-1c17-4fa2-8ab5-0056fe87594d": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz (figura anterior fiel pero pobre): el mapa solo nombraba las tres referencias sin descripciones y no mostraba cómo se relacionan (reserva a partir de la alternativa, zona a partir de dos reservas, zona negativa), que es la idea del texto. Se rehace como pasos conservando el pie. No es un fallo grave.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Tres referencias antes de sentarse",
+   "pie": "Son estimaciones y solemos sobrestimar la propia alternativa; encaja mejor en regateos de un solo precio.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Tu alternativa (BATNA)",
+      "d": "Lo que harías si la conversación fracasa"
+     },
+     {
+      "t": "Tu valor de reserva",
+      "d": "El peor trato que aceptarías; se fija a partir de la alternativa, sin coincidir con ella"
+     },
+     {
+      "t": "El valor de reserva del otro",
+      "d": "No se observa: se estima, y mejora con información"
+     },
+     {
+      "t": "Zona de acuerdo (ZOPA)",
+      "d": "Intervalo que deja a ambos mejor que su alternativa; negativa si las reservas no se cruzan"
+     }
+    ]
+   }
+  }
+ },
+ "706a3369-4cfa-4845-8d41-9d22decc06fe": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: el lado de organismos incluye «Más grandes, más eficientes», que la lección no afirma; el lado de ciudades marca como ok (beneficio) algo que incluye crimen; omite la idea central (beneficios y costes inseparables, mismo mecanismo) y las cifras (~115 %, 1.15), y el pie «escalan al revés» no recoge la salvedad de que la evidencia es más ruidosa.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Escala superlineal de las ciudades",
+   "pie": "Patrón que West presenta como universal; la evidencia es más ruidosa y depende de cómo se defina «ciudad».",
+   "datos": {
+    "centro": "Ciudades (exponente ~1.15)",
+    "nodos": [
+     {
+      "t": "Al duplicar la población",
+      "d": "Producción, patentes, crimen y ritmo de vida aumentan ~115%, no 100%"
+     },
+     {
+      "t": "Mecanismo",
+      "d": "Densidad de interacciones: más conexiones, ideas, oportunidades y fricción"
+     },
+     {
+      "t": "Beneficios",
+      "d": "Innovación, riqueza y cultura",
+      "tono": "ok"
+     },
+     {
+      "t": "Costes inseparables",
+      "d": "Crimen, contaminación y desigualdad emergen del mismo mecanismo",
+      "tono": "mal"
+     },
+     {
+      "t": "Infraestructura física",
+      "d": "Escala sublineal: el doble de población necesita menos del doble"
+     }
+    ]
+   }
+  }
+ },
+ "d5d255f8-8879-45e4-87f5-c37eb329b145": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE (estructura inventada): las `capas` anidan la razón dentro de «Prácticas y reglas», que la lección no dice; omite la fatal arrogancia misma (creer que la razón puede rediseñar todo el orden social), que es la idea central, y el pie no recoge la objeción del autocorreccion (defensa genérica contra toda reforma).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "La fatal arrogancia según Hayek",
+   "pie": "Tesis de Hayek; sin criterio puede servir contra cualquier reforma, y algunas reformas diseñadas mejoraron mucho la vida.",
+   "datos": {
+    "izq": {
+     "t": "Racionalismo constructivista",
+     "tono": "mute",
+     "items": [
+      "Cree que la razón puede diseñar a voluntad el orden social",
+      "Exige que cada regla demuestre su utilidad antes de aceptarla",
+      "Riesgo: destruir lo que sostiene la cooperación sin entender su función"
+     ]
+    },
+    "der": {
+     "t": "La razón dentro del orden",
+     "tono": "a",
+     "items": [
+      "La razón es producto de la evolución cultural",
+      "No puede situarse fuera como juez de todo",
+      "El conocimiento está incorporado en reglas cuyo sentido no se conoce del todo",
+      "Sirve para criticar y mejorar reglas concretas"
+     ]
+    }
+   }
+  }
+ },
+ "bbbf6923-1bc5-446a-9a7c-8e582b9e2b00": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura contrapone «ejercicios académicos» (items inventados: «sin riesgo real», «sin consecuencias») con Shell; falta la idea central (supuesto tratado como hecho frente a incertidumbre crítica, embargo contemplado, respuesta rápida) y el pie no recoge los factores de confusión del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Shell y los escenarios",
+   "pie": "Schwartz lo presenta como validación del método; el relato omite otros factores: recursos, información privilegiada y cultura.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Supuesto: precios estables",
+      "d": "La industria lo trataba como un hecho predeterminado"
+     },
+     {
+      "t": "Incertidumbre crítica",
+      "d": "Wack y su equipo escenificaron disrupciones del precio"
+     },
+     {
+      "t": "Embargo árabe de 1973",
+      "d": "La disrupción que los escenarios ya habían contemplado"
+     },
+     {
+      "t": "Respuesta ya preparada",
+      "d": "Reconocieron el patrón; los competidores tardaron meses",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "5c01de13-4abf-40ec-b1ea-4a162eb14608": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Fromm desmonta una confusión dañina.",
+    "nuevo": "Tesis de Fromm; no da criterios operativos para separar el amor propio sano del narcisismo.",
+    "motivo": "autocorreccion: Fromm no da criterios suficientemente operativos; el pie debe reconocer que es tesis del autor."
+   },
+   {
+    "ruta": "datos.der.t",
+    "antiguo": "Fromm",
+    "nuevo": "Según Fromm",
+    "motivo": "Es la postura del autor, no un hecho."
+   },
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "El amor genuino incluye al propio yo",
+    "nuevo": "El amor incluye al propio yo; el egoísmo es su defecto",
+    "motivo": "Idea central: el egoísta no se ama demasiado, no se ama lo suficiente."
+   }
+  ],
+  "nota": "Matiz: estructura correcta (confusión frente a tesis de Fromm) pero falta la idea central (egoísmo = defecto de amor propio) y el pie no recoge la salvedad del autocorreccion."
+ },
+ "9d19c93d-0853-475c-9d26-917ba7cca84d": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: «ecosistema» no está en la lección (dice célula, organismo, mente); los «pasos» inventan una secuencia; falta la estructura central (estados internos, sensoriales, activos, externos) y la crítica filosófica del autocorreccion; Friston presenta como hecho lo que es su tesis.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "ciclo",
+   "titulo": "Markov blanket: frontera sistema-entorno",
+   "pie": "Tesis de Friston; los críticos la ven como construcción del observador, no como propiedad intrínseca de los sistemas.",
+   "datos": {
+    "centro": "Markov blanket",
+    "nodos": [
+     {
+      "t": "Estados externos",
+      "d": "El entorno del sistema"
+     },
+     {
+      "t": "Estados sensoriales",
+      "d": "Entrantes: lo único que los internos «ven»"
+     },
+     {
+      "t": "Estados internos",
+      "d": "Dentro del sistema, separados estadísticamente"
+     },
+     {
+      "t": "Estados activos",
+      "d": "Salientes: así influyen en el exterior"
+     }
+    ]
+   }
+  }
+ },
+ "1f0f1584-afea-4f81-8480-c90d6832a4a1": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Ciclo fiel (creer con fundamento, más reto/atención/confianza, mejor desempeño, confirma la creencia) y pie con la salvedad de Pigmalión."
+ },
+ "e4e5d983-49f0-4e9b-8ed4-234ff42db51b": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz: la lección no dice que el proceso sea un ciclo que vuelva al anclaje; se sustituye por pasos. Se quita «parece suficiente» (no está en el texto). El pie ya era correcto.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Anclaje y cierre prematuro",
+   "pie": "Marco de Groopman y Kahneman, no confirmado en Sanders. Norman (2017): que los sesgos expliquen los errores no está establecido.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Primera impresión",
+      "d": "Anclaje: aferrarse a ella"
+     },
+     {
+      "t": "Datos nuevos a su favor",
+      "d": "Se interpretan para confirmarla",
+      "tono": "mal"
+     },
+     {
+      "t": "Cierre prematuro",
+      "d": "Se acepta el diagnóstico antes de comprobarlo",
+      "tono": "mal"
+     },
+     {
+      "t": "Se dejan de buscar alternativas",
+      "d": "Pregunta útil: qué dato no encaja"
+     }
+    ]
+   }
+  }
+ },
+ "4911e02b-d293-4b31-8cbb-0b4b1342e67a": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: «Qué es / Para qué sirve» no contrapone nada y coloca «solo se aprende viviendo en el ambiente» como utilidad; falta la idea central (por qué persiste: complejidad y deriva continua) y el pie ignora que el autocorreccion tacha de exagerada la impermeabilidad.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "El argot como autenticación",
+   "pie": "Tesis de Gambetta; la barrera puede ser menos impermeable: hay infiltraciones prolongadas que dominan el lenguaje.",
+   "datos": {
+    "centro": "Argot como autenticación",
+    "nodos": [
+     {
+      "t": "Complejidad",
+      "d": "Entonación, timing, cadencias: se aprende por inmersión, no estudiando"
+     },
+     {
+      "t": "Cambio continuo",
+      "d": "Los términos comprometidos se sustituyen: blanco móvil"
+     },
+     {
+      "t": "Coevolución",
+      "d": "Análoga a parásito-huésped frente a la presión policial"
+     },
+     {
+      "t": "Coste interno",
+      "d": "Dificulta la transmisión entre mafiosos viejos y jóvenes",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "b0e2ad69-dfbb-4fed-9edb-888e3c9390b9": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: «Recompensa inmediata» como idea popular no está en la lección (dato sin respaldo) y la figura solo cubre la primera mitad (falta la sobreestimulación y la desensibilización, que son la idea_clave); el pie no recoge la salvedad de modelo unitario.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Dopamina: deseo y desensibilización",
+   "pie": "Según Lembke; modelo demasiado unitario: endorfinas, serotonina u oxitocina también intervienen.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "La dopamina es deseo",
+      "d": "Anticipación y motivación, no placer"
+     },
+     {
+      "t": "Sobreestimulación repetida",
+      "d": "Sustancias y conductas compulsivas superan lo que tolera el sistema"
+     },
+     {
+      "t": "El sistema se ajusta a la baja",
+      "d": "Se reduce el número de receptores de dopamina disponibles"
+     },
+     {
+      "t": "Lo cotidiano deja de bastar",
+      "d": "Comida, conversación o paisaje ya no activan lo suficiente",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "a057ef77-0707-4da8-837d-1f8e70f17940": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Pasos fieles; el pie recoge la reformulación de su teoría y la incertidumbre de la cometa. Matiz menor: no menciona su ambición de reconocimiento, aceptable."
+ },
+ "fe25a0ce-7578-48b8-b0cb-351bf42b9031": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Minervini.",
+    "nuevo": "Heurísticas de Minervini con excepciones: EPS creciendo más que ventas puede ser eficiencia real, no mala calidad.",
+    "motivo": "autocorreccion: las heurísticas tienen excepciones legítimas y requieren datos contables detallados."
+   }
+  ],
+  "nota": "Matiz: comparación fiel (alta frente a baja calidad); el pie «Minervini.» no aporta nada ni recoge la salvedad."
+ },
+ "483969f4-aa27-43f4-b7ac-95f3ba6ce3ae": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "De las 12 actividades de Lyubomirsky.",
+    "nuevo": "Efectos modestos; la práctica semanal superó a la de tres veces por semana en un estudio, no es regla.",
+    "motivo": "autocorreccion: el hallazgo de frecuencia es de un estudio y los efectos son modestos, no transformacionales."
+   }
+  ],
+  "nota": "Matiz: contenido fiel, pero el pie no recoge la salvedad (efectos modestos, hallazgo de frecuencia de un solo estudio)."
+ },
+ "6f837730-5972-4ccb-8ce5-60cef62e7ca6": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: el pie presenta como «evidencia» lo que el autocorreccion llama historia selectiva; tonos ok/mal sin respaldo (la lección dice que el arte antiguo no es mejor); se colapsa la secuencia medieval-Renacimiento-moderno en dos columnas y se omite el Renacimiento.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "El arte según McGilchrist",
+   "pie": "Tesis de McGilchrist, con historia selectiva: hay arte medieval fragmentado y moderno con presencia; el antiguo no es mejor.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Arte medieval",
+      "d": "Totalidad y presencia; perspectiva invertida: el mundo mira al espectador"
+     },
+     {
+      "t": "Renacimiento",
+      "d": "Perspectiva lineal: punto de vista único, fijo y desencarnado"
+     },
+     {
+      "t": "Arte moderno",
+      "d": "El cubismo fragmenta, el expresionismo abstrae, el conceptual quita la presencia"
+     },
+     {
+      "t": "Ironía posmoderna",
+      "d": "Distancia sin compromiso, comentario sin presencia"
+     }
+    ]
+   }
+  }
+ },
+ "64a3d826-2b4f-4f68-80ba-ed11e44cdfad": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Pasos fieles (juego con edades diversas, observar e imitar, adultos disponibles, habilidades) y pie con la salvedad (tesis de Gray, grupos no reliquias, pocos estudios)."
+ },
+ "523a09f3-21dd-4d6d-8a8b-b27cae9415b1": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Mapa fiel de las cuatro palancas, con signos correctos; el pie recoge que es marco mnemotécnico y no ley verificada."
+ },
+ "de35dc40-18df-4447-8933-c7be418cfa44": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: carrera y vocación son una contraposición, no pasos; la figura las presenta como secuencia (parece que Perkins pasó de una carrera a una vocación, cuando la lección dice de una causa a una vocación). Se rehace como comparar.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Carrera y vocación según Brooks",
+   "pie": "Tesis de Brooks; Perkins es un caso escogido y su autodisciplina es interpretación del autor. No exige una misión épica.",
+   "datos": {
+    "izq": {
+     "t": "Carrera",
+     "tono": "mute",
+     "items": [
+      "Pregunta: qué quiero de la vida",
+      "Se diseña un plan para conseguirlo"
+     ]
+    },
+    "der": {
+     "t": "Vocación: el yo convocado",
+     "tono": "info",
+     "items": [
+      "Pregunta invertida: qué me pide la vida",
+      "El yo se forma al responder a una llamada exterior",
+      "Perkins: tras el incendio Triangle, su causa pasó a ser el centro de su vida",
+      "Subordina el lucimiento a la tarea, con decisiones pequeñas"
+     ]
+    }
+   }
+  }
+ },
+ "d56cd921-1fdd-47f4-846a-bbfa0232ce73": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Mapa fiel de los cuatro componentes del método de los loci; pie con las limitaciones. Matiz menor: es un procedimiento casi ordenado, pero el mapa no inventa relaciones."
+ },
+ "bec4f51e-197d-4f48-88b5-0e90e06293c2": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Para Shepherd la experiencia corporal es una vía legítima de comprensión que complementa mapas y descripciones.",
+    "nuevo": "Tesis de Shepherd: la experiencia corporal complementa mapas; ensayo lírico, sin evidencia empírica de que sea superior.",
+    "motivo": "autocorreccion: el ensayo no ofrece evidencia empírica de un conocimiento superior ni debe oponerse a la geología o cartografía."
+   },
+   {
+    "ruta": "datos.relaciones[0].t",
+    "antiguo": "integra",
+    "nuevo": "incluye",
+    "motivo": "La lección dice que la vista es un sentido más; «integra» se refiere a la información al atravesar el lugar, no al cuerpo respecto de los sentidos."
+   }
+  ],
+  "nota": "Matiz: red razonable y con relaciones respaldadas por el texto; el pie no recogía la salvedad del autocorreccion."
+ },
+ "82794a10-ac0e-446e-8fab-a786247b58d8": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la curva en S ilustra la definición pero no muestra la idea central (la existencia de la trampa se contrasta ámbito por ámbito: sí en la infancia, poca evidencia en nutrición adulta; el diagnóstico determina el remedio). La curva no es errónea.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Trampa de pobreza: ámbito por ámbito",
+   "pie": "Según reseñas del libro; un estudio breve sin umbral no prueba que no exista, y el debate sigue abierto.",
+   "datos": {
+    "izq": {
+     "t": "Hay trampa",
+     "tono": "info",
+     "items": [
+      "Niños: la desnutrición temprana puede afectar de forma duradera al desarrollo cognitivo",
+      "Con umbral, puede hacer falta un empujón grande y puntual"
+     ]
+    },
+    "der": {
+     "t": "Poca evidencia de trampa",
+     "tono": "mute",
+     "items": [
+      "Nutrición de los adultos, según las reseñas",
+      "Sin umbral, las mejoras pequeñas se acumulan y bastan apoyos graduales"
+     ]
+    }
+   }
+  }
+ },
+ "828508da-b9a1-47cf-b446-2f202c6a5fa6": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: falta la idea central (verdad y persuasión no coinciden; memes de conocimiento frente a anti-racionales; hacen falta instituciones). Los pasos solo repiten la analogía genes-ideas y el cuarto es redundante; el pie no recoge la salvedad del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Memes de conocimiento y anti-racionales",
+   "pie": "Tesis de Deutsch; la distinción es difícil de aplicar y puede usarse contra ideas correctas aún no aceptadas.",
+   "datos": {
+    "izq": {
+     "t": "Memes de conocimiento",
+     "tono": "ok",
+     "items": [
+      "Se propagan por ser buenas explicaciones",
+      "El progreso exige instituciones que los favorezcan"
+     ]
+    },
+    "der": {
+     "t": "Memes anti-racionales",
+     "tono": "mal",
+     "items": [
+      "Se propagan suprimiendo la crítica",
+      "O explotando sesgos psicológicos",
+      "Sin esas instituciones, las persuasivas desplazan a las más verdaderas"
+     ]
+    }
+   }
+  }
+ },
+ "12f24647-8a15-4469-8b35-3dede91cada2": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Jerarquía fiel: líneas de evidencia, postura de Pinker y críticas coinciden con la lección; el pie dice que es argumento, no veredicto, y recoge la heredabilidad."
+ },
+ "c1bb72e9-9c7b-4b5d-819a-77bb072d7a0c": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: idea central ausente (complementariedad institucional y path dependence); los items («adoptaron un sistema», «se mantuvieron») son vacíos y simétricos; el pie omite el determinismo que señala el autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Por qué Génova y el Magreb no convergieron",
+   "pie": "Tesis de Greif, a veces casi determinista: otras sociedades cambiaron sus instituciones en pocas décadas.",
+   "datos": {
+    "centro": "Path dependence institucional",
+    "nodos": [
+     {
+      "t": "Creencias culturales",
+      "d": "En el sistema maghribí: lealtad grupal"
+     },
+     {
+      "t": "Prácticas comerciales",
+      "d": "Información compartida"
+     },
+     {
+      "t": "Estructuras organizativas",
+      "d": "Familias extensas"
+     },
+     {
+      "t": "Mecanismos de sanción",
+      "d": "Ostracismo"
+     },
+     {
+      "t": "Costes de cambiar",
+      "d": "Coordinar a muchos a la vez; creencias que no se reescriben",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "b68448c9-5a8d-41df-8211-b3fd9adfff6a": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Mapa fiel de lo que Ries toma de la manufactura ajustada; el pie recoge que es analogía y exige pruebas automáticas."
+ },
+ "c1dcaf70-2fbc-4a85-803e-ad822bdda51c": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.t",
+    "antiguo": "Reduccionismo",
+    "nuevo": "Reduccionismo (según Wilber)",
+    "motivo": "Es la crítica de Wilber; el autocorreccion dice que acusar de reduccionismo puede ser una caricatura."
+   },
+   {
+    "ruta": "datos.izq.tono",
+    "antiguo": "mal",
+    "nuevo": "mute",
+    "motivo": "El tono mal da por hecho el juicio del autor."
+   }
+  ],
+  "nota": "Matiz: contenido fiel y pie con la salvedad; solo se atribuye la crítica a Wilber y se suaviza el tono."
+ },
+ "ce6e6d1f-d79c-4fb4-b82a-f8898777fe88": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura recoge el paso del paradigma neuroquímico pero omite la estructura central (pérdida del régimen crítico: orden excesivo frente a desorden excesivo, con los casos); «todas implican disrupción» queda sin la salvedad de que solo en epilepsia y Parkinson la evidencia es sólida.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "espectro",
+   "titulo": "Pérdida del régimen crítico",
+   "pie": "Sólido en epilepsia y Parkinson; en esquizofrenia y otros trastornos la causa oscilatoria no está establecida.",
+   "datos": {
+    "polos": [
+     "Orden excesivo",
+     "Desorden excesivo"
+    ],
+    "tonoA": "mal",
+    "tonoB": "mal",
+    "marcas": [
+     {
+      "pos": 0.06,
+      "t": "Epilepsia",
+      "d": "Hipersincronización: las neuronas oscilan en fase"
+     },
+     {
+      "pos": 0.2,
+      "t": "Parkinson",
+      "d": "Oscilaciones beta (15-30 Hz) que bloquean el movimiento"
+     },
+     {
+      "pos": 0.5,
+      "t": "Régimen crítico",
+      "d": "El equilibrio de la cognición sana"
+     },
+     {
+      "pos": 0.8,
+      "t": "Esquizofrenia",
+      "d": "Evidencia de causa oscilatoria mucho más débil"
+     },
+     {
+      "pos": 0.94,
+      "t": "TDAH",
+      "d": "Desorden excesivo"
+     }
+    ]
+   }
+  }
+ },
+ "97d2c77e-e64c-484a-a41d-ac7e0e599dca": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura no nombra ninguno de los cinco criterios (idea central); «Qué son / Para qué sirven» es decorativa; el pie omite que el autocorreccion los llama continuos y no binarios.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Los cinco criterios CENTS del Fastlane",
+   "pie": "Criterios de DeMarco; presentarlos como binarios es una simplificación: son continuos y compensables.",
+   "datos": {
+    "centro": "Fastlane: CENTS",
+    "nodos": [
+     {
+      "t": "Control",
+      "d": "Controlar el vehículo, no ser pasajero de una plataforma ajena"
+     },
+     {
+      "t": "Entry: barrera de entrada",
+      "d": "Si entras fácil, entra cualquiera: márgenes hacia cero"
+     },
+     {
+      "t": "Need: necesidad real",
+      "d": "El mercado paga por resolver problemas, no por tu expresión"
+     },
+     {
+      "t": "Time: desvinculación",
+      "d": "Que genere valor sin ti: de operador a propietario"
+     },
+     {
+      "t": "Scale: escalabilidad",
+      "d": "Ingresos que crecen sin crecer los costes en proporción"
+     }
+    ]
+   }
+  }
+ },
+ "1f3f5b0a-001f-4d25-809a-0a8c2d0911cd": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz: estructura y pie correctos, pero los nodos eran solo etiquetas sin descripciones (no decían quién hizo qué), así que la figura era tautológica. Se añaden las atribuciones de la lección.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Atribuir bien: tres cosas que separar",
+   "pie": "Consenso histórico de la lección; la historiografía sobre Franklin está en disputa. Contrasta fechas con fuentes primarias.",
+   "datos": {
+    "centro": "Atribuir bien",
+    "nodos": [
+     {
+      "t": "Quién produjo los datos",
+      "d": "Franklin y Gosling: la Fotografía 51 (mayo de 1952)"
+     },
+     {
+      "t": "Quién accedió sin consentimiento",
+      "d": "Wilkins la mostró a Watson sin que Franklin lo supiera (1953)"
+     },
+     {
+      "t": "Quién los interpretó",
+      "d": "Watson y Crick propusieron la doble hélice apoyándose en esos datos"
+     }
+    ]
+   }
+  }
+ },
+ "485bd988-7b5d-46e6-8550-436c52301872": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Escalera fiel al orden habitual de las ediciones; el pie dice que varía según la traducción y que su uso general es lectura de la lección."
+ },
+ "fc8e1f78-2d62-4c36-95b0-ef189a363856": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Easter: hormesis.",
+    "nuevo": "Tesis de Easter; solo vale con estrés dosificado y voluntario: el crónico o no controlado daña.",
+    "motivo": "autocorreccion: la extrapolación de la hormesis a toda incomodidad es menos rigurosa; el estrés tóxico produce daño."
+   }
+  ],
+  "nota": "Matiz: comparación fiel; el pie «Easter: hormesis.» no recoge la salvedad del autocorreccion (estrés hormético frente a tóxico)."
+ },
+ "6083e04e-a5d6-4237-ab2d-345773538dad": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave: la figura cubre solo el monitoreo y omite las sanciones graduadas (la idea del título y de la cita); «No están presentes en el recurso» y «no son el mecanismo principal» se deducen, no se dicen; el pie omite que Ostrom lo presenta como universal cuando funciona en condiciones específicas.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Monitoreo mutuo y sanciones graduadas",
+   "pie": "Principio de Ostrom; funciona en comunidades pequeñas con monitoreo visible, no necesariamente en las grandes o anónimas.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Los propios usuarios vigilan",
+      "d": "Están presentes, conocen las señales y les perjudica la trampa"
+     },
+     {
+      "t": "Falta leve o primera",
+      "d": "Advertencia verbal, vergüenza pública o multa pequeña"
+     },
+     {
+      "t": "Falta repetida o grave",
+      "d": "Multas mayores y restricciones temporales de acceso"
+     },
+     {
+      "t": "Exclusión permanente",
+      "d": "Se reserva para cuando la cooperación ya ha fracasado",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "a50d9bbd-f526-4a16-8b5b-917e2e8aaea1": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz: nodos sin descripción (la valla y las normas heredadas eran casi lo mismo, sin explicar nada); pie con salvedades correcto pero sin atribuir a reseñas. Se añaden descripciones de la lección.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Alternativas a la fórmula",
+   "pie": "Según reseñas y lectura nuestra; un economista puede incluir la identidad en la utilidad y la valla protege normas dañinas.",
+   "datos": {
+    "centro": "¿Quién quieres ser?",
+    "nodos": [
+     {
+      "t": "Valla de Chesterton",
+      "d": "Antes de retirar una norma cuyo sentido no ves, averigua por qué existe"
+     },
+     {
+      "t": "Normas heredadas",
+      "d": "Pueden condensar experiencia de muchas personas (lectura nuestra)"
+     },
+     {
+      "t": "Privilege your principles",
+      "d": "Máxima de Roberts, ligada a la tradición de la virtud"
+     },
+     {
+      "t": "Hábito y carácter",
+      "d": "Las decisiones repetidas moldean el carácter y este las futuras"
+     }
+    ]
+   }
+  }
+ },
+ "a8088d6b-09e2-4879-87bd-6bca5c981087": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.pasos[0].d",
+    "antiguo": "Buena parte se regula fuera de la conciencia",
+    "nuevo": "Hipótesis: buena parte se regula fuera de la conciencia",
+    "motivo": "La lección lo plantea condicionalmente («si buena parte del apetito se regula…»), no como hecho."
+   },
+   {
+    "ruta": "datos.pasos[3].tono",
+    "antiguo": "ok",
+    "nuevo": "info",
+    "motivo": "El tono ok no está respaldado: la lección solo dice que los efectos son modestos y variables."
+   }
+  ],
+  "nota": "Matiz: pasos razonables; se presenta como hecho lo que la lección da como hipótesis y se pone tono favorable sin respaldo. Pie correcto."
+ },
+ "a49edd6c-6087-4073-a453-ed0a4d10832e": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: figura trivial; omite las tres dimensiones (idea central), 'Competencia central' es relleno, y el pie no recoge que el 3:1 de Fredrickson fue cuestionado.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Buoyancy: tres dimensiones de la flotabilidad",
+   "pie": "Según Pink. El ratio 3:1 de Fredrickson fue cuestionado en 2013; el principio general sí tiene apoyo independiente.",
+   "datos": {
+    "centro": "Flotabilidad ante el rechazo",
+    "nodos": [
+     {
+      "t": "Diálogo interno previo",
+      "d": "Según Kross, preguntarse «¿Puedo hacer esto?» rinde más que afirmarlo",
+      "tono": "info"
+     },
+     {
+      "t": "Explicación del rechazo",
+      "d": "Optimista: causa específica, temporal, externa. Pesimista: global, permanente, interna"
+     },
+     {
+      "t": "Proporción positivo/negativo",
+      "d": "Fredrickson: unas 3 emociones positivas por cada negativa; cifra cuestionada",
+      "tono": "psi"
+     }
+    ]
+   }
+  }
+ },
+ "82a0d3d3-434a-4ae8-89d7-38ca95c3de20": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel: orden escucha-pregunta-corresponde de la síntesis, pie con la salvedad (síntesis, hipótesis, jerarquía). El cuarto paso es más una advertencia que un paso, pero lo dice la lección."
+ },
+ "20eea6e5-a96c-43ca-885f-a17e9645eb23": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel; pie recoge la rigidez y la falta de criterios cuantitativos. Orden de pasos defendible."
+ },
+ "f6f777b7-f471-417d-8cff-1198f11f7c14": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel; pie con la generalización y el aviso de divulgación. Solo falta la ambivalencia como estado normal, que el título cubre."
+ },
+ "cee68317-f7f0-49d0-8587-288d9ac94e83": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel; ensayos sin cifras ni nombres ajenos al texto, pie con matiz histórico y de método."
+ },
+ "c1d5b5a3-89be-4d2e-ac56-1d1a52f00a55": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: comparar inventado ('lo que mueve' / 'lo que se hace después' con items colocados en el lado equivocado; 'gestionar emociones' no es posterior), tono ok a la emoción como si se aprobara, ideas centrales (leyes y tensión) ausentes y pie sin la advertencia ética del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Influencia emocional según Greene",
+   "pie": "Descripción de Greene, no recomendación: el libro no distingue bien influencia legítima y manipulación.",
+   "datos": {
+    "centro": "Emoción antes que lógica",
+    "nodos": [
+     {
+      "t": "Decidir y racionalizar",
+      "d": "Se decide por emoción y se justifica después con razones"
+     },
+     {
+      "t": "Recrear al otro",
+      "d": "Que se sienta la versión de sí mismo que quiere ser genera lealtad",
+      "tono": "info"
+     },
+     {
+      "t": "Apelar al interés propio",
+      "d": "Es más estable que la gratitud, que depende del ánimo del otro",
+      "tono": "info"
+     },
+     {
+      "t": "Tensión: degrada la confianza",
+      "d": "Útiles en transacciones únicas; autodestructivas donde hace falta cooperar",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "97edf08f-4a8b-450b-8c96-a7989b0a0391": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: 'Conoce solo lo visible' no está en la lección; el ítem de Tailandia describe al autor, no la categoría; tono ok al insider sin respaldo y el pie omite el sesgo declarado en el autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Insider frente a outsider según Cioccolanti",
+   "pie": "Tesis de Cioccolanti, ex-budista y pastor cristiano: su visión interna tiene sesgo y agenda evangelizadora.",
+   "datos": {
+    "izq": {
+     "t": "Outsider",
+     "tono": "mute",
+     "items": [
+      "Estudia los textos sin vivir la cosmovisión",
+      "Según él, predomina en la literatura comparativa"
+     ]
+    },
+    "der": {
+     "t": "Insider",
+     "tono": "a",
+     "items": [
+      "Vive la cosmovisión cotidiana",
+      "Capta matices y presupuestos que los textos no recogen",
+      "Puede tener puntos ciegos por familiaridad"
+     ]
+    }
+   }
+  }
+ },
+ "f85e032d-dc31-4a84-89f1-35e3bd5d4b25": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.ocultos[1].d",
+    "antiguo": "Se mezcla con el diario de ruta",
+    "nuevo": "Una de las cuestiones que quiere entender",
+    "motivo": "La lección dice que el diario y la meditación se mezclan, no la pérdida; la pérdida es una de las cosas que intenta entender."
+   }
+  ],
+  "nota": "MATIZ: iceberg correcto y pie con salvedad; una descripción imprecisa."
+ },
+ "a9646c8a-49be-4f05-b2aa-103c19d94e25": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: figura casi vacía (solo el montaje del torneo); falta la idea central (simplicidad, segundo torneo) y el pie no recoge que no se prueba que sea óptima.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "El torneo de Axelrod y TIT FOR TAT",
+   "pie": "Eso no prueba que sea óptima: con ruido u otras condiciones, otras estrategias (p. ej. Pavlov) pueden superarla.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Torneo de 1979",
+      "d": "Catorce estrategias de expertos, todas contra todas, 200 rondas"
+     },
+     {
+      "t": "Gana TIT FOR TAT",
+      "d": "Coopera primero y luego repite la jugada previa del rival",
+      "tono": "ok"
+     },
+     {
+      "t": "Segundo torneo",
+      "d": "62 estrategias de participantes que ya conocían los resultados"
+     },
+     {
+      "t": "Vuelve a ganar",
+      "d": "Se interpreta como propiedad estructural, no artefacto del primero"
+     },
+     {
+      "t": "Lección: la simplicidad",
+      "d": "Las estrategias complejas son frágiles; las claras permiten coordinación estable",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ },
+ "2fd1a4a2-d771-45e5-8784-de8adb057d4f": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: matriz inventada: el eje Y 'Qué importa' (qué se edita / se hereda) no cruza nada, cada celda es en realidad una propiedad de una columna y las celdas están desordenadas; el pie habla de Asilomar, no de la idea central.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Edición génica: somática y germinal",
+   "pie": "Sin valoración clínica de terapias; la frontera entre tratar y mejorar es borrosa (lectura de la biblioteca).",
+   "datos": {
+    "izq": {
+     "t": "Somática",
+     "tono": "info",
+     "items": [
+      "Modifica células de la persona tratada",
+      "No pasa a los descendientes",
+      "Casgevy (anemia falciforme): autorizada a finales de 2023"
+     ]
+    },
+    "der": {
+     "t": "Germinal",
+     "tono": "a",
+     "items": [
+      "Altera embriones, óvulos o espermatozoides",
+      "Sí se hereda",
+      "He Jiankui, 2018: gemelas con CCR5 editado",
+      "Cumbre de 2015: irresponsable sin seguridad ni consenso"
+     ]
+    }
+   }
+  }
+ },
+ "31de5496-4f66-4325-890a-f3e4cf61333c": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Hipótesis que Coates aplica a los mercados; en muchas especies la testosterona sube tras una victoria.",
+    "nuevo": "Hipótesis de Coates: el efecto está bien establecido en animales, pero en humanos la evidencia es desigual.",
+    "motivo": "El autocorreccion limita la evidencia en humanos y la explicación hormonal de las burbujas no está probada."
+   }
+  ],
+  "nota": "MATIZ: bucle correcto, pie sin la salvedad principal."
+ },
+ "c3c3bc59-68c5-4aa8-a073-4289207826af": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: figura con ítems vacíos (el título repetido), omite el mecanismo central (narrativa que resuelve la disonancia) y el pie ignora el riesgo de aplicarla indiscriminadamente.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Honestidad radical frente a la narrativa en la adicción",
+   "pie": "Según Lembke, desde su clínica; puede dañar si la honestidad tiene consecuencias desproporcionadas: exige discernimiento.",
+   "datos": {
+    "izq": {
+     "t": "Narrativa justificativa",
+     "tono": "mal",
+     "items": [
+      "Negación, racionalización o externalización",
+      "Reduce la disonancia, pero consolida el comportamiento",
+      "Erosiona la capacidad de ver con claridad"
+     ]
+    },
+    "der": {
+     "t": "Honestidad radical",
+     "tono": "ok",
+     "items": [
+      "Decir la verdad a uno mismo y a personas de confianza",
+      "Interrumpe el ciclo de narrativa, incluso en abstinencia",
+      "Crea conexión social auténtica"
+     ]
+    }
+   }
+  }
+ },
+ "64d8e545-f8de-483f-978b-3907e91c9ca3": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "Menos efectivo",
+    "nuevo": "Comprensión momentánea, sin consolidar",
+    "motivo": "La lección habla de comprensión momentánea que no se consolida, no de 'menos efectivo' en abstracto."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Make It Stick: aprendizaje activo.",
+    "nuevo": "Según los autores. Elaborar sobre un conocimiento previo erróneo refuerza el error: hace falta verificar.",
+    "motivo": "El autocorreccion advierte de que la elaboración sobre conocimiento erróneo es contraproducente."
+   }
+  ],
+  "nota": "MATIZ: figura correcta pero pobre; pie sin la salvedad."
+ },
+ "e35e0b93-98fb-4f1e-8c04-5fa0f3b7ac56": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Recorrido ilustrativo y selectivo, con ejemplos europeos; las páginas sobre la guerra son de 1938.",
+    "nuevo": "Tesis de Huizinga; recorrido ilustrativo y selectivo, con ejemplos europeos; sus páginas sobre la guerra son de 1938.",
+    "motivo": "Es una tesis del autor que el texto atribuye con 'Huizinga sostiene'."
+   }
+  ],
+  "nota": "MATIZ: mapa fiel; falta la atribución en el pie."
+ },
+ "99e067dc-f67b-40d3-8c8b-f626261ad0d2": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel; pie con el límite de testimonio único y la comparación sesgada."
+ },
+ "c3524e9d-edcf-4661-8649-13635ae74b68": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: 'Trabajar en el borde de lo que se sabe' no está en la lección (dato sin respaldo); ciclo que vuelve al inicio no lo dice el texto; tono ok a la esperanza injustificado.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Interés, propósito y esperanza como fuentes del grit",
+   "pie": "Según Duckworth; la secuencia es organización del libro, no modelo probado, y la mentalidad de crecimiento tiene efecto pequeño.",
+   "datos": {
+    "centro": "Fuentes del grit",
+    "nodos": [
+     {
+      "t": "Interés",
+      "d": "No se descubre de golpe: se desarrolla con tiempo, esfuerzo e interacción",
+      "tono": "info"
+     },
+     {
+      "t": "Propósito",
+      "d": "La convicción de que lo que haces importa a otras personas",
+      "tono": "a"
+     },
+     {
+      "t": "Esperanza",
+      "d": "Creer que puedes mejorar las cosas con tu esfuerzo; la capacidad no está fijada"
+     }
+    ]
+   }
+  }
+ },
+ "b405b226-2286-4f96-8d1b-6aa50ffbebaa": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Fiel; el pie recoge la refutación del USGS con sus tres erupciones y dos intervalos. Atribución 'según reseñas' presente."
+ },
+ "00dcac3b-fe00-4019-8964-6f9b6feba6b2": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: la figura encadena dieta blanda -> respiración bucal, cuando la lección las presenta como dos factores en paralelo; el paso 'más respiración bucal' sin aclarar. Pie correcto.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Una hipótesis: de los hábitos a la cara",
+   "pie": "Hipótesis disputada, no un hecho: pesa la genética. Decide con pediatra u ortodoncista.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Dieta blanda y respiración bucal",
+      "d": "Menos masticación; la boca y la lengua cambian de postura"
+     },
+     {
+      "t": "Hueso y tejidos se desarrollan",
+      "d": "En la infancia responden a las fuerzas que reciben"
+     },
+     {
+      "t": "Cara más estrecha",
+      "d": "Según el libro: mandíbula pequeña, paladar y vías nasales estrechos"
+     },
+     {
+      "t": "Más respiración bucal, ronquidos y apnea",
+      "d": "Relación causal no establecida",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ },
+ "6f23e11c-9b08-4751-8ca3-1fb04bf2df1b": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: pasos vacíos o sin sentido ('Hay dos formas de entenderlo'), el mecanismo (billetes frente a depósitos) y las crisis ausentes, pie sin atribución ni el límite del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "La Ley Peel de 1844",
+   "pie": "Lectura de Rothbard; su salto a que todo banco central falla es excesivo: fue un error técnico concreto.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Ley Peel, 1844",
+      "d": "Limita los billetes del Banco de Inglaterra a sus reservas metálicas"
+     },
+     {
+      "t": "Solo regula los billetes",
+      "d": "Los depósitos, que también circulan, quedan sin límite",
+      "tono": "mal"
+     },
+     {
+      "t": "Crisis de 1847, 1857 y 1866",
+      "d": "El gobierno suspende la ley para dar liquidez de emergencia",
+      "tono": "mal"
+     },
+     {
+      "t": "Se impone la discreción",
+      "d": "Según Rothbard, la escuela bancaria tuvo la victoria de facto",
+      "tono": "info"
+     }
+    ]
+   }
+  }
+ },
+ "aac8fc79-3f78-44f3-8201-4870f7aa0e72": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.pasos[2].d",
+    "antiguo": "Importan más las necesidades del grupo",
+    "nuevo": "Mecanismo propuesto: importan más las necesidades del grupo",
+    "motivo": "La lección presenta el mecanismo como propuesto, no demostrado."
+   }
+  ],
+  "nota": "MATIZ: figura fiel con pie adecuado."
+ },
+ "b4b8872f-b224-44fc-8d0b-0c0e42bb21b9": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "mal",
+    "nuevo": "info",
+    "motivo": "La lección no condena los límites del cogito; son una precisión, no un problema. (Cambio de tono, no de texto.)"
+   }
+  ],
+  "nota": "MATIZ: tono 'mal' no respaldado; el resto fiel."
+ },
+ "94a66863-9489-4dda-9a3f-b93746341707": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE (menor): 'Auge aparente' no está en la lección, falta la quinta fase y el pie omite las objeciones del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Teoría austriaca del ciclo (TACE)",
+   "pie": "Según Huerta de Soto; el número de fases varía y la teoría tiene objeciones: no explica bien por qué se equivocan los empresarios.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Expansión crediticia artificial",
+      "d": "Crédito por encima del ahorro voluntario: bajan los tipos de interés"
+     },
+     {
+      "t": "Boom",
+      "d": "Proyectos más largos, sube el empleo y se disparan los precios de activos"
+     },
+     {
+      "t": "Tensión insostenible",
+      "d": "Inversión y consumo compiten por los mismos recursos escasos"
+     },
+     {
+      "t": "Crisis y liquidación",
+      "d": "Los proyectos marginales dejan de ser rentables y se abandonan"
+     },
+     {
+      "t": "Recesión y recuperación",
+      "d": "Según la teoría, rápida si el mercado opera libremente"
+     }
+    ]
+   }
+  }
+ },
+ "fed740f4-be23-498f-8fad-b5fabe56fdfe": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.centro",
+    "antiguo": "Insulina alta",
+    "nuevo": "Resistencia insulínica",
+    "motivo": "El centro repetía el primer nodo."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Fung: el ciclo que se autoperpetúa.",
+    "nuevo": "Según Fung; lo presenta como sobre todo dietético, pero influyen estrés, sueño, sedentarismo y genética.",
+    "motivo": "El autocorreccion limita la visión puramente dietética."
+   }
+  ],
+  "nota": "MATIZ: ciclo fiel; pie sin la salvedad."
+ },
+ "7e9b8f23-6df2-4937-8ccc-ec8f8427987e": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Persigue lo imposible: salud y futuro",
+    "nuevo": "Lo imposible aviva su deseo, a costa de salud y futuro",
+    "motivo": "Idea central: lo imposible intensifica el deseo y la belleza empuja a la ruina."
+   }
+  ],
+  "nota": "MATIZ: balanza aceptable (cualidad y límite lo dice el texto); se reforzó la idea central."
+ },
+ "1a9851a6-4864-4980-8e5b-c94900d263a4": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Kagan y Maccoby cuestionaron sus conclusiones",
+    "nuevo": "Según Kagan, el temperamento y la familia siguen contando",
+    "motivo": "Kagan y Maccoby son críticos, no una exageración de Harris; se reformula como lo que Kagan defendió."
+   },
+   {
+    "ruta": "datos.der.items[2]",
+    "antiguo": "El título español sugiere que educar es un mito",
+    "nuevo": "Su titular provocador: el título español sugiere que educar es un mito",
+    "motivo": "La lección separa la tesis acotada del titular provocador."
+   }
+  ],
+  "nota": "GRAVE (menor): ítems de las críticas colocados bajo 'lo que exagera'."
+ },
+ "e80632d1-eae8-4960-8ceb-c6a83d824edd": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "ok",
+    "nuevo": "info",
+    "motivo": "La lección no valora mejor al vehículo; ambos son conceptos. (Cambio de tono.)"
+   }
+  ],
+  "nota": "MATIZ: figura fiel con pie adecuado; tono ok sin respaldo."
+ },
+ "0947f9f0-8f38-42c9-a9a2-cc32578a9578": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: los tres principios (simplificar, defaults, feedback) y la tensión ética están ausentes; los pasos solo repiten la pregunta; pie sin las objeciones.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Diseño de instituciones para mentes limitadas",
+   "pie": "Según Simon; la línea entre ayudar y manipular es porosa y exige legitimidad y control democrático.",
+   "datos": {
+    "centro": "Diseño institucional",
+    "nodos": [
+     {
+      "t": "Simplificar la elección",
+      "d": "Menos opciones, con criterios claros, en lugar de avalanchas informativas",
+      "tono": "info"
+     },
+     {
+      "t": "Defaults inteligentes",
+      "d": "La opción por defecto mejor para la mayoría, pues muchos no se desvían",
+      "tono": "info"
+     },
+     {
+      "t": "Feedback claro y rápido",
+      "d": "Si las consecuencias se ven pronto, las personas aprenden",
+      "tono": "info"
+     },
+     {
+      "t": "Ética del diseño",
+      "d": "La neutralidad es imposible: hay que evitar manipular hacia lo que el diseñador prefiere",
+      "tono": "mal"
+     }
+    ]
+   }
+  }
+ },
+ "11ed7aba-a8fb-4684-829e-8d8e67635b72": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: el comparar pone 'Sin cerebro no hay decisión' como asunción de la neurociencia (inferencia no dicha) y deja fuera la idea central (propiedad emergente sin centro); pie afirma sin salvedad que los hongos deciden.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "La inteligencia del micelio según Sheldrake",
+   "pie": "Hablar de «decisiones» puede ser antropomorfismo: el moho explora por difusión y el observador define el resultado como solución.",
+   "datos": {
+    "centro": "Inteligencia sin cerebro",
+    "nodos": [
+     {
+      "t": "Sin centro de control",
+      "d": "Las decisiones emergen de interacciones locales entre hifas"
+     },
+     {
+      "t": "Red que se reconfigura",
+      "d": "Si un nodo halla un recurso o se daña, la red se adapta"
+     },
+     {
+      "t": "Physarum polycephalum",
+      "d": "Moho sin cerebro: resolvió un laberinto y replicó la red de trenes de Tokio"
+     },
+     {
+      "t": "Definir la inteligencia",
+      "d": "Si es resolver problemas y adaptarse, los hongos lo son; la conciencia, no se sabe"
+     }
+    ]
+   }
+  }
+ },
+ "67d826a7-5cfd-4345-819a-bcc9afd25dc5": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE: 'Se diseña primero' no está en la lección, la descripción del mapa es la de otro paso y la fase 2 (cinco componentes) queda vacía; pie sin la crítica del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Metodología DBA-DOD",
+   "pie": "Propuesta de León Domínguez; es más frágil como herramienta prospectiva que como análisis posterior.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "DBA: conducta dirigida a metas",
+      "d": "Identificar el comportamiento molar y descomponerlo en operantes moleculares"
+     },
+     {
+      "t": "DBA: mapa conductual digital",
+      "d": "Todos los caminos del usuario: nodos para cada SD, aristas para cada contingencia"
+     },
+     {
+      "t": "DOD: perfilado y reforzadores",
+      "d": "Clasifica usuarios por drives y cataloga todas las consecuencias posibles"
+     },
+     {
+      "t": "DOD: competición y jerarquía",
+      "d": "Conductas rivales; ordena los reforzadores por valor según el perfil"
+     },
+     {
+      "t": "DOD: blueprint",
+      "d": "Integra todo en un documento de diseño accionable"
+     }
+    ]
+   }
+  }
+ },
+ "869d3cf7-8c51-49a1-83a4-9c6e633ccddd": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.pasos[0].d",
+    "antiguo": "Un desplome por agotamiento con muy poco sueño",
+    "nuevo": "Según reseñas, un desplome por agotamiento con muy poco sueño",
+    "motivo": "La lección lo atribuye a reseñas del libro."
+   }
+  ],
+  "nota": "MATIZ: atribución de la anécdota."
+ },
+ "d28b0d87-1932-4880-9218-c1e4d07b9a1a": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Housel: la volatilidad es un precio de admisión.",
+    "nuevo": "Housel: la volatilidad es un precio, no una multa. Pero no toda caída lo es: algunas señalan un deterioro estructural.",
+    "motivo": "El autocorreccion limita la idea: no toda caída es precio de admisión (Japón); Housel no distingue volatilidad de destrucción de valor."
+   }
+  ],
+  "nota": "Matiz. Estructura y lados correctos; el pie omite la salvedad del autocorreccion."
+ },
+ "243f8c24-5b1e-4093-ac08-6cb9755c9dbe": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE. La figura no recoge la secuencia de la lección (educación/costes, innovación/producción, comercio/militar, moneda de reserva): los 4 pasos son vacíos o inventados ('Después, el cambio de orden', primer paso repetido). Pie sin salvedad (sesgo pro-chino, demografía).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Cómo asciende el retador, según Dalio",
+   "pie": "Tesis de Dalio con China como caso; se discute su sesgo pro-chino y se le reprocha omitir la demografía.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Educación y costes",
+      "d": "Primero asciende en educación y competitividad de costes"
+     },
+     {
+      "t": "Innovación y producción",
+      "d": "Luego en innovación tecnológica y producción económica"
+     },
+     {
+      "t": "Comercio y fuerza militar",
+      "d": "Después en comercio global y fortaleza militar"
+     },
+     {
+      "t": "Moneda de reserva",
+      "d": "Al final desafía el estatus de moneda de reserva del dominante",
+      "tono": "a"
+     }
+    ]
+   }
+  }
+ },
+ "7c5b8115-fac0-4a7d-8d6e-31c096b55b36": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Según Covey, la persona proactiva trabaja en el círculo de influencia y, con ello, este tiende a crecer.",
+    "nuevo": "Según Covey, quien es proactivo trabaja en el círculo de influencia y este tiende a crecer. Libro de autoayuda, sin experimentos.",
+    "motivo": "El autocorreccion: se apoya en anécdotas, no en experimentos que prueben el efecto; la situación pesa más de lo que sugiere."
+   }
+  ],
+  "nota": "Matiz. Circulos bien ordenados (preocupación exterior, influencia dentro, anidados como en el texto); el pie omite la salvedad."
+ },
+ "dda54905-3042-4862-84f1-466a0d85f408": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Cifras literales (66 de 80, 7, 7), pie con la salvedad del estudio pequeño y de la carta de derivación. Muestra la evidencia, no el mecanismo (historia -> hipótesis), pero es fiel."
+ },
+ "08fe0e31-88c4-48b4-8d99-6fb68dd00a38": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Asociación no es causa: la violencia puede indicar lo radical del programa (lectura nuestra). Igualar no es mejorar.",
+    "nuevo": "En parte lectura nuestra. Asociación no es causa: la violencia puede indicar lo radical del programa. Igualar no es mejorar.",
+    "motivo": "'Deliberado' y 'efecto colateral' son lectura de la biblioteca; el autocorreccion advierte de que asociación no prueba causa."
+   }
+  ],
+  "nota": "Matiz. Lados correctos; el pie solo marcaba como lectura propia una parte (lo deliberado/colateral también lo es)."
+ },
+ "b72e431d-c712-4fb2-9f1c-69ab17652758": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE (idea central ausente). La figura solo contrapone 'pasivo' frente a 'activo' y omite el mecanismo (predicciones hacia abajo, error hacia arriba); 'reacciona a la entrada sensorial' no está en la lección. Pie sin las críticas del autocorreccion.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Cómo percibe una mente predictiva, según Clark",
+   "pie": "Tesis de Clark, debatida: casi infalseable y quizá una metáfora matemática más que una descripción literal del cerebro.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Niveles altos predicen",
+      "d": "Envían predicciones a los niveles inferiores"
+     },
+     {
+      "t": "Niveles bajos responden",
+      "d": "Solo con el error de predicción: lo esperado menos lo recibido"
+     },
+     {
+      "t": "Sube la sorpresa",
+      "d": "Por la jerarquía cortical sube lo que no se pudo anticipar",
+      "tono": "info"
+     },
+     {
+      "t": "Se actualiza el modelo",
+      "d": "Minimizando el error de predicción",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "233d9f41-7519-457c-b3c1-79496fff59ba": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE. El lado derecho ('la conciencia que observa', 'más allá de esa construcción') no está en la lección: Tolle propone reconocer el ego como construcción, no destruirlo. Tono 'mal'/'ok' no respaldados y pie sin la salvedad (ego universalmente problemático, riesgo de desestabilizar).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "El ego según Tolle",
+   "pie": "Tesis de Tolle; se discute: un ego estable es necesario y la disolución del ego puede desestabilizar a personas frágiles.",
+   "datos": {
+    "izq": {
+     "t": "Ego tomado por el yo real",
+     "tono": "psi",
+     "items": [
+      "Se cree la realidad de quién somos",
+      "Necesita diferenciarse y ser validado",
+      "Reacciona con intensidad si se amenaza su imagen"
+     ]
+    },
+    "der": {
+     "t": "Ego visto como construcción",
+     "tono": "ok",
+     "items": [
+      "Se ve como narrativa mental",
+      "Pierde su poder compulsivo",
+      "No desaparece: sigue siendo útil para funcionar"
+     ]
+    }
+   }
+  }
+ },
+ "4ae18dec-d5a2-4c02-87b8-b0fd5e20346e": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Construye riqueza",
+    "nuevo": "El dinero fluye hacia él",
+    "motivo": "La idea central de la lección es que el dinero fluye de consumidores a productores; 'Construye riqueza' es vago."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "DeMarco: la dicotomía fundamental.",
+    "nuevo": "DeMarco: dicotomía útil pero simplista; en realidad todos somos a la vez consumidores y productores.",
+    "motivo": "El autocorreccion: la dicotomía es heurística y simplista, todos somos ambos."
+   }
+  ],
+  "nota": "Matiz. Lados correctos; faltaba la idea del flujo del dinero y la salvedad."
+ },
+ "cfecd325-9718-4685-8910-15f6965c47e1": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Según Wiener, comunicar y controlar son dos caras de un mismo proceso. El hospital es un ejemplo propio de la lección.",
+    "nuevo": "Según Wiener, comunicar y controlar son dos caras de un proceso. Analogía con límites; el hospital es ejemplo propio.",
+    "motivo": "El autocorreccion limita la analogía máquina-sociedad y que reducir todo a fallo de comunicación oculta conflictos de intereses."
+   }
+  ],
+  "nota": "Matiz. Bucle mensaje-acción-noticias respaldado por el texto (cierre algo inferido); falta la salvedad en el pie."
+ },
+ "be3edb9e-3f18-4bdf-971c-05b588375a0f": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE (idea central ausente). La columna 'Según De Becker' dice solo 'evidencia empírica en contra' (vacío) y 'no siempre literal'; falta la distinción expresiva/operativa, la especificidad como indicador y la regla engage and enrage. Tono 'mal' a la creencia popular no respaldado. Pie sin la salvedad sobre violencia doméstica.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Amenaza expresiva y amenaza operativa",
+   "pie": "Según De Becker. Su regla de no responder puede fallar en violencia doméstica; no distingue tipos de relación.",
+   "datos": {
+    "izq": {
+     "t": "Expresiva",
+     "tono": "mute",
+     "items": [
+      "Comunica emoción, no anuncia un plan",
+      "Busca recuperar control simbólico",
+      "Responder suele escalarla (engage and enrage)"
+     ]
+    },
+    "der": {
+     "t": "Operativa",
+     "tono": "mal",
+     "items": [
+      "Detalles específicos: objetivo, método, tiempo",
+      "Sin condiciones",
+      "Acompañada de preparativos y cambios de conducta",
+      "Quien ejecuta rara vez la anuncia"
+     ]
+    }
+   }
+  }
+ },
+ "5383ceb4-c2cb-4229-8130-28ecc6254dfd": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "titulo",
+    "antiguo": "El placer acompaña a la actividad",
+    "nuevo": "Para Aristóteles, el placer acompaña a la actividad",
+    "motivo": "Es la posición de Aristóteles, no un hecho."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Los libros VII y X se interpretan de modo distinto; la medida del hombre bueno es circular.",
+    "nuevo": "Según Aristóteles. Los libros VII y X se interpretan de modo distinto; la medida del hombre bueno es circular.",
+    "motivo": "El autocorreccion discute la compatibilidad de VII y X y la circularidad."
+   }
+  ],
+  "nota": "Matiz. Nodos fieles; la tesis aparecía como hecho en título y pie sin atribución."
+ },
+ "888f8fc8-281e-4988-83d0-d12a871fc5e9": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Orden fiel (peligro del martillo, reunir modelos, reconocer estructura, combinar); tonos respaldados; pie con la salvedad del autocorreccion."
+ },
+ "ef90632c-7b2b-4208-8acb-cee090590b47": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE (idea central ausente). La pirámide es fiel pero solo recoge un mecanismo secundario (jerarquía de metas); falta la definición central, pasión (constancia de dirección) + perseverancia, de la que depende toda la lección. Pie correcto.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Grit según Duckworth",
+   "pie": "La escala mide autopercepción y el estudio de 2007 muestra asociaciones, no que fomentar el grit mejore resultados.",
+   "datos": {
+    "centro": "Grit",
+    "nodos": [
+     {
+      "t": "Pasión",
+      "d": "Constancia de dirección: interés estable durante años",
+      "tono": "info"
+     },
+     {
+      "t": "Perseverancia",
+      "d": "Seguir ante el aburrimiento, el fracaso o la duda",
+      "tono": "info"
+     },
+     {
+      "t": "Jerarquía de metas",
+      "d": "Objetivos cercanos subordinados a una meta final lejana",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "b83249cc-3e36-4eec-8b47-2bd42fed1534": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Bebé feo y bestia hambrienta con ítems literales del texto; pie con el sesgo de superviviente y el límite del criterio."
+ },
+ "b9318142-a836-493d-8c7b-72c98bede491": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Criterios fieles, atribuidos como heurísticas propias en el pie. Omite el criterio de coherencia (misma exigencia a lo que conviene), que podría añadirse (no grave)."
+ },
+ "8c66730a-1fa4-4d37-888e-0c6494c5054f": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Espectro participa-modula-constituye fiel a la distinción del texto; pie con hipótesis discutida y tesis de la autora."
+ },
+ "298bfc4d-f4db-4770-a19a-fed0a59a51dd": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.izq.items[0]",
+    "antiguo": "Un solo stop, por ejemplo al 6 %",
+    "nuevo": "Un solo stop al 6 %",
+    "motivo": "Texto: 'un stop único al 6%'."
+   },
+   {
+    "ruta": "datos.izq.items[1]",
+    "antiguo": "El del primer libro",
+    "nuevo": "Lo ejecutan las correcciones normales",
+    "motivo": "Texto: mantiene la mitad durante correcciones normales que habrían ejecutado un stop único."
+   },
+   {
+    "ruta": "datos.der.items[0]",
+    "antiguo": "Divide la posición en mitades",
+    "nuevo": "Mitades con stops al 4 % y al 8 %",
+    "motivo": "Cifras de la lección."
+   },
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "Cada mitad con su stop",
+    "nuevo": "Mismo riesgo neto del 6 %",
+    "motivo": "Texto: el resultado neto es el mismo 6 % de riesgo."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Minervini: bracketing.",
+    "nuevo": "Según Minervini. Exige disciplina y seguimiento: puede ser contraproducente para traders poco experimentados.",
+    "motivo": "El autocorreccion: complejidad operativa que Minervini no aborda."
+   }
+  ],
+  "nota": "Matiz. La figura era correcta pero sin el contenido (4 % y 8 %, mismo riesgo neto, correcciones normales) y con pie vacío ('bracketing')."
+ },
+ "c394f33d-43e5-4b78-8826-cf03af0cf295": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Cadena fiel (decide bien, suma, resultado que nadie quería, restricciones) y pie que declara la analogía como lectura de la lección y la salvedad."
+ },
+ "800b513c-5125-4297-894c-02acaa4b2c41": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Pasos fieles al procedimiento descrito; pie con el método sin validar y el riesgo de sesgo de recuerdos. (El último paso mezcla utilidad y adaptación, sin falsear.)"
+ },
+ "2f41f601-c761-4e70-886c-f2b985bec62b": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE. Los pasos no son un proceso: 'no eran economistas profesionales' no lleva a 'anticipan la economía clásica'. La tesis de Chafuen aparece como hecho (tono ok) sin la salvedad de la falacia genealógica, y el pie se limita a 'Siglos XVI-XVII'. 'Escuela de Salamanca' tampoco es expresión de la lección.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Los escolásticos salmantinos, según Chafuen",
+   "pie": "Tesis de Chafuen: que dijeran algo parecido no prueba influencia; puede ser convergencia independiente.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Casos de conciencia",
+      "d": "Confesores y moralistas resolvían: ¿es lícito este precio? ¿y el interés?"
+     },
+     {
+      "t": "De los casos a los principios",
+      "d": "La casuística los forzó a construir teoría desde lo concreto"
+     },
+     {
+      "t": "Análisis que se anticipa",
+      "d": "Azpilcueta (dinero y precios), Molina (valor subjetivo)",
+      "tono": "info"
+     },
+     {
+      "t": "Olvido",
+      "d": "Leyenda Negra, ruptura ilustrada y narrativa weberiana"
+     },
+     {
+      "t": "Rehabilitación",
+      "d": "En el siglo XX, con Schumpeter, Grice-Hutchinson y los austríacos",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "5045a183-a5ea-4d83-90af-6f571672b372": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Grave (afirmación como hecho y sin salvedad). 'Una sola explicación para todo' presenta como hecho una tesis que el autocorreccion trata como abierta; el mapa de 5 etiquetas sin descripción no muestra el continuo gradual vida-mente-consciencia que es la idea de la lección.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "Vida, mente y consciencia según el FEP",
+   "pie": "El FEP es una tesis aún abierta: valioso como marco heurístico, con riesgo de sobreventa como teoría total.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Un solo principio",
+      "d": "Minimizar energía libre variacional"
+     },
+     {
+      "t": "Vida",
+      "d": "Minimización persistente por encima de cierto umbral de complejidad"
+     },
+     {
+      "t": "Mente",
+      "d": "Minimización con un modelo generativo jerárquico",
+      "tono": "info"
+     },
+     {
+      "t": "Consciencia",
+      "d": "Quizá minimización con metarrepresentación recursiva; cada salto es gradual",
+      "tono": "psi"
+     }
+    ]
+   }
+  }
+ },
+ "33e812ba-5bf4-4dc8-86d3-c90b75f95d59": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "titulo",
+    "antiguo": "Precursores de emociones humanas",
+    "nuevo": "Precursores de emociones, según de Waal",
+    "motivo": "Es la tesis de de Waal, no un hecho; los casos están discutidos."
+   }
+  ],
+  "nota": "Matiz. Título como hecho; el pie ya recoge las discusiones."
+ },
+ "a175d8b2-21bc-4074-8a1e-587ec2002cf7": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.tono",
+    "antiguo": "mal",
+    "nuevo": "a",
+    "motivo": "La lección presenta la responsabilidad como contrapartida de la autonomía, no como algo condenable."
+   }
+  ],
+  "nota": "Matiz (tono). Contenido y pie fieles; 'mal' en la cara de responsabilidad no está respaldado."
+ },
+ "6035283e-13ae-4cd0-8b21-8d3630f3888a": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Dos miradas fieles al texto; pie con la salvedad de autoinformes transversales y estudios longitudinales."
+ },
+ "6d1bed8c-e241-4c16-847b-6af9a6fe3465": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz-grave (idea central parcial). La curva ilustrativa solo muestra la forma; falta el desplazamiento 1960-2010, que es lo que da título e idea a la lección. Pie correcto.",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "pasos",
+   "titulo": "La curva de Preston y su desplazamiento",
+   "pie": "Asociación entre países, no prueba causalidad; atribuir el desplazamiento al conocimiento es una hipótesis razonable.",
+   "datos": {
+    "pasos": [
+     {
+      "t": "Ingreso y esperanza de vida",
+      "d": "Preston los dibujó en 1975 para distintos países"
+     },
+     {
+      "t": "Forma de la curva",
+      "d": "Ingreso bajo: grandes ganancias. Ingreso alto: ganancias pequeñas"
+     },
+     {
+      "t": "1960 frente a 2010",
+      "d": "La curva entera se desplazó hacia arriba",
+      "tono": "info"
+     },
+     {
+      "t": "Posible causa",
+      "d": "Conocimiento y progreso técnico, no solo dinero",
+      "tono": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "17b07cff-84b1-4444-844f-586db9d4ee97": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "pie",
+    "antiguo": "Idea del segundo hábito: primero en la mente y después en la realidad.",
+    "nuevo": "Idea de Covey (segundo hábito). El libro ofrece poca evidencia de que escribir una misión mejore la vida.",
+    "motivo": "El autocorreccion: una misión no garantiza mejores decisiones y hay poca evidencia."
+   }
+  ],
+  "nota": "Matiz. Estructura respaldada; el pie omitía la salvedad."
+ },
+ "554a74ff-60b2-467a-bcac-609daded475f": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "GRAVE. La figura reparte los factores en 'predecibles' (tendencias) frente a 'inciertas' ('no se pueden prever'), lo que no dice la lección: las tendencias no son garantizadas, los hechos predeterminados no aparecen y falta la idea central (tres tipos y las incertidumbres críticas como eje de la matriz 2×2).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "mapa",
+   "titulo": "Las fuerzas motrices de Schwartz",
+   "pie": "Clasificación de Schwartz; en la práctica muchos factores son ambiguos y depende de la información disponible.",
+   "datos": {
+    "centro": "Fuerzas motrices",
+    "nodos": [
+     {
+      "t": "Hechos predeterminados",
+      "d": "En marcha y de dirección predecible; en todos los escenarios",
+      "tono": "ok"
+     },
+     {
+      "t": "Tendencias",
+      "d": "Con momentum, pero su continuación no está garantizada",
+      "tono": "info"
+     },
+     {
+      "t": "Incertidumbres críticas",
+      "d": "Mayor impacto y mayor incertidumbre; ejes de los escenarios",
+      "tono": "mal"
+     },
+     {
+      "t": "Matriz 2×2",
+      "d": "Dos incertidumbres críticas dan cuatro escenarios distintos",
+      "tono": "a"
+     }
+    ]
+   }
+  }
+ },
+ "0b2f7018-b66a-4726-a0da-7caf3006e556": {
+  "estado": "REHACER",
+  "fixes": [],
+  "nota": "Matiz-fuerte (no grave). La figura presenta 'menos es más' sin la condición que la lección subraya (incertidumbre frente a riesgo) y su pie omite que la tesis es condicional y el ejemplo 1/N, débil. Los ítems tampoco aportaban nada ('Menos es más' repetido).",
+  "nueva_figura": {
+   "tipo": "diagrama",
+   "plantilla": "comparar",
+   "titulo": "Menos es más solo con incertidumbre",
+   "pie": "Tesis de Gigerenzer, condicional; el ejemplo de 1/N es más débil de lo que él presenta (falla en crashes).",
+   "datos": {
+    "izq": {
+     "t": "Riesgo calculable",
+     "tono": "info",
+     "items": [
+      "Distribuciones conocidas",
+      "Más información sí ayuda",
+      "Los modelos complejos son superiores"
+     ]
+    },
+    "der": {
+     "t": "Incertidumbre genuina",
+     "tono": "ok",
+     "items": [
+      "Distribuciones desconocidas",
+      "Ignorar información suele mejorar",
+      "Domina la simplicidad robusta"
+     ]
+    }
+   }
+  }
+ },
+ "e1611e06-2b35-4884-8423-003c8f06d48b": {
+  "estado": "CORREGIR",
+  "fixes": [
+   {
+    "ruta": "datos.der.items[1]",
+    "antiguo": "El miedo y otras emociones",
+    "nuevo": "El miedo y la ambición",
+    "motivo": "El texto habla de 'los dos demonios gemelos': miedo y ambición; 'otras emociones' no está."
+   },
+   {
+    "ruta": "pie",
+    "antiguo": "Weinstein: no es la información ni la suerte.",
+    "nuevo": "Weinstein: no es la información ni la suerte. El sistema se analizó con mercados de 1970-1990 y puede fallar hoy.",
+    "motivo": "Autocorreccion: supone que el sistema funciona igual en todos los ciclos."
+   }
+  ],
+  "nota": "Matiz. Recoge solo el primer párrafo (omite la solución mecánica), pero lo dicho es fiel. Se corrige 'otras emociones' y el pie sin salvedad."
+ },
+ "9abbf6b8-2754-4fc7-840c-e16067919324": {
+  "estado": "OK",
+  "fixes": [],
+  "nota": "Espectro experimento-hipótesis coherente con la separación de niveles del texto; pie con la salvedad (analogía, sin comparación controlada)."
+ }
+}

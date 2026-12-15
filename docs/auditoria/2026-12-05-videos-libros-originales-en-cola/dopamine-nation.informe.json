@@ -1,0 +1,42 @@
+{
+ "libro": "Dopamine Nation (Anna Lembke)",
+ "hallazgos": [
+  {
+   "pieza": "fondo-02",
+   "lesson_id": "b0e2ad69-dfbb-4fed-9edb-888e3c9390b9",
+   "severidad": "ERROR",
+   "frase": "La cocaína bloquea la recaptación de dopamina, produciendo niveles 3-5 veces superiores a cualquier recompensa natural.",
+   "problema": "Cifra no coincide con la que da el propio libro. Lembke (con datos de ratas) da aumentos sobre la línea base: chocolate +55 %, sexo +100 %, nicotina +150 %, cocaína +225 %, anfetamina +1000 %. La cocaína queda ~2 veces por encima del aumento del sexo, no 3-5 veces por encima de 'cualquier recompensa natural'; el salto de un orden de magnitud es el de la anfetamina.",
+   "correcto": "Según el libro: cocaína eleva la dopamina basal un 225 % (≈3,25 veces la línea base) frente a +100 % del sexo y +55 % del chocolate, en estudios con ratas.",
+   "evidencia": "https://www.npr.org/sections/health-shots/2021/08/25/1030930259/in-dopamine-nation-overabundance-keeps-u-s-craving-more ; https://www.goodreads.com/notes/59045417-dopamine-nation/146983311-lukas-bakos/ecbd13c6-4ccb-4ab3-b023-5e40a4c6066e"
+  },
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "150d1661-90bb-4b63-add7-f24e40ac6a79",
+   "severidad": "ERROR",
+   "frase": "La duración de 4 semanas no es arbitraria — es el tiempo aproximado que los estudios de neuroimagen muestran necesario para que la densidad de receptores de dopamina comience a recuperarse hacia niveles normales.",
+   "problema": "Justificación atribuida al libro que no es la del libro. Lembke basa el mes de abstinencia en su experiencia clínica y en el estudio de Brown y Schuckit (1988) sobre hombres deprimidos alcohólicos, cuya depresión remitió en ~80 % tras 4 semanas sin beber. Los estudios PET de Volkow muestran recuperación parcial del sistema dopaminérgico tras meses (≥9 meses en metanfetamina), no en 4 semanas.",
+   "correcto": "Lembke: un mes suele bastar en la práctica clínica para restaurar el equilibrio; se apoya en Brown y Schuckit (depresión inducida por alcohol que remite a las 3-4 semanas), no en neuroimagen de receptores.",
+   "evidencia": "https://therapiststips.substack.com/p/book-review-dopamine-nation-by-anna ; https://www.artofmanliness.com/health-fitness/health/do-you-need-to-take-a-dopamine-fast/ ; https://www.eurekalert.org/news-releases/485990"
+  },
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "150d1661-90bb-4b63-add7-f24e40ac6a79",
+   "severidad": "DUDA",
+   "frase": "Lo que Lembke documenta con casos clínicos es que muchos de sus pacientes, tras 4 semanas de abstinencia, descubren que su problema original ha cambiado de naturaleza: lo que parecía una adicción irreversible resulta ser una desensibilización reversible que la abstinencia puede corregir.",
+   "problema": "Distorsiona el argumento del libro. Lo que Lembke señala es que, tras un mes de abstinencia, muchos pacientes ven desaparecer la ansiedad/depresión que atribuían a un trastorno de base, porque la causaba el propio consumo. No presenta la adicción como 'desensibilización reversible' frente al modelo de enfermedad crónica.",
+   "correcto": "El hallazgo de Lembke (apoyado en Brown y Schuckit) es que síntomas psiquiátricos como la depresión remiten con la abstinencia; la abstinencia de 30 días es un reset y un experimento diagnóstico.",
+   "evidencia": "https://therapiststips.substack.com/p/book-review-dopamine-nation-by-anna"
+  },
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+   "severidad": "DUDA",
+   "frase": "las tasas de depresión, ansiedad, suicidio y adicción están en máximos históricos.",
+   "problema": "Exageración que puede inducir a error, al menos para el suicidio. Según la OMS, la tasa mundial de suicidio bajó un 36 % entre 2000 y 2019 (solo subió en las Américas). Lembke habla de tasas en aumento, sobre todo en países ricos y EE. UU., no de máximos históricos mundiales.",
+   "correcto": "OMS: la tasa mundial de suicidio estandarizada por edad bajó un 36 % entre 2000 y 2019; en las Américas subió un 17 %.",
+   "evidencia": "https://www.who.int/news/item/17-06-2021-one-in-100-deaths-is-by-suicide"
+  }
+ ],
+ "comprobado": "Web: cifras de dopamina (NPR y una nota de lector de Goodreads), base del mes de abstinencia (reseñas citan a Brown y Schuckit), tasas de suicidio de la OMS, plazos de recuperación en PET (Volkow). Sin acceso al texto del libro: el detalle de los días 10-14 y la terminología 'dopamine fast' quedaron de memoria. WebFetch y curl estaban bloqueados; solo funcionó la búsqueda."
+}

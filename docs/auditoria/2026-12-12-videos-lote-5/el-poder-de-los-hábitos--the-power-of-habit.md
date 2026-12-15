@@ -1,0 +1,59 @@
+# El poder de los hábitos (The Power of Habit)
+
+## presentacion — El poder de los hábitos (The Power of Habit) (lesson_id )
+
+Del libro El poder de los hábitos, de Charles Duhigg.
+Divulgación periodística sobre cómo funcionan los hábitos: el bucle de señal, rutina y recompensa, el antojo, el cambio de rutina, los hábitos clave y la fuerza de voluntad. Sus casos son relatos periodísticos, no pruebas, y parte de la base científica que cita está discutida.
+El bucle del hábito: señal, rutina y recompensa. Según Duhigg, un hábito es un circuito de señal, rutina y recompensa que, de tanto repetirse, se ejecuta de forma casi automática y ahorra al cerebro el esfuerzo de decidir.
+El antojo: lo que sostiene el hábito es anticipar la recompensa. Según Duhigg, un hábito se consolida cuando la señal despierta el antojo, la anticipación de la recompensa; entender qué sensación se busca importa más que juzgar la rutina visible.
+Regla de oro: conservar señal y recompensa, cambiar la rutina. Según Duhigg, para cambiar un hábito conviene mantener la señal y la recompensa y sustituir la rutina; la creencia en el cambio, a menudo sostenida por otras personas, es un ingrediente más.
+Hábitos clave: cuando un cambio pequeño arrastra a otros. Según Duhigg, algunos hábitos clave desencadenan cambios en otras áreas mediante pequeñas victorias y nuevas rutinas; conviene apostar por pocos puntos de apoyo antes que reformarlo todo.
+Fuerza de voluntad: ¿músculo que se fatiga o habilidad entrenable?. Según Duhigg, la fuerza de voluntad es una habilidad entrenable que parece fatigarse con el uso; por eso conviene preparar de antemano la respuesta a los momentos difíciles.
+Cada idea, con su matiz, en Mente Fría.
+
+## fondo-01-el-bucle-del-habito-senal-rutina-y-recompens — El bucle del hábito: señal, rutina y recompensa (lesson_id defccf48-4686-487a-8232-a1e8d9814650)
+
+Según Duhigg, un hábito es un circuito de señal, rutina y recompensa que, de tanto repetirse, se ejecuta de forma casi automática y ahorra al cerebro el esfuerzo de decidir.
+Del libro El poder de los hábitos, de Charles Duhigg.
+Duhigg sostiene que un hábito es, en esencia, un circuito de tres piezas. La señal es el disparador que pone en marcha la conducta; la rutina es la conducta misma, que puede ser física, mental o emocional; y la recompensa es lo que el cerebro registra como beneficio y le sirve para decidir si ese circuito merece repetirse. Al repetirse muchas veces, el conjunto deja de pasar por la deliberación y se ejecuta casi solo.
+El libro apoya esta idea en investigación de laboratorio con animales y con pacientes que habían perdido memoria por un daño cerebral, y la vincula con regiones profundas del cerebro llamadas ganglios basales. La utilidad que subraya es de economía: si el cerebro tuviera que decidir de nuevo cada paso de cada mañana, se agotaría, así que convierte las secuencias frecuentes en automatismos. Un hábito no se borra una vez formado; el libro insiste en que el circuito permanece y que lo que cabe es sustituir la rutina.
+Esta lección propone un ejemplo propio para ver las tres piezas. Quien al llegar a casa (señal) se sirve algo de picar frente a la televisión (rutina) y obtiene un descanso placentero (recompensa) tiene un bucle completo, aunque nunca lo haya decidido. Nombrar cada pieza por separado es el primer paso para poder tocar alguna.
+Una implicación general es que buena parte de lo que hacemos a diario no es fruto de decisiones frescas, sino de circuitos aprendidos, y que cambiar la conducta pasa más por entender ese circuito que por apelar al deseo de ser distinto.
+¿Qué tres piezas componen el bucle del hábito según Duhigg?
+La respuesta: Un disparador que inicia la conducta, la conducta repetida en sí y un beneficio que refuerza que el circuito se repita. El bucle es señal, rutina y recompensa.
+Esto conecta con Clear, cuyo libro sobre hábitos puede leerse junto a este como una elaboración práctica del mismo terreno, y con Kahneman, cuya distinción entre un pensar rápido y automático y otro lento y deliberado ayuda a situar por qué los hábitos ahorran esfuerzo. También puede leerse junto a Heath, que escribió sobre cómo facilitar el cambio de conducta. Es una lectura propia de esta lección: no se atribuye a esos autores una opinión sobre el libro de Duhigg.
+El matiz. Es divulgación periodística, no un estudio original: Duhigg reúne investigación ajena y casos contados a partir de entrevistas, y simplifica. El bucle de tres piezas es una descripción útil, pero la relación con regiones concretas del cerebro es una versión simplificada de una neurociencia más compleja. Además, no todas las conductas repetidas tienen una recompensa nítida ni se disparan por una sola señal, y los hábitos complejos, como hacer ejercicio con regularidad, mezclan metas conscientes y contexto. Tómese como modelo de trabajo, no como mecánica demostrada.
+Elige un hábito pequeño que quieras entender, por ejemplo mirar el móvil nada más despertar, y anota durante un par de días qué ocurrió justo antes, qué hiciste exactamente y qué sentiste después. Con eso tendrás señal, rutina y recompensa en papel.
+Más ideas como esta, en Mente Fría.
+
+## fondo-02-el-antojo-lo-que-sostiene-el-habito-es-antic — El antojo: lo que sostiene el hábito es anticipar la recompensa (lesson_id 9d3dc4cb-d563-4a82-8409-515670444d96)
+
+Según Duhigg, un hábito se consolida cuando la señal despierta el antojo, la anticipación de la recompensa; entender qué sensación se busca importa más que juzgar la rutina visible.
+Del libro El poder de los hábitos, de Charles Duhigg.
+¿Qué papel atribuye Duhigg al antojo en el hábito?
+Duhigg sostiene que el bucle no se mantiene solo por repetición: lo que lo vuelve fuerte es el antojo, es decir, la anticipación de la recompensa que la señal empieza a provocar. Al principio la satisfacción llega después de la rutina; con el tiempo, el cerebro la espera ya al percibir la señal, y esa expectativa genera un impulso que empuja a ejecutar la rutina casi sin pensar. Un hábito se consolida, según el libro, cuando ese deseo anticipado se instala.
+El libro ilustra la idea con casos de mercadotecnia, como la campaña de un dentífrico y el de un ambientador que fracasó al presentarse como eliminador de olores y funcionó mejor al reposicionarse como un toque final agradable tras limpiar. La lectura que propone es que los productos triunfan cuando enlazan con un antojo, como una sensación de frescor o de tarea terminada, y no solo con una función. Esta lección toma esos casos como ilustraciones que el libro cuenta, no como pruebas.
+Lo que se sigue es que la recompensa que realmente buscamos puede no ser la que creemos. Quien picotea a media tarde puede no tener hambre, sino necesitar una pausa o compañía. Si no se identifica el antojo real, se tiende a atacar la rutina visible sin éxito.
+Una implicación general es que, para entender una conducta repetida, conviene preguntarse qué sensación se persigue antes de juzgar la conducta misma.
+La respuesta: Es la anticipación de la recompensa que la señal empieza a provocar y que impulsa a ejecutar la rutina casi sin deliberar. El antojo es la expectativa de la recompensa disparada por la señal.
+Puede leerse junto a Deci y Pink, que se ocupan de qué mueve a las personas a actuar, y junto a Cialdini, cuyo trabajo sobre influencia permite pensar cómo se apoyan las campañas en deseos ya existentes. Es una lectura propia de esta lección: no se atribuye a esos autores una posición sobre el antojo tal como lo plantea Duhigg.
+El matiz. Los casos de mercadotecnia proceden de relatos periodísticos y de fuentes ligadas a las propias empresas, que tienden a contar los éxitos con una narrativa limpia; es difícil saber cuánto del resultado se debió al antojo y cuánto a la publicidad, el precio o la época. Además, antojo es un concepto que el libro maneja de forma intuitiva, y la psicología distingue entre querer algo y disfrutarlo, por lo que anticipar una recompensa no se reduce a un único mecanismo. Conviene leerlo como una hipótesis plausible, no como una demostración.
+La próxima vez que sientas el impulso de una rutina que quieres cambiar, detente un minuto y escribe qué sensación estabas buscando. Por ejemplo, si te levantas a por un café sin ganas, apunta si buscabas energía, una pausa o charlar con alguien.
+Más ideas como esta, en Mente Fría.
+
+## fondo-03-regla-de-oro-conservar-senal-y-recompensa-ca — Regla de oro: conservar señal y recompensa, cambiar la rutina (lesson_id 5a2f7f50-080a-4d5a-8574-36f1fc15b197)
+
+Según Duhigg, para cambiar un hábito conviene mantener la señal y la recompensa y sustituir la rutina; la creencia en el cambio, a menudo sostenida por otras personas, es un ingrediente más.
+Del libro El poder de los hábitos, de Charles Duhigg.
+¿Qué aspectos sugiere observar el libro para aislar la señal de un hábito?
+Duhigg propone lo que llama la regla de oro del cambio de hábitos: para cambiar uno no se elimina el circuito, sino que se mantienen la señal y la recompensa y se sustituye la rutina. Si el antojo sigue satisfecho por otro camino, el circuito sigue funcionando y la nueva conducta puede ocupar el lugar de la antigua. Esto encaja con su idea de que los hábitos no desaparecen, solo se reemplazan.
+El apéndice del libro convierte esto en un método de varios pasos: identificar la rutina, probar distintas recompensas para descubrir qué antojo satisface, aislar la señal y escribir un plan. Para la señal sugiere fijarse en cinco aspectos: el lugar, la hora, el estado emocional, las personas presentes y la acción inmediatamente anterior. Probar recompensas funciona como un pequeño experimento: se ensaya una alternativa y se observa si el impulso se calma.
+El libro añade que la sustitución puede no bastar en momentos de estrés y que la creencia de que el cambio es posible es un ingrediente decisivo; en ese punto recurre a los programas de apoyo grupal para dejar el alcohol como ejemplo de cómo la comunidad sostiene esa creencia. Esta lección presenta ese ejemplo como lo que el libro cuenta, no como un veredicto sobre la eficacia de esos programas.
+Una implicación general es que cambiar la conducta es más viable cuando se ofrece algo a cambio de la rutina que cuando solo se pide renunciar.
+La respuesta: El lugar, la hora, el estado emocional, las personas presentes y la acción inmediatamente anterior a la rutina. Los cinco aspectos de la señal son lugar, hora, estado emocional, personas y acción previa.
+Esto puede leerse junto a Clear, que también propone trabajar con las partes del hábito en lugar de apelar solo a la determinación, a Heath, que escribió sobre cómo facilitar el cambio, y a Patterson y sus colaboradores, que tratan la influencia sobre conductas difíciles. Es una lectura propia de esta lección: no se afirma qué opinan esos autores del método de Duhigg.
+El matiz. La regla funciona como una heurística, no como una ley: el libro la ilustra sobre todo con casos y no con ensayos controlados propios. Hay hábitos, como las adicciones graves, donde sustituir la rutina no reemplaza al tratamiento clínico, y no siempre existe una alternativa que dé la misma recompensa, por ejemplo cuando esta es química. Además, la eficacia de los programas de apoyo grupal para el alcohol es un tema estudiado con resultados discutidos, y el libro no lo resuelve.
+Prueba el método con un hábito menor: si tras comer te levantas a por algo dulce, anota la hora y el lugar de la señal y, durante unos días, ensaya una alternativa distinta cada vez, como un té o una charla corta, comprobando si el impulso se calma al rato.
+¿En qué consiste la regla de oro del cambio de hábitos que propone Duhigg?
+La respuesta: En mantener la señal y la recompensa y sustituir solo la rutina, de modo que el circuito siga satisfaciendo el mismo antojo. La regla conserva señal y recompensa y cambia la rutina.
+Más ideas como esta, en Mente Fría.

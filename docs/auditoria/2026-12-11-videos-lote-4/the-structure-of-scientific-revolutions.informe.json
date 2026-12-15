@@ -1,0 +1,87 @@
+{
+ "libro": "The Structure of Scientific Revolutions",
+ "hallazgos": [
+  {
+   "pieza": "fondo-02",
+   "lesson_id": "1cc7a604-79f5-415f-bf40-6a1ea4de7a85",
+   "severidad": "ERROR",
+   "frase": "La ciencia normal de Kuhn conecta directamente con la distinción de Kahneman entre dominios amables y dominios perversos (Thinking, Fast and Slow, Lección 9): la ciencia normal opera en un dominio amable — los problemas tienen solución, el feedback es claro, la experiencia produce expertise genuina.",
+   "problema": "La distinción entre entornos de aprendizaje «amables» (kind) y «perversos» (wicked) no es de Kahneman: la introdujo Robin Hogarth en Educating Intuition (2001) y la popularizó David Epstein en Range. Kahneman (con Klein, 2009, y en Pensar rápido, pensar despacio) habla de entornos de alta o baja validez/regularidad, sin esos términos.",
+   "correcto": "Atribuir a Hogarth (2001); de Kahneman y Klein puede citarse la idea de que la intuición experta solo es fiable en entornos regulares con feedback rápido.",
+   "evidencia": "https://davidepstein.substack.com/p/kind-and-wicked-learning-environments ; https://www.psychologicalscience.org/journals/current-directions/0963721415591878/"
+  },
+  {
+   "pieza": "presentacion",
+   "lesson_id": "",
+   "severidad": "DUDA",
+   "frase": "Las revoluciones científicas no se completan cuando los defensores del viejo paradigma se convencen. Se completan cuando se jubilan.",
+   "problema": "En la presentación va en la misma serie que citas literales de Kuhn, pero no es una frase de Kuhn. Es una paráfrasis del «principio de Planck», que Kuhn cita en el capítulo XII, y Planck no dice que se jubilen sino que mueren. Kuhn además lo matiza: las conversiones ocurren poco a poco.",
+   "correcto": "Planck, citado por Kuhn: una nueva verdad científica no triunfa convenciendo a sus oponentes, sino porque estos acaban muriendo y crece una nueva generación familiarizada con ella.",
+   "evidencia": "https://litcharts.com/lit/the-structure-of-scientific-revolutions/chapter-12-the-resolution-of-revolutions"
+  },
+  {
+   "pieza": "presentacion",
+   "lesson_id": "",
+   "severidad": "DUDA",
+   "frase": "No puedo evitar la impresión de que la ciencia no se dirige hacia nada — que evoluciona desde lo que la comunidad científica conoce, no hacia lo que la naturaleza es.",
+   "problema": "Frase en primera persona que el oyente tomará por cita de Kuhn; no se localiza en el libro ni en ninguna fuente. La idea sí es suya, pero el texto real es otro y no dice «lo que la comunidad conoce / lo que la naturaleza es».",
+   "correcto": "Kuhn (cap. XIII): el proceso descrito es una evolución desde comienzos primitivos, «but nothing that has been or will be said makes it a process of evolution toward anything».",
+   "evidencia": "https://mprl-series.mpg.de/proceedings/8/10/index.html"
+  },
+  {
+   "pieza": "presentacion",
+   "lesson_id": "",
+   "severidad": "DUDA",
+   "frase": "Lo que un paradigma hace mejor es indicar a los científicos qué problemas resolver. Lo que hace peor es dejarles ver los problemas que no puede resolver.",
+   "problema": "Igual que la anterior: está en la serie de citas literales pero no se encuentra como frase de Kuhn. Es una síntesis de la lección.",
+   "correcto": "No hay cita equivalente localizable; presentarla como idea de la lección, no con voz de Kuhn.",
+   "evidencia": "https://plato.stanford.edu/entries/thomas-kuhn/"
+  },
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
+   "severidad": "DUDA",
+   "frase": "El paradigma newtoniano no es solo las tres leyes del movimiento — es la creencia de que el universo es determinista, que las causas son locales y mecánicas, que la matemática es el lenguaje natural de la realidad, y que la predicción cuantitativa es el criterio supremo de éxito científico.",
+   "problema": "«Causas locales y mecánicas» describe el paradigma cartesiano-corpuscular, no el newtoniano. La gravedad de Newton es acción a distancia, y Kuhn usa precisamente ese caso (cap. IX) para mostrar que el paradigma newtoniano obligó a abandonar la exigencia de explicación mecánica por contacto: la gravedad se criticó como «cualidad oculta» y acabó aceptada como innata.",
+   "correcto": "En Kuhn, el paso a Newton supuso aceptar la atracción a distancia y renunciar al requisito mecanicista de causas por contacto.",
+   "evidencia": "https://web.eecs.umich.edu/~imarkov/kuhnsyn.html"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0",
+   "severidad": "DUDA",
+   "frase": "Las revoluciones que Kuhn documenta como casos paradigmáticos son la revolución copernicana (de geocentrismo a heliocentrismo), la revolución de Lavoisier (de flogisto a oxígeno), la revolución darwiniana (de diseño a selección natural), la revolución einsteiniana (de mecánica newtoniana a relatividad), y la revolución cuántica (de determinismo a probabilismo).",
+   "problema": "La lista no coincide con el libro. Los casos que Kuhn desarrolla son Copérnico, Newton, Lavoisier y Einstein (más episodios como Dalton, los rayos X o la botella de Leyden). Falta Newton; Darwin aparece sobre todo como analogía en el capítulo final, no como caso documentado; la mecánica cuántica se menciona de pasada. En la frase siguiente, «especie» tampoco es uno de los ejemplos de cambio de significado de Kuhn (usa masa, planeta, elemento, compuesto).",
+   "correcto": "Kuhn (cap. I): los grandes virajes asociados a Copérnico, Newton, Lavoisier y Einstein.",
+   "evidencia": "https://www.marxists.org/reference/subject/philosophy/works/us/kuhn.htm ; https://plato.stanford.edu/entries/thomas-kuhn/"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0",
+   "severidad": "DUDA",
+   "frase": "Deutsch (El Comienzo del Infinito) se opone directamente: para Deutsch, las revoluciones científicas son progreso real hacia la verdad, no cambios de Gestalt equivalentes — la relatividad es objetivamente mejor que Newton porque tiene mayor contenido explicativo.",
+   "problema": "La crítica explícita de Deutsch a Kuhn está en La estructura de la realidad (The Fabric of Reality, 1997, cap. 13), no en El comienzo del infinito. No se pudo confirmar con búsqueda que el segundo libro discuta a Kuhn. La posición atribuida es correcta; el título citado es dudoso.",
+   "correcto": "Citar The Fabric of Reality para la oposición directa a Kuhn, o no dar título.",
+   "evidencia": "https://en.wikipedia.org/wiki/The_Fabric_of_Reality"
+  },
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
+   "severidad": "DUDA",
+   "frase": "Pero la ambigüedad nunca se resolvió completamente, y algunos filósofos de la ciencia (Lakatos, Laudan) argumentaron que el concepto era demasiado vago para hacer trabajo filosófico preciso.",
+   "problema": "La crítica clásica por vaguedad es de Dudley Shapere (reseña de 1964) y Masterman. Lakatos objetó sobre todo que Kuhn convertía el cambio de teoría en algo irracional («psicología de masas») y Laudan la tesis de la inconmensurabilidad y el holismo del cambio; atribuirles a ellos la objeción de vaguedad es impreciso. Los 21 sentidos de Masterman y el Postscript de 1969 (2.ª ed., 1970) sí son correctos.",
+   "correcto": "Vaguedad: Shapere y Masterman. Lakatos: irracionalismo. Laudan: crítica al cambio en bloque.",
+   "evidencia": "https://plato.stanford.edu/entries/thomas-kuhn/"
+  },
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
+   "severidad": "DUDA",
+   "frase": "McGilchrist (The Master and His Emissary) argumenta que la dominancia del hemisferio izquierdo en la modernidad es un paradigma en el sentido kuhniano: un modo de atención que se ha naturalizado hasta parecer la única forma legítima de conocer.",
+   "problema": "Se atribuye a McGilchrist un argumento formulado en términos kuhnianos que no se pudo localizar; es una lectura de la lección. Lo mismo ocurre en fondo-04 («El cambio de paradigma kuhniano es, en el marco de McGilchrist, un cambio en cuál hemisferio domina la percepción de la comunidad») y con Taleb («un intento de precipitar una revolución kuhniana»).",
+   "correcto": "McGilchrist sostiene que el modo de atención del hemisferio izquierdo ha llegado a dominar la cultura occidental; no lo presenta como paradigma kuhniano. Decir «puede leerse como».",
+   "evidencia": "https://en.wikipedia.org/wiki/The_Master_and_His_Emissary"
+  }
+ ],
+ "comprobado": "Con web: origen kind/wicked (Hogarth), cita de Planck en el cap. XII, pasaje real sobre evolución «no hacia nada», acción a distancia en el paso Descartes-Newton, casos principales del libro. De memoria: literalidad de las citas correctas (lentes inversoras, ciencia normal, anomalía, mundos diferentes), Masterman y Postscript, criterios de 1977, ubicación de la crítica de Deutsch, Lakatos/Laudan/Shapere, McGilchrist; las dos citas no localizadas se buscaron sin resultado."
+}

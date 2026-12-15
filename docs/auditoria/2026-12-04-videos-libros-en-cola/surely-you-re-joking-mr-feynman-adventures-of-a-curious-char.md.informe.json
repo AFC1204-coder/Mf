@@ -1,0 +1,15 @@
+{
+ "libro": "Surely You're Joking, Mr. Feynman!",
+ "hallazgos": [
+  {
+   "pieza": "fondo-02",
+   "lesson_id": "f7b13916-25e4-41d2-821a-b4af96c6a099",
+   "severidad": "DUDA",
+   "frase": "una descripción que físicos como Sidney Coleman han señalado como invertida respecto a la dinámica real",
+   "problema": "La corrección de que la relación giro/bamboleo está invertida (en realidad el plato se tambalea el doble de rápido de lo que gira) se documenta sobre todo en la carta de Benjamin F. Chao (NASA Goddard) en Physics Today, feb. 1989. Algunas fuentes mencionan también a Coleman, pero no he podido confirmarlo con el texto original; nombrar a Coleman como referente puede ser una atribución errónea.",
+   "correcto": "Physics Today, feb. 1989, 'Feynman's Dining Hall Dynamics', B. F. Chao: la razón giro:bamboleo es 1:2, no 2:1. Más seguro decir 'físicos como Benjamin Chao' o 'varios físicos'.",
+   "evidencia": "https://physicstoday.aip.org/letters/feynmans-dining-hall-dynamics"
+  }
+ ],
+ "comprobado": "Web: corrección física del plato (Chao/Physics Today 1989). De memoria: ángulo de Brewster, triboluminiscencia y terrón de azúcar, Leighton, cajas fuertes en Los Álamos, dibujo y percusión (coinciden con el libro)."
+}

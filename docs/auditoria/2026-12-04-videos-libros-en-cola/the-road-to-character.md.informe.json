@@ -1,0 +1,15 @@
+{
+ "libro": "The Road to Character",
+ "hallazgos": [
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "f2f1a0da-e022-4189-8cfc-e29842ce4b2f",
+   "severidad": "DUDA",
+   "frase": "La encuesta que cita tuvo un problema de atribución: Brooks la atribuyó primero a Gallup y, tras una corrección pública de NPR, la edición revisada la atribuye a psicólogos que preguntaron en dos momentos distintos. El contraste que ilustra se mantiene, pero conviene tratarla como ilustración y no como prueba.",
+   "problema": "El problema no fue solo de atribución. David Zweig (Salon, junio de 2015) mostró que Brooks fundió datos de 1948 y 1954 en '1950', que el dato de 2005 no tenía fuente clara y que la pregunta posterior (1989, 'I am an important person') era distinta: 80 % de los chicos y 77 % de las chicas. NPR corrigió después su propia entrevista. Decir que 'el contraste se mantiene' es discutible, porque se comparan preguntas distintas. Además, la crítica la destapó Salon, no NPR.",
+   "correcto": "Salon (Zweig, 2015): atribución errónea a Gallup, fechas fusionadas y comparación de preguntas distintas. Corrección de NPR del 17 de agosto de 2015. El libro electrónico se cambió a 'Between 1948 and 1954, psychologists asked more than 10,000 adolescents…'.",
+   "evidencia": "https://www.salon.com/2015/06/15/the_facts_vs_david_brooks_startling_inaccuracies_raise_questions_about_his_latest_book"
+  }
+ ],
+ "comprobado": "Web: encuesta 'very important person' y su corrección (NPR, Salon). De memoria: Perkins y el incendio de la fábrica Triangle (1911), primera mujer en un gabinete; Randolph y el sindicato de mozos de coches cama, marcha de 1941; Rustin cuáquero; Dorothy Day, Tamar y la ruptura con Batterham; lista de biografiados."
+}

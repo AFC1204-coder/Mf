@@ -1,0 +1,87 @@
+{
+  "libro": "The Righteous Mind",
+  "hallazgos": [
+    {
+      "pieza": "fondo-06",
+      "lesson_id": "4a0a942a-18bc-48a2-94bc-2b71f5771835",
+      "severidad": "ERROR",
+      "frase": "El capítulo final de Haidt es el más especulativo y el más ambicioso: una teoría de la religión como tecnología social evolutivamente seleccionada",
+      "problema": "El capítulo sobre religión ('Religion Is a Team Sport') es el 11; el capítulo final es el 12, 'Can't We All Disagree More Constructively?', sobre psicología de liberales y conservadores (y luego la Conclusión).",
+      "correcto": "Religión = capítulo 11; capítulo final = 12, sobre desacuerdo político constructivo.",
+      "evidencia": "https://wiki.gonzaga.edu/alfino/index.php/Haidt_Notes ; https://righteousmind.com/applying-moral-psych/for-teachers/"
+    },
+    {
+      "pieza": "fondo-06",
+      "lesson_id": "4a0a942a-18bc-48a2-94bc-2b71f5771835",
+      "severidad": "ERROR",
+      "frase": "Haidt parte de la observación empírica de David Sloan Wilson: los grupos religiosos tienen mayores tasas de comportamiento cooperativo, donación, voluntariado y sacrificio por el grupo que los grupos seculares comparables en demografía y recursos.",
+      "problema": "Los datos de donación y voluntariado que Haidt usa proceden de Putnam y Campbell (American Grace, 2010), no de D. S. Wilson. De Wilson (Darwin's Cathedral) toma la idea de la religión como adaptación de grupo; el dato sobre sacrificio y duración de comunas religiosas es de Richard Sosis.",
+      "correcto": "Putnam y Campbell: los estadounidenses religiosos dan y hacen voluntariado más, controlando educación e ingresos; Wilson aporta el marco de selección de grupo.",
+      "evidencia": "https://www.hks.harvard.edu/publications/religious-people-are-better-neighbors ; https://www.patheos.com/blogs/unsystematictheology/?p=441"
+    },
+    {
+      "pieza": "fondo-06",
+      "lesson_id": "4a0a942a-18bc-48a2-94bc-2b71f5771835",
+      "severidad": "ERROR",
+      "frase": "La función social de la religión que Haidt describe conecta con la teoría polivagal de Van der Kolk",
+      "problema": "La teoría polivagal es de Stephen Porges, no de Van der Kolk (que la divulga en The Body Keeps the Score). Además, es una teoría muy discutida en fisiología, y la frase la presenta como base neurológica establecida.",
+      "correcto": "Teoría polivagal: Stephen Porges (1994 en adelante); cuestionada por varios fisiólogos (p. ej., Grossman).",
+      "evidencia": "https://en.wikipedia.org/wiki/Polyvagal_theory"
+    },
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "3e6f152a-2294-415b-9517-35dfdf526339",
+      "severidad": "DUDA",
+      "frase": "La única intervención que Haidt documenta como capaz de reducir el razonamiento motivado es el cambio en el entorno social: cuando las personas saben que van a ser evaluadas por un árbitro que no comparte sus predisposiciones, la calidad del razonamiento mejora significativamente.",
+      "problema": "Haidt (citando a Lerner y Tetlock) dice que la rendición de cuentas mejora el razonamiento cuando el público tiene opiniones DESCONOCIDAS, le importa la exactitud, está bien informado y se sabe de antemano. Ante un público de opiniones conocidas, la gente tiende a conformarse o a defender su postura. 'Árbitro que no comparte sus predisposiciones' tergiversa la condición, y 'la única intervención' es exagerado.",
+      "correcto": "Condiciones de Lerner y Tetlock: audiencia de opiniones desconocidas, interesada en la exactitud y bien informada, conocida antes de formarse opinión.",
+      "evidencia": "https://www.govexec.com/management/2017/01/tricky-psychology-holding-government-accountable/134536/"
+    },
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "3e6f152a-2294-415b-9517-35dfdf526339",
+      "severidad": "DUDA",
+      "frase": "Los expertos son mejores en razonamiento motivado que los no-expertos, no peores.",
+      "problema": "Haidt cita a Perkins: el CI predice cuántos argumentos se generan a favor de la propia postura, pero no los del otro lado. No afirma que el razonamiento motivado sea 'más potente' en los inteligentes ni habla de expertos frente a no expertos; esa generalización viene de otra literatura (Kahan) y está discutida.",
+      "correcto": "Perkins et al.: la inteligencia aumenta los argumentos 'my-side', no la consideración del otro lado.",
+      "evidencia": "https://www.goodreads.com/notes/15992204-the-righteous-mind/71564032-cambrie-m/82f3fb99-2121-4fcf-8634-12728341404d"
+    },
+    {
+      "pieza": "fondo-05",
+      "lesson_id": "3e6f152a-2294-415b-9517-35dfdf526339",
+      "severidad": "DUDA",
+      "frase": "Tetlock (Superforecasting) documenta la misma asimetría en el forecasting: los predictores con fuertes compromisos ideológicos aplican el estándar de \"¿puede ser verdad?\" a sus predicciones y \"¿debe ser verdad?\" a las que las contradicen",
+      "problema": "El par '¿puedo creerlo?/¿debo creerlo?' es de Gilovich (citado por Haidt), no de Tetlock. La distinción erizo/zorro procede de Expert Political Judgment (2005); atribuir a Tetlock la formulación 'puede/debe' es una mezcla no documentada.",
+      "correcto": "Gilovich: 'Can I believe it?' / 'Must I believe it?'; Tetlock: erizos frente a zorros, sobre todo en Expert Political Judgment.",
+      "evidencia": "https://www.astralcodexten.com/p/your-book-review-the-righteous-mind"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "1beb2445-7131-4070-ad83-d80178882f6f",
+      "severidad": "DUDA",
+      "frase": "La taxonomía de Haidt es una descripción funcional de lo que Sapolsky describe mecanísticamente.",
+      "problema": "Sapolsky (Behave) no mapea circuitos neurales a cada uno de los seis fundamentos; la correspondencia uno a uno es una extrapolación propia presentada como hecho, y no está establecida en neurociencia.",
+      "correcto": "Hay relación documentada entre asco y juicios de pureza, pero no un substrato neural específico demostrado para cada fundamento.",
+      "evidencia": "https://en.wikipedia.org/wiki/Moral_foundations_theory"
+    },
+    {
+      "pieza": "presentacion",
+      "lesson_id": "",
+      "severidad": "DUDA",
+      "frase": "Si piensas que la psicología moral se trata de encontrar la verdad, piénsalo otra vez. Se trata de persuadir.",
+      "problema": "Se presenta como cita o lema de Haidt, pero no consta así en el libro. La frase más cercana (cap. 4) trata del razonamiento moral, no de la psicología moral: 'If you think that moral reasoning is something we do to figure out the truth, you'll be constantly frustrated...'. Decir que la psicología moral 'se trata de persuadir' cambia el sentido.",
+      "correcto": "Haidt: el razonamiento moral evolucionó sobre todo para justificar y persuadir (función social), no la disciplina de la psicología moral.",
+      "evidencia": "https://www.goodreads.com/work/quotes/16827462-the-righteous-mind-why-good-people-are-divided-by-politics-and-religion"
+    },
+    {
+      "pieza": "fondo-06",
+      "lesson_id": "4a0a942a-18bc-48a2-94bc-2b71f5771835",
+      "severidad": "DUDA",
+      "frase": "consecuencia del ultrasocialismo",
+      "problema": "Haidt habla de 'ultrasociality' (ultrasocialidad, término de Richerson y Boyd); 'ultrasocialismo' sugiere una ideología política y puede confundir al oyente.",
+      "correcto": "Ultrasocialidad.",
+      "evidencia": "https://en.wikipedia.org/wiki/Ultrasocial"
+    }
+  ],
+  "comprobado": "Con web: índice de capítulos (11 religión, 12 final), fuente de los datos de caridad (Putnam y Campbell), condiciones de rendición de cuentas de Lerner y Tetlock y hallazgo de Perkins. De memoria: seis fundamentos y su nomenclatura, origen de la teoría polivagal en Porges, par puede/debe de Gilovich y cita del cap. 4."
+}

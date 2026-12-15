@@ -1,0 +1,33 @@
+{
+  "libro": "Extreme Ownership",
+  "hallazgos": [
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "47a6ccae-9d69-4e72-93de-077681fae1b8",
+      "severidad": "ERROR",
+      "frase": "Willink lo descubre durante la Batalla de Ramadi cuando fuego amigo de sus propios SEALs casi mata a un soldado iraquí aliado.",
+      "problema": "En el incidente de fuego amigo (blue-on-blue) de Ramadi, 2006, un soldado iraquí aliado murió, no 'casi' murió; además hubo otros iraquíes heridos y un SEAL herido.",
+      "correcto": "Según el propio libro: un soldado iraquí muerto, otros iraquíes heridos y un SEAL herido levemente; Willink asumió la culpa ante su mando.",
+      "evidencia": "https://www.foxnews.com/opinion/read-an-excerpt-from-extreme-ownership"
+    },
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "47a6ccae-9d69-4e72-93de-077681fae1b8",
+      "severidad": "ERROR",
+      "frase": "Ramadi. Fuego amigo casi mata a un soldado iraquí aliado.",
+      "problema": "Mismo error en el resumen visual: el soldado iraquí murió.",
+      "correcto": "Un soldado iraquí muerto, otros heridos y un SEAL herido.",
+      "evidencia": "https://supersummary.com/extreme-ownership/part-1-summary"
+    },
+    {
+      "pieza": "fondo-06",
+      "lesson_id": "20b89873-2fe7-40a3-903c-b05762395273",
+      "severidad": "DUDA",
+      "frase": "Willink describe situaciones donde su unidad enfrentaba fuego enemigo desde múltiples direcciones, un hombre herido que necesitaba evacuación, comunicaciones degradadas con el puesto de mando y la necesidad de coordinar apoyo aéreo.",
+      "problema": "El relato de combate del capítulo 'Prioritize and Execute' lo narra Leif Babin, no Willink (Babin en un edificio de Ramadi con francotiradores en una azotea expuesta y un SEAL que cae a la calle). No consta en los resúmenes el apoyo aéreo ni las comunicaciones degradadas; la escena parece recompuesta.",
+      "correcto": "Historia de Babin: posición de francotiradores en un edificio en Ramadi, problemas simultáneos (azotea expuesta, enemigos, un SEAL caído); lema 'Relax, look around, make a call'.",
+      "evidencia": "https://supersummary.com/extreme-ownership/part-2-summary"
+    }
+  ],
+  "comprobado": "Web: bajas del incidente de fuego amigo en Ramadi y narrador del capítulo Prioritize and Execute (resúmenes y extracto; Fox News y Shortform no accesibles desde aquí). Memoria: Ley 7 de Greene, estructura de capítulos."
+}

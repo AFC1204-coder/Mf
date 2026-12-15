@@ -1,0 +1,42 @@
+{
+ "libro": "Las 48 Leyes del Poder",
+ "hallazgos": [
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "12e55803-16e1-42a7-9d74-84bd63998425",
+   "severidad": "ERROR",
+   "frase": "Un grupo de leyes que Greene llama leyes de la corte describe cómo operar en estructuras jerárquicas donde el poder se concentra en figuras de autoridad que son simultáneamente fuentes de oportunidad y de riesgo.",
+   "problema": "Greene no agrupa las leyes ni llama a ningún grupo «leyes de la corte»: el libro es una lista plana de 48 leyes numeradas. La analogía con la corte aparece en el prefacio y hay una ley concreta, la 24 («Desempeña el papel del cortesano perfecto»). El agrupamiento es de la lección.",
+   "correcto": "El libro no tiene «leyes de la corte» como categoría; decir «un grupo de leyes que esta lección reúne como leyes de la corte» o citar la ley 24.",
+   "evidencia": "https://en.wikipedia.org/wiki/The_48_Laws_of_Power"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "12e55803-16e1-42a7-9d74-84bd63998425",
+   "severidad": "ERROR",
+   "frase": "La ley de no confiar completamente en nadie — usar a todos mientras te haces indispensable para los que mandan — es la más cínica del libro y también la que más desconfianza genera en lectores con valores relacionales fuertes.",
+   "problema": "Esa ley no existe. Es una fusión de la ley 2 («Nunca confíes demasiado en los amigos; aprende a utilizar a los enemigos») y la ley 11 («Aprende a mantener a la gente dependiente de ti»), con un enunciado que no es de Greene. La ley 2 no dice «no confiar en nadie» sino desconfiar de los amigos y servirse de los enemigos. «La más cínica del libro» y «la que más desconfianza genera» son afirmaciones sin fuente.",
+   "correcto": "Ley 2: Never put too much trust in friends, learn how to use enemies. Ley 11: Learn to keep people dependent on you. Deben citarse como dos leyes distintas y con su enunciado.",
+   "evidencia": "https://en.wikipedia.org/wiki/The_48_Laws_of_Power ; https://sive.rs/book/48LawsOfPower"
+  },
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
+   "severidad": "DUDA",
+   "frase": "La ley de actuar como si nada estuviera hecho — hacer que el trabajo difícil parezca fácil — conecta con la percepción de talento natural: el esfuerzo visible reduce el aura de maestría.",
+   "problema": "El enunciado «actuar como si nada estuviera hecho» no corresponde a ninguna ley y no significa lo que la aclaración dice. La ley es la 30: «Haz que tus logros parezcan no requerir esfuerzo» (Make your accomplishments seem effortless).",
+   "correcto": "Ley 30: haz que tus logros parezcan realizados sin esfuerzo.",
+   "evidencia": "https://en.wikipedia.org/wiki/The_48_Laws_of_Power"
+  },
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
+   "severidad": "DUDA",
+   "frase": "La ley de ocultar las intenciones no propone mentir como táctica general sino como gestión estratégica de la información: revelar los propios objetivos con demasiada antelación permite a los adversarios posicionarse en contra.",
+   "problema": "Suaviza la ley 3. Greene prescribe expresamente el engaño activo: señuelos, pistas falsas, falsa sinceridad y cortinas de humo para despistar; no se limita a callar objetivos. Presentarla como mera «gestión de la información» da una idea más inocua de lo que el libro defiende. Tampoco hay base localizable para la frase siguiente («Los negociadores y estrategas más efectivos que Greene documenta compartían información sobre sus métodos pero raramente sobre sus objetivos finales»).",
+   "correcto": "Ley 3 (Conceal your intentions): usar objetos de deseo señuelo y pistas falsas (parte I) y cortinas de humo (parte II) para ocultar las intenciones.",
+   "evidencia": "https://en.wikipedia.org/wiki/The_48_Laws_of_Power"
+  }
+ ],
+ "comprobado": "Con web: estructura del libro como lista de 48 leyes y enunciados de las leyes 1 y 2 (varios sitios con la lista completa no eran accesibles desde esta sesión). Solo de memoria: enunciados de las leyes 3, 5, 6, 11, 16, 24, 30 y 38 y contenido de sus capítulos; referencias a Maestría, Las leyes de la naturaleza humana, Sun Tzu, Cialdini y Tetlock."
+}

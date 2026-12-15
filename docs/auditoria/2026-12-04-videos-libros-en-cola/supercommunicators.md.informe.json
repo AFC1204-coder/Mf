@@ -1,0 +1,15 @@
+{
+ "libro": "Supercommunicators — Charles Duhigg",
+ "hallazgos": [
+  {
+   "pieza": "caso-07",
+   "lesson_id": "23f038ae-b566-46bd-823d-25677404cf0e",
+   "severidad": "DUDA",
+   "frase": "y más tarde aplicó el enfoque de la entrevista motivacional, que parte de preguntar y escuchar, en una campaña de vacunación durante la pandemia.",
+   "problema": "El libro sí relaciona a Rosenbloom con la entrevista motivacional. No he podido confirmar que la aplicara en una campaña de vacunación durante la pandemia. En los resúmenes, el ejemplo de la COVID se asocia a otros médicos (p. ej., Chamie) y a grupos que ya estudiaban la reticencia a vacunar.",
+   "correcto": "Los resúmenes describen a Rosenbloom, residente de pediatría en la Universidad de Arizona, que pasa de aportar datos a preguntar por las preocupaciones de los padres con entrevista motivacional; no consta con claridad su papel en una campaña durante la pandemia.",
+   "evidencia": "https://www.litcharts.com/lit/supercommunicators/part-4-the-who-are-we-conversation"
+  }
+ ],
+ "comprobado": "Con web: el caso de Jim Lawler y Yasmin (tapadera de especulador de petróleo y reacción de pánico), las tres preguntas de conversación, el bucle de comprensión, el diálogo de Essential Partners con Melanie Jeffcoat (activista por el control de armas) y el caso Rosenbloom (solo con fuentes secundarias). De memoria: el principio de coincidencia."
+}

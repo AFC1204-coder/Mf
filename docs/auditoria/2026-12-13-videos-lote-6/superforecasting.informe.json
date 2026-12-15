@@ -1,0 +1,105 @@
+{
+ "libro": "Superforecasting",
+ "hallazgos": [
+  {
+   "pieza": "fondo-08-el-torneo-iarpa-como-se-descubrieron-los-sup",
+   "lesson_id": "56e7cb61-9118-4a24-b5f2-3fba3833ed32",
+   "severidad": "ERROR",
+   "frase": "El torneo nació de un fracaso institucional masivo: las agencias de inteligencia habían fallado en predecir eventos como la Primavera Árabe de 2011, la crisis financiera de 2008, y la ausencia de armas de destrucción masiva en Iraq.",
+   "problema": "Anacronismo: el programa ACE de IARPA se convocó el 30 de junio de 2010, antes de la Primavera Árabe, que no pudo motivarlo. En el libro el detonante es el fiasco de las armas de destrucción masiva de Irak (estimación de 2002).",
+   "correcto": "ACE se anunció en junio de 2010 y funcionó de 2010 a 2015; el libro lo vincula al error de inteligencia sobre las armas de Irak.",
+   "evidencia": "https://en.wikipedia.org/wiki/Aggregative_Contingent_Estimation_Program"
+  },
+  {
+   "pieza": "fondo-01-la-prediccion-es-una-habilidad-entrenable-no",
+   "lesson_id": "55d8dc77-e163-4df8-8a03-6010f6c41ce7",
+   "severidad": "ERROR",
+   "frase": "superó consistentemente a analistas profesionales de la CIA con acceso a información clasificada en la predicción de eventos geopolíticos en horizontes de 1-3 años.",
+   "problema": "Las preguntas del torneo tenían horizontes de semanas a menos de un año, no de 1-3 años. Además la comparación era con analistas de la comunidad de inteligencia en general (no específicamente de la CIA) y procede de una filtración de prensa.",
+   "correcto": "Preguntas sobre hechos a más de un mes y menos de un año vista; Ignatius (2013) habló de analistas de la comunidad de inteligencia.",
+   "evidencia": "https://aiimpacts.org/evidence-on-good-forecasting-practices-from-the-good-judgment-project-an-accompanying-blog-post/"
+  },
+  {
+   "pieza": "fondo-06-el-inside-view-y-el-outside-view-la-trampa-d",
+   "lesson_id": "03ab5d36-3c76-4259-937a-a56b21db5576",
+   "severidad": "ERROR",
+   "frase": "El propio Tetlock reconoce que su metodología funciona mejor en horizontes de 1-3 años y en dominios con histórico suficiente.",
+   "problema": "Tetlock no fija 1-3 años: el torneo evaluó horizontes inferiores a un año y en el libro señala que la precisión cae hacia el azar a partir de unos cinco años vista.",
+   "correcto": "Horizontes del torneo: semanas a menos de un año; límite aproximado de predictibilidad útil según Tetlock: unos cinco años, con deterioro progresivo.",
+   "evidencia": "https://aiimpacts.org/evidence-on-good-forecasting-practices-from-the-good-judgment-project-an-accompanying-blog-post/"
+  },
+  {
+   "pieza": "fondo-08-el-torneo-iarpa-como-se-descubrieron-los-sup",
+   "lesson_id": "56e7cb61-9118-4a24-b5f2-3fba3833ed32",
+   "severidad": "ERROR",
+   "frase": "El horizonte de 1-3 años del torneo no prueba nada sobre la predecibilidad de eventos a largo plazo.",
+   "problema": "El torneo no tenía horizonte de 1-3 años; sus preguntas se resolvían en menos de un año.",
+   "correcto": "Preguntas a más de un mes y menos de un año vista.",
+   "evidencia": "https://aiimpacts.org/evidence-on-good-forecasting-practices-from-the-good-judgment-project-an-accompanying-blog-post/"
+  },
+  {
+   "pieza": "fondo-01-la-prediccion-es-una-habilidad-entrenable-no",
+   "lesson_id": "55d8dc77-e163-4df8-8a03-6010f6c41ce7",
+   "severidad": "DUDA",
+   "frase": "aunque los superpronosticadores tenían un CI promedio de 120, por encima de la media pero no excepcional",
+   "problema": "El libro no da un CI promedio de 120; dice que los superpronosticadores puntuaban en tests de inteligencia y conocimiento por encima de aproximadamente el 80 % de la población (los pronosticadores normales, del 70 %).",
+   "correcto": "Por encima de ~80 % de la población en tests de inteligencia y conocimiento.",
+   "evidencia": "https://www.shortform.com/blog/superforecaster"
+  },
+  {
+   "pieza": "fondo-08-el-torneo-iarpa-como-se-descubrieron-los-sup",
+   "lesson_id": "56e7cb61-9118-4a24-b5f2-3fba3833ed32",
+   "severidad": "DUDA",
+   "frase": "el equipo de Tetlock, compuesto por voluntarios reclutados por internet sin acceso a ninguna información clasificada, superó a los analistas profesionales en un 30% en precisión calibrada medida por Brier scores.",
+   "problema": "La cifra del 30 % procede de una columna de David Ignatius (2013) citando a un participante, se refiere a los superpronosticadores (no a todo el equipo) frente a la media de analistas de inteligencia; el margen oficial sigue clasificado.",
+   "correcto": "Según Ignatius, los superpronosticadores rindieron ~30 % mejor que la media de analistas con acceso a datos secretos; dato no oficial.",
+   "evidencia": "https://en.wikipedia.org/wiki/Superforecaster"
+  },
+  {
+   "pieza": "fondo-08-el-torneo-iarpa-como-se-descubrieron-los-sup",
+   "lesson_id": "56e7cb61-9118-4a24-b5f2-3fba3833ed32",
+   "severidad": "DUDA",
+   "frase": "Estudios de Sherman Kent en los años 60 mostraron que analistas distintos asignan rangos de probabilidad completamente diferentes a los mismos términos. Probable puede significar desde 55% hasta 90% dependiendo del analista.",
+   "problema": "La constatación de Kent proviene de 1951 (la «serious possibility» de un ataque soviético a Yugoslavia, que sus analistas interpretaban entre 20 % y 80 %); el ensayo con la tabla es de 1964. El rango 55-90 % para «probable» no se localiza en Kent.",
+   "correcto": "Sondeo informal de Kent tras la estimación de 1951: «serious possibility» = 20 %-80 %; tabla de 1964 con «probable» ≈ 75 % ± 12.",
+   "evidencia": "https://www.cia.gov/resources/csi/studies-in-intelligence/archives/vol-8-no-4/words-of-estimative-probability"
+  },
+  {
+   "pieza": "fondo-06-el-inside-view-y-el-outside-view-la-trampa-d",
+   "lesson_id": "03ab5d36-3c76-4259-937a-a56b21db5576",
+   "severidad": "DUDA",
+   "frase": "Si preguntas cuántas startups de software sobreviven 5 años, la tasa base es aproximadamente 10-15%.",
+   "problema": "Cifra sin fuente; las estadísticas oficiales (BLS) dan supervivencia a 5 años de alrededor del 50 % para establecimientos nuevos, y el «90 % fracasa» de las startups financiadas usa otra definición. Puede enseñar una tasa base errónea justo al explicar tasas base.",
+   "correcto": "BLS: aproximadamente la mitad de los negocios nuevos sobrevive cinco años.",
+   "evidencia": "https://www.bls.gov/bdm/bdmage.htm"
+  },
+  {
+   "pieza": "fondo-06-el-inside-view-y-el-outside-view-la-trampa-d",
+   "lesson_id": "03ab5d36-3c76-4259-937a-a56b21db5576",
+   "severidad": "DUDA",
+   "frase": "Pero la evidencia empírica del torneo IARPA es contundente: invertir el orden — empezar por el outside view y ajustar con el inside view — mejora la calibración de las predicciones de manera sistemática y sustancial.",
+   "problema": "El torneo no aisló experimentalmente el orden outside→inside; lo que mostró es que una formación breve en razonamiento probabilístico (que incluye clases de referencia) mejoró la precisión en torno a un 10 %. Exagera la evidencia.",
+   "correcto": "Mellers et al. (2014): el entrenamiento CHAMPS (con clases de referencia entre otros elementos) mejoró la precisión ~10 %.",
+   "evidencia": "https://aiimpacts.org/evidence-on-good-forecasting-practices-from-the-good-judgment-project-an-accompanying-blog-post/"
+  },
+  {
+   "pieza": "fondo-01-la-prediccion-es-una-habilidad-entrenable-no",
+   "lesson_id": "55d8dc77-e163-4df8-8a03-6010f6c41ce7",
+   "severidad": "DUDA",
+   "frase": "Deutsch da el marco epistémico: las buenas predicciones son difíciles de variar y tienen criterios concretos de falsación.",
+   "problema": "Deutsch aplica el criterio «difícil de variar» a las buenas explicaciones, no a las predicciones; de hecho distingue explicación de predicción.",
+   "correcto": "Para Deutsch, una buena explicación es difícil de variar.",
+   "evidencia": "https://en.wikipedia.org/wiki/Explanatory_power"
+  },
+  {
+   "pieza": "libro",
+   "lesson_id": "",
+   "severidad": "DUDA",
+   "frase": "Superforecasting, de Philip Tetlock, en 5 ideas.",
+   "problema": "Omite al coautor: el libro es de Philip E. Tetlock y Dan Gardner (la misma atribución se repite en cada pieza).",
+   "correcto": "Superforecasting: The Art and Science of Prediction (2015), de Philip E. Tetlock y Dan Gardner.",
+   "evidencia": "https://www.penguinrandomhouse.com/books/227815/superforecasting-by-philip-e-tetlock-and-dan-gardner/"
+  }
+ ],
+ "comprobado": "Verificados con web: origen y fechas de ACE, horizontes de las preguntas, cifra del 30 % (Ignatius), percentil de inteligencia, Kent 1951/1964, Deutsch; tasa BLS, efecto del entrenamiento (~10 %) y coautoría por conocimiento con fuentes citadas; Brier 0-2 y 20.000 participantes, correctos."
+}

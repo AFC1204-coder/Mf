@@ -1,0 +1,24 @@
+{
+ "libro": "Free-Range Kids — Lenore Skenazy",
+ "hallazgos": [
+  {
+   "pieza": "fondo-01",
+   "lesson_id": "56ef730f-bdb1-4531-844d-d362624cf29e",
+   "severidad": "DUDA",
+   "frase": "había dejado a su hijo de nueve años volver solo a casa desde Manhattan, usando el metro y el autobús",
+   "problema": "«Desde Manhattan» sugiere que la casa estaba fuera de Manhattan. El trayecto fue dentro de Manhattan: desde Bloomingdale's (Midtown) hasta su casa cerca de la calle 34. Lo mismo se repite en caso-01.",
+   "correcto": "Lo dejó en los grandes almacenes Bloomingdale's de Midtown y volvió solo en metro y autobús hasta su casa, también en Manhattan.",
+   "evidencia": "https://www.npr.org/2008/04/09/89502019/at-what-age-should-kids-ride-the-subway-alone"
+  },
+  {
+   "pieza": "fondo-04",
+   "lesson_id": "1c0d6768-15ac-4736-810a-6bc3d81e7006",
+   "severidad": "DUDA",
+   "frase": "Una lectura del libro, la de Bryan Caplan en el blog EconLog de Econlib, subraya precisamente este punto: su tesis más sólida es que la sobreprotección rinde poco, antes que una acusación de daño a largo plazo.",
+   "problema": "Existe la reseña elogiosa de Caplan («I Loved Free-Range Kids», EconLog, enero de 2010), pero no he podido confirmar que diga que esa es la tesis más sólida frente a la del daño a largo plazo. El texto atribuye a Caplan una valoración concreta sin verificar.",
+   "correcto": "Caplan elogia el libro y comparte su idea de que los niños están seguros y que los padres se angustian por riesgos triviales; no se ha confirmado la jerarquía de tesis que se le atribuye.",
+   "evidencia": "https://www.econlib.org/archives/2010/01/i_loved_free-ra.html"
+  }
+ ],
+ "comprobado": "Con web: columna del New York Sun de 2008, trayecto Bloomingdale's-casa, apodo «America's Worst Mom», libro de 2009, reseña de Caplan (solo título y extractos, porque econlib no es accesible). De memoria: ley de Utah de 2018 y datos de delincuencia."
+}

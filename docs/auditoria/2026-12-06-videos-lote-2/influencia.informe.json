@@ -1,0 +1,69 @@
+{
+  "libro": "Influencia",
+  "hallazgos": [
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
+      "severidad": "ERROR",
+      "frase": "La metáfora del pavo real es ilustrativa: una madre pavo real cuida a sus polluelos en respuesta al sonido \"pip-pip\" que emiten. Si se coloca un hurón disecado con un aparato que emite ese sonido, la madre lo cuida; si se coloca un polluelo sin el sonido, lo ataca.",
+      "problema": "El animal del ejemplo de Cialdini es el pavo (turkey), no el pavo real (peacock): son especies distintas y el oyente retiene el animal equivocado. Además el depredador disecado es un turón (polecat), no un hurón, y no es una «metáfora» sino un experimento etológico (M. W. Fox). Sobre el polluelo que no pía, Cialdini dice que la madre lo ignora o a veces lo mata; lo que la pava ataca con furia es el turón cuando se apaga la grabación.",
+      "correcto": "Una pava cuida a sus polluelos por el sonido «chip-chip» (cheep-cheep). Un turón disecado que emite ese sonido grabado es acogido bajo sus alas; al apagar la grabación, lo ataca. Al polluelo que no emite el sonido lo ignora o a veces lo mata.",
+      "evidencia": "https://butler-bowdon.com/robert-cialdini---influence-the-psychology-of-persuasion.html ; https://ia600203.us.archive.org/33/items/ThePsychologyOfPersuasion/The%20Psychology%20of%20Persuasion.pdf"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
+      "severidad": "ERROR",
+      "frase": "Sapolsky en \"Compórtate\" documenta la base neurobiológica de la reciprocidad: las redes de neuronas espejo y los sistemas de recompensa social están calibrados para detectar y responder a intercambios recíprocos.",
+      "problema": "Atribución contraria a lo que dice el libro. En «Compórtate» (cap. 14) Sapolsky es expresamente escéptico con las neuronas espejo y critica que se hayan exagerado (cita a Gallese y Ramachandran como ejemplos de sobreventa); no las presenta como base de la reciprocidad. Tampoco «ancla» la reciprocidad en «circuitos específicos» como afirma la frase siguiente: es una extrapolación de la lección.",
+      "correcto": "Sapolsky trata la reciprocidad sobre todo desde la evolución de la cooperación (altruismo recíproco, teoría de juegos) y advierte de que el papel de las neuronas espejo en la comprensión de los demás se ha exagerado.",
+      "evidencia": "https://spectator.com/article/rules-of-behaviour/ ; https://wiki.gonzaga.edu/alfino/index.php/MAR18 ; https://www.scientificamerican.com/article/skeptic-considers-hype-over-brain-cells-linked-complex-behavior-excerpt/"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
+      "severidad": "DUDA",
+      "frase": "Robert Axelrod en \"La evolución de la cooperación\" demuestra matemáticamente que la estrategia de reciprocidad (tit-for-tat) domina en juegos iterados, lo que explica su universalidad.",
+      "problema": "Exageración. El resultado de Axelrod procede de torneos por ordenador (tit-for-tat obtuvo más puntos entre las estrategias presentadas), no de una demostración matemática de dominancia; el propio planteamiento es que no existe una estrategia óptima con independencia de las de los demás, y análisis posteriores muestran que el éxito de tit-for-tat depende del diseño del torneo.",
+      "correcto": "Tit-for-tat ganó los dos torneos informáticos de Axelrod; no «domina» en sentido matemático.",
+      "evidencia": "https://en.wikipedia.org/wiki/The_Evolution_of_Cooperation ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4520619 ; https://cs.stanford.edu/people/eroberts/courses/soco/projects/game-theory/axelrod.html"
+    },
+    {
+      "pieza": "fondo-02",
+      "lesson_id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
+      "severidad": "DUDA",
+      "frase": "La paradoja de la reciprocidad es que el regalo no solicitado genera más obligación que el solicitado: precisamente porque no fue pedido, la deuda psicológica no puede ser rechazada de antemano.",
+      "problema": "No se ha encontrado que Cialdini afirme que el favor no solicitado genere MÁS obligación que el solicitado. Lo que sostiene es que la regla funciona también con favores no pedidos (hay obligación de recibir además de la de devolver), lo que deja en manos del otro la elección de a quién debemos.",
+      "correcto": "El favor no solicitado TAMBIÉN genera obligación; no se afirma que genere más.",
+      "evidencia": "https://www.shortform.com/blog/the-reciprocity-principle-cialdini/ ; https://www.d.umn.edu/~rvaidyan/mktg4731/Cialdini_InPress.doc"
+    },
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
+      "severidad": "DUDA",
+      "frase": "Con \"¿Puedo usar la fotocopiadora porque tengo que hacer copias?\" — razón circular y sin información nueva — el cumplimiento subía al 93%. La forma gramatical de la justificación disparaba el automatismo aunque el contenido fuera vacío.",
+      "problema": "Las cifras (60 % y 93 %) son las del estudio, pero solo para la petición pequeña (5 páginas). En el mismo estudio, con la petición grande (20 páginas) la razón vacía no mejoraba el cumplimiento frente a no dar razón; y una réplica parcial de 1984 no reprodujo el resultado. Presentado sin esa condición, el oyente entiende que «porque» funciona siempre.",
+      "correcto": "El efecto del «porque» vacío apareció solo cuando el favor pedido era pequeño (Langer, Blank y Chanowitz, 1978).",
+      "evidencia": "https://jamesclear.com/wp-content/uploads/2015/03/copy-machine-study-ellen-langer.pdf ; https://sources.mandala.library.virginia.edu/node/108551"
+    },
+    {
+      "pieza": "fondo-01",
+      "lesson_id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
+      "severidad": "DUDA",
+      "frase": "La aplicabilidad universal de los seis principios es una simplificación que el propio Cialdini matizó en ediciones posteriores añadiendo un séptimo principio (unidad) ausente en la edición original.",
+      "problema": "El séptimo principio es real (propuesto en «Pre-suasión», 2016, e incorporado a la edición ampliada de «Influencia» de 2021), pero no se añadió como matiz a la variación entre culturas: Cialdini explica que antes veía la unidad (identidad compartida) como acelerador de los otros principios. La frase enlaza dos hechos que no guardan esa relación. De memoria (sin confirmar en web): el propio Cialdini publicó trabajo transcultural (Polonia/EE. UU., 1999), así que «asume uniformidad» también es discutible.",
+      "correcto": "Unidad se añadió en 2021 como principio independiente basado en la identidad compartida, no como corrección de la universalidad cultural.",
+      "evidencia": "https://blogs.wpcarey.asu.edu/20210510-godfather-influence-has-new-way-be-more-persuasive ; https://www.neurosciencemarketing.com/blog/articles/cialdini-7th-unity.htm"
+    },
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "6bf89ade-c9ed-498f-918f-5ea6df9ffb21",
+      "severidad": "DUDA",
+      "frase": "Kahneman conecta este principio con el Sistema 1: la presión de consistencia opera automáticamente, sin deliberación.",
+      "problema": "No se ha podido confirmar que Kahneman trate el principio de compromiso y consistencia de Cialdini en «Pensar rápido, pensar despacio»; de memoria, no lo hace (habla de coste hundido y de coherencia asociativa, que son otra cosa). Parece una conexión de la lección presentada como afirmación de Kahneman.",
+      "correcto": "Formularlo como lectura propia («puede leerse como un proceso del Sistema 1»), no como algo que Kahneman conecta.",
+      "evidencia": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+    }
+  ],
+  "comprobado": "Con web: ejemplo de la pava y el turón, diseño y resultado de Regan 1971 (doble de rifas, simpatía irrelevante con favor, boletos a 25 centavos), Freedman y Fraser 1966 (76 % frente a 17 %), diseño de Langer 1978 y su réplica fallida, escepticismo de Sapolsky con las neuronas espejo (fuentes secundarias), torneos de Axelrod, séptimo principio (2016/2021). Solo de memoria: cifras 60/94/93 % de Langer y Coca-Cola de 10 centavos (correctas según recuerdo), efectos del rechazo-y-retirada sobre satisfacción y cumplimiento, Festinger 1957, condiciones del compromiso (activo, público, voluntario), Erikson/Marcia, Hofstede, ausencia del principio de consistencia en Kahneman, trabajo transcultural de Cialdini."
+}

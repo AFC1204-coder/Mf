@@ -1,0 +1,15 @@
+{
+  "libro": "The Selfish Gene",
+  "hallazgos": [
+    {
+      "pieza": "fondo-06-los-memes-replicadores-culturales",
+      "lesson_id": "9accba07-c15a-4a1e-9f1d-8cb8789802c6",
+      "severidad": "DUDA",
+      "frase": "La idea fue desarrollada por Susan Blackmore y Daniel Dennett, y criticada por Dan Sperber y otros, que prefieren hablar de atractores cognitivos.",
+      "problema": "El término de Sperber no es «atractores cognitivos».",
+      "correcto": "Sperber habla de «atractores culturales» (cultural attractors) y de «epidemiología de las representaciones» / teoría de la atracción cultural (Explaining Culture, 1996). Los atractores son culturales, aunque los causen sesgos cognitivos. (De memoria; no se pudo abrir una fuente primaria.)",
+      "evidencia": "https://en.wikipedia.org/wiki/Cultural_attraction_theory"
+    }
+  ],
+  "comprobado": "Web: edición de 1976 con 11 capítulos y título «Memes: the new replicators» (Wikipedia/LitCharts). De memoria (coinciden con lo que sé del libro y de la literatura): Hamilton 1964 en J. Theor. Biol., coeficientes de parentesco, anécdota de Haldane, 3/4 en haplodiploides, termitas diploides, Williams 1966, «mimeme» y la lista de ejemplos de memes, las tres cualidades del replicador, Nowak-Tarnita-Wilson 2010, Boyd y Richerson."
+}

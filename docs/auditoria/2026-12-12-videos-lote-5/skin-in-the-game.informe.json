@@ -1,0 +1,24 @@
+{
+  "libro": "Skin in the Game",
+  "hallazgos": [
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "d3e062c3-32f4-454f-b826-69e059b145d0",
+      "severidad": "ERROR",
+      "frase": "el nombre viene de un restaurante neoyorquino donde, según una anécdota atribuida a Mandelbrot, los cómicos observaban que un espectáculo duraría tanto más cuanto más llevara en cartel",
+      "problema": "La anécdota no es de Mandelbrot: procede del artículo 'Lindy's Law' de Albert Goldman (The New Republic, 1964), sobre los cómicos de televisión que se reunían en la charcutería Lindy's. Además, la idea original de Goldman iba en otro sentido (la carrera se agota según la exposición); fue Mandelbrot (1982) quien la reformuló como 'cuanto más ha durado, más durará'.",
+      "correcto": "Goldman (1964) cuenta la anécdota; Mandelbrot la reformula en The Fractal Geometry of Nature (1982); Taleb la extiende a lo no perecedero.",
+      "evidencia": "https://en.wikipedia.org/wiki/Lindy_effect ; https://arxiv.org/pdf/2308.09045.pdf"
+    },
+    {
+      "pieza": "fondo-03",
+      "lesson_id": "d3e062c3-32f4-454f-b826-69e059b145d0",
+      "severidad": "ERROR",
+      "frase": "Taleb (Antifrágil) formuló el efecto Lindy y la idea de que el tiempo revela fragilidad.",
+      "problema": "Taleb no formuló el efecto Lindy; lo popularizó y lo amplió a cosas no perecederas en Antifrágil (2012), apoyándose en Goldman y Mandelbrot, que él mismo cita.",
+      "correcto": "Origen: Goldman (1964) y Mandelbrot (1982); Taleb lo desarrolla y populariza.",
+      "evidencia": "https://en.wikipedia.org/wiki/Lindy_effect"
+    }
+  ],
+  "comprobado": "Con web: origen del efecto Lindy (Goldman/Mandelbrot/Taleb) y cifra de Rubin (~120 M$ de Citigroup en la década previa a 2008, coherente con 'más de cien millones'). De memoria: umbral 3-4 % de la minoría intransigente y ejemplo kosher/halal; obras citadas (Olson, Buchanan y Tullock, Schelling, Sunstein, Henrich, Mokyr); sin incidencias."
+}

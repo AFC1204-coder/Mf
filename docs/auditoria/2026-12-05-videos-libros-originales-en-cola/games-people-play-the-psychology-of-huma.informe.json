@@ -1,0 +1,15 @@
+{
+ "libro": "Games People Play (Eric Berne)",
+ "hallazgos": [
+  {
+   "pieza": "fondo-03",
+   "lesson_id": "173ca498-68c2-4d29-8687-0dabcf4923da",
+   "severidad": "DUDA",
+   "frase": "Según su descripción, en un juego hay un gancho que apunta a un punto débil del otro, una respuesta, un giro (el jugador cambia de posición), el desconcierto del otro y, al final, el premio",
+   "problema": "Es la 'Fórmula G' de Berne (Con + Gimmick = Response → Switch → Crossup → Payoff). Por lo que recuerdo, la formuló después de Games People Play (Sex in Human Loving, 1970; What Do You Say After You Say Hello?, 1972). En el libro de 1964 cada juego se analiza por tesis, antítesis, objetivo, roles, dinámica y ventajas o premios. Es de Berne, pero probablemente no de este libro. No lo he podido confirmar en una fuente primaria.",
+   "correcto": "En Games People Play (1964) el juego se define como una serie de transacciones ulteriores complementarias que avanza hacia un resultado previsible; la Fórmula G aparece en obras posteriores de Berne.",
+   "evidencia": "https://www.slideshare.net/slideshow/formula-g-250192150/250192150"
+  }
+ ],
+ "comprobado": "Web: la Fórmula G (solo fuentes secundarias, sin dato del libro en que apareció), definición de juego, títulos de los juegos. De memoria: el análisis de WYBY y Kick Me (niveles social y psicológico, premios), las referencias a Penfield y la tríada de la autonomía. El PDF del libro (is.muni.cz) y archive.org estaban bloqueados por la red."
+}

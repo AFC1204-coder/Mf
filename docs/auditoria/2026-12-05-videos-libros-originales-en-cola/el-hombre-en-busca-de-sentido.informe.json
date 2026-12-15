@@ -1,0 +1,15 @@
+{
+ "libro": "El hombre en busca de sentido (Viktor E. Frankl)",
+ "hallazgos": [
+  {
+   "pieza": "fondo-03-la-ultima-libertad-elegir-la-actitud",
+   "lesson_id": "da04ff31-fd95-4d52-8035-4234b539108f",
+   "severidad": "DUDA",
+   "frase": "Cita una frase de Dostoievski que le acompañó: lo único que temo es no ser digno de mis sufrimientos.",
+   "problema": "Es cierto que Frankl la atribuye a Dostoievski, pero no se ha localizado en ninguna obra o carta de Dostoievski; todas las apariciones remiten al propio Frankl, que no da fuente. Leída así, el oyente puede tomarla como cita verificada de Dostoievski.",
+   "correcto": "Frankl escribe «Dostoievski dijo una vez...» sin fuente; la autenticidad de la frase en Dostoievski no está documentada. Sería más prudente «una frase que Frankl atribuye a Dostoievski».",
+   "evidencia": "https://rintintin.colorado.edu/~vancecd/phil150/Frankl.pdf"
+  }
+ ],
+ "comprobado": "Web: cita de Dostoievski en el texto de Frankl. Solo de memoria: estudio Johns Hopkins (7.948 estudiantes, 78% sentido / 16% dinero), neurosis del domingo, tríada depresión-agresión-adicción, analogía del ajedrez, marcha y recuerdo de su mujer, «dos razas» de hombres decentes e indecentes, Bonanno, Steger, Freud/Adler según Frankl."
+}
