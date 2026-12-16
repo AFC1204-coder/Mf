@@ -1,0 +1,65 @@
+[
+  {
+    "id": "monty-01",
+    "leccion": "9b44cbdd-6062-4f5f-8121-e70067297cf1",
+    "autor": "Leonard Mlodinow",
+    "tema": "probabilidad",
+    "estado": "piloto",
+    "tesis": "Una puerta vacía cambia de valor informativo según cómo se eligió.",
+    "mecanismo": "Condicionar por una apertura vacía elimina dos oportunidades de ganar al cambiar en Monty Hall.",
+    "ejemplo": "Una moneda elige entre dos puertas. Seis pares equiprobables de premio y apertura.",
+    "promesa": "¿Cuándo deja de convenir cambiar de puerta?",
+    "enfoque": "demostración",
+    "visual": "matriz de seis partidas",
+    "limite": "Modelo con premio uniforme. Un presentador evita el premio y ofrece siempre cambiar. El otro elige al azar. No describe el programa real.",
+    "aporte": "Seguir las dos victorias que desaparecen, manteniendo fija la primera elección.",
+    "fuentes": [
+      "https://probability.ca/jeff/writing/montyfall.pdf"
+    ],
+    "conceptos": [
+      "monty hall",
+      "problema de las tres puertas"
+    ]
+  },
+  {
+    "id": "regresion-01",
+    "leccion": "92dbcc33-7ba6-4b2f-8e31-a491befd5a18",
+    "autor": "Reid Hastie y Robyn Dawes",
+    "tema": "inferencia",
+    "estado": "candidata",
+    "tesis": "Seleccionar actuaciones extremas puede dar la apariencia de que una reprimenda funciona.",
+    "mecanismo": "Regresión a la media por selección de extremos con ruido independiente.",
+    "ejemplo": "Tras una ronda mala de lanzamientos, asignar al azar una reprimenda o silencio. Comparar ambos grupos.",
+    "promesa": "¿Por qué parece funcionar una bronca incluso cuando nadie la oye?",
+    "enfoque": "experimento con control",
+    "visual": "dos nubes de puntos emparejados",
+    "limite": "La simulación no demuestra que ningún entrenamiento funcione o deje de funcionar.",
+    "aporte": "Control mudo y resultados individuales emparejados.",
+    "fuentes": [],
+    "conceptos": [
+      "regresión a la media",
+      "regresión hacia la media"
+    ]
+  },
+  {
+    "id": "demoras-01",
+    "leccion": "6c36537e-6989-4f28-83d5-1d4d82d6b4ee",
+    "autor": "Peter Senge",
+    "tema": "sistemas",
+    "estado": "candidata",
+    "tesis": "Una corrección demasiado frecuente puede alejar un sistema de su objetivo.",
+    "mecanismo": "Realimentación de equilibrio con retardo y oscilación por sobrecorrección.",
+    "ejemplo": "Regular la ducha con el mismo grifo y dos longitudes de tubería.",
+    "promesa": "¿Por qué pasas de helarte a quemarte sin mover mucho el grifo?",
+    "enfoque": "comparación causal",
+    "visual": "tuberías con frente térmico",
+    "limite": "Modelo simplificado. El retardo por sí solo no garantiza oscilaciones.",
+    "aporte": "Hacer visible el agua que ya está en camino y aún no sientes.",
+    "fuentes": [],
+    "conceptos": [
+      "bucles de equilibrio",
+      "sobrecorrección",
+      "bucles y demoras"
+    ]
+  }
+]
