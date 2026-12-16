@@ -315,3 +315,7 @@ anécdotas aprobadas del libro, sean de la lección que sean.
 
 Además, cuando una frase da una sola cifra destacable, la cifra aparece en grande sobre el texto en el momento en que
 la voz la dice (`dato_de_pagina`): es la palabra del texto, solo cambia su tamaño.
+
+## Ensayo editorial aislado
+
+La ruta literal mantiene sus controles. Para explorar ideas y contrastar fichas sin encolar piezas, ejecutar `python -m tools.video.editorial "$HOME/mf-revision"`. El [protocolo experimental](editorial/README.md) explica el modelo semántico opcional, el render de la demostración y su revisión técnica. No mezclar sus archivos con output.

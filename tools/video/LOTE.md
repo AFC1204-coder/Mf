@@ -171,3 +171,13 @@ AZURE_SPEECH_KEY=… AZURE_SPEECH_REGION=westeurope tools/video/.venv/bin/python
 ```
 
 Para que el texto en pantalla vaya al compás exacto de la voz, instala también `pip install azure-cognitiveservices-speech` (sin él funciona, con los tiempos estimados).
+
+## Calibración editorial fuera del lote
+
+La revisión es privada. En el [procedimiento de calibración](editorial/README.md) se detallan los requisitos de la banda y los modelos locales. Estas órdenes no registran nada en YouTube.
+
+```sh
+python -m tools.video.editorial "$HOME/mf-revision" --modelo "$HOME/modelos/sem"
+python -m tools.video.editorial.monty mezcla.wav "$HOME/mf-piloto-01"
+python -m tools.video.editorial.verificar "$HOME/mf-piloto-01" --modelo "$HOME/modelos/whisper-base"
+```

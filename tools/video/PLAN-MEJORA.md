@@ -105,3 +105,9 @@ Fijar primero el mismo equipo, versión de navegador, ffmpeg, voz, modelo local,
 La prueba histórica de DISEÑO-COMPARTIBLE.md produjo 280 piezas en otra máquina y con otra selección. No usarla como denominador. Tras validar los tres libros, ejecutar en fase 3 diez libros reales con la misma selección de referencia antes y después, entregar el HTML y la tabla completa, y dejar la publicación desactivada.
 
 **Decisiones del dueño.** Recomiendo validar inicialmente presentación vertical y fondos horizontales, conservar las versiones antiguas en cuarentena sin borrado automático y exigir revisión expresa de las dudas pendientes de Drive antes de habilitar su cola. Si se necesitan también fondos verticales, incluirlos en ambas mediciones desde el principio.
+
+## Adenda · piloto editorial, 16 de diciembre
+
+Se ha desarrollado una [rama experimental de selección y demostración](editorial/README.md) a petición del dueño. Es independiente del render literal y de la cola de publicación. Incluye memoria SQLite, contraste semántico opcional, tres fichas y un ensayo completo sobre dos variantes de Monty Hall. En el entorno de revisión se completaron 268 pruebas, las 256 anteriores más 12 nuevas. No se han activado envíos, gastos recurrentes ni cambios del corpus.
+
+Las mediciones de este ensayo no sustituyen la referencia de Drive del circuito anterior. La aceleración, el lote integral, la producción creativa autónoma y la calibración de autorizaciones siguen pendientes.
