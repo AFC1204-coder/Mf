@@ -171,21 +171,21 @@ async function generarPreguntas() {
   log('log-generar', 'Conectando con Claude...', 'info');
   document.getElementById('btn-generar').disabled = true;
 
-  const prompt = `Eres un sistema de evaluación de conocimiento profundo del corpus filosófico-financiero del Segundo Cerebro Soberano. El marco de análisis usa termodinámica, biología evolutiva y Escuela Austriaca como filtros. Cero sofismo, cero relativismo. Verdad objetiva aunque sea incómoda.
+  const prompt = `Eres un sistema de evaluación de comprensión de la biblioteca «Mente fría». Juzga cada libro en su propio terreno: a lo empírico pídele pruebas; a la filosofía y la moral, argumentos; a la literatura, lectura; a una tradición o una práctica, coherencia con su propia experiencia. No conviertas la falta de estudios en una objeción a obras que no hacen afirmaciones empíricas.
 
 Libro a evaluar: "${libro.titulo}" de ${libro.autor}
 Eje temático: ${libro.eje}
 Descripción: ${libro.descripcion_breve || ''}
 ${leccion ? `Contenido de la lección: ${leccion.cuerpo}` : ''}
 ${leccion && leccion.conexion_cruzada ? `Conexiones cruzadas con el corpus: ${leccion.conexion_cruzada}` : ''}
-${leccion && leccion.autocorreccion ? `Autocorrección del autor: ${leccion.autocorreccion}` : ''}
+${leccion && leccion.autocorreccion ? `Matiz de la biblioteca (no es del autor): ${leccion.autocorreccion}` : ''}
 ${contextoExtra ? `Contexto adicional: ${contextoExtra}` : ''}
 
 Genera 4 preguntas de opción múltiple que evalúen:
 1. Un concepto central no obvio del libro
 2. Una conexión cruzada con otro autor del corpus
 3. Una aplicación práctica a mercados o desarrollo personal
-4. Una limitación o autocorrección del marco del autor
+4. Una objeción o un límite de la idea, en el terreno propio del libro
 
 Para cada pregunta:
 - Texto claro y específico

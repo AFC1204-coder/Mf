@@ -13,7 +13,13 @@ La auditoría del corpus mostró que el fallo típico es **presentar como tesis 
 - **Cifras**: toda cifra, año o porcentaje que escribas en cuerpo/conexión/autocorrección/aplicación debe estar declarada en `cifras` con `valor` (idéntico al texto), `fuente` (obra, capítulo, estudio, año) y `estado:"verificada"` solo si estás seguro. Si no estás seguro, no escribas la cifra: usa «una gran parte», «varias décadas».
 - **Citas**: no entrecomilles frases como literales salvo que las conozcas verbatim; entonces decláralas en `citas_literales`. Si no, parafrasea sin comillas. El campo `cita_memorable` es una IDEA redactada por ti: sin comillas, sin atribuirla como cita.
 - **Atribuciones**: «X sostiene…» solo para tesis centrales y conocidas. Los vínculos con otros autores del corpus (`conexion_cruzada`) son una lectura propia: redáctalos como «Esto conecta con…», «Puede leerse junto a…», no como «X dice que…» salvo que lo sepas con certeza.
-- **Autocorrección**: crítica real y concreta (réplicas fallidas, objeciones conocidas, límites del método), no vaguedades.
+- **Autocorrección** (en la app se llama «El matiz»): crítica real y concreta, no vaguedades, y **en el terreno del propio libro**. Pregúntate primero qué clase de afirmación hace la lección:
+  - *Empírica* (salud, conducta, economía, historia): pruebas, réplicas fallidas, alcance de los datos.
+  - *Filosófica o moral*: la mejor objeción argumentada, a ser posible de una escuela rival con nombre.
+  - *Espiritual, contemplativa o de práctica*: lo que discutiría alguien de dentro de esa tradición o de otra cercana; qué se tuerce al practicarla mal.
+  - *Literaria o ensayística*: una lectura alternativa, lo que el texto calla, a quién deja fuera.
+  - *De oficio*: dónde deja de funcionar y qué se pierde.
+  «No hay estudios», «no es falsable» o «falta evidencia empírica» **no es un matiz** en una obra que no pretende demostrar nada así. Si una obra no empírica promete además curar o dar resultados, dilo en una frase y sigue. Conserva siempre las precauciones de salud. Evita también la coletilla del privilegio si no dice algo concreto de esta idea. Termina, si puedes, en algo que el lector pueda pensar, no en un descargo.
 - Marca `confianza`: alta (dominas el libro), media, baja. Con baja, escribe pocas lecciones y hazlas más generales.
 
 ## Anatomía de cada lección

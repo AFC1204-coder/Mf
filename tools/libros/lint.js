@@ -26,6 +26,10 @@
     return [...out];
   }
 
+  /** Coletillas que piden estudios. Son un matiz legítimo solo si la lección hace afirmaciones empíricas. */
+  const PIDE_ESTUDIOS = /(evidencia (empirica|experimental|cientifica|controlada)|(falta|sin|no hay|carece de) evidencia|ensayos controlados|estudios controlados|infalsable|falsable|respaldo (empirico|experimental|cientifico))/;
+  const pideEstudios = s => PIDE_ESTUDIOS.test(norm(s));
+
   /** Citas con comillas de ≥ 6 palabras (candidatas a ser literales). */
   function citasEn(texto) {
     const out = [];
@@ -68,6 +72,7 @@
       if (!entre(lec.cita_memorable, 30, 240)) err(d, 'cita_memorable (idea) de 30–240 caracteres');
       if (!entre(lec.conexion_cruzada, 200, 900)) err(d, 'conexion_cruzada de 200–900 caracteres');
       if (!entre(lec.autocorreccion, 150, 800)) err(d, 'autocorreccion de 150–800 caracteres');
+      if (pideEstudios(lec.autocorreccion)) avi(d, 'el matiz pide estudios o pruebas: solo vale si la lección hace afirmaciones empíricas; si no, critícala en su propio terreno');
       if (!entre(lec.aplicacion_practica, 120, 700)) err(d, 'aplicacion_practica de 120–700 caracteres');
 
       const rel = lec.autores_relacionados || [];
@@ -107,7 +112,7 @@
     return { errores, avisos, resumen: { lecciones: lecs.length, preguntas: nPreg, posiciones } };
   }
 
-  return { lint, cifrasEn, citasEn, EJES };
+  return { lint, cifrasEn, citasEn, pideEstudios, EJES };
 });
 
 if (require.main === module) {

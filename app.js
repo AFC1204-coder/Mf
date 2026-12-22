@@ -2419,7 +2419,7 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
 
   if(lecActual.autocorreccion){
     html+=`<div class="auto-box">
-      <div class="auto-label">El giro</div>
+      <div class="auto-label">El matiz</div>
       <div class="fmt">${fmt(lecActual.autocorreccion)}</div>
     </div>`;
   }
@@ -3291,7 +3291,7 @@ function pdfRenderLesson(doc,lec,meta,pc,lessonNum,totalLessons){
   if(lec.conexion_cruzada&&lec.conexion_cruzada.trim())
     y=pdfDrawCard(doc,y,'CONEXIÓN CRUZADA',PDF_C.blue,lec.conexion_cruzada,meta,pc);
   if(lec.autocorreccion&&lec.autocorreccion.trim())
-    y=pdfDrawCard(doc,y,'AUTOCORRECCIÓN',PDF_C.red,lec.autocorreccion,meta,pc);
+    y=pdfDrawCard(doc,y,'EL MATIZ',PDF_C.red,lec.autocorreccion,meta,pc);
   const nota=getNotas(lec.id);
   if(nota)y=pdfDrawCard(doc,y,'MIS NOTAS',PDF_C.green,nota,meta,pc);
   return y;

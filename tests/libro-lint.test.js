@@ -29,6 +29,14 @@ describe('LibroLint', () => {
     const r = L.lint(base(), AUT);
     expect(r.errores).toEqual([]);
   });
+  it('avisa (sin bloquear) si el matiz se limita a pedir estudios', () => {
+    const p = base();
+    p.lecciones[0].autocorreccion = 'Es una tradición contemplativa sin evidencia empírica que la respalde y, por tanto, difícil de contrastar; conviene tomarla como una hipótesis plausible y no como un hecho demostrado en el libro.';
+    const r = L.lint(p, AUT);
+    expect(r.errores).toEqual([]);
+    expect(r.avisos.filter(a => /pide estudios/.test(a))).toHaveLength(1);
+    expect(L.pideEstudios('La objeción más seria vino de Zaehner, desde la propia teología.')).toBe(false);
+  });
   it('exige declarar y verificar las cifras', () => {
     const p = base(); p.lecciones[0].cuerpo += '\n\nEn 1998 el 85% de los casos fallaron.';
     expect(L.lint(p, AUT).errores.join('|')).toMatch(/cifra «1998»/);

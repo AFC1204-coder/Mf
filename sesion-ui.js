@@ -264,12 +264,12 @@ function sesionLee(body) {
     const resumen = cuadPlain(lec.cuerpo, idea ? 520 : 700);
     cuerpo = `${idea ? `<p class="ses-idea">${esc(idea)}</p>` : ''}
       ${resumen ? `<p class="ses-texto">${esc(resumen)}</p>` : ''}
-      ${lec.autocorreccion ? `<div class="auto-box"><div class="auto-label">El giro</div><div class="fmt">${fmt(lec.autocorreccion)}</div></div>` : ''}`;
+      ${lec.autocorreccion ? `<div class="auto-box"><div class="auto-label">El matiz</div><div class="fmt">${fmt(lec.autocorreccion)}</div></div>` : ''}`;
   } else {
     cuerpo = `${idea ? `<p class="ses-idea">${esc(idea)}</p>` : ''}
       <div class="lec-body fmt">${fmt(lec.cuerpo)}</div>
       ${lec.conexion_cruzada ? `<div class="con-box"><div class="con-label">Cruce</div><div class="fmt">${fmt(lec.conexion_cruzada)}</div></div>` : ''}
-      ${lec.autocorreccion ? `<div class="auto-box"><div class="auto-label">El giro</div><div class="fmt">${fmt(lec.autocorreccion)}</div></div>` : ''}`;
+      ${lec.autocorreccion ? `<div class="auto-box"><div class="auto-label">El matiz</div><div class="fmt">${fmt(lec.autocorreccion)}</div></div>` : ''}`;
   }
   body.innerHTML = `<p class="ses-kicker">Lee · ${modo === 'corta' ? mc : min} min</p>
     <h2 class="ses-title">${esc(lec.titulo)}</h2>
