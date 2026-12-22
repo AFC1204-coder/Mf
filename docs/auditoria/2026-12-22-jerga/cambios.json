@@ -1,0 +1,476 @@
+{
+"R": {
+"3": "Distingue la predicción de patrones de la predicción específica. Puedes predecir un patrón («los equipos con presión alta intensa sufren más lesiones al final de la temporada») y no un caso concreto («este equipo tendrá tres lesiones en abril»). La ventaja está en reconocer patrones que otros intentan cuantificar antes de tiempo. Antes de dar una cifra exacta, pregúntate si lo que de verdad sabes es solo la forma general de lo que va a pasar.",
+"5": "Antes de rediseñar algo complejo en tu vida (rutinas de trabajo, forma de organizarte, un sistema que ya funciona a medias), pregúntate si estás imponiendo un diseño desde principios abstractos sin atender a lo que el sistema actual ha ido resolviendo. Si tu cambio elimina piezas que «no entiendes para qué están», puede que cumplan funciones no evidentes. Empieza con cambios pequeños y comprobables. Chesterton lo dijo así: no derribes una cerca hasta saber por qué se levantó.",
+"6": "Calibra tu confianza antes de un examen o un cuestionario: estima qué porcentaje acertarás y compáralo después con el resultado real. Si la estimación supera una y otra vez al resultado, la sensación de dominio te está engañando. Si la diferencia se reduce con el tiempo, estás calibrando mejor. Anota ambas cifras: son datos sobre ti mismo, como los que Tetlock usa para entrenar a los superpronosticadores.",
+"10": "Un modelo propio es un orden diseñado que opera dentro de un orden espontáneo, como un mercado. Su ventaja depende de ser más modesto que él: no pretender predecirlo todo, sino detectar dónde tu evaluación difiere de la del conjunto. El error constructivista sería creer que tu modelo captura toda la realidad. La humildad de Hayek consiste en aceptar que capta un patrón concreto en un nicho definido, y que el conjunto sabe más que tú.",
+"12": "Practica el aprendizaje encarnado: en lugar de solo leer, explica las ideas en voz alta gesticulando, dibuja los conceptos y, cuando puedas, aplícalos pronto a una decisión real. Leer sobre la aversión a la pérdida de Kahneman y notarla cuando algo que te importa está en juego no es lo mismo: lo primero es conocimiento frágil, lo segundo se queda.",
+"14": "Antes de tu próxima sesión de análisis (un capítulo, un partido, una decisión), escribe en una sola oración la hipótesis concreta que quieres comprobar o descartar. No empieces a leer ni a observar hasta tenerla escrita. Al terminar, evalúa si la hipótesis te ayudó a distinguir lo relevante de lo que no lo era.",
+"18": "Practica la recuperación: en lugar de releer, cierra el texto y escribe (o di en voz alta) todo lo que recuerdes. Luego compáralo con el original e identifica lo que faltó. Esas lagunas son lo que conviene repasar, y el esfuerzo de intentar recordar antes de releer prepara al cerebro para retener mucho mejor lo repasado.",
+"20": "Pregunta por tu propio sistema de conocimiento lo que plantea Foundation: ¿está organizado para sobrevivir a un cambio de paradigma? No basta con acumular; las ideas necesitan conexiones y límites anotados para ser utilizables. Si todo tu saber está ordenado según un supuesto que podría cambiar, como documenta Kuhn, ¿tienes manera de reorganizarlo cuando cambie?",
+"25": "Define por escrito, mientras estás sereno, un límite que no superarás tras una racha buena, por ejemplo no comprometer más dinero del planificado. Revísalo después de cada semana especialmente buena en lugar de ajustarlo sobre la marcha.",
+"33": "Cuando evalúes una estrategia de inversión o un método que promete resultados, pregunta: ¿quiénes la siguieron y fracasaron? ¿Cuántos eran? ¿Qué parte del conjunto original representa el grupo exitoso que ahora la promociona? Si no puedes responder, no estás evaluando la estrategia sino su publicidad.",
+"34": "Practica la analogía deliberada, que Klein señala como una fuente de poder de los expertos: ante un problema en un terreno, pregúntate en qué otro has visto la misma estructura. La aversión a la pérdida que describe Kahneman, por ejemplo, ayuda a entender por qué cuesta vender a tiempo. Cuanto antes encuentres la comparación, mejor integrado tienes lo que sabes.",
+"35": "Añade dificultad deseable a tu aprendizaje: antes de leer algo nuevo, reconstruye lo que recuerdas de lo anterior; mezcla temas distintos en una misma sesión; espacia los repasos en vez de concentrarlos; y ante una pregunta que no sabes, esfuérzate al menos treinta segundos en generar la respuesta antes de mirarla. El intento fallido prepara al cerebro para retenerla mucho mejor.",
+"41": "Usa la fermentación como modelo de aprendizaje: lo que lees no se suma sin más, se descompone y se transforma al cruzarlo con otras ideas y con sus límites. Elige una lección reciente y relaciónala con otra de un campo distinto hasta obtener una frase que no estaba en ninguna de las dos.",
+"44": "Elabora antes de mirar: ante una idea nueva, piensa primero con qué otro autor o experiencia la conectarías, por qué, y dónde coinciden y dónde no. Cada conexión propia crea una vía de acceso más para recordarla. Generar la tuya antes de leer la que ya está escrita combina recuperación y elaboración, que es de lo más potente que propone el libro.",
+"51": "Antes de atribuir a habilidad el resultado de un gestor, un modelo o un método, mira cuántas observaciones respaldan su historial. Con menos de cincuenta, incluso uno excepcional tiene una incertidumbre enorme; con varios cientos en condiciones comparables, la señal empieza a superar al ruido. Aplica el mismo criterio a tus resultados: diez aciertos no prueban que tu método funcione.",
+"56": "Espacia e intercala: en lugar de estudiar seguidas todas las lecciones de un libro, mezcla en una sesión las de tres o cuatro libros distintos y reparte cada libro en varias sesiones a lo largo de la semana. Se sentirá más difícil y con menos seguridad, pero la retención será bastante mejor.",
+"58": "Convierte estos principios en un sistema: (1) recupera antes de releer; (2) reparte las sesiones en días; (3) mezcla temas; (4) genera tus propias conexiones antes de leer las ajenas; (5) une cada concepto nuevo con dos que ya tengas; (6) no saltes a la respuesta cuando algo cueste; (7) estima tu acierto antes de comprobarlo. Juntos multiplican lo que rinde cada minuto.",
+"68": "Revisa cómo estudias: ¿relees o te preguntas? Si la mayor parte del tiempo es relectura pasiva, la ilusión de fluidez te hace creer que sabes más de lo que retienes. Las preguntas de repaso sirven justo para contrarrestarlo, pero solo si las usas como herramienta principal y no como comprobación ocasional.",
+"80": "Ante una estrategia (de inversión, de productividad o de cualquier cosa), separa dos preguntas: (1) ¿los resultados de quienes la siguieron reflejan su efecto o reflejan quién la adoptó? (2) Si la adoptaras mañana, ¿actuarían los mismos factores? Confundir ambas es el error detrás del culto a los resultados históricos sin análisis causal.",
+"81": "Toma un concepto de tu trabajo (un tipo de cliente, de mercado o de problema) y clasifícalo de tres maneras completamente distintas, con tres criterios diferentes. Comprueba si alguna de las clasificaciones alternativas deja ver algo útil que tu clasificación habitual oculta.",
+"82": "Diseña un sistema de hábitos para que lo que lees llegue a tu conducta: decide la señal (cuándo), la rutina mínima (qué, en versión de dos minutos), la recompensa inmediata y la revisión periódica (cuándo comprobarás si sigue sirviendo). Saber sin hábitos de aplicación es entretenimiento; los hábitos sin saber son disciplina sin dirección.",
+"83": "Haz un experimento de dos semanas: en la primera mantén tu horario habitual y anota cada día tu rendimiento en una tarea concreta (un test de reacción o de memoria de trabajo, por ejemplo). En la segunda, pon las ocho horas de sueño por delante de cualquier actividad no urgente. Compara los registros. Walker predice que mejorarás aunque creyeras rendir bien durmiendo menos.",
+"85": "Antes de dar por entendido un concepto, explícalo en voz alta a alguien, o grábate. Si no puedes hacerlo con claridad sin mirar las notas, solo tienes una ilusión de comprensión. La regla atribuida a Feynman es la versión individual de la cognición social que documenta Murphy Paul. Mejor aún: explícale a alguien que discrepe por qué crees que tiene parte de razón.",
+"90": "Aplica la lógica bayesiana de PECOTA a tu próxima predicción: antes de estudiar el caso concreto, fija el punto de partida, es decir, qué ha pasado en situaciones estructuralmente parecidas. Solo después incorpora la información específica. Silver sostiene que quienes establecen primero la base histórica calibran mejor que quienes empiezan por el detalle.",
+"93": "Al diseñar espacios, sistemas o procesos para otros, resiste la tentación de optimizar desde la vista cenital, que muestra una coherencia geométrica que quien los usa no percibe. Pruébalos en primera persona antes de comprometerte. Si un plano es elegante pero vivirlo se siente torpe, el plano está mal aunque no sepas decir por qué.",
+"97": "Si entras a ver algo en juego esperando que tu pronóstico falle, sentirás una ansiedad que sesga cómo lees cada detalle; si esperas acertar, una satisfacción prematura que te hace subestimar el riesgo. No se trata de ser neutral, que es imposible, sino de preguntarte qué predicción hay detrás de tu estado de ánimo y si está justificada.",
+"103": "Piensa tu conocimiento como una red micorrícica: los libros son árboles y las conexiones entre ellos, las hifas que reparten recursos entre terrenos distintos. Una idea de un campo puede alimentar otra muy lejana, como el árbol madre alimenta al joven. La pregunta útil: ¿qué nodos de tu red están poco conectados? ¿Qué ideas deberían compartir recursos y no lo hacen?",
+"106": "Revisa el modelo que más usas para decidir o pronosticar y cuenta sus variables. De cada una, pregunta: ¿tengo datos de que mejora mis predicciones fuera de los ejemplos en que la descubrí? Si no, puede ser sobreajuste: te hace sentir más sofisticado sin ser más preciso. Silver recomienda empezar por el modelo más simple y añadir solo lo justificado.",
+"110": "Diseña un protocolo de práctica deliberada en tu campo: busca los mejores análisis públicos de los mejores practicantes y estudia sus decisiones. ¿Qué vieron que tú no ves? ¿Con qué representación mental trabajan? Después de cada análisis tuyo, compáralo y anota las diferencias concretas. Esas diferencias son el mapa de tu práctica futura.",
+"114": "Recuerda que toda estandarización tiene un coste de legibilidad: al resumir una obra en lecciones con las mismas partes, algo se pierde del recorrido del autor. No significa evitar los esquemas, que hacen manejable el saber, sino revisar de vez en cuando qué queda fuera. Las métricas y el ojo de quien tiene experiencia suelen ver cosas distintas: conviene sumarlos.",
+"38": "En los proyectos personales puede traducirse en revisiones periódicas que cuestionen lo establecido: ¿sigue siendo útil esta manera de clasificar? ¿este formato se justifica o es inercia? ¿este reparto refleja lo que hoy te interesa?",
+"43": "Evita las refundaciones completas que el alto modernismo glorifica y prefiere la reforma por pasos que defiende Scott. Cuando una resistencia a tus cambios persista, trátala primero como señal de que hay algo valioso que no estás viendo.",
+"55": "Fija métricas secundarias de proceso (diversidad, resistencia, calidad) que recojan lo que la métrica principal no mide. Si las secundarias empeoran, es una señal temprana de que la principal acabará hundiéndose.",
+"89": "(3) Herramientas: úsalas como extensión de la mente y no como archivo. (4) Personas: busca al menos a alguien que busque la verdad contigo y evalúe tus decisiones. La calidad de tu pensamiento es la de todo este sistema, no solo la de tu cabeza.",
+"99": "En la lectura crítica, desconfía de los estudios que dan un «efecto neto» sin descomponerlo: es probable que escondan interacciones importantes.",
+"130": "Conecta con la alternativa que Hill describe —un aprendizaje autodidacta guiado por un propósito definido, que enseña a pensar cruzando ideas en lugar de memorizarlas aisladas— y con Deutsch: el conocimiento que hace a las personas capaces de resolver problemas nuevos es el que Deutsch llama «buenas explicaciones», de alcance amplio y generativo.",
+"135": "El acuerdo explícito con seguimiento de Patterson funciona como todo buen sistema de responsabilidad: hace explícito lo que de otro modo sería implícito y ambiguo. La responsabilidad efectiva —en el aprendizaje o en las relaciones— requiere criterios de verificación acordados de antemano, no una evaluación posterior de si algo vagamente definido se logró.",
+"146": "La elaboración de Make It Stick —unir lo nuevo con lo que ya se sabe— es lo que ocurre al conectar ideas de campos distintos; identificar los límites de una idea es elaboración crítica y exige comprenderla a fondo; aplicarla a un caso propio es generación y pide transferencia. Hofstadter (Gödel, Escher, Bach) añade la perspectiva teórica: elaborar es crear analogías entre dominios, que para él es el núcleo de toda cognición.",
+"151": "",
+"154": "",
+"160": "La aplicación del modelo SUCCESs al aprendizaje es directa: lo que mejor se retiene comienza con una pregunta o un misterio (brecha), trae ejemplos concretos y termina con aplicaciones en contextos reales. Reconocer las limitaciones de lo que se enseña aplica además el principio de credibilidad.",
+"169": "El mito del origen se parece a la búsqueda de la estrategia ganadora definitiva; el mito del marco, a la pretensión de que solo los profesionales pueden juzgar a otros profesionales.",
+"171": "",
+"191": "Sapolsky proporciona el argumento de por qué mirar la conducta a varias escalas —neurociencia, economía, psicología, filosofía, evolución— no es eclecticismo sino necesidad. Quien estudia la conducta humana desde una sola disciplina comete el error que Sapolsky documenta: forzar el diálogo entre marcos que normalmente no conversan es la forma de acercarse a la complejidad real.",
+"196": ""
+},
+"S": {
+"57": [
+[
+"bases de datos estructuradas como el SCS)",
+"bases de datos estructuradas)"
+]
+],
+"101": [
+[
+"Para tu corpus SCS, los libros",
+"Los libros"
+]
+],
+"116": [
+[
+"las conexiones cruzadas del SCS",
+"las conexiones entre ideas"
+]
+],
+"118": [
+[
+"El uso responsable para SCS es",
+"El uso responsable es"
+]
+],
+"123": [
+[
+"Para SCS, su uso",
+"Su uso"
+]
+],
+"124": [
+[
+"que el SCS busca producir",
+"que se busca producir"
+]
+],
+"128": [
+[
+"Para SCS: la HMS",
+"La HMS"
+]
+],
+"129": [
+[
+"Para SCS y observatorio civilizacional: esta",
+"Esta"
+]
+],
+"131": [
+[
+"Para Anthropic y SCS: la incertidumbre",
+"La incertidumbre"
+],
+[
+"¿cómo deberíamos tratar a Claude?",
+"¿cómo deberíamos tratar a los sistemas de IA?"
+]
+],
+"132": [
+[
+"El SCS cierra el circuito: las preguntas del quiz son",
+"Las preguntas de repaso cierran el circuito: son"
+]
+],
+"134": [
+[
+"Para el corpus SCS: Gage",
+"Gage"
+]
+],
+"136": [
+[
+"que el SCS planea implementar",
+"o repaso espaciado"
+]
+],
+"137": [
+[
+"que el corpus del SCS sitúa",
+"que puede situarse"
+]
+],
+"138": [
+[
+"Para IA y SCS: Damasio",
+"Respecto a la IA, Damasio"
+]
+],
+"139": [
+[
+"El corpus del SCS contiene así",
+"Se reúnen así"
+]
+],
+"140": [
+[
+"Para diseño de SCS: respetar",
+"Al diseñar una interfaz, respetar"
+]
+],
+"141": [
+[
+"El corpus del SCS — con Milgram, Zimbardo, Frank y Haidt — es en conjunto",
+"Milgram, Zimbardo, Frank y Haidt forman en conjunto"
+]
+],
+"142": [
+[
+"Para SCS: el objetivo",
+"El objetivo"
+]
+],
+"143": [
+[
+"Para SCS: la distinción",
+"La distinción"
+]
+],
+"144": [
+[
+"Para SCS: Damasio",
+"Damasio"
+]
+],
+"145": [
+[
+"Conecta con todo el corpus SCS de toma de decisiones:",
+"Conecta con otros libros sobre la decisión:"
+]
+],
+"147": [
+[
+"conecta con el principio de autocorrección del SCS: todo autor del corpus tiene",
+"recuerda que todo autor tiene"
+]
+],
+"148": [
+[
+"La conexion con el corpus SCS: toda estrategia de betting o inversion",
+"Toda estrategia de inversión"
+]
+],
+"150": [
+[
+"Para SCS y observatorio civilizacional: las",
+"Las"
+]
+],
+"153": [
+[
+"que el documento de estrategia del SCS identifica como la mejora de mayor ROI",
+"y de programas parecidos"
+]
+],
+"155": [
+[
+"Para SCS y betting: los marcadores somáticos del apostador experimentado",
+"Los marcadores somáticos de quien tiene mucha experiencia"
+]
+],
+"156": [
+[
+"Para SCS: el modelo",
+"El modelo"
+]
+],
+"157": [
+[
+"Para SCS: estos",
+"Estos"
+]
+],
+"158": [
+[
+"conecta con la autocorrección rigurosa del SCS como metodología:",
+"conecta con la lectura crítica:"
+]
+],
+"159": [
+[
+"El corpus del SCS en el eje Neurológico-Biológico ha construido",
+"La neurociencia ha construido"
+]
+],
+"161": [
+[
+"Para SCS y observatorio: la posibilidad",
+"La posibilidad"
+]
+],
+"162": [
+[
+"La conexion SCS: toda estrategia de inversion o betting",
+"Toda estrategia de inversión"
+]
+],
+"163": [
+[
+"que el corpus del SCS permite construir",
+"que puede construirse leyendo ambos"
+]
+],
+"164": [
+[
+"En el corpus SCS: toda tesis de betting o inversion",
+"Toda tesis de inversión"
+]
+],
+"165": [
+[
+"Para SCS: el modelo",
+"El modelo"
+]
+],
+"166": [
+[
+"En el corpus SCS: el debate",
+"El debate"
+]
+],
+"168": [
+[
+"Para SCS y observatorio civilizacional: el contraste",
+"El contraste"
+]
+],
+"170": [
+[
+"del corpus del SCS",
+"de esta biblioteca"
+]
+],
+"172": [
+[
+"Para SCS y filosofía de la mente: las",
+"Las"
+]
+],
+"173": [
+[
+"Para SCS: el modelo",
+"El modelo"
+]
+],
+"174": [
+[
+"herramientas como SCS que externalicen",
+"herramientas que externalicen"
+]
+],
+"177": [
+[
+"El SCS como sistema de conexiones cruzadas entre dominios es precisamente una infraestructura para",
+"Cruzar ideas entre dominios es precisamente una manera de"
+]
+],
+"179": [
+[
+" — y el más directamente conectado con el corpus del SCS — ",
+" "
+]
+],
+"180": [
+[
+"La implicación para el SCS y para el pensamiento en general",
+"La implicación para el pensamiento"
+]
+],
+"181": [
+[
+" y el que más conecta con el corpus del SCS",
+""
+]
+],
+"182": [
+[
+"La paradoja productiva para SCS:",
+"La paradoja productiva:"
+]
+],
+"183": [
+[
+"La implicación para SCS:",
+"La implicación:"
+]
+],
+"185": [
+[
+"para sistemas de pensamiento como SCS:",
+"para cualquier sistema de pensamiento:"
+],
+[
+"Para el observatorio civilizacional, una pregunta clave:",
+"Queda una pregunta clave:"
+]
+],
+"187": [
+[
+"En el corpus del SCS, los autómatas",
+"Los autómatas"
+]
+],
+"190": [
+[
+"La aplicación práctica para SCS:",
+"La aplicación práctica:"
+]
+],
+"193": [
+[
+"los sistemas de pensamiento como SCS",
+"los sistemas externos de pensamiento"
+]
+],
+"195": [
+[
+"La síntesis con el corpus del SCS:",
+"La síntesis:"
+]
+],
+"197": [
+[
+" para el lector del SCS",
+""
+]
+],
+"198": [
+[
+"Para SCS: la consciencia",
+"La consciencia"
+]
+],
+"199": [
+[
+"para el aprendizaje del SCS",
+"para el aprendizaje"
+]
+],
+"200": [
+[
+"al corpus del Segundo Cerebro Soberano ",
+""
+]
+],
+"201": [
+[
+"La síntesis más importante para el corpus:",
+"La síntesis más importante:"
+],
+[
+"las ideas del Segundo Cerebro Soberano",
+"las ideas"
+]
+],
+"203": [
+[
+"con el corpus más amplio del SCS",
+"con otras grandes ideas"
+]
+],
+"204": [
+[
+"Para el SCS específicamente, Foundation",
+"Foundation"
+],
+[
+"un lugar en un corpus que hasta ahora ha sido exclusivamente no-ficción",
+"un lugar entre los libros de no ficción"
+],
+[
+"las ideas más importantes del corpus",
+"algunas de las ideas más importantes"
+]
+],
+"205": [
+[
+"Para SCS: esta distinción",
+"Esta distinción"
+]
+],
+"207": [
+[
+" al corpus del SCS",
+""
+]
+],
+"208": [
+[
+"La síntesis con el corpus del SCS:",
+"La síntesis:"
+]
+],
+"209": [
+[
+"Para SCS: el diseño",
+"El diseño"
+]
+]
+},
+"KEEP": [
+87,
+108,
+117,
+119,
+120,
+121,
+122,
+125,
+126,
+127,
+133,
+149,
+152,
+167,
+175,
+176,
+178,
+184,
+186,
+188,
+189,
+192,
+194,
+202,
+206
+]
+}
