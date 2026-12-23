@@ -23,7 +23,7 @@ import contextlib
 import datetime
 import signal
 import time
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -35,6 +35,7 @@ from . import publicados as P
 from . import revision as R
 from . import vigencia as V
 from .corpus import Book, load_book
+from .renderer import pedir_voces
 
 ASPECTO = {"fondo": "16:9"}  # las piezas largas van en horizontal (en YouTube no son Shorts); el resto, en vertical
 
@@ -185,16 +186,6 @@ class Lote:
         provisional.rmdir()
         return carpeta / f"{nombre}.md"
 
-    def adelantar_voz(self, grupo: ThreadPoolExecutor, x: PiezaLote) -> list[Future]:
-        """Pide las locuciones de una pieza mientras se renderiza otra: es esperar a la red, no gastar procesador."""
-        if self.args.engine == "mudo":
-            return []
-        tts = self.tts
-        edge = getattr(getattr(tts, "engine", tts), "name", "") == "edge"
-        tmp = self.carpeta / "_voz"
-        # Si una falla no pasa nada: el render la vuelve a pedir y es él quien da el error.
-        return [grupo.submit(tts.synthesize, s.speech, tmp / f"{x.book.slug}-{x.pieza.key[:40]}-{i:02d}.mp3", voice=(s.view.get("voz") if edge and isinstance(s.view, dict) else None) or x.args.voice) for i, s in enumerate(x.pieza.scenes) if s.narration]
-
     def hacer(self, x: PiezaLote) -> None:
         """Render y escucha de una pieza, solo si hacen falta. Deja su estado."""
         C = self.C
@@ -225,7 +216,7 @@ class Lote:
         grupo = ThreadPoolExecutor(max_workers=4)
         try:
             for x in faltan:
-                self.adelantar_voz(grupo, x)
+                pedir_voces(grupo, x.pieza, self.tts, self.carpeta / "_voz", x.args.voice)
             for vuelta in (1, 2):
                 for n, x in enumerate(cola, 1):
                     print(f"\n[{n}/{len(cola)}] {x.book.titulo[:40]} · {x.pieza.key[:50]} ({x.aspecto})", flush=True)

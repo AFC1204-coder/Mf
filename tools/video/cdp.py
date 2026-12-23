@@ -1,8 +1,9 @@
-"""Captura de fotogramas con un solo Chrome, por el protocolo DevTools (CDP).
+"""Captura de fotogramas por el protocolo DevTools (CDP), con unos pocos Chrome a la vez.
 
 `chrome --screenshot` arranca un navegador por fotograma y en algunos entornos (contenedores, CI)
-se queda colgado. Aquí se abre **un** Chrome sin cabeza y se le piden todas las capturas por su
-puerto de depuración local: es más rápido y no depende de que el proceso termine solo.
+se queda colgado. Aquí se abren **unos pocos** Chrome sin cabeza (uno por núcleo, hasta cuatro) y se les piden todas
+las capturas por su puerto de depuración local: es más rápido y no depende de que el proceso termine solo. Varias
+pestañas de un mismo Chrome no sirven: dibujan por turnos.
 
 Solo usa `aiohttp` (ya viene con `edge-tts`). Si no está o algo falla, `frames.py` vuelve a la vía
 clásica de un proceso por fotograma.
@@ -13,6 +14,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -87,7 +89,7 @@ class _Tab:
                 return data.get("result", {})
 
 
-async def _capture_all(port: int, jobs: list[tuple[Path, Path]], width: int, height: int, workers: int) -> None:
+async def _capture_all(ports: list[int], jobs: list[tuple[Path, Path]], width: int, height: int) -> None:
     import aiohttp
 
     cola: asyncio.Queue[tuple[Path, Path]] = asyncio.Queue()
@@ -96,7 +98,7 @@ async def _capture_all(port: int, jobs: list[tuple[Path, Path]], width: int, hei
 
     async with aiohttp.ClientSession() as session:
 
-        async def trabajador() -> None:
+        async def trabajador(port: int) -> None:
             async with session.put(f"http://127.0.0.1:{port}/json/new?about:blank") as r:
                 info = await r.json(content_type=None)
             async with session.ws_connect(info["webSocketDebuggerUrl"], max_msg_size=0) as ws:
@@ -124,6 +126,7 @@ async def _capture_all(port: int, jobs: list[tuple[Path, Path]], width: int, hei
                         format="png",
                         clip={"x": 0, "y": 0, "width": width, "height": height, "scale": 1},
                         captureBeyondViewport=False,
+                        optimizeForSpeed=True,  # mismos píxeles, archivo algo mayor y la mitad de tiempo
                     )
                     out_png.write_bytes(base64.b64decode(shot["data"]))
             try:
@@ -132,30 +135,34 @@ async def _capture_all(port: int, jobs: list[tuple[Path, Path]], width: int, hei
             except Exception:
                 pass
 
-        await asyncio.gather(*(trabajador() for _ in range(max(1, min(workers, len(jobs))))))
+        await asyncio.gather(*(trabajador(p) for p in ports))
 
 
 def capture_pages(chrome: str, jobs: list[tuple[Path, Path]], width: int, height: int, workers: int = 4) -> None:
-    """Captura cada (html, png) con un único Chrome. Lanza CDPError si no se puede."""
+    """Captura cada (html, png) con hasta `workers` Chrome a la vez. Lanza CDPError si no se puede."""
     if not jobs:
         return
     try:
         import aiohttp  # noqa: F401
     except ImportError as exc:
         raise CDPError("Falta aiohttp (se instala con edge-tts).") from exc
-    profile = Path(tempfile.mkdtemp(prefix="vf-cdp-"))
-    proc = _launch(chrome, profile, width, height)
+    n = max(1, min(workers, os.cpu_count() or 1, -(-len(jobs) // 4)))  # por menos de cuatro capturas no compensa abrir otro
+    abiertos: list[tuple[Path, subprocess.Popen]] = []
     try:
-        port = _wait_port(profile, proc)
-        asyncio.run(_capture_all(port, jobs, width, height, workers))
+        for _ in range(n):
+            profile = Path(tempfile.mkdtemp(prefix="vf-cdp-"))
+            abiertos.append((profile, _launch(chrome, profile, width, height)))
+        asyncio.run(_capture_all([_wait_port(*x) for x in abiertos], jobs, width, height))
     except CDPError:
         raise
     except Exception as exc:  # red local, tiempo agotado, protocolo…
         raise CDPError(f"Captura por DevTools fallida: {exc}") from exc
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-        shutil.rmtree(profile, ignore_errors=True)
+        for _, proc in abiertos:
+            proc.terminate()
+        for profile, proc in abiertos:
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+            shutil.rmtree(profile, ignore_errors=True)

@@ -2,22 +2,27 @@
 
 La línea de tiempo la manda la voz: cada escena dura lo que su locución (más una pausa para
 asimilar) y cada cambio en pantalla entra en la palabra que lo nombra. El vídeo se arma como una
-lista de imágenes fijas con su duración (con fundidos precalculados) y una sola pasada de ffmpeg.
+serie de imágenes fijas con su duración (y las de cada transición, calculadas sobre la marcha) que ffmpeg recibe
+sin comprimir por una tubería (`crudo.py`), en una sola pasada.
 """
 
 from __future__ import annotations
 
 import array
-import hashlib
+import functools
+import os
 import shutil
 import subprocess
 import time
 import wave
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any, Iterator
 
 from PIL import Image, ImageDraw, ImageFont
 
+from . import crudo
 from .frames import HEIGHT, WIDTH, State, episode_pages, render_frames
 from .scriptwriter import Episode
 from .tts.base import TTSEngine, WordTiming
@@ -71,7 +76,7 @@ class RenderInfo:
     voices: list[str]
     frames: int
     thumbnail: Path | None = None
-    tiempos: dict[str, float] = field(default_factory=dict)  # segundos de reloj por fase (captura, voz, transiciones, sonidos, codificacion)
+    tiempos: dict[str, float] = field(default_factory=dict)  # segundos de reloj por fase (captura, voz, sonidos, montaje)
 
 
 class Cronometro:
@@ -354,79 +359,66 @@ def _write_concat(entries: list[tuple[Path, float]], out_txt: Path) -> Path:
 
 # ───────────────────────── imagen ─────────────────────────
 
-def _blend_frames(a: Path, b: Path, steps: int, blend_dir: Path) -> list[Path]:
-    """Fotogramas intermedios de un fundido de `a` a `b` (se guardan y se reutilizan)."""
-    clave = hashlib.sha256(f"{a.name}|{b.name}|{steps}".encode()).hexdigest()[:16]
-    outs = [blend_dir / f"b_{clave}_{i}.png" for i in range(steps)]
-    if all(p.exists() for p in outs):
-        return outs
-    blend_dir.mkdir(parents=True, exist_ok=True)
-    with Image.open(a) as ia, Image.open(b) as ib:
-        ia, ib = ia.convert("RGB"), ib.convert("RGB")
-        for i, p in enumerate(outs):
-            Image.blend(ia, ib, (i + 1) / (steps + 1)).save(p, compress_level=1)
-    return outs
+@functools.lru_cache(maxsize=4)
+def _rgb(png: Path) -> Image.Image:
+    """Una captura abierta. Cada una se usa hasta tres veces seguidas: al entrar, quieta y al salir."""
+    with Image.open(png) as im:
+        return im.convert("RGB")
 
 
-def _push_frames(a: Path, b: Path, steps: int, blend_dir: Path) -> list[Path]:
+def _blend_frames(a: Path, b: Path, steps: int) -> Iterator[Image.Image]:
+    """Fotogramas intermedios de un fundido de `a` a `b`."""
+    ia, ib = _rgb(a), _rgb(b)
+    for i in range(steps):
+        yield Image.blend(ia, ib, (i + 1) / (steps + 1))
+
+
+def _push_frames(a: Path, b: Path, steps: int) -> Iterator[Image.Image]:
     """Fotogramas de un empuje lateral de `a` a `b`: el nuevo entra por la derecha y frena al llegar."""
-    clave = hashlib.sha256(f"empuje|{a.name}|{b.name}|{steps}".encode()).hexdigest()[:16]
-    outs = [blend_dir / f"e_{clave}_{i}.png" for i in range(steps)]
-    if all(p.exists() for p in outs):
-        return outs
-    blend_dir.mkdir(parents=True, exist_ok=True)
-    with Image.open(a) as ia, Image.open(b) as ib:
-        ia, ib = ia.convert("RGB"), ib.convert("RGB")
-        ancho = ia.width
-        for i, p in enumerate(outs):
-            t = (i + 1) / (steps + 1)
-            dx = int(round(ancho * (1 - (1 - t) ** 3)))  # sale deprisa y frena
-            lienzo = Image.new("RGB", ia.size)
-            lienzo.paste(ia, (-dx, 0))
-            lienzo.paste(ib, (ancho - dx, 0))
-            lienzo.save(p, compress_level=1)
-    return outs
+    ia, ib = _rgb(a), _rgb(b)
+    ancho = ia.width
+    for i in range(steps):
+        t = (i + 1) / (steps + 1)
+        dx = int(round(ancho * (1 - (1 - t) ** 3)))  # sale deprisa y frena
+        lienzo = Image.new("RGB", ia.size)
+        lienzo.paste(ia, (-dx, 0))
+        lienzo.paste(ib, (ancho - dx, 0))
+        yield lienzo
 
 
-def _reveal_frames(a: Path, b: Path, steps: int, blend_dir: Path, hacia: str = "abajo") -> list[Path]:
+def _reveal_frames(a: Path, b: Path, steps: int, hacia: str = "abajo") -> list[Image.Image]:
     """Fotogramas en los que lo que cambia de `a` a `b` se va descubriendo con un barrido de borde suave
     (hacia «abajo» o hacia la «derecha»): la pieza nueva de un esquema se dibuja, no aparece de golpe.
     Solo se toca la zona que cambia; el resto del fotograma no se mueve. [] si no cambia nada."""
     from PIL import ImageChops
 
-    clave = hashlib.sha256(f"barrido|{hacia}|{a.name}|{b.name}|{steps}".encode()).hexdigest()[:16]
-    outs = [blend_dir / f"r_{clave}_{i}.png" for i in range(steps)]
-    if all(p.exists() for p in outs):
-        return outs
-    blend_dir.mkdir(parents=True, exist_ok=True)
-    with Image.open(a) as ia, Image.open(b) as ib:
-        ia, ib = ia.convert("RGB"), ib.convert("RGB")
-        caja = ImageChops.difference(ia, ib).convert("L").point(lambda v: 255 if v > 10 else 0).getbbox()
-        if not caja:
-            return []
-        x0, y0, x1, y1 = caja
-        ra, rb = ia.crop(caja), ib.crop(caja)
-        w, h = x1 - x0, y1 - y0
-        if hacia == "derecha" and h > ia.height * 0.45:
-            hacia = "abajo"  # un cambio que ocupa media pantalla no es una palabra que entra
-        largo = h if hacia == "abajo" else w
-        suave = max(24, int(largo * 0.22))
-        for i, p in enumerate(outs):
-            t = (i + 1) / (steps + 1)
-            t = 1 - (1 - t) ** 2  # sale deprisa y frena
-            frente = t * (largo + suave)
-            rampa = bytes(max(0, min(255, int(255 * (frente - k) / suave))) for k in range(largo))
-            mascara = Image.frombytes("L", (1, largo) if hacia == "abajo" else (largo, 1), rampa).resize((w, h))
-            lienzo = ia.copy()
-            lienzo.paste(Image.composite(rb, ra, mascara), (x0, y0))
-            lienzo.save(p, compress_level=1)
+    ia, ib = _rgb(a), _rgb(b)
+    caja = ImageChops.difference(ia, ib).convert("L").point(lambda v: 255 if v > 10 else 0).getbbox()
+    if not caja:
+        return []
+    x0, y0, x1, y1 = caja
+    ra, rb = ia.crop(caja), ib.crop(caja)
+    w, h = x1 - x0, y1 - y0
+    if hacia == "derecha" and h > ia.height * 0.45:
+        hacia = "abajo"  # un cambio que ocupa media pantalla no es una palabra que entra
+    largo = h if hacia == "abajo" else w
+    suave = max(24, int(largo * 0.22))
+    outs: list[Image.Image] = []
+    for i in range(steps):
+        t = (i + 1) / (steps + 1)
+        t = 1 - (1 - t) ** 2  # sale deprisa y frena
+        frente = t * (largo + suave)
+        rampa = bytes(max(0, min(255, int(255 * (frente - k) / suave))) for k in range(largo))
+        mascara = Image.frombytes("L", (1, largo) if hacia == "abajo" else (largo, 1), rampa).resize((w, h))
+        lienzo = ia.copy()
+        lienzo.paste(Image.composite(rb, ra, mascara), (x0, y0))
+        outs.append(lienzo)
     return outs
 
 
 def _video_entries(
     cuts: list[tuple[float, Path, bool]],
     total_s: float,
-    blend_dir: Path,
     fade_scene_s: float = FADE_SCENE_S,
     fade_beat_s: float = FADE_BEAT_S,
     push_s: float = 0.0,
@@ -434,9 +426,10 @@ def _video_entries(
     reveal_text_s: float = 0.0,
     movimientos: dict[int, list[Path]] | None = None,
     move_s: float = 0.0,
-) -> list[tuple[Path, float]]:
-    """De una lista de cortes (segundo, imagen, ¿cambia de escena?) a imágenes con duración, con fundidos."""
-    entries: list[tuple[Path, float]] = []
+) -> Iterator[tuple[Path | Image.Image, float]]:
+    """De una lista de cortes (segundo, imagen, ¿cambia de escena?) a imágenes con duración, con fundidos.
+
+    Una captura va por su ruta; un fotograma de transición, ya dibujado. De uno en uno: en memoria solo están los que tocan."""
     for i, (t0, png, new_scene) in enumerate(cuts):
         t1 = cuts[i + 1][0] if i + 1 < len(cuts) else total_s
         slot = t1 - t0
@@ -451,29 +444,41 @@ def _video_entries(
         if mov and move_s and slot >= move_s + 0.1:
             # Movimiento real: los paneles del esquema van de donde estaban a donde van, fotograma a fotograma.
             for b in mov:
-                entries.append((b, move_s / len(mov)))
-            entries.append((png, slot - move_s))
+                yield (b, move_s / len(mov))
+            yield (png, slot - move_s)
             continue
         distinto = i > 0 and cuts[i - 1][1] != png
         barrido = (reveal_s if new_scene == 3 else reveal_text_s if new_scene == 4 else 0.0) if distinto else 0.0
         if barrido and slot >= barrido + 0.08:
             steps = max(2, int(round(barrido * FPS)))
-            cuadros = _reveal_frames(cuts[i - 1][1], png, steps, blend_dir, "abajo" if new_scene == 3 else "derecha")
+            cuadros = _reveal_frames(cuts[i - 1][1], png, steps, "abajo" if new_scene == 3 else "derecha")
             for b in cuadros:
-                entries.append((b, barrido / steps))
-            entries.append((png, slot - (barrido if cuadros else 0.0)))
+                yield (b, barrido / steps)
+            yield (png, slot - (barrido if cuadros else 0.0))
             continue
         if fade and push_s and new_scene == 2 and slot >= push_s + 0.2:
             fade = push_s
             steps = max(4, int(round(fade * FPS)))
-            for b in _push_frames(cuts[i - 1][1], png, steps, blend_dir):
-                entries.append((b, fade / steps))
+            for b in _push_frames(cuts[i - 1][1], png, steps):
+                yield (b, fade / steps)
         elif fade:
             steps = max(2, int(round(fade / FADE_STEP_S)))
-            for b in _blend_frames(cuts[i - 1][1], png, steps, blend_dir):
-                entries.append((b, fade / steps))
-        entries.append((png, slot - fade))
-    return entries
+            for b in _blend_frames(cuts[i - 1][1], png, steps):
+                yield (b, fade / steps)
+        yield (png, slot - fade)
+
+
+def pedir_voces(grupo: ThreadPoolExecutor, episode: Episode, tts: TTSEngine, audio_dir: Path, voice: str | None) -> list[Future]:
+    """Pide ya las locuciones que hay que traer de la red, varias a la vez: esperar no gasta procesador, así que se hace
+    mientras se capturan los fotogramas. Quedan en la caché de voz; si una falla, el montaje la vuelve a pedir y da el error."""
+    if not hasattr(tts, "misses") or getattr(getattr(tts, "engine", None), "name", "") != "edge":
+        return []  # sin caché no se guardaría nada, y los otros motores calculan aquí
+    return [grupo.submit(tts.synthesize, s.speech, audio_dir / f"adelanto_{i + 1:02d}.mp3", voice=_voz_de(s, tts) or voice) for i, s in enumerate(episode.scenes) if s.narration]
+
+
+def _voz_de(scene: Any, tts: TTSEngine) -> str | None:
+    """La segunda voz que pide una escena es una voz de Edge: con otro motor se lee todo con la voz de siempre."""
+    return scene.view.get("voz") if isinstance(scene.view, dict) and getattr(getattr(tts, "engine", tts), "name", "") == "edge" else None
 
 
 # ───────────────────────── episodio ─────────────────────────
@@ -525,6 +530,9 @@ def render_episode(
     # Fotogramas intermedios (movimiento dentro de un esquema): índice del estado de llegada → sus HTML.
     tweens = tweens or {}
     docs_mov = [d for n in sorted(tweens) for d in tweens[n]]
+    red = ThreadPoolExecutor(max_workers=4)
+    pedir_voces(red, episode, tts, work_dir / "audio", voice)
+    red.shutdown(wait=False)
     todos = render_frames(docs + docs_mov + ([thumb_page] if thumb_page else []), frames_dir, size=size, extra_deps=style.extra_deps)
     pngs = todos[: len(docs)]
     mov_pngs: dict[int, list[Path]] = {}
@@ -543,8 +551,7 @@ def render_episode(
     audio_dir = work_dir / "audio"
     for i, scene in enumerate(episode.scenes):
         if scene.narration:
-            # La segunda voz que pide una escena es una voz de Edge: con otro motor se lee todo con la voz de siempre.
-            otra = scene.view.get("voz") if isinstance(scene.view, dict) and getattr(getattr(tts, "engine", tts), "name", "") == "edge" else None
+            otra = _voz_de(scene, tts)
             res = tts.synthesize(scene.speech, audio_dir / f"escena_{i + 1:02d}.mp3", voice=otra or voice)
             datos = _decode_pcm(res.audio_path)
             if style.trim_tail_s is not None and res.word_timings:
@@ -616,10 +623,7 @@ def render_episode(
             movimientos[len(cuts)] = mov_pngs[n_estado]
         cuts.append((t, png, codigo))
 
-    blend_dir = work_dir / "fundidos"
-    video_txt = _write_concat(_video_entries(cuts, total_s, blend_dir, style.fade_scene_s, style.fade_beat_s, style.push_s, style.reveal_s, style.reveal_text_s, movimientos, style.move_s), work_dir / "video.txt")
-
-    reloj.fase("transiciones")
+    entradas_video = _video_entries(cuts, total_s, style.fade_scene_s, style.fade_beat_s, style.push_s, style.reveal_s, style.reveal_text_s, movimientos, style.move_s)
 
     # 4 · Capítulos: dónde empieza cada sección del índice.
     chapters: list[tuple[str, float]] = []
@@ -644,8 +648,8 @@ def render_episode(
     # 6 · Mezcla final.
     # Entradas: 0 fotogramas · 1 locución · 2 metadatos · (3 subtítulos, si se queman).
     audio_filter = "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" if con_voz else "[1:a]anull[a]"
-    entradas = ["-f", "concat", "-safe", "0", "-i", str(video_txt), "-i", str(wav), "-f", "ffmetadata", "-i", str(meta)]
-    video_filter = f"[0:v]fps={FPS},format=yuv420p[v0]"
+    entradas = ["-f", "matroska", "-i", "pipe:0", "-i", str(wav), "-f", "ffmetadata", "-i", str(meta)]
+    video_filter = f"[0:v]format=yuv420p,fps={FPS}[v0]"  # el color se convierte una vez por imagen, no 30 veces por segundo
     ultimo = "v0"
     if style.sfx and eventos and not style.burn_subs:
         fx = _pista_sfx(eventos, total_s, work_dir / "efectos.wav")
@@ -665,6 +669,7 @@ def render_episode(
             f"[{ultimo}][pb]overlay=x='-W+W*t/{total_s:.3f}':y=0:shortest=0:eof_action=pass[v2]"
         )
         ultimo = "v2"
+    parcial = work_dir / "video.parcial.mp4"
     cmd = [
         "ffmpeg", "-y", "-v", "error",
         *entradas,
@@ -674,13 +679,13 @@ def render_episode(
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS),
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
         "-movflags", "+faststart",
-        str(out_mp4),
+        str(parcial),
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    if res.returncode != 0 or not out_mp4.exists():
-        raise RuntimeError(f"ffmpeg falló al montar {out_mp4.name}: {res.stderr.strip()[-600:]}")
+    crudo.montar(cmd, ((_rgb(x) if isinstance(x, Path) else x, d) for x, d in entradas_video), size, out_mp4)
+    os.replace(parcial, out_mp4)  # un corte a mitad no deja un vídeo a medias con el nombre del bueno
+    _rgb.cache_clear()
 
-    reloj.fase("codificacion")
+    reloj.fase("montaje")
     thumb = out_mp4.with_name("miniatura.png")
     # La miniatura es la portada (título y lugar en la serie), no el gancho que la precede.
     if thumb_page:

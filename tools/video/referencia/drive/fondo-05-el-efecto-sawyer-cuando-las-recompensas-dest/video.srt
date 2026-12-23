@@ -1,0 +1,223 @@
+1
+00:00:00,225 --> 00:00:02,512
+Pink toma de Mark Twain el nombre para uno de los
+
+2
+00:00:02,512 --> 00:00:06,437
+fenómenos más documentados y menos intuitivos de la psicología de la motivación:
+
+3
+00:00:06,762 --> 00:00:10,025
+el efecto Sawyer, donde convertir el juego en trabajo mediante la
+
+4
+00:00:10,025 --> 00:00:14,475
+introducción de recompensas destruye la motivación que el juego producía espontáneamente.
+
+5
+00:00:15,035 --> 00:00:17,035
+Del libro Drive, de Daniel H.
+
+6
+00:00:17,035 --> 00:00:17,509
+Pink.
+
+7
+00:00:18,004 --> 00:00:20,454
+Tom Sawyer convence a sus amigos de que pintar una
+
+8
+00:00:20,454 --> 00:00:24,004
+valla es un privilegio tan deseable que ellos pagan por hacerlo.
+
+9
+00:00:24,367 --> 00:00:27,466
+Cuando se les paga por hacerlo, deja de ser deseable.
+
+10
+00:00:28,211 --> 00:00:31,924
+El experimento clásico es el de Lepper, Greene y Nisbett con niños
+
+11
+00:00:31,924 --> 00:00:37,348
+que dibujaban espontáneamente con rotuladores — actividad que realizaban con alta motivación intrínseca.
+
+12
+00:00:37,711 --> 00:00:40,811
+A un grupo se le prometió un premio por dibujar; a otro se le
+
+13
+00:00:40,811 --> 00:00:44,898
+dio el premio de forma inesperada después; al tercero no se le dio premio.
+
+14
+00:00:45,249 --> 00:00:49,236
+Semanas después, los niños del primer grupo mostraban significativamente
+
+15
+00:00:49,236 --> 00:00:52,249
+menos interés espontáneo en dibujar que los otros dos.
+
+16
+00:00:52,611 --> 00:00:55,874
+La promesa del premio había reencuadrado la actividad de fin en sí
+
+17
+00:00:55,874 --> 00:01:00,124
+mismo a medio para obtener la recompensa, y cuando la recompensa desapareció,
+
+18
+00:01:00,399 --> 00:01:03,723
+la motivación para la actividad cayó por debajo del nivel original.
+
+19
+00:01:04,468 --> 00:01:08,318
+Pink documenta la generalización de este fenómeno al trabajo del conocimiento:
+
+20
+00:01:08,618 --> 00:01:14,068
+las organizaciones que introducen incentivos variables ligados al rendimiento creativo descubren frecuentemente que
+
+21
+00:01:14,068 --> 00:01:17,593
+después de un período de incremento en el output — la gente produce más
+
+22
+00:01:17,593 --> 00:01:21,630
+para conseguir el incentivo — la motivación intrínseca por el trabajo se reduce.
+
+23
+00:01:21,993 --> 00:01:24,793
+Los empleados que antes disfrutaban del problema complejo
+
+24
+00:01:24,793 --> 00:01:27,043
+ahora lo ven como medio para el bonus.
+
+25
+00:01:27,788 --> 00:01:31,950
+La prescripción que Pink deriva no es eliminar todos los incentivos económicos —
+
+26
+00:01:32,238 --> 00:01:37,363
+las personas necesitan compensación justa — sino separar la compensación del rendimiento creativo.
+
+27
+00:01:37,738 --> 00:01:41,025
+La compensación debe ser suficientemente alta para que el dinero deje
+
+28
+00:01:41,025 --> 00:01:44,625
+de ser un factor consciente en la motivación; a partir de ese umbral,
+
+29
+00:01:44,838 --> 00:01:48,738
+los incentivos variables por rendimiento creativo producen el efecto Sawyer.
+
+30
+00:01:49,100 --> 00:01:51,838
+Por encima del umbral de suficiencia, la autonomía,
+
+31
+00:01:52,076 --> 00:01:55,463
+la maestría y el propósito son los determinantes del rendimiento.
+
+32
+00:01:56,173 --> 00:01:58,348
+En una imagen: El efecto Sawyer.
+
+33
+00:01:59,333 --> 00:02:01,108
+El juego motiva por sí mismo.
+
+34
+00:02:01,446 --> 00:02:02,570
+Espontáneamente.
+
+35
+00:02:03,115 --> 00:02:04,627
+Se convierte en trabajo.
+
+36
+00:02:04,990 --> 00:02:06,178
+Con recompensas.
+
+37
+00:02:06,710 --> 00:02:08,386
+Se destruye la motivación.
+
+38
+00:02:08,748 --> 00:02:10,148
+Que el juego producía.
+
+39
+00:02:10,658 --> 00:02:12,020
+Tom Sawyer lo entiende.
+
+40
+00:02:12,382 --> 00:02:14,895
+Al revés: vende el trabajo como juego.
+
+41
+00:02:15,405 --> 00:02:17,304
+Pink toma el nombre de Mark Twain.
+
+42
+00:02:20,664 --> 00:02:21,327
+El matiz.
+
+43
+00:02:21,714 --> 00:02:25,601
+La prescripción del umbral de suficiencia — pagar lo suficiente para que el dinero
+
+44
+00:02:25,614 --> 00:02:30,202
+no sea un factor y luego no añadir incentivos variables — es conceptualmente correcta
+
+45
+00:02:30,214 --> 00:02:36,052
+pero operacionalmente problemática: determinar cuál es el umbral de suficiencia para cada individuo es difícil,
+
+46
+00:02:36,489 --> 00:02:38,651
+el umbral varía con las circunstancias de vida,
+
+47
+00:02:38,814 --> 00:02:44,964
+y las organizaciones con escalas salariales tienen dificultad estructural para personalizar la compensación de esta manera.
+
+48
+00:02:45,352 --> 00:02:49,364
+Pink identifica el principio correcto pero la implementación práctica en organizaciones
+
+49
+00:02:49,376 --> 00:02:52,877
+reales es significativamente más compleja de lo que el libro sugiere.
+
+50
+00:02:53,572 --> 00:02:57,334
+Examina si el efecto Sawyer está operando en alguna actividad que antes hacías
+
+51
+00:02:57,334 --> 00:03:01,509
+con motivación intrínseca y para la que ahora recibes compensación o reconocimiento:
+
+52
+00:03:02,134 --> 00:03:05,897
+¿ha cambiado tu relación con esa actividad desde que se introdujo la recompensa?
+
+53
+00:03:06,372 --> 00:03:09,747
+¿La harías con la misma energía si la recompensa desapareciera?
+
+54
+00:03:10,110 --> 00:03:14,059
+La respuesta honesta a esa pregunta revela si la motivación intrínseca original
+
+55
+00:03:14,059 --> 00:03:17,660
+se ha preservado o si el efecto Sawyer ha reencuadrado la actividad.
+
+56
+00:03:22,620 --> 00:03:24,970
+Más ideas como esta, en Mente Fría.

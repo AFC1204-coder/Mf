@@ -1,0 +1,82 @@
+{
+ "titulo": "Autonomía: El Control como Motor de la Motivación Intrínseca",
+ "duracion_s": 260.06,
+ "capitulos": [
+  [
+   "Idea",
+   0.0
+  ],
+  [
+   "Libro",
+   10.78
+  ],
+  [
+   "Explicación",
+   13.72
+  ],
+  [
+   "Esquema",
+   125.76
+  ],
+  [
+   "Conexiones",
+   147.91
+  ],
+  [
+   "Matiz",
+   189.2
+  ],
+  [
+   "Práctica",
+   223.34
+  ],
+  [
+   "Repaso",
+   252.15
+  ],
+  [
+   "Cierre",
+   256.45
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural",
+  "edge-tts · en-US-AvaMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 125.57,
+  "voz": 33.061,
+  "transiciones": 146.815,
+  "sonidos": 1.684,
+  "codificacion": 97.948
+ },
+ "sonido": "f912b3d584188f2b0f0f15a37afaf8edd02733929726eafb0cb0c3129ab42429",
+ "miniatura": "23cf25e5f073a461788122992ceb9daecf3b41841a347fadf93a412ca6202066",
+ "video": "2c835719ad927e4112b209082bce9df9b3af18c2055eab328fa912e7615c6b97",
+ "instantes": [
+  2.95,
+  10.16,
+  16.43,
+  27.99,
+  39.19,
+  48.05,
+  61.66,
+  74.07,
+  86.53,
+  93.23,
+  108.27,
+  121.7,
+  130.42,
+  134.62,
+  141.44,
+  155.22,
+  163.83,
+  171.37,
+  185.27,
+  195.48,
+  209.17,
+  218.74,
+  232.29,
+  246.73
+ ]
+}

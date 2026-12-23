@@ -86,10 +86,10 @@ class LineaDeTiempo(unittest.TestCase):
     def test_fundidos_suman_exactamente_la_duracion(self):
         a, b, c = Path("a.png"), Path("b.png"), Path("c.png")
         original = R._blend_frames
-        R._blend_frames = lambda x, y, steps, d: [Path(f"m{i}.png") for i in range(steps)]
+        R._blend_frames = lambda x, y, steps: [Path(f"m{i}.png") for i in range(steps)]
         try:
             cortes = [(0.0, a, True), (2.0, b, False), (2.1, c, False), (5.0, a, True)]
-            entradas = R._video_entries(cortes, 8.0, Path("."))
+            entradas = list(R._video_entries(cortes, 8.0))
         finally:
             R._blend_frames = original
         self.assertAlmostEqual(sum(d for _, d in entradas), 8.0, places=6)

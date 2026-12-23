@@ -1,0 +1,3500 @@
+{
+  "key": "fondo-03-maestria-el-compromiso-con-mejorar-como-fin",
+  "kind": "pieza",
+  "format": "fondo",
+  "title": "Maestría: El Compromiso con Mejorar como Fin en Sí Mismo",
+  "number": 0,
+  "total": 9,
+  "book_id": "fe28e1a2-33ed-4107-ad72-98b11618f603",
+  "book_title": "Drive",
+  "book_author": "Daniel H. Pink",
+  "eje": "Psicología y Conducta",
+  "lesson_id": "392e9c97-dbe6-4f1a-a560-952baeb734b9",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Idea",
+      "view": {
+        "style": "idea",
+        "kicker": "A FONDO",
+        "tema": "Maestría",
+        "words": [
+          "El",
+          "segundo",
+          "pilar",
+          "de",
+          "Pink",
+          "es",
+          "la",
+          "maestría",
+          "—",
+          "el",
+          "deseo",
+          "de",
+          "mejorar",
+          "en",
+          "algo",
+          "que",
+          "importa,",
+          "no",
+          "como",
+          "medio",
+          "para",
+          "una",
+          "recompensa",
+          "externa",
+          "sino",
+          "como",
+          "fin",
+          "en",
+          "sí",
+          "mismo."
+        ],
+        "pages": [
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            17,
+            30
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "afi": [
+          24,
+          30
+        ]
+      },
+      "parts": [
+        {
+          "text": "El segundo pilar de Pink es la maestría — el deseo de mejorar en algo que importa, no como medio para una recompensa externa sino como fin en sí mismo.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              4,
+              9
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 13,
+            "hot": [
+              9,
+              13
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              25,
+              30
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "El segundo pilar de Pink es la maestría — el deseo de mejorar en algo que importa, no como medio para una recompensa externa sino como fin en sí mismo."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "DEL LIBRO",
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "eje": "Psicología y Conducta",
+        "indice": [
+          "La idea",
+          "La explicación",
+          "El esquema",
+          "Otros autores",
+          "El matiz",
+          "Qué probar"
+        ],
+        "indice_rotulo": "EN ESTE VÍDEO"
+      },
+      "parts": [
+        {
+          "text": "Del libro Drive, de Daniel H. Pink.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Drive, de Daniel H. Pink."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Maestría",
+        "words": [
+          "Pink",
+          "distingue",
+          "la",
+          "maestría",
+          "como",
+          "estado",
+          "psicológico",
+          "de",
+          "la",
+          "maestría",
+          "como",
+          "habilidad",
+          "técnica:",
+          "lo",
+          "que",
+          "motiva",
+          "no",
+          "es",
+          "ser",
+          "experto",
+          "sino",
+          "el",
+          "proceso",
+          "de",
+          "progresar",
+          "hacia",
+          "la",
+          "excelencia,",
+          "que",
+          "produce",
+          "la",
+          "experiencia",
+          "de",
+          "flujo",
+          "que",
+          "Csikszentmihalyi",
+          "documentó."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            25
+          ],
+          [
+            25,
+            37
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Maestría según Pink",
+          "pieces": [
+            {
+              "t": "Como estado psicológico",
+              "tone": "ok"
+            },
+            {
+              "t": "Como habilidad técnica",
+              "tone": "info"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Pink distingue la maestría como estado psicológico de la maestría como habilidad técnica: lo que motiva no es ser experto sino el proceso de progresar hacia la excelencia, que produce la experiencia de flujo que Csikszentmihalyi documentó.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ],
+            "fig_on": [
+              0
+            ],
+            "fig_act": 0
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ],
+            "fig_on": [
+              0,
+              1
+            ],
+            "fig_act": 1
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              25,
+              28
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 37,
+            "hot": [
+              32,
+              37
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Pink distingue la maestría como estado psicológico de la maestría como habilidad técnica: lo que motiva no es ser experto sino el proceso de progresar hacia la excelencia, que produce la experiencia de flujo que Csikszentmihalyi documentó."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Maestría",
+        "words": [
+          "El",
+          "concepto",
+          "central",
+          "que",
+          "Pink",
+          "toma",
+          "de",
+          "Carol",
+          "Dweck",
+          "es",
+          "la",
+          "mentalidad",
+          "de",
+          "crecimiento",
+          "versus",
+          "la",
+          "mentalidad",
+          "fija:",
+          "las",
+          "personas",
+          "con",
+          "mentalidad",
+          "fija",
+          "creen",
+          "que",
+          "sus",
+          "capacidades",
+          "son",
+          "atributos",
+          "estables",
+          "(inteligente",
+          "o",
+          "no,",
+          "creativo",
+          "o",
+          "no,",
+          "talentoso",
+          "o",
+          "no)",
+          "y",
+          "tratan",
+          "cada",
+          "tarea",
+          "como",
+          "una",
+          "prueba",
+          "de",
+          "ese",
+          "atributo.",
+          "Las",
+          "personas",
+          "con",
+          "mentalidad",
+          "de",
+          "crecimiento",
+          "creen",
+          "que",
+          "las",
+          "capacidades",
+          "se",
+          "desarrollan",
+          "mediante",
+          "esfuerzo",
+          "y",
+          "práctica,",
+          "y",
+          "tratan",
+          "cada",
+          "tarea",
+          "como",
+          "una",
+          "oportunidad",
+          "de",
+          "aprender.",
+          "La",
+          "consecuencia",
+          "es",
+          "dramática",
+          "para",
+          "la",
+          "motivación:",
+          "ante",
+          "el",
+          "fracaso,",
+          "la",
+          "mentalidad",
+          "fija",
+          "produce",
+          "evitación",
+          "(para",
+          "no",
+          "confirmar",
+          "la",
+          "limitación)",
+          "mientras",
+          "la",
+          "mentalidad",
+          "de",
+          "crecimiento",
+          "produce",
+          "persistencia",
+          "(como",
+          "información",
+          "sobre",
+          "qué",
+          "practicar",
+          "más)."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            26,
+            36
+          ],
+          [
+            36,
+            49
+          ],
+          [
+            49,
+            61
+          ],
+          [
+            61,
+            74
+          ],
+          [
+            74,
+            84
+          ],
+          [
+            84,
+            96
+          ],
+          [
+            96,
+            107
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Maestría según Pink",
+          "pieces": [
+            {
+              "t": "Como estado psicológico",
+              "tone": "ok"
+            },
+            {
+              "t": "Como habilidad técnica",
+              "tone": "info"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [
+          0,
+          1
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El concepto central que Pink toma de Carol Dweck es la mentalidad de crecimiento versus la mentalidad fija: las personas con mentalidad fija creen que sus capacidades son atributos estables (inteligente o no, creativo o no, talentoso o no) y tratan cada tarea como una prueba de ese atributo. Las personas con mentalidad de crecimiento creen que las capacidades se desarrollan mediante esfuerzo y práctica, y tratan cada tarea como una oportunidad de aprender. La consecuencia es dramática para la motivación: ante el fracaso, la mentalidad fija produce evitación (para no confirmar la limitación) mientras la mentalidad de crecimiento produce persistencia (como información sobre qué practicar más).",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              21,
+              26
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              26,
+              29
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              33,
+              36
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 49,
+            "hot": [
+              44,
+              49
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              53,
+              57
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 69,
+            "hot": [
+              65,
+              69
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 74,
+            "hot": [
+              69,
+              74
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 81,
+            "hot": [
+              78,
+              81
+            ]
+          },
+          "at_word": 78,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 84,
+            "hot": [
+              81,
+              84
+            ]
+          },
+          "at_word": 81,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 88,
+            "hot": [
+              84,
+              88
+            ]
+          },
+          "at_word": 84,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 92,
+            "hot": [
+              88,
+              92
+            ]
+          },
+          "at_word": 88,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 96,
+            "hot": [
+              92,
+              96
+            ]
+          },
+          "at_word": 92,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 99,
+            "hot": [
+              96,
+              99
+            ]
+          },
+          "at_word": 96,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 102,
+            "hot": [
+              99,
+              102
+            ]
+          },
+          "at_word": 99,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 107,
+            "hot": [
+              102,
+              107
+            ]
+          },
+          "at_word": 102,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El concepto central que Pink toma de Carol Dweck es la mentalidad de crecimiento versus la mentalidad fija: las personas con mentalidad fija creen que sus capacidades son atributos estables (inteligente o no, creativo o no, talentoso o no) y tratan cada tarea como una prueba de ese atributo. Las personas con mentalidad de crecimiento creen que las capacidades se desarrollan mediante esfuerzo y práctica, y tratan cada tarea como una oportunidad de aprender. La consecuencia es dramática para la motivación: ante el fracaso, la mentalidad fija produce evitación (para no confirmar la limitación) mientras la mentalidad de crecimiento produce persistencia (como información sobre qué practicar más)."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Maestría",
+        "words": [
+          "Pink",
+          "añade",
+          "tres",
+          "leyes",
+          "de",
+          "la",
+          "maestría",
+          "que",
+          "sintetizan",
+          "la",
+          "investigación.",
+          "Primera:",
+          "la",
+          "maestría",
+          "es",
+          "una",
+          "mentalidad",
+          "—",
+          "requiere",
+          "creer",
+          "que",
+          "la",
+          "mejora",
+          "es",
+          "posible.",
+          "Segunda:",
+          "la",
+          "maestría",
+          "es",
+          "un",
+          "esfuerzo",
+          "—",
+          "requiere",
+          "práctica",
+          "deliberada",
+          "sostenida",
+          "que",
+          "es",
+          "frecuentemente",
+          "difícil",
+          "y",
+          "poco",
+          "placentera",
+          "en",
+          "el",
+          "momento.",
+          "Tercera:",
+          "la",
+          "maestría",
+          "es",
+          "una",
+          "asíntota",
+          "—",
+          "nunca",
+          "se",
+          "alcanza",
+          "completamente,",
+          "lo",
+          "que",
+          "significa",
+          "que",
+          "el",
+          "compromiso",
+          "con",
+          "ella",
+          "nunca",
+          "termina.",
+          "Esta",
+          "tercera",
+          "ley",
+          "es",
+          "la",
+          "más",
+          "profunda:",
+          "la",
+          "maestría",
+          "como",
+          "objetivo",
+          "final",
+          "es",
+          "inalcanzable,",
+          "lo",
+          "que",
+          "puede",
+          "parecer",
+          "frustrante,",
+          "pero",
+          "como",
+          "proceso",
+          "continuo",
+          "es",
+          "inagotable",
+          "como",
+          "fuente",
+          "de",
+          "motivación.",
+          "Los",
+          "maestros",
+          "genuinos",
+          "no",
+          "buscan",
+          "llegar",
+          "al",
+          "final",
+          "—",
+          "disfrutan",
+          "de",
+          "la",
+          "trayectoria."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            25
+          ],
+          [
+            25,
+            39
+          ],
+          [
+            39,
+            53
+          ],
+          [
+            53,
+            67
+          ],
+          [
+            67,
+            81
+          ],
+          [
+            81,
+            95
+          ],
+          [
+            95,
+            109
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "pieces": [
+            {
+              "t": "Primera",
+              "tone": "info"
+            },
+            {
+              "t": "Segunda",
+              "tone": "info"
+            },
+            {
+              "t": "Tercera",
+              "tone": "info"
+            }
+          ],
+          "patron": "enumera"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Pink añade tres leyes de la maestría que sintetizan la investigación. Primera: la maestría es una mentalidad — requiere creer que la mejora es posible. Segunda: la maestría es un esfuerzo — requiere práctica deliberada sostenida que es frecuentemente difícil y poco placentera en el momento. Tercera: la maestría es una asíntota — nunca se alcanza completamente, lo que significa que el compromiso con ella nunca termina. Esta tercera ley es la más profunda: la maestría como objetivo final es inalcanzable, lo que puede parecer frustrante, pero como proceso continuo es inagotable como fuente de motivación. Los maestros genuinos no buscan llegar al final — disfrutan de la trayectoria.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ],
+            "fig_on": [
+              0
+            ],
+            "fig_act": 0
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              15,
+              18
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              22,
+              25
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ],
+            "fig_on": [
+              0,
+              1
+            ],
+            "fig_act": 1
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              29,
+              32
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              32,
+              35
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              43,
+              46
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 50,
+            "hot": [
+              46,
+              50
+            ],
+            "fig_on": [
+              0,
+              1,
+              2
+            ],
+            "fig_act": 2
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 53,
+            "hot": [
+              50,
+              53
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              53,
+              57
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 67,
+            "hot": [
+              65,
+              67
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 71,
+            "hot": [
+              67,
+              71
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 74,
+            "hot": [
+              71,
+              74
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 81,
+            "hot": [
+              78,
+              81
+            ]
+          },
+          "at_word": 78,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 85,
+            "hot": [
+              81,
+              85
+            ]
+          },
+          "at_word": 81,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 89,
+            "hot": [
+              85,
+              89
+            ]
+          },
+          "at_word": 85,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 93,
+            "hot": [
+              89,
+              93
+            ]
+          },
+          "at_word": 89,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 95,
+            "hot": [
+              93,
+              95
+            ]
+          },
+          "at_word": 93,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 96,
+            "hot": [
+              95,
+              96
+            ]
+          },
+          "at_word": 95,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 100,
+            "hot": [
+              96,
+              100
+            ]
+          },
+          "at_word": 96,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 104,
+            "hot": [
+              100,
+              104
+            ]
+          },
+          "at_word": 100,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 109,
+            "hot": [
+              104,
+              109
+            ]
+          },
+          "at_word": 104,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Pink añade tres leyes de la maestría que sintetizan la investigación. Primera: la maestría es una mentalidad — requiere creer que la mejora es posible. Segunda: la maestría es un esfuerzo — requiere práctica deliberada sostenida que es frecuentemente difícil y poco placentera en el momento. Tercera: la maestría es una asíntota — nunca se alcanza completamente, lo que significa que el compromiso con ella nunca termina. Esta tercera ley es la más profunda: la maestría como objetivo final es inalcanzable, lo que puede parecer frustrante, pero como proceso continuo es inagotable como fuente de motivación. Los maestros genuinos no buscan llegar al final — disfrutan de la trayectoria."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Maestría",
+        "words": [
+          "La",
+          "tensión",
+          "con",
+          "los",
+          "sistemas",
+          "de",
+          "incentivos",
+          "externos",
+          "es",
+          "directa:",
+          "los",
+          "sistemas",
+          "de",
+          "recompensa",
+          "por",
+          "resultado",
+          "desplazan",
+          "la",
+          "atención",
+          "del",
+          "proceso",
+          "al",
+          "resultado,",
+          "convirtiendo",
+          "la",
+          "maestría",
+          "de",
+          "fin",
+          "en",
+          "medio,",
+          "lo",
+          "que",
+          "destruye",
+          "exactamente",
+          "la",
+          "fuente",
+          "de",
+          "motivación",
+          "que",
+          "la",
+          "maestría",
+          "genuina",
+          "produce."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            23
+          ],
+          [
+            23,
+            30
+          ],
+          [
+            30,
+            43
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Maestría según Pink",
+          "pieces": [
+            {
+              "t": "Como estado psicológico",
+              "tone": "ok"
+            },
+            {
+              "t": "Como habilidad técnica",
+              "tone": "info"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [
+          0,
+          1
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "La tensión con los sistemas de incentivos externos es directa: los sistemas de recompensa por resultado desplazan la atención del proceso al resultado, convirtiendo la maestría de fin en medio, lo que destruye exactamente la fuente de motivación que la maestría genuina produce.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              18,
+              23
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              27,
+              30
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 34,
+            "hot": [
+              30,
+              34
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              34,
+              38
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              38,
+              43
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "La tensión con los sistemas de incentivos externos es directa: los sistemas de recompensa por resultado desplazan la atención del proceso al resultado, convirtiendo la maestría de fin en medio, lo que destruye exactamente la fuente de motivación que la maestría genuina produce."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Maestría según Pink",
+          "pie": "Segundo pilar de la motivación.",
+          "datos": {
+            "izq": {
+              "t": "Como estado psicológico",
+              "tono": "ok",
+              "items": [
+                "Deseo de mejorar en algo que importa",
+                "Un fin en sí mismo"
+              ]
+            },
+            "der": {
+              "t": "Como habilidad técnica",
+              "tono": "info",
+              "items": [
+                "Lo que se domina",
+                "No es lo que motiva"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Como estado psicológico",
+            "d": "",
+            "items": [
+              "Deseo de mejorar en algo que importa",
+              "Un fin en sí mismo"
+            ],
+            "tone": "ok"
+          },
+          {
+            "t": "Como habilidad técnica",
+            "d": "",
+            "items": [
+              "Lo que se domina",
+              "No es lo que motiva"
+            ],
+            "tone": "info"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Maestría según Pink",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "titulo",
+        "active": -1,
+        "shown": 0
+      },
+      "parts": [
+        {
+          "text": "En una imagen: Maestría según Pink.",
+          "origin": "plantilla+esquema.titulo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "shown": 1
+          },
+          "at_word": null,
+          "at_s": 0.7
+        },
+        {
+          "patch": {
+            "shown": 2
+          },
+          "at_word": null,
+          "at_s": 1.25
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "En una imagen: Maestría según Pink."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Maestría según Pink",
+          "pie": "Segundo pilar de la motivación.",
+          "datos": {
+            "izq": {
+              "t": "Como estado psicológico",
+              "tono": "ok",
+              "items": [
+                "Deseo de mejorar en algo que importa",
+                "Un fin en sí mismo"
+              ]
+            },
+            "der": {
+              "t": "Como habilidad técnica",
+              "tono": "info",
+              "items": [
+                "Lo que se domina",
+                "No es lo que motiva"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Como estado psicológico",
+            "d": "",
+            "items": [
+              "Deseo de mejorar en algo que importa",
+              "Un fin en sí mismo"
+            ],
+            "tone": "ok"
+          },
+          {
+            "t": "Como habilidad técnica",
+            "d": "",
+            "items": [
+              "Lo que se domina",
+              "No es lo que motiva"
+            ],
+            "tone": "info"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Maestría según Pink",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 0,
+        "shown": 1
+      },
+      "parts": [
+        {
+          "text": "Como estado psicológico.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Deseo de mejorar en algo que importa.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Un fin en sí mismo.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Como estado psicológico. Deseo de mejorar en algo que importa. Un fin en sí mismo."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Maestría según Pink",
+          "pie": "Segundo pilar de la motivación.",
+          "datos": {
+            "izq": {
+              "t": "Como estado psicológico",
+              "tono": "ok",
+              "items": [
+                "Deseo de mejorar en algo que importa",
+                "Un fin en sí mismo"
+              ]
+            },
+            "der": {
+              "t": "Como habilidad técnica",
+              "tono": "info",
+              "items": [
+                "Lo que se domina",
+                "No es lo que motiva"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Como estado psicológico",
+            "d": "",
+            "items": [
+              "Deseo de mejorar en algo que importa",
+              "Un fin en sí mismo"
+            ],
+            "tone": "ok"
+          },
+          {
+            "t": "Como habilidad técnica",
+            "d": "",
+            "items": [
+              "Lo que se domina",
+              "No es lo que motiva"
+            ],
+            "tone": "info"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Maestría según Pink",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 1,
+        "shown": 2
+      },
+      "parts": [
+        {
+          "text": "Como habilidad técnica.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Lo que se domina.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "No es lo que motiva.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Como habilidad técnica. Lo que se domina. No es lo que motiva."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Maestría según Pink",
+          "pie": "Segundo pilar de la motivación.",
+          "datos": {
+            "izq": {
+              "t": "Como estado psicológico",
+              "tono": "ok",
+              "items": [
+                "Deseo de mejorar en algo que importa",
+                "Un fin en sí mismo"
+              ]
+            },
+            "der": {
+              "t": "Como habilidad técnica",
+              "tono": "info",
+              "items": [
+                "Lo que se domina",
+                "No es lo que motiva"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Como estado psicológico",
+            "d": "",
+            "items": [
+              "Deseo de mejorar en algo que importa",
+              "Un fin en sí mismo"
+            ],
+            "tone": "ok"
+          },
+          {
+            "t": "Como habilidad técnica",
+            "d": "",
+            "items": [
+              "Lo que se domina",
+              "No es lo que motiva"
+            ],
+            "tone": "info"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Maestría según Pink",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Segundo pilar de la motivación."
+      },
+      "parts": [
+        {
+          "text": "Segundo pilar de la motivación.",
+          "origin": "esquema.pie"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 3.2,
+      "narration": "Segundo pilar de la motivación."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Conexiones",
+      "view": {
+        "style": "conexion",
+        "kicker": "CONECTA CON",
+        "tema": "",
+        "words": [
+          "La",
+          "maestría",
+          "como",
+          "proceso",
+          "continuo",
+          "y",
+          "asintótico",
+          "conecta",
+          "con",
+          "la",
+          "práctica",
+          "deliberada",
+          "de",
+          "Ericsson",
+          "(Peak):",
+          "ambos",
+          "describen",
+          "el",
+          "mismo",
+          "proceso",
+          "desde",
+          "ángulos",
+          "distintos.",
+          "Ericsson",
+          "proporciona",
+          "la",
+          "metodología",
+          "(práctica",
+          "deliberada",
+          "en",
+          "la",
+          "zona",
+          "de",
+          "desarrollo",
+          "próximo",
+          "con",
+          "retroalimentación",
+          "inmediata);",
+          "Pink",
+          "proporciona",
+          "el",
+          "marco",
+          "motivacional",
+          "(la",
+          "maestría",
+          "como",
+          "fin",
+          "en",
+          "sí",
+          "mismo",
+          "que",
+          "requiere",
+          "mentalidad",
+          "de",
+          "crecimiento).",
+          "Sin",
+          "el",
+          "marco",
+          "motivacional",
+          "de",
+          "Pink,",
+          "la",
+          "práctica",
+          "deliberada",
+          "de",
+          "Ericsson",
+          "es",
+          "una",
+          "prescripción",
+          "sin",
+          "motor;",
+          "sin",
+          "la",
+          "metodología",
+          "de",
+          "Ericsson,",
+          "la",
+          "mentalidad",
+          "de",
+          "crecimiento",
+          "de",
+          "Pink",
+          "es",
+          "una",
+          "disposición",
+          "sin",
+          "método.",
+          "Los",
+          "dos",
+          "libros",
+          "son",
+          "complementarios",
+          "en",
+          "el",
+          "mismo",
+          "sentido",
+          "que",
+          "el",
+          "Por",
+          "Qué",
+          "de",
+          "Sinek",
+          "y",
+          "la",
+          "autonomía",
+          "de",
+          "Pink:",
+          "uno",
+          "proporciona",
+          "la",
+          "dirección,",
+          "el",
+          "otro",
+          "las",
+          "condiciones."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            23,
+            36
+          ],
+          [
+            36,
+            49
+          ],
+          [
+            49,
+            61
+          ],
+          [
+            61,
+            71
+          ],
+          [
+            71,
+            82
+          ],
+          [
+            82,
+            93
+          ],
+          [
+            93,
+            107
+          ],
+          [
+            107,
+            115
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "La maestría como proceso continuo y asintótico conecta con la práctica deliberada de Ericsson (Peak): ambos describen el mismo proceso desde ángulos distintos. Ericsson proporciona la metodología (práctica deliberada en la zona de desarrollo próximo con retroalimentación inmediata); Pink proporciona el marco motivacional (la maestría como fin en sí mismo que requiere mentalidad de crecimiento). Sin el marco motivacional de Pink, la práctica deliberada de Ericsson es una prescripción sin motor; sin la metodología de Ericsson, la mentalidad de crecimiento de Pink es una disposición sin método. Los dos libros son complementarios en el mismo sentido que el Por Qué de Sinek y la autonomía de Pink: uno proporciona la dirección, el otro las condiciones.",
+          "origin": "leccion.conexion_cruzada"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              13,
+              15
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              27,
+              31
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              31,
+              36
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              36,
+              38
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              42,
+              45
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 49,
+            "hot": [
+              45,
+              49
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              53,
+              55
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              55,
+              59
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              59,
+              61
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 69,
+            "hot": [
+              65,
+              69
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 71,
+            "hot": [
+              69,
+              71
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 75,
+            "hot": [
+              71,
+              75
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 79,
+            "hot": [
+              75,
+              79
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 82,
+            "hot": [
+              79,
+              82
+            ]
+          },
+          "at_word": 79,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 86,
+            "hot": [
+              82,
+              86
+            ]
+          },
+          "at_word": 82,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 87,
+            "hot": [
+              86,
+              87
+            ]
+          },
+          "at_word": 86,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 91,
+            "hot": [
+              87,
+              91
+            ]
+          },
+          "at_word": 87,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 93,
+            "hot": [
+              91,
+              93
+            ]
+          },
+          "at_word": 91,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 97,
+            "hot": [
+              93,
+              97
+            ]
+          },
+          "at_word": 93,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 101,
+            "hot": [
+              97,
+              101
+            ]
+          },
+          "at_word": 97,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 105,
+            "hot": [
+              101,
+              105
+            ]
+          },
+          "at_word": 101,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 107,
+            "hot": [
+              105,
+              107
+            ]
+          },
+          "at_word": 105,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 111,
+            "hot": [
+              107,
+              111
+            ]
+          },
+          "at_word": 107,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 115,
+            "hot": [
+              111,
+              115
+            ]
+          },
+          "at_word": 111,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "La maestría como proceso continuo y asintótico conecta con la práctica deliberada de Ericsson (Peak): ambos describen el mismo proceso desde ángulos distintos. Ericsson proporciona la metodología (práctica deliberada en la zona de desarrollo próximo con retroalimentación inmediata); Pink proporciona el marco motivacional (la maestría como fin en sí mismo que requiere mentalidad de crecimiento). Sin el marco motivacional de Pink, la práctica deliberada de Ericsson es una prescripción sin motor; sin la metodología de Ericsson, la mentalidad de crecimiento de Pink es una disposición sin método. Los dos libros son complementarios en el mismo sentido que el Por Qué de Sinek y la autonomía de Pink: uno proporciona la dirección, el otro las condiciones."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Matiz",
+      "view": {
+        "style": "matiz",
+        "kicker": "EL MATIZ",
+        "tema": "",
+        "words": [
+          "Pink",
+          "presenta",
+          "la",
+          "mentalidad",
+          "de",
+          "crecimiento",
+          "de",
+          "Dweck",
+          "con",
+          "un",
+          "entusiasmo",
+          "que",
+          "supera",
+          "la",
+          "evidencia",
+          "actual",
+          "sobre",
+          "su",
+          "efectividad",
+          "como",
+          "intervención.",
+          "Los",
+          "metaanálisis",
+          "de",
+          "los",
+          "intentos",
+          "de",
+          "cultivar",
+          "la",
+          "mentalidad",
+          "de",
+          "crecimiento",
+          "en",
+          "entornos",
+          "educativos",
+          "muestran",
+          "efectos",
+          "más",
+          "pequeños",
+          "y",
+          "menos",
+          "consistentes",
+          "que",
+          "los",
+          "estudios",
+          "originales",
+          "de",
+          "Dweck",
+          "sugerían",
+          "—",
+          "en",
+          "parte",
+          "porque",
+          "la",
+          "mentalidad",
+          "de",
+          "crecimiento",
+          "como",
+          "declaración",
+          "abstracta",
+          "no",
+          "transfiere",
+          "automáticamente",
+          "al",
+          "comportamiento",
+          "concreto",
+          "ante",
+          "la",
+          "dificultad.",
+          "La",
+          "intervención",
+          "es",
+          "válida",
+          "en",
+          "dirección",
+          "pero",
+          "más",
+          "difícil",
+          "de",
+          "producir",
+          "mediante",
+          "las",
+          "herramientas",
+          "que",
+          "Pink",
+          "describe",
+          "que",
+          "el",
+          "libro",
+          "sugiere."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            26,
+            39
+          ],
+          [
+            39,
+            50
+          ],
+          [
+            50,
+            63
+          ],
+          [
+            63,
+            77
+          ],
+          [
+            77,
+            90
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "El matiz.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Pink presenta la mentalidad de crecimiento de Dweck con un entusiasmo que supera la evidencia actual sobre su efectividad como intervención. Los metaanálisis de los intentos de cultivar la mentalidad de crecimiento en entornos educativos muestran efectos más pequeños y menos consistentes que los estudios originales de Dweck sugerían — en parte porque la mentalidad de crecimiento como declaración abstracta no transfiere automáticamente al comportamiento concreto ante la dificultad. La intervención es válida en dirección pero más difícil de producir mediante las herramientas que Pink describe que el libro sugiere.",
+          "origin": "leccion.autocorreccion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              21,
+              26
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              30,
+              34
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 37,
+            "hot": [
+              34,
+              37
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              37,
+              39
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              43,
+              47
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 50,
+            "hot": [
+              47,
+              50
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              50,
+              54
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              54,
+              57
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 60,
+            "hot": [
+              57,
+              60
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 63,
+            "hot": [
+              60,
+              63
+            ]
+          },
+          "at_word": 62,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 66,
+            "hot": [
+              63,
+              66
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 69,
+            "hot": [
+              66,
+              69
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 73,
+            "hot": [
+              69,
+              73
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 77,
+            "hot": [
+              73,
+              77
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 81,
+            "hot": [
+              77,
+              81
+            ]
+          },
+          "at_word": 79,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 85,
+            "hot": [
+              81,
+              85
+            ]
+          },
+          "at_word": 83,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 90,
+            "hot": [
+              85,
+              90
+            ]
+          },
+          "at_word": 87,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El matiz. Pink presenta la mentalidad de crecimiento de Dweck con un entusiasmo que supera la evidencia actual sobre su efectividad como intervención. Los metaanálisis de los intentos de cultivar la mentalidad de crecimiento en entornos educativos muestran efectos más pequeños y menos consistentes que los estudios originales de Dweck sugerían — en parte porque la mentalidad de crecimiento como declaración abstracta no transfiere automáticamente al comportamiento concreto ante la dificultad. La intervención es válida en dirección pero más difícil de producir mediante las herramientas que Pink describe que el libro sugiere."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Práctica",
+      "view": {
+        "style": "practica",
+        "kicker": "PRUÉBALO",
+        "tema": "",
+        "words": [
+          "Identifica",
+          "una",
+          "habilidad",
+          "en",
+          "tu",
+          "dominio",
+          "principal",
+          "que",
+          "estás",
+          "desarrollando",
+          "actualmente.",
+          "Aplica",
+          "el",
+          "test",
+          "de",
+          "la",
+          "mentalidad",
+          "de",
+          "crecimiento:",
+          "cuando",
+          "encuentras",
+          "una",
+          "dificultad",
+          "o",
+          "un",
+          "fracaso",
+          "en",
+          "esa",
+          "habilidad,",
+          "¿tu",
+          "primera",
+          "reacción",
+          "es",
+          "evitar",
+          "la",
+          "situación",
+          "donde",
+          "el",
+          "fracaso",
+          "ocurrió",
+          "(mentalidad",
+          "fija)",
+          "o",
+          "diseñar",
+          "práctica",
+          "específica",
+          "para",
+          "la",
+          "dificultad",
+          "identificada",
+          "(mentalidad",
+          "de",
+          "crecimiento)?",
+          "El",
+          "patrón",
+          "de",
+          "respuesta",
+          "ante",
+          "el",
+          "fracaso",
+          "—",
+          "no",
+          "el",
+          "fracaso",
+          "en",
+          "sí",
+          "—",
+          "es",
+          "el",
+          "indicador",
+          "más",
+          "fiable",
+          "de",
+          "qué",
+          "mentalidad",
+          "está",
+          "operando."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            24
+          ],
+          [
+            24,
+            37
+          ],
+          [
+            37,
+            50
+          ],
+          [
+            50,
+            61
+          ],
+          [
+            61,
+            67
+          ],
+          [
+            67,
+            77
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Identifica una habilidad en tu dominio principal que estás desarrollando actualmente. Aplica el test de la mentalidad de crecimiento: cuando encuentras una dificultad o un fracaso en esa habilidad, ¿tu primera reacción es evitar la situación donde el fracaso ocurrió (mentalidad fija) o diseñar práctica específica para la dificultad identificada (mentalidad de crecimiento)? El patrón de respuesta ante el fracaso — no el fracaso en sí — es el indicador más fiable de qué mentalidad está operando.",
+          "origin": "leccion.aplicacion_practica"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              19,
+              24
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 37,
+            "hot": [
+              32,
+              37
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              41,
+              45
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 50,
+            "hot": [
+              45,
+              50
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 53,
+            "hot": [
+              50,
+              53
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              53,
+              57
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 67,
+            "hot": [
+              65,
+              67
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 71,
+            "hot": [
+              67,
+              71
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 75,
+            "hot": [
+              71,
+              75
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 77,
+            "hot": [
+              75,
+              77
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Identifica una habilidad en tu dominio principal que estás desarrollando actualmente. Aplica el test de la mentalidad de crecimiento: cuando encuentras una dificultad o un fracaso en esa habilidad, ¿tu primera reacción es evitar la situación donde el fracaso ocurrió (mentalidad fija) o diseñar práctica específica para la dificultad identificada (mentalidad de crecimiento)? El patrón de respuesta ante el fracaso — no el fracaso en sí — es el indicador más fiable de qué mentalidad está operando."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Repaso",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Maestría según Pink",
+          "pie": "Segundo pilar de la motivación.",
+          "datos": {
+            "izq": {
+              "t": "Como estado psicológico",
+              "tono": "ok",
+              "items": [
+                "Deseo de mejorar en algo que importa",
+                "Un fin en sí mismo"
+              ]
+            },
+            "der": {
+              "t": "Como habilidad técnica",
+              "tono": "info",
+              "items": [
+                "Lo que se domina",
+                "No es lo que motiva"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Como estado psicológico",
+            "d": "",
+            "items": [
+              "Deseo de mejorar en algo que importa",
+              "Un fin en sí mismo"
+            ],
+            "tone": "ok"
+          },
+          {
+            "t": "Como habilidad técnica",
+            "d": "",
+            "items": [
+              "Lo que se domina",
+              "No es lo que motiva"
+            ],
+            "tone": "info"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Maestría según Pink",
+        "kicker": "REPASO",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Segundo pilar de la motivación."
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.0,
+      "pause_after_s": 0.3,
+      "narration": ""
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Más ideas como esta, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "recuerda": "El segundo pilar de Pink es la maestría — el deseo de mejorar en algo que importa, no como medio para una recompensa externa sino como fin en sí mismo.",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Más ideas como esta, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Más ideas como esta, en Mente Fría."
+    }
+  ],
+  "summary": "El segundo pilar de Pink es la maestría — el deseo de mejorar en algo que importa, no como medio para una recompensa externa sino como fin en sí mismo.",
+  "tipo": "fondo",
+  "leccion_n": 3,
+  "gancho": "El segundo pilar de Pink es la maestría — el deseo de mejorar en algo que importa, no como medio para una recompensa externa sino como fin en sí mismo.",
+  "gancho_origen": "leccion.cuerpo",
+  "arco": "",
+  "titulo_pub": "A fondo: Maestría",
+  "descripcion_pub": "El segundo pilar de Pink es la maestría — el deseo de mejorar en algo que importa, no como medio para una recompensa externa sino como fin en sí mismo.\n\nEl matiz: Pink presenta la mentalidad de crecimiento de Dweck con un entusiasmo que supera la evidencia actual sobre su efectividad como intervención.\n\nDel libro «Drive», de Daniel H. Pink.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#psicología",
+    "#comportamiento",
+    "#DanielHPink"
+  ],
+  "portada": {
+    "tag": "A FONDO",
+    "text": "El segundo pilar de Pink es la maestría — el deseo de mejorar en algo que importa, no como medio para una recompensa externa sino como fin en sí mismo.",
+    "tema": "Maestría"
+  },
+  "script_version": 3,
+  "total_words": 662,
+  "estimated_seconds": 243.8,
+  "compartir_version": 9
+}

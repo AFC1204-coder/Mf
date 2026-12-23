@@ -1,0 +1,263 @@
+1
+00:00:00,212 --> 00:00:03,050
+Según Pink, la autonomía en tarea, tiempo,
+
+2
+00:00:03,237 --> 00:00:07,338
+técnica y equipo sostiene la motivación porque la persona actúa por elección propia;
+
+3
+00:00:07,650 --> 00:00:10,262
+su efecto puede variar según el individuo y la fase.
+
+4
+00:00:10,822 --> 00:00:12,822
+Del libro Drive, de Daniel H.
+
+5
+00:00:12,822 --> 00:00:13,296
+Pink.
+
+6
+00:00:13,791 --> 00:00:16,528
+El primero de los tres pilares de la Motivación 3.0 de
+
+7
+00:00:16,528 --> 00:00:20,003
+Pink es la autonomía — el deseo humano de autodirección que,
+
+8
+00:00:20,191 --> 00:00:23,966
+cuando se satisface en el contexto laboral, produce niveles de motivación,
+
+9
+00:00:24,141 --> 00:00:28,091
+compromiso y rendimiento que los sistemas de control externo no pueden replicar.
+
+10
+00:00:28,466 --> 00:00:32,466
+Pink distingue cuatro dimensiones de autonomía relevantes para el diseño del trabajo:
+
+11
+00:00:32,754 --> 00:00:35,678
+tarea (qué haces), tiempo (cuándo lo haces),
+
+12
+00:00:35,966 --> 00:00:39,291
+técnica (cómo lo haces) y equipo (con quién lo haces).
+
+13
+00:00:40,036 --> 00:00:42,861
+El caso más citado por Pink es el experimento de Atlassian,
+
+14
+00:00:43,111 --> 00:00:48,149
+la empresa australiana de software que introdujo los "FedEx Days": un día completo cada trimestre en
+
+15
+00:00:48,149 --> 00:00:53,449
+que los ingenieros pueden trabajar en cualquier proyecto que quieran, sin restricciones ni objetivos predefinidos,
+
+16
+00:00:53,649 --> 00:00:56,761
+con la única condición de presentar el resultado al final del día.
+
+17
+00:00:57,124 --> 00:01:01,761
+Los FedEx Days produjeron consistentemente soluciones a problemas que habían estado pendientes
+
+18
+00:01:01,761 --> 00:01:06,736
+durante meses y productos que se convirtieron en características del software principal — innovaciones
+
+19
+00:01:06,736 --> 00:01:10,399
+que el trabajo ordinario dentro de estructuras de control no había generado.
+
+20
+00:01:11,144 --> 00:01:14,169
+El mecanismo psicológico que Pink apoya en la investigación de Edward
+
+21
+00:01:14,169 --> 00:01:17,732
+Deci y Richard Ryan sobre la Teoría de la Autodeterminación es
+
+22
+00:01:17,731 --> 00:01:21,157
+la distinción entre motivación controlada (interna o externa,
+
+23
+00:01:21,407 --> 00:01:26,631
+pero percibida como impuesta) y motivación autónoma (emergente de la propia elección e identidad).
+
+24
+00:01:27,281 --> 00:01:30,581
+Cuando la gente percibe que su comportamiento emana de ellos mismos — que
+
+25
+00:01:30,581 --> 00:01:33,331
+están eligiendo hacer lo que hacen porque lo valoran o lo encuentran
+
+26
+00:01:33,331 --> 00:01:38,931
+intrínsecamente interesante — la calidad del trabajo, la persistencia ante dificultades y la satisfacción
+
+27
+00:01:38,932 --> 00:01:43,432
+son significativamente superiores a cuando perciben que están respondiendo a presión externa.
+
+28
+00:01:44,177 --> 00:01:48,365
+La implicación más contraintuitiva para la gestión es que el management de control detallado —
+
+29
+00:01:48,664 --> 00:01:52,414
+saber en todo momento qué están haciendo los empleados y asegurarse de que cumplen
+
+30
+00:01:52,414 --> 00:01:58,364
+los procedimientos — destruye exactamente la autonomía que produce el rendimiento superior en trabajos heurísticos.
+
+31
+00:01:58,727 --> 00:02:01,802
+La supervisión percibida como control reduce la motivación
+
+32
+00:02:01,802 --> 00:02:05,090
+autónoma aunque el supervisor no tenga intención de controlar.
+
+33
+00:02:05,835 --> 00:02:08,910
+En una imagen: Control externo frente a autonomía.
+
+34
+00:02:09,420 --> 00:02:10,520
+Control externo.
+
+35
+00:02:10,882 --> 00:02:12,794
+No logra replicar el compromiso.
+
+36
+00:02:13,132 --> 00:02:14,719
+Menos rendimiento.
+
+37
+00:02:15,229 --> 00:02:16,041
+Autonomía.
+
+38
+00:02:16,392 --> 00:02:18,304
+Deseo humano de autodirección.
+
+39
+00:02:18,654 --> 00:02:21,541
+Más motivación, compromiso y rendimiento.
+
+40
+00:02:22,051 --> 00:02:24,589
+Primer pilar de la Motivación 3.0.
+
+41
+00:02:27,984 --> 00:02:31,709
+La autonomía como motor de motivación intrínseca conecta directamente con el Por
+
+42
+00:02:31,709 --> 00:02:35,321
+Qué de Sinek (Start With Why): la autonomía produce motivación cuando
+
+43
+00:02:35,321 --> 00:02:37,821
+está alineada con el Por Qué propio — cuando lo que se
+
+44
+00:02:37,821 --> 00:02:40,559
+elige hacer con esa libertad es coherente con lo que se cree.
+
+45
+00:02:40,921 --> 00:02:43,934
+La autonomía sin Por Qué produce parálisis o dispersión;
+
+46
+00:02:44,234 --> 00:02:46,759
+el Por Qué sin autonomía produce frustración.
+
+47
+00:02:47,121 --> 00:02:51,471
+Los dos marcos son complementarios: Sinek proporciona la dirección (Por Qué),
+
+48
+00:02:51,759 --> 00:02:57,671
+Pink proporciona las condiciones (autonomía) bajo las que esa dirección se convierte en energía sostenida.
+
+49
+00:02:58,034 --> 00:03:01,971
+Epstein (Range) añade que la autonomía es especialmente valiosa en el
+
+50
+00:03:01,971 --> 00:03:05,372
+período de exploración previa a la especialización — el espacio de
+
+51
+00:03:05,371 --> 00:03:08,584
+libertad donde se descubre el Por Qué mediante la experiencia directa.
+
+52
+00:03:09,244 --> 00:03:09,906
+El matiz.
+
+53
+00:03:10,306 --> 00:03:15,582
+Pink presenta la autonomía como universalmente beneficiosa para el rendimiento en trabajos del conocimiento,
+
+54
+00:03:15,956 --> 00:03:19,944
+pero la investigación sobre autonomía laboral muestra resultados más matizados:
+
+55
+00:03:20,369 --> 00:03:25,719
+las personas con alta tolerancia a la ambigüedad y alta motivación intrínseca de base se benefician enormemente
+
+56
+00:03:25,719 --> 00:03:29,269
+de la autonomía; las personas con menor tolerancia a la ambigüedad o en
+
+57
+00:03:29,269 --> 00:03:33,894
+fases de aprendizaje donde la estructura es necesaria pueden rendir peor con alta autonomía.
+
+58
+00:03:34,269 --> 00:03:38,844
+El diseño óptimo de la autonomía probablemente varía por individuo, fase de desarrollo y
+
+59
+00:03:38,857 --> 00:03:42,719
+tipo de tarea de formas que el libro no desarrolla con suficiente granularidad.
+
+60
+00:03:43,401 --> 00:03:46,476
+Evalúa tu nivel actual de autonomía en las cuatro dimensiones de Pink:
+
+61
+00:03:46,714 --> 00:03:52,389
+tarea (¿tienes influencia sobre qué trabajas?), tiempo (¿tienes flexibilidad sobre cuándo lo haces?),
+
+62
+00:03:52,689 --> 00:03:58,614
+técnica (¿puedes elegir cómo abordas los problemas?), equipo (¿tienes influencia sobre con quién colaboras?).
+
+63
+00:03:59,214 --> 00:04:02,914
+Identifica en cuál de las cuatro dimensiones la autonomía es más baja y
+
+64
+00:04:02,914 --> 00:04:06,827
+si eso corresponde con el área donde tu motivación y rendimiento son menores.
+
+65
+00:04:07,176 --> 00:04:11,527
+Si lideras personas, aplica el mismo análisis a cómo estructuras su trabajo.
+
+66
+00:04:16,487 --> 00:04:18,837
+Más ideas como esta, en Mente Fría.

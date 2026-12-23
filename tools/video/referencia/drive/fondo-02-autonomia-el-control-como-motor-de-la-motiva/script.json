@@ -1,0 +1,3684 @@
+{
+  "key": "fondo-02-autonomia-el-control-como-motor-de-la-motiva",
+  "kind": "pieza",
+  "format": "fondo",
+  "title": "Autonomía: El Control como Motor de la Motivación Intrínseca",
+  "number": 0,
+  "total": 9,
+  "book_id": "fe28e1a2-33ed-4107-ad72-98b11618f603",
+  "book_title": "Drive",
+  "book_author": "Daniel H. Pink",
+  "eje": "Psicología y Conducta",
+  "lesson_id": "6352780f-003a-4322-98da-e09ed9269fce",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Idea",
+      "view": {
+        "style": "idea",
+        "kicker": "A FONDO",
+        "tema": "Autonomía",
+        "words": [
+          "Según",
+          "Pink,",
+          "la",
+          "autonomía",
+          "en",
+          "tarea,",
+          "tiempo,",
+          "técnica",
+          "y",
+          "equipo",
+          "sostiene",
+          "la",
+          "motivación",
+          "porque",
+          "la",
+          "persona",
+          "actúa",
+          "por",
+          "elección",
+          "propia;",
+          "su",
+          "efecto",
+          "puede",
+          "variar",
+          "según",
+          "el",
+          "individuo",
+          "y",
+          "la",
+          "fase."
+        ],
+        "pages": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            20
+          ],
+          [
+            20,
+            30
+          ]
+        ],
+        "page": 0,
+        "shown": 2,
+        "hot": [
+          0,
+          2
+        ]
+      },
+      "parts": [
+        {
+          "text": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase.",
+          "origin": "leccion.idea_clave"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              2,
+              7
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 11,
+            "hot": [
+              7,
+              11
+            ]
+          },
+          "at_word": 7,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              15,
+              20
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              28,
+              30
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "DEL LIBRO",
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "eje": "Psicología y Conducta",
+        "indice": [
+          "La idea",
+          "La explicación",
+          "El esquema",
+          "Otros autores",
+          "El matiz",
+          "Qué probar"
+        ],
+        "indice_rotulo": "EN ESTE VÍDEO"
+      },
+      "parts": [
+        {
+          "text": "Del libro Drive, de Daniel H. Pink.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Drive, de Daniel H. Pink."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Autonomía",
+        "words": [
+          "El",
+          "primero",
+          "de",
+          "los",
+          "tres",
+          "pilares",
+          "de",
+          "la",
+          "Motivación",
+          "3.0",
+          "de",
+          "Pink",
+          "es",
+          "la",
+          "autonomía",
+          "—",
+          "el",
+          "deseo",
+          "humano",
+          "de",
+          "autodirección",
+          "que,",
+          "cuando",
+          "se",
+          "satisface",
+          "en",
+          "el",
+          "contexto",
+          "laboral,",
+          "produce",
+          "niveles",
+          "de",
+          "motivación,",
+          "compromiso",
+          "y",
+          "rendimiento",
+          "que",
+          "los",
+          "sistemas",
+          "de",
+          "control",
+          "externo",
+          "no",
+          "pueden",
+          "replicar.",
+          "Pink",
+          "distingue",
+          "cuatro",
+          "dimensiones",
+          "de",
+          "autonomía",
+          "relevantes",
+          "para",
+          "el",
+          "diseño",
+          "del",
+          "trabajo:",
+          "tarea",
+          "(qué",
+          "haces),",
+          "tiempo",
+          "(cuándo",
+          "lo",
+          "haces),",
+          "técnica",
+          "(cómo",
+          "lo",
+          "haces)",
+          "y",
+          "equipo",
+          "(con",
+          "quién",
+          "lo",
+          "haces)."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            22,
+            33
+          ],
+          [
+            33,
+            45
+          ],
+          [
+            45,
+            57
+          ],
+          [
+            57,
+            64
+          ],
+          [
+            64,
+            74
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Control externo frente a autonomía",
+          "pieces": [
+            {
+              "t": "Control externo",
+              "tone": "mute"
+            },
+            {
+              "t": "Autonomía",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El primero de los tres pilares de la Motivación 3.0 de Pink es la autonomía — el deseo humano de autodirección que, cuando se satisface en el contexto laboral, produce niveles de motivación, compromiso y rendimiento que los sistemas de control externo no pueden replicar. Pink distingue cuatro dimensiones de autonomía relevantes para el diseño del trabajo: tarea (qué haces), tiempo (cuándo lo haces), técnica (cómo lo haces) y equipo (con quién lo haces).",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ],
+            "fig_on": [
+              1
+            ],
+            "fig_act": 1
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              16,
+              20
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              20,
+              22
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              22,
+              26
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              26,
+              29
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 37,
+            "hot": [
+              33,
+              37
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ],
+            "fig_on": [
+              1,
+              0
+            ],
+            "fig_act": 0
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              41,
+              45
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 49,
+            "hot": [
+              45,
+              49
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              53,
+              57
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 60,
+            "hot": [
+              57,
+              60
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 68,
+            "hot": [
+              64,
+              68
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 74,
+            "hot": [
+              72,
+              74
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El primero de los tres pilares de la Motivación 3.0 de Pink es la autonomía — el deseo humano de autodirección que, cuando se satisface en el contexto laboral, produce niveles de motivación, compromiso y rendimiento que los sistemas de control externo no pueden replicar. Pink distingue cuatro dimensiones de autonomía relevantes para el diseño del trabajo: tarea (qué haces), tiempo (cuándo lo haces), técnica (cómo lo haces) y equipo (con quién lo haces)."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Autonomía",
+        "words": [
+          "El",
+          "caso",
+          "más",
+          "citado",
+          "por",
+          "Pink",
+          "es",
+          "el",
+          "experimento",
+          "de",
+          "Atlassian,",
+          "la",
+          "empresa",
+          "australiana",
+          "de",
+          "software",
+          "que",
+          "introdujo",
+          "los",
+          "\"FedEx",
+          "Days\":",
+          "un",
+          "día",
+          "completo",
+          "cada",
+          "trimestre",
+          "en",
+          "que",
+          "los",
+          "ingenieros",
+          "pueden",
+          "trabajar",
+          "en",
+          "cualquier",
+          "proyecto",
+          "que",
+          "quieran,",
+          "sin",
+          "restricciones",
+          "ni",
+          "objetivos",
+          "predefinidos,",
+          "con",
+          "la",
+          "única",
+          "condición",
+          "de",
+          "presentar",
+          "el",
+          "resultado",
+          "al",
+          "final",
+          "del",
+          "día.",
+          "Los",
+          "FedEx",
+          "Days",
+          "produjeron",
+          "consistentemente",
+          "soluciones",
+          "a",
+          "problemas",
+          "que",
+          "habían",
+          "estado",
+          "pendientes",
+          "durante",
+          "meses",
+          "y",
+          "productos",
+          "que",
+          "se",
+          "convirtieron",
+          "en",
+          "características",
+          "del",
+          "software",
+          "principal",
+          "—",
+          "innovaciones",
+          "que",
+          "el",
+          "trabajo",
+          "ordinario",
+          "dentro",
+          "de",
+          "estructuras",
+          "de",
+          "control",
+          "no",
+          "había",
+          "generado."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            21
+          ],
+          [
+            21,
+            33
+          ],
+          [
+            33,
+            42
+          ],
+          [
+            42,
+            54
+          ],
+          [
+            54,
+            67
+          ],
+          [
+            67,
+            79
+          ],
+          [
+            79,
+            92
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Control externo frente a autonomía",
+          "pieces": [
+            {
+              "t": "Control externo",
+              "tone": "mute"
+            },
+            {
+              "t": "Autonomía",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [
+          1,
+          0
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El caso más citado por Pink es el experimento de Atlassian, la empresa australiana de software que introdujo los \"FedEx Days\": un día completo cada trimestre en que los ingenieros pueden trabajar en cualquier proyecto que quieran, sin restricciones ni objetivos predefinidos, con la única condición de presentar el resultado al final del día. Los FedEx Days produjeron consistentemente soluciones a problemas que habían estado pendientes durante meses y productos que se convirtieron en características del software principal — innovaciones que el trabajo ordinario dentro de estructuras de control no había generado.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              19,
+              21
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 37,
+            "hot": [
+              33,
+              37
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              37,
+              42
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 46,
+            "hot": [
+              42,
+              46
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 50,
+            "hot": [
+              46,
+              50
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              50,
+              54
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 58,
+            "hot": [
+              54,
+              58
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 60,
+            "hot": [
+              58,
+              60
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 67,
+            "hot": [
+              64,
+              67
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 71,
+            "hot": [
+              67,
+              71
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 75,
+            "hot": [
+              71,
+              75
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 79,
+            "hot": [
+              75,
+              79
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 83,
+            "hot": [
+              79,
+              83
+            ]
+          },
+          "at_word": 79,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 87,
+            "hot": [
+              83,
+              87
+            ]
+          },
+          "at_word": 83,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 92,
+            "hot": [
+              87,
+              92
+            ]
+          },
+          "at_word": 87,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El caso más citado por Pink es el experimento de Atlassian, la empresa australiana de software que introdujo los \"FedEx Days\": un día completo cada trimestre en que los ingenieros pueden trabajar en cualquier proyecto que quieran, sin restricciones ni objetivos predefinidos, con la única condición de presentar el resultado al final del día. Los FedEx Days produjeron consistentemente soluciones a problemas que habían estado pendientes durante meses y productos que se convirtieron en características del software principal — innovaciones que el trabajo ordinario dentro de estructuras de control no había generado."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Autonomía",
+        "words": [
+          "El",
+          "mecanismo",
+          "psicológico",
+          "que",
+          "Pink",
+          "apoya",
+          "en",
+          "la",
+          "investigación",
+          "de",
+          "Edward",
+          "Deci",
+          "y",
+          "Richard",
+          "Ryan",
+          "sobre",
+          "la",
+          "Teoría",
+          "de",
+          "la",
+          "Autodeterminación",
+          "es",
+          "la",
+          "distinción",
+          "entre",
+          "motivación",
+          "controlada",
+          "(interna",
+          "o",
+          "externa,",
+          "pero",
+          "percibida",
+          "como",
+          "impuesta)",
+          "y",
+          "motivación",
+          "autónoma",
+          "(emergente",
+          "de",
+          "la",
+          "propia",
+          "elección",
+          "e",
+          "identidad).",
+          "Cuando",
+          "la",
+          "gente",
+          "percibe",
+          "que",
+          "su",
+          "comportamiento",
+          "emana",
+          "de",
+          "ellos",
+          "mismos",
+          "—",
+          "que",
+          "están",
+          "eligiendo",
+          "hacer",
+          "lo",
+          "que",
+          "hacen",
+          "porque",
+          "lo",
+          "valoran",
+          "o",
+          "lo",
+          "encuentran",
+          "intrínsecamente",
+          "interesante",
+          "—",
+          "la",
+          "calidad",
+          "del",
+          "trabajo,",
+          "la",
+          "persistencia",
+          "ante",
+          "dificultades",
+          "y",
+          "la",
+          "satisfacción",
+          "son",
+          "significativamente",
+          "superiores",
+          "a",
+          "cuando",
+          "perciben",
+          "que",
+          "están",
+          "respondiendo",
+          "a",
+          "presión",
+          "externa."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            41
+          ],
+          [
+            41,
+            55
+          ],
+          [
+            55,
+            68
+          ],
+          [
+            68,
+            82
+          ],
+          [
+            82,
+            95
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Control externo frente a autonomía",
+          "pieces": [
+            {
+              "t": "Control externo",
+              "tone": "mute"
+            },
+            {
+              "t": "Autonomía",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [
+          1,
+          0
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El mecanismo psicológico que Pink apoya en la investigación de Edward Deci y Richard Ryan sobre la Teoría de la Autodeterminación es la distinción entre motivación controlada (interna o externa, pero percibida como impuesta) y motivación autónoma (emergente de la propia elección e identidad). Cuando la gente percibe que su comportamiento emana de ellos mismos — que están eligiendo hacer lo que hacen porque lo valoran o lo encuentran intrínsecamente interesante — la calidad del trabajo, la persistencia ante dificultades y la satisfacción son significativamente superiores a cuando perciben que están respondiendo a presión externa.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              12,
+              14
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              22,
+              26
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 28,
+            "hot": [
+              26,
+              28
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              28,
+              30
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              30,
+              34
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 38,
+            "hot": [
+              34,
+              38
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 41,
+            "hot": [
+              38,
+              41
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              41,
+              44
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 52,
+            "hot": [
+              48,
+              52
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 55,
+            "hot": [
+              52,
+              55
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              55,
+              59
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 63,
+            "hot": [
+              59,
+              63
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 68,
+            "hot": [
+              63,
+              68
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 70,
+            "hot": [
+              68,
+              70
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              70,
+              72
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 76,
+            "hot": [
+              72,
+              76
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 80,
+            "hot": [
+              76,
+              80
+            ]
+          },
+          "at_word": 76,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 82,
+            "hot": [
+              80,
+              82
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 85,
+            "hot": [
+              82,
+              85
+            ]
+          },
+          "at_word": 82,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 89,
+            "hot": [
+              85,
+              89
+            ]
+          },
+          "at_word": 85,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 93,
+            "hot": [
+              89,
+              93
+            ]
+          },
+          "at_word": 89,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 95,
+            "hot": [
+              93,
+              95
+            ]
+          },
+          "at_word": 93,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El mecanismo psicológico que Pink apoya en la investigación de Edward Deci y Richard Ryan sobre la Teoría de la Autodeterminación es la distinción entre motivación controlada (interna o externa, pero percibida como impuesta) y motivación autónoma (emergente de la propia elección e identidad). Cuando la gente percibe que su comportamiento emana de ellos mismos — que están eligiendo hacer lo que hacen porque lo valoran o lo encuentran intrínsecamente interesante — la calidad del trabajo, la persistencia ante dificultades y la satisfacción son significativamente superiores a cuando perciben que están respondiendo a presión externa."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Autonomía",
+        "words": [
+          "La",
+          "implicación",
+          "más",
+          "contraintuitiva",
+          "para",
+          "la",
+          "gestión",
+          "es",
+          "que",
+          "el",
+          "management",
+          "de",
+          "control",
+          "detallado",
+          "—",
+          "saber",
+          "en",
+          "todo",
+          "momento",
+          "qué",
+          "están",
+          "haciendo",
+          "los",
+          "empleados",
+          "y",
+          "asegurarse",
+          "de",
+          "que",
+          "cumplen",
+          "los",
+          "procedimientos",
+          "—",
+          "destruye",
+          "exactamente",
+          "la",
+          "autonomía",
+          "que",
+          "produce",
+          "el",
+          "rendimiento",
+          "superior",
+          "en",
+          "trabajos",
+          "heurísticos.",
+          "La",
+          "supervisión",
+          "percibida",
+          "como",
+          "control",
+          "reduce",
+          "la",
+          "motivación",
+          "autónoma",
+          "aunque",
+          "el",
+          "supervisor",
+          "no",
+          "tenga",
+          "intención",
+          "de",
+          "controlar."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            24
+          ],
+          [
+            24,
+            32
+          ],
+          [
+            32,
+            44
+          ],
+          [
+            44,
+            52
+          ],
+          [
+            52,
+            61
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Control externo frente a autonomía",
+          "pieces": [
+            {
+              "t": "Control externo",
+              "tone": "mute"
+            },
+            {
+              "t": "Autonomía",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [
+          1,
+          0
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "La implicación más contraintuitiva para la gestión es que el management de control detallado — saber en todo momento qué están haciendo los empleados y asegurarse de que cumplen los procedimientos — destruye exactamente la autonomía que produce el rendimiento superior en trabajos heurísticos. La supervisión percibida como control reduce la motivación autónoma aunque el supervisor no tenga intención de controlar.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              12,
+              15
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              19,
+              24
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ],
+            "fig_on": [
+              1,
+              0
+            ],
+            "fig_act": 1
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 52,
+            "hot": [
+              48,
+              52
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 56,
+            "hot": [
+              52,
+              56
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 61,
+            "hot": [
+              56,
+              61
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "La implicación más contraintuitiva para la gestión es que el management de control detallado — saber en todo momento qué están haciendo los empleados y asegurarse de que cumplen los procedimientos — destruye exactamente la autonomía que produce el rendimiento superior en trabajos heurísticos. La supervisión percibida como control reduce la motivación autónoma aunque el supervisor no tenga intención de controlar."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Control externo frente a autonomía",
+          "pie": "Primer pilar de la Motivación 3.0.",
+          "datos": {
+            "izq": {
+              "t": "Control externo",
+              "tono": "mute",
+              "items": [
+                "No logra replicar el compromiso",
+                "Menos rendimiento"
+              ]
+            },
+            "der": {
+              "t": "Autonomía",
+              "tono": "ok",
+              "items": [
+                "Deseo humano de autodirección",
+                "Más motivación, compromiso y rendimiento"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Control externo",
+            "d": "",
+            "items": [
+              "No logra replicar el compromiso",
+              "Menos rendimiento"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Autonomía",
+            "d": "",
+            "items": [
+              "Deseo humano de autodirección",
+              "Más motivación, compromiso y rendimiento"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Control externo frente a autonomía",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "titulo",
+        "active": -1,
+        "shown": 0
+      },
+      "parts": [
+        {
+          "text": "En una imagen: Control externo frente a autonomía.",
+          "origin": "plantilla+esquema.titulo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "shown": 1
+          },
+          "at_word": null,
+          "at_s": 0.7
+        },
+        {
+          "patch": {
+            "shown": 2
+          },
+          "at_word": null,
+          "at_s": 1.25
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "En una imagen: Control externo frente a autonomía."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Control externo frente a autonomía",
+          "pie": "Primer pilar de la Motivación 3.0.",
+          "datos": {
+            "izq": {
+              "t": "Control externo",
+              "tono": "mute",
+              "items": [
+                "No logra replicar el compromiso",
+                "Menos rendimiento"
+              ]
+            },
+            "der": {
+              "t": "Autonomía",
+              "tono": "ok",
+              "items": [
+                "Deseo humano de autodirección",
+                "Más motivación, compromiso y rendimiento"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Control externo",
+            "d": "",
+            "items": [
+              "No logra replicar el compromiso",
+              "Menos rendimiento"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Autonomía",
+            "d": "",
+            "items": [
+              "Deseo humano de autodirección",
+              "Más motivación, compromiso y rendimiento"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Control externo frente a autonomía",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 0,
+        "shown": 1
+      },
+      "parts": [
+        {
+          "text": "Control externo.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "No logra replicar el compromiso.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Menos rendimiento.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Control externo. No logra replicar el compromiso. Menos rendimiento."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Control externo frente a autonomía",
+          "pie": "Primer pilar de la Motivación 3.0.",
+          "datos": {
+            "izq": {
+              "t": "Control externo",
+              "tono": "mute",
+              "items": [
+                "No logra replicar el compromiso",
+                "Menos rendimiento"
+              ]
+            },
+            "der": {
+              "t": "Autonomía",
+              "tono": "ok",
+              "items": [
+                "Deseo humano de autodirección",
+                "Más motivación, compromiso y rendimiento"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Control externo",
+            "d": "",
+            "items": [
+              "No logra replicar el compromiso",
+              "Menos rendimiento"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Autonomía",
+            "d": "",
+            "items": [
+              "Deseo humano de autodirección",
+              "Más motivación, compromiso y rendimiento"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Control externo frente a autonomía",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 1,
+        "shown": 2
+      },
+      "parts": [
+        {
+          "text": "Autonomía.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Deseo humano de autodirección.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Más motivación, compromiso y rendimiento.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Autonomía. Deseo humano de autodirección. Más motivación, compromiso y rendimiento."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Control externo frente a autonomía",
+          "pie": "Primer pilar de la Motivación 3.0.",
+          "datos": {
+            "izq": {
+              "t": "Control externo",
+              "tono": "mute",
+              "items": [
+                "No logra replicar el compromiso",
+                "Menos rendimiento"
+              ]
+            },
+            "der": {
+              "t": "Autonomía",
+              "tono": "ok",
+              "items": [
+                "Deseo humano de autodirección",
+                "Más motivación, compromiso y rendimiento"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Control externo",
+            "d": "",
+            "items": [
+              "No logra replicar el compromiso",
+              "Menos rendimiento"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Autonomía",
+            "d": "",
+            "items": [
+              "Deseo humano de autodirección",
+              "Más motivación, compromiso y rendimiento"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Control externo frente a autonomía",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Primer pilar de la Motivación 3.0."
+      },
+      "parts": [
+        {
+          "text": "Primer pilar de la Motivación 3.0.",
+          "origin": "esquema.pie"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 3.2,
+      "narration": "Primer pilar de la Motivación 3.0."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Conexiones",
+      "view": {
+        "style": "conexion",
+        "kicker": "CONECTA CON",
+        "tema": "",
+        "words": [
+          "La",
+          "autonomía",
+          "como",
+          "motor",
+          "de",
+          "motivación",
+          "intrínseca",
+          "conecta",
+          "directamente",
+          "con",
+          "el",
+          "Por",
+          "Qué",
+          "de",
+          "Sinek",
+          "(Start",
+          "With",
+          "Why):",
+          "la",
+          "autonomía",
+          "produce",
+          "motivación",
+          "cuando",
+          "está",
+          "alineada",
+          "con",
+          "el",
+          "Por",
+          "Qué",
+          "propio",
+          "—",
+          "cuando",
+          "lo",
+          "que",
+          "se",
+          "elige",
+          "hacer",
+          "con",
+          "esa",
+          "libertad",
+          "es",
+          "coherente",
+          "con",
+          "lo",
+          "que",
+          "se",
+          "cree.",
+          "La",
+          "autonomía",
+          "sin",
+          "Por",
+          "Qué",
+          "produce",
+          "parálisis",
+          "o",
+          "dispersión;",
+          "el",
+          "Por",
+          "Qué",
+          "sin",
+          "autonomía",
+          "produce",
+          "frustración.",
+          "Los",
+          "dos",
+          "marcos",
+          "son",
+          "complementarios:",
+          "Sinek",
+          "proporciona",
+          "la",
+          "dirección",
+          "(Por",
+          "Qué),",
+          "Pink",
+          "proporciona",
+          "las",
+          "condiciones",
+          "(autonomía)",
+          "bajo",
+          "las",
+          "que",
+          "esa",
+          "dirección",
+          "se",
+          "convierte",
+          "en",
+          "energía",
+          "sostenida.",
+          "Epstein",
+          "(Range)",
+          "añade",
+          "que",
+          "la",
+          "autonomía",
+          "es",
+          "especialmente",
+          "valiosa",
+          "en",
+          "el",
+          "período",
+          "de",
+          "exploración",
+          "previa",
+          "a",
+          "la",
+          "especialización",
+          "—",
+          "el",
+          "espacio",
+          "de",
+          "libertad",
+          "donde",
+          "se",
+          "descubre",
+          "el",
+          "Por",
+          "Qué",
+          "mediante",
+          "la",
+          "experiencia",
+          "directa."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            41
+          ],
+          [
+            41,
+            55
+          ],
+          [
+            55,
+            68
+          ],
+          [
+            68,
+            82
+          ],
+          [
+            82,
+            95
+          ],
+          [
+            95,
+            108
+          ],
+          [
+            108,
+            122
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "La autonomía como motor de motivación intrínseca conecta directamente con el Por Qué de Sinek (Start With Why): la autonomía produce motivación cuando está alineada con el Por Qué propio — cuando lo que se elige hacer con esa libertad es coherente con lo que se cree. La autonomía sin Por Qué produce parálisis o dispersión; el Por Qué sin autonomía produce frustración. Los dos marcos son complementarios: Sinek proporciona la dirección (Por Qué), Pink proporciona las condiciones (autonomía) bajo las que esa dirección se convierte en energía sostenida. Epstein (Range) añade que la autonomía es especialmente valiosa en el período de exploración previa a la especialización — el espacio de libertad donde se descubre el Por Qué mediante la experiencia directa.",
+          "origin": "leccion.conexion_cruzada"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              12,
+              14
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              22,
+              26
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 28,
+            "hot": [
+              26,
+              28
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              28,
+              31
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              31,
+              35
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 41,
+            "hot": [
+              39,
+              41
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              41,
+              45
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              45,
+              47
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 51,
+            "hot": [
+              47,
+              51
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 55,
+            "hot": [
+              51,
+              55
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              55,
+              59
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 63,
+            "hot": [
+              59,
+              63
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 68,
+            "hot": [
+              63,
+              68
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 74,
+            "hot": [
+              72,
+              74
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 82,
+            "hot": [
+              78,
+              82
+            ]
+          },
+          "at_word": 78,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 86,
+            "hot": [
+              82,
+              86
+            ]
+          },
+          "at_word": 82,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 89,
+            "hot": [
+              86,
+              89
+            ]
+          },
+          "at_word": 86,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 93,
+            "hot": [
+              89,
+              93
+            ]
+          },
+          "at_word": 89,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 95,
+            "hot": [
+              93,
+              95
+            ]
+          },
+          "at_word": 93,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 99,
+            "hot": [
+              95,
+              99
+            ]
+          },
+          "at_word": 95,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 103,
+            "hot": [
+              99,
+              103
+            ]
+          },
+          "at_word": 99,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 108,
+            "hot": [
+              103,
+              108
+            ]
+          },
+          "at_word": 103,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 112,
+            "hot": [
+              108,
+              112
+            ]
+          },
+          "at_word": 108,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 116,
+            "hot": [
+              112,
+              116
+            ]
+          },
+          "at_word": 112,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 120,
+            "hot": [
+              116,
+              120
+            ]
+          },
+          "at_word": 116,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 122,
+            "hot": [
+              120,
+              122
+            ]
+          },
+          "at_word": 120,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "La autonomía como motor de motivación intrínseca conecta directamente con el Por Qué de Sinek (Start With Why): la autonomía produce motivación cuando está alineada con el Por Qué propio — cuando lo que se elige hacer con esa libertad es coherente con lo que se cree. La autonomía sin Por Qué produce parálisis o dispersión; el Por Qué sin autonomía produce frustración. Los dos marcos son complementarios: Sinek proporciona la dirección (Por Qué), Pink proporciona las condiciones (autonomía) bajo las que esa dirección se convierte en energía sostenida. Epstein (Range) añade que la autonomía es especialmente valiosa en el período de exploración previa a la especialización — el espacio de libertad donde se descubre el Por Qué mediante la experiencia directa."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Matiz",
+      "view": {
+        "style": "matiz",
+        "kicker": "EL MATIZ",
+        "tema": "",
+        "words": [
+          "Pink",
+          "presenta",
+          "la",
+          "autonomía",
+          "como",
+          "universalmente",
+          "beneficiosa",
+          "para",
+          "el",
+          "rendimiento",
+          "en",
+          "trabajos",
+          "del",
+          "conocimiento,",
+          "pero",
+          "la",
+          "investigación",
+          "sobre",
+          "autonomía",
+          "laboral",
+          "muestra",
+          "resultados",
+          "más",
+          "matizados:",
+          "las",
+          "personas",
+          "con",
+          "alta",
+          "tolerancia",
+          "a",
+          "la",
+          "ambigüedad",
+          "y",
+          "alta",
+          "motivación",
+          "intrínseca",
+          "de",
+          "base",
+          "se",
+          "benefician",
+          "enormemente",
+          "de",
+          "la",
+          "autonomía;",
+          "las",
+          "personas",
+          "con",
+          "menor",
+          "tolerancia",
+          "a",
+          "la",
+          "ambigüedad",
+          "o",
+          "en",
+          "fases",
+          "de",
+          "aprendizaje",
+          "donde",
+          "la",
+          "estructura",
+          "es",
+          "necesaria",
+          "pueden",
+          "rendir",
+          "peor",
+          "con",
+          "alta",
+          "autonomía.",
+          "El",
+          "diseño",
+          "óptimo",
+          "de",
+          "la",
+          "autonomía",
+          "probablemente",
+          "varía",
+          "por",
+          "individuo,",
+          "fase",
+          "de",
+          "desarrollo",
+          "y",
+          "tipo",
+          "de",
+          "tarea",
+          "de",
+          "formas",
+          "que",
+          "el",
+          "libro",
+          "no",
+          "desarrolla",
+          "con",
+          "suficiente",
+          "granularidad."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            24,
+            36
+          ],
+          [
+            36,
+            44
+          ],
+          [
+            44,
+            57
+          ],
+          [
+            57,
+            68
+          ],
+          [
+            68,
+            78
+          ],
+          [
+            78,
+            86
+          ],
+          [
+            86,
+            95
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "El matiz.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Pink presenta la autonomía como universalmente beneficiosa para el rendimiento en trabajos del conocimiento, pero la investigación sobre autonomía laboral muestra resultados más matizados: las personas con alta tolerancia a la ambigüedad y alta motivación intrínseca de base se benefician enormemente de la autonomía; las personas con menor tolerancia a la ambigüedad o en fases de aprendizaje donde la estructura es necesaria pueden rendir peor con alta autonomía. El diseño óptimo de la autonomía probablemente varía por individuo, fase de desarrollo y tipo de tarea de formas que el libro no desarrolla con suficiente granularidad.",
+          "origin": "leccion.autocorreccion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              4,
+              7
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              7,
+              11
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              11,
+              14
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              18,
+              21
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              21,
+              24
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 52,
+            "hot": [
+              48,
+              52
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              52,
+              57
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 68,
+            "hot": [
+              65,
+              68
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 75,
+            "hot": [
+              72,
+              75
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 78,
+            "hot": [
+              75,
+              78
+            ]
+          },
+          "at_word": 77,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 82,
+            "hot": [
+              78,
+              82
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 86,
+            "hot": [
+              82,
+              86
+            ]
+          },
+          "at_word": 84,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 90,
+            "hot": [
+              86,
+              90
+            ]
+          },
+          "at_word": 88,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 95,
+            "hot": [
+              90,
+              95
+            ]
+          },
+          "at_word": 92,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El matiz. Pink presenta la autonomía como universalmente beneficiosa para el rendimiento en trabajos del conocimiento, pero la investigación sobre autonomía laboral muestra resultados más matizados: las personas con alta tolerancia a la ambigüedad y alta motivación intrínseca de base se benefician enormemente de la autonomía; las personas con menor tolerancia a la ambigüedad o en fases de aprendizaje donde la estructura es necesaria pueden rendir peor con alta autonomía. El diseño óptimo de la autonomía probablemente varía por individuo, fase de desarrollo y tipo de tarea de formas que el libro no desarrolla con suficiente granularidad."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Práctica",
+      "view": {
+        "style": "practica",
+        "kicker": "PRUÉBALO",
+        "tema": "",
+        "words": [
+          "Evalúa",
+          "tu",
+          "nivel",
+          "actual",
+          "de",
+          "autonomía",
+          "en",
+          "las",
+          "cuatro",
+          "dimensiones",
+          "de",
+          "Pink:",
+          "tarea",
+          "(¿tienes",
+          "influencia",
+          "sobre",
+          "qué",
+          "trabajas?),",
+          "tiempo",
+          "(¿tienes",
+          "flexibilidad",
+          "sobre",
+          "cuándo",
+          "lo",
+          "haces?),",
+          "técnica",
+          "(¿puedes",
+          "elegir",
+          "cómo",
+          "abordas",
+          "los",
+          "problemas?),",
+          "equipo",
+          "(¿tienes",
+          "influencia",
+          "sobre",
+          "con",
+          "quién",
+          "colaboras?).",
+          "Identifica",
+          "en",
+          "cuál",
+          "de",
+          "las",
+          "cuatro",
+          "dimensiones",
+          "la",
+          "autonomía",
+          "es",
+          "más",
+          "baja",
+          "y",
+          "si",
+          "eso",
+          "corresponde",
+          "con",
+          "el",
+          "área",
+          "donde",
+          "tu",
+          "motivación",
+          "y",
+          "rendimiento",
+          "son",
+          "menores.",
+          "Si",
+          "lideras",
+          "personas,",
+          "aplica",
+          "el",
+          "mismo",
+          "análisis",
+          "a",
+          "cómo",
+          "estructuras",
+          "su",
+          "trabajo."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            25
+          ],
+          [
+            25,
+            39
+          ],
+          [
+            39,
+            52
+          ],
+          [
+            52,
+            65
+          ],
+          [
+            65,
+            77
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Evalúa tu nivel actual de autonomía en las cuatro dimensiones de Pink: tarea (¿tienes influencia sobre qué trabajas?), tiempo (¿tienes flexibilidad sobre cuándo lo haces?), técnica (¿puedes elegir cómo abordas los problemas?), equipo (¿tienes influencia sobre con quién colaboras?). Identifica en cuál de las cuatro dimensiones la autonomía es más baja y si eso corresponde con el área donde tu motivación y rendimiento son menores. Si lideras personas, aplica el mismo análisis a cómo estructuras su trabajo.",
+          "origin": "leccion.aplicacion_practica"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              12,
+              15
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              15,
+              18
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              18,
+              21
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              29,
+              32
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              32,
+              35
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              43,
+              47
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 52,
+            "hot": [
+              47,
+              52
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 56,
+            "hot": [
+              52,
+              56
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 65,
+            "hot": [
+              60,
+              65
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 68,
+            "hot": [
+              65,
+              68
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 77,
+            "hot": [
+              72,
+              77
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Evalúa tu nivel actual de autonomía en las cuatro dimensiones de Pink: tarea (¿tienes influencia sobre qué trabajas?), tiempo (¿tienes flexibilidad sobre cuándo lo haces?), técnica (¿puedes elegir cómo abordas los problemas?), equipo (¿tienes influencia sobre con quién colaboras?). Identifica en cuál de las cuatro dimensiones la autonomía es más baja y si eso corresponde con el área donde tu motivación y rendimiento son menores. Si lideras personas, aplica el mismo análisis a cómo estructuras su trabajo."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Repaso",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Control externo frente a autonomía",
+          "pie": "Primer pilar de la Motivación 3.0.",
+          "datos": {
+            "izq": {
+              "t": "Control externo",
+              "tono": "mute",
+              "items": [
+                "No logra replicar el compromiso",
+                "Menos rendimiento"
+              ]
+            },
+            "der": {
+              "t": "Autonomía",
+              "tono": "ok",
+              "items": [
+                "Deseo humano de autodirección",
+                "Más motivación, compromiso y rendimiento"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Control externo",
+            "d": "",
+            "items": [
+              "No logra replicar el compromiso",
+              "Menos rendimiento"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Autonomía",
+            "d": "",
+            "items": [
+              "Deseo humano de autodirección",
+              "Más motivación, compromiso y rendimiento"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Control externo frente a autonomía",
+        "kicker": "REPASO",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Primer pilar de la Motivación 3.0."
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.0,
+      "pause_after_s": 0.3,
+      "narration": ""
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Más ideas como esta, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "recuerda": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase.",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Más ideas como esta, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Más ideas como esta, en Mente Fría."
+    }
+  ],
+  "summary": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase.",
+  "tipo": "fondo",
+  "leccion_n": 2,
+  "gancho": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase.",
+  "gancho_origen": "leccion.idea_clave",
+  "arco": "",
+  "titulo_pub": "A fondo: Autonomía",
+  "descripcion_pub": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase.\n\nEl matiz: Pink presenta la autonomía como universalmente beneficiosa para el rendimiento en trabajos del conocimiento, pero la investigación sobre autonomía laboral muestra resultados más matizados: las personas con alta tolerancia a la ambigüedad y alta motivación intrínseca de base se benefician enormemente de la autonomía; las personas con menor tolerancia a la ambigüedad o en fases de aprendizaje donde la estructura es necesaria pueden rendir peor con alta autonomía.\n\nDel libro «Drive», de Daniel H. Pink.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#psicología",
+    "#comportamiento",
+    "#DanielHPink"
+  ],
+  "portada": {
+    "tag": "A FONDO",
+    "text": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase.",
+    "tema": "Autonomía"
+  },
+  "script_version": 3,
+  "total_words": 695,
+  "estimated_seconds": 254.2,
+  "compartir_version": 9
+}

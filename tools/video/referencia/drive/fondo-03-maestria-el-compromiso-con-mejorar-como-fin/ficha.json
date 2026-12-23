@@ -1,0 +1,82 @@
+{
+ "titulo": "Maestría: El Compromiso con Mejorar como Fin en Sí Mismo",
+ "duracion_s": 246.38,
+ "capitulos": [
+  [
+   "Idea",
+   0.0
+  ],
+  [
+   "Libro",
+   8.89
+  ],
+  [
+   "Explicación",
+   11.83
+  ],
+  [
+   "Esquema",
+   117.72
+  ],
+  [
+   "Conexiones",
+   137.16
+  ],
+  [
+   "Matiz",
+   178.62
+  ],
+  [
+   "Práctica",
+   211.01
+  ],
+  [
+   "Repaso",
+   238.47
+  ],
+  [
+   "Cierre",
+   242.77
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural",
+  "edge-tts · en-US-AvaMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 116.184,
+  "voz": 50.195,
+  "transiciones": 122.802,
+  "sonidos": 1.301,
+  "codificacion": 84.345
+ },
+ "sonido": "ec990bb1718dd30167c0c7547204b669f51e80d56fd87ee4c9fba6ca8d1a7f8e",
+ "miniatura": "3a261d0b0d77caca21801a1406289a3169680b47f7bb06063d5187cf680e85b9",
+ "video": "9aca93bfb711b1c834e46381860c15de2b89fcb243b72b772c29c82f097067af",
+ "instantes": [
+  2.99,
+  8.28,
+  16.13,
+  27.3,
+  35.82,
+  48.67,
+  61.94,
+  71.58,
+  84.18,
+  94.08,
+  106.1,
+  112.56,
+  122.08,
+  128.11,
+  131.32,
+  145.53,
+  158.12,
+  169.36,
+  177.9,
+  186.42,
+  198.72,
+  206.74,
+  219.76,
+  234.09
+ ]
+}

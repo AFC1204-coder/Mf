@@ -1,0 +1,61 @@
+{
+ "titulo": "Drive",
+ "duracion_s": 68.98,
+ "capitulos": [
+  [
+   "Libro",
+   0.0
+  ],
+  [
+   "Mapa",
+   11.25
+  ],
+  [
+   "Ideas",
+   17.8
+  ],
+  [
+   "Cierre",
+   54.88
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 21.615,
+  "voz": 9.185,
+  "transiciones": 20.486,
+  "sonidos": 0.377,
+  "codificacion": 19.903
+ },
+ "sonido": "335f84fc64f2e58b9272e413700bcb8d47628b8bd3fb18136ce41acd119dc9f0",
+ "miniatura": "406f2889426fd1cdaa4491d6be748f795c79a33e1494e1a764f67c8a43fdd6a0",
+ "video": "028f8767cfce9af6838120dfb94d559e9764c4937dabf82a41315aa1ea5ac640",
+ "instantes": [
+  2.98,
+  7.7,
+  10.26,
+  10.73,
+  12.01,
+  13.12,
+  15.3,
+  17.38,
+  21.45,
+  24.64,
+  28.93,
+  31.85,
+  34.76,
+  37.07,
+  40.81,
+  43.04,
+  45.22,
+  48.43,
+  51.58,
+  54.21,
+  56.24,
+  59.45,
+  64.18,
+  67.66
+ ]
+}
