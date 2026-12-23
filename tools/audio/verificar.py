@@ -56,6 +56,16 @@ def faltan(esperado: list[str], oido: list[str], minimo: int = 6) -> list[str]:
     return [" ".join(esperado[a:b]) for a, b in donde_falta(esperado, oido, minimo)]
 
 
+OIDO_MIN = 0.7  # qué parte de las palabras de una frase dudosa tiene que oírse para darla por dicha
+
+
+def oidas(esperado: list[str], oido: list[str], a: int, b: int) -> float:
+    """Qué parte de las palabras `a`…`b` del texto se oye, en su orden. Contar solo cuántas faltan no basta: donde no hay
+    voz, el reconocedor inventa a veces unas palabras, y el hueco parece más corto de lo que es."""
+    bloques = difflib.SequenceMatcher(None, esperado, oido, autojunk=False).get_matching_blocks()
+    return sum(max(0, min(b, i + n) - max(a, i)) for i, _, n in bloques) / max(1, b - a)
+
+
 TRAMO_S, SOLAPE_S = 30, 3  # la segunda escucha va por tramos de 30 s que se pisan 3 s
 INGLES = re.compile(r"\b(the|of|and|is|to|that|in|with|for|not|you|it|are|was|this|have|how|by)\b")
 VOZ_MIN = 0.5  # parte del tramo que debe tener sonido para decir que ahí se habla
@@ -157,15 +167,15 @@ class Oyente:
             # Segunda escucha, por tramos: de un tirón el reconocedor se salta a veces una frase entera (sobre todo
             # tras un silencio o con inglés mezclado) que sí está dicha.
             reloj = reloj_de(esperado, srt)
-            aun: list[tuple[int, int]] = []
+            aun: list[tuple[int, int]] = []  # los que tampoco se oyen ahora
             for tramos, desde, hasta in que_repetir(sitios, esperado, reloj, len(audio) / MUESTREO):
                 oido2: list[str] = []
                 for k in tramos:
                     ini = k * MUESTREO * TRAMO_S
                     tramo, _ = modelo.transcribe(audio[ini : ini + MUESTREO * (TRAMO_S + SOLAPE_S)], language="es", beam_size=5)
                     oido2 += palabras(" ".join(s.text for s in tramo))
-                aun += [(desde + a, desde + b) for a, b in donde_falta(esperado[desde:hasta], oido2)]
-            sitios = [(a, b) for a, b in sitios if any(a < d and c < b for c, d in aun)]  # sigue faltando lo que coincide en el sitio
+                aun += [(a, b) for a, b in sitios if desde <= a < hasta and oidas(esperado[desde:hasta], oido2, a - desde, b - desde) < OIDO_MIN]
+            sitios = aun
             huecos = [" ".join(esperado[a:b]) for a, b in sitios]
             cuando = {h: (reloj[a][0], reloj[b - 1][1]) if reloj else tramo_de(h, srt or []) for h, (a, b) in zip(huecos, sitios)}
             # Tercera: lo que sigue sin reconocerse y lleva inglés (un título, un nombre) no es un corte si en su
@@ -177,7 +187,8 @@ class Oyente:
                     if t is None:
                         return False
                     solo, _ = modelo.transcribe(audio[int(max(0.0, t[0] - 0.3) * MUESTREO) : int((t[1] + 0.3) * MUESTREO)], language="es", beam_size=5)
-                    return not faltan(palabras(h), palabras(" ".join(x.text for x in solo)))
+                    dicho, oido3 = palabras(h), palabras(" ".join(x.text for x in solo))
+                    return oidas(dicho, oido3, 0, len(dicho)) >= OIDO_MIN or parecido_letras(dicho, oido3) >= UMBRAL_LETRAS
 
                 huecos = [h for h in huecos if not se_oye(h)]
             if srt is not None:

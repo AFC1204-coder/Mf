@@ -22,7 +22,7 @@ from .revision import sha256_archivo
 
 ATADOS = ("video.mp4", "video.srt", "miniatura.png")  # lo que se sube de una pieza, además de sus textos
 MARCA = "voz.json"
-VERSION_ESCUCHA = 2  # 1 (sin versión): atada solo al tamaño del vídeo; ya no vale
+VERSION_ESCUCHA = 3  # sube cuando cambia el criterio de la escucha: las marcas anteriores dejan de valer (la última: una frase dudosa tiene que oírse de verdad)
 
 
 def _json(ruta: Path) -> dict[str, Any]:

@@ -56,6 +56,20 @@ class SegundaEscuchaTest(unittest.TestCase):
         self.assertEqual(len(res["no_se_oye"]), 1)
         self.assertIn("once", res["no_se_oye"][0])
 
+    def test_lo_que_el_reconocedor_inventa_en_un_silencio_no_cuenta_como_oido(self):
+        """Pasó con un vídeo real: siete segundos en silencio y la segunda escucha «oyó» cuatro palabras que no eran."""
+
+        class Inventa(ModeloFalso):
+            def transcribe(self, audio, language=None, beam_size=1):
+                segmentos, info = super().transcribe(audio, language, beam_size)
+                if beam_size > 1:
+                    segmentos = [SimpleNamespace(text=segmentos[0].text.replace(FRASES[3], FRASES[3] + " algo que suena parecido pero no es lo que dice el guion"))]
+                return segmentos, info
+
+        res = escuchar(Inventa(mudas=(4,)))
+        self.assertFalse(res["ok"])
+        self.assertEqual(len(res["no_se_oye"]), 1)
+
     def test_sin_subtitulos_se_repasa_todo(self):
         m = ModeloFalso(distraido=(4,))
         self.assertTrue(escuchar(m, srt=None)["ok"])
