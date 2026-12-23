@@ -6,6 +6,9 @@
 Credenciales (del dueño del canal; nunca en el repositorio): `YT_CLIENT_ID`, `YT_CLIENT_SECRET` y `YT_REFRESH_TOKEN`,
 con permiso `youtube.upload` (y `youtube.force-ssl` para subtítulos y listas). En GitHub Actions van como secretos del repositorio.
 
+Una pieza solo se sube si es exactamente lo que se generó, se escuchó y se revisó (`vigencia.py`): su guion es el que
+saldría hoy de la biblioteca, el vídeo no ha cambiado, su escucha pasó y su revisión de hechos está al día. No hay opción para saltárselo.
+
 Por defecto los vídeos quedan **privados**: se revisan en YouTube Studio y se publican allí, o se pide otra cosa con
 `--privacidad`. El título y la descripción son los de `publicacion.json` de cada pieza (texto literal del corpus).
 Con cada vídeo van sus capítulos (en la descripción, si es largo), su miniatura, sus subtítulos y la lista de su libro.
@@ -25,6 +28,8 @@ from typing import Any
 import requests
 
 from . import publicados as P
+from . import vigencia as V
+from .corpus import load_book
 
 RAIZ = Path(__file__).resolve().parent
 OUTPUT = RAIZ / "output"
@@ -106,20 +111,41 @@ def pendientes(filas: list[dict[str, str]], hechas: dict[tuple[str, str], dict[s
 
 
 def con_voz_comprobada(cola: list[dict[str, str]], video_de: Any) -> tuple[list[dict[str, str]], list[tuple[dict[str, str], str]]]:
-    """Separa lo que pasó la escucha de lo que no (sin escuchar, vídeo cambiado después, o con algo sin oír)."""
-    from tools.audio.verificar import voz_al_dia
+    """Separa lo que pasó la escucha de lo que no (sin escuchar, algo cambiado después, o con algo sin oír)."""
+    return _separa(cola, lambda f: V.motivo_escucha(video_de(f)))
 
+
+def _separa(cola: list[dict[str, str]], motivo_de: Any) -> tuple[list[dict[str, str]], list[tuple[dict[str, str], str]]]:
     pasan, fuera = [], []
     for f in cola:
-        marca = voz_al_dia(video_de(f))
-        if marca is None:
-            fuera.append((f, "su voz no se ha comprobado"))
-        elif not marca.get("ok"):
-            falta = "; ".join(str(h)[:80] for h in marca.get("no_se_oye") or [])
-            fuera.append((f, f"la escucha falló (idioma {marca.get('idioma')}, parecido {marca.get('parecido')}{', no se oye: ' + falta if falta else ''})"))
+        motivo = motivo_de(f)
+        if motivo:
+            fuera.append((f, motivo))
         else:
             pasan.append(f)
     return pasan, fuera
+
+
+def comprobadas(cola: list[dict[str, str]], carpeta_de: Any, libro_de: Any, revisa: Any = None) -> tuple[list[dict[str, str]], list[tuple[dict[str, str], str]]]:
+    """Separa lo que se puede publicar tal como está de lo que no: guion de hoy, vídeo intacto, escucha y revisión de hechos.
+
+    `libro_de(fila)` da el libro como está **ahora** en la biblioteca; si no se puede leer, la pieza no pasa."""
+    from . import cola_youtube as Q
+
+    revisa = revisa or Q.revisor()
+    planes: dict[str, Any] = {}
+
+    def motivo_de(f: dict[str, str]) -> str:
+        if f["libro"] not in planes:
+            try:
+                book = libro_de(f)
+                planes[f["libro"]] = (book, {p.key: p for p in Q.piezas_elegidas(book)})
+            except Exception as exc:  # noqa: BLE001 (sin biblioteca no se puede comprobar: no se sube)
+                planes[f["libro"]] = f"no se pudo leer el libro en la biblioteca ({type(exc).__name__})"
+        plan = planes[f["libro"]]
+        return plan if isinstance(plan, str) else V.estado_de_pieza(carpeta_de(f), plan[1].get(f["pieza"]), plan[0], revisa)
+
+    return _separa(cola, motivo_de)
 
 
 def token_de_acceso() -> str:
@@ -193,35 +219,40 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--privacidad", choices=PRIVACIDADES, default="private", help="Cómo quedan en YouTube (por defecto, privados).")
     ap.add_argument("--aspecto", default="9:16")
     ap.add_argument("--token-del-proxy", action="store_true", help="En una sesión en la nube: el permiso lo pone el proxy de red (credencial guardada para www.googleapis.com), no hay claves aquí.")
-    ap.add_argument("--exigir-voz", action="store_true", help="Solo sube los vídeos que han pasado la escucha (python -m tools.audio.verificar --piezas … --marcar): entera y en español.")
+    ap.add_argument("--exigir-voz", action="store_true", help=argparse.SUPPRESS)  # compatibilidad: ya se exige siempre, junto con el guion, el vídeo y la revisión de hechos
     ap.add_argument("--simular", action="store_true", help="Lista lo que subiría, con su título, y no sube nada.")
     args = ap.parse_args(argv)
     carpeta = args.aspecto.replace(":", "x")
     hechas = P.piezas_para_publicar(OUTPUT, carpeta)  # las piezas largas, en horizontal si existen así
     filas, _ = P.sincronizar(P.leer_csv(CSV), hechas)
     cola = pendientes(filas, hechas, args.libro, set(args.tipos.split(",")) if args.tipos else None)
-    if args.exigir_voz:
-        cola, sin_voz = con_voz_comprobada(cola, lambda f: OUTPUT / f["libro"] / "compartir" / hechas[(f["libro"], f["pieza"])].get("carpeta", carpeta) / f["pieza"] / "video.mp4")
-        for f, motivo in sin_voz:
-            print(f"  ✗ {f['libro']}/{f['pieza']}: no se sube, {motivo}", flush=True)
-        # Lo que se escuchó y falló se aparta de la cola (retenidas.csv): si no, cada ejecución lo volvería a generar,
-        # volvería a fallar y ocuparía el sitio de las piezas que vienen detrás. Vuelve a la cola al quitar su línea.
-        from . import cola_youtube as Q
+    # Siempre, también al simular: solo pasa lo que hoy saldría igual de la biblioteca, con su vídeo intacto, su escucha y su revisión de hechos al día.
+    cola, fuera = comprobadas(
+        cola,
+        lambda f: OUTPUT / f["libro"] / "compartir" / hechas[(f["libro"], f["pieza"])].get("carpeta", carpeta) / f["pieza"],
+        lambda f: load_book(str(hechas[(f["libro"], f["pieza"])]["libro_id"])),
+    )
+    for f, motivo in fuera:
+        print(f"  ✗ {f['libro']}/{f['pieza']}: no se sube, {motivo}", flush=True)
+    # Lo que se escuchó y falló se aparta de la cola (retenidas.csv): si no, cada ejecución lo volvería a generar,
+    # volvería a fallar y ocuparía el sitio de las piezas que vienen detrás. Vuelve a la cola al quitar su línea.
+    from . import cola_youtube as Q
 
-        retenidas = Q.leer_retenidas()
-        antes = dict(retenidas)
-        for f, motivo in sin_voz:
-            if motivo.startswith("la escucha falló"):
-                retenidas.setdefault((f["libro"], f["pieza"]), motivo)
-        for f in cola:
-            retenidas.pop((f["libro"], f["pieza"]), None)  # ahora pasa: deja de estar retenida
-        if retenidas != antes and not args.simular:
-            Q.escribir_retenidas(retenidas)
-        sin_voz = [(f, m) for f, m in sin_voz if (f["libro"], f["pieza"]) not in antes]  # las ya retenidas no vuelven a poner la ejecución en rojo
+    retenidas = Q.leer_retenidas()
+    antes = dict(retenidas)
+    for f, motivo in fuera:
+        if motivo.startswith("la escucha falló"):
+            retenidas.setdefault((f["libro"], f["pieza"]), motivo)
+    for f in cola:
+        retenidas.pop((f["libro"], f["pieza"]), None)  # ahora pasa: deja de estar retenida
+    if retenidas != antes and not args.simular:
+        Q.escribir_retenidas(retenidas)
     cola = cola[: max(0, args.max)]
-    sin_pasar = 1 if args.exigir_voz and sin_voz else 0  # se sube lo que pasó, pero la ejecución queda en rojo para que se mire
+    # Se sube lo que pasó, pero la ejecución queda en rojo para que se mire. No por lo que ya se sabe: lo retenido antes
+    # y lo que espera su revisión de hechos.
+    sin_pasar = int(any((f["libro"], f["pieza"]) not in antes and not m.startswith("revisión de hechos") for f, m in fuera))
     if not cola:
-        print("Nada que subir: no hay piezas renderizadas sin enlace con ese filtro.")
+        print("Nada que subir: no hay piezas renderizadas, sin enlace y comprobadas con ese filtro.")
         return sin_pasar
     token = "" if args.simular else "proxy-injected" if args.token_del_proxy else token_de_acceso()
     fallos = 0

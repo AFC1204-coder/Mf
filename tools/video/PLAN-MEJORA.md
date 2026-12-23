@@ -58,7 +58,7 @@ python -m tools.audio.verificar --piezas tools/video/output/drive --marcar --pen
 python -m tools.video.cli publicados
 python -m tools.video.cola_youtube --sin-revision
 python -m tools.video.cola_youtube --plan --max 40
-python -m tools.video.subir_youtube --simular --exigir-voz
+python -m tools.video.subir_youtube --simular
 python -m pytest -q tools/video
 ```
 

@@ -23,6 +23,7 @@ from pathlib import Path
 
 from tools.audio import generar_audiolibro as G
 from tools.video import corpus as C
+from tools.video import vigencia as V
 
 UMBRAL = 0.90
 UMBRAL_BAJO, UMBRAL_LETRAS = 0.80, 0.93  # entre 0,80 y el umbral y sin tramos sin oír: se mira letra a letra
@@ -85,23 +86,16 @@ def con_voz(audio, tramo: tuple[float, float] | None) -> bool:
     return float((energia > 0.01).mean()) >= VOZ_MIN
 
 
-MARCA = "voz.json"
-
-
 def voz_al_dia(video: Path) -> dict | None:
-    """La escucha guardada de un vídeo, si es de ese mismo archivo; None si no la hay o el vídeo ha cambiado."""
-    try:
-        marca = json.loads(video.with_name(MARCA).read_text(encoding="utf-8"))
-        return marca if isinstance(marca, dict) and marca.get("video_bytes") == video.stat().st_size else None
-    except (OSError, ValueError):
-        return None
+    """La escucha guardada de un vídeo, si es de ese mismo contenido (vídeo, guion y subtítulos, por su SHA-256); None si no."""
+    return V.escucha_al_dia(video)
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.audio.verificar", description=__doc__.split("\n")[0])
     ap.add_argument("libros", nargs="*")
     ap.add_argument("--piezas", help="En lugar de audiolibros: una carpeta con vídeos de tools/video (busca cada script.json con su video.mp4) y comprueba que la voz dice todo el guion.")
-    ap.add_argument("--marcar", action="store_true", help="Con --piezas: deja junto a cada vídeo un voz.json con el resultado (lo lee subir_youtube --exigir-voz).")
+    ap.add_argument("--marcar", action="store_true", help="Con --piezas: deja junto a cada vídeo un voz.json con el resultado (lo lee subir_youtube).")
     ap.add_argument("--pendientes", action="store_true", help="Con --piezas: solo los vídeos sin un voz.json al día.")
     ap.add_argument("--lecciones", help="De esos libros, solo estas lecciones (ids separados por comas).")
     ap.add_argument("--modelo", default="small", help="Modelo de Whisper o ruta a uno ya descargado (por defecto: small).")
@@ -115,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     modelo = WhisperModel(args.modelo, device="cpu", compute_type="int8")
     malas = 0
 
-    def comprobar(nombre: str, medio, esperado: list[str], srt=None) -> None:
+    def comprobar(nombre: str, medio, esperado: list[str], srt=None, sello=None) -> None:
         nonlocal malas
         pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(medio), "-vn", "-f", "f32le", "-ac", "1", "-ar", str(MUESTREO), "-"], capture_output=True, check=True).stdout
         audio = np.frombuffer(pcm, dtype=np.float32)
@@ -163,10 +157,11 @@ def main(argv: list[str] | None = None) -> int:
                 r = UMBRAL
         mal = info.language != "es" or r < UMBRAL or bool(huecos)
         malas += mal
-        if args.marcar and srt is not None:
-            # El resultado queda junto al vídeo: `subir_youtube --exigir-voz` solo sube lo que pasó esta escucha.
-            marca = {"ok": not mal, "idioma": info.language, "parecido": round(r, 3), "no_se_oye": huecos, "avisos": avisos, "video_bytes": medio.stat().st_size}
-            medio.with_name(MARCA).write_text(json.dumps(marca, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        if args.marcar and sello is not None:
+            # El resultado queda junto al vídeo: `subir_youtube` solo sube lo que pasó esta escucha.
+            # El sello se tomó antes de escuchar: si algo cambia mientras tanto, la marca nace caducada.
+            marca = {"ok": not mal, "idioma": info.language, "parecido": round(r, 3), "no_se_oye": huecos, "avisos": avisos, "modelo": args.modelo, "umbral": UMBRAL, **(sello or {})}
+            medio.with_name(V.MARCA).write_text(json.dumps(marca, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{'✗' if mal else '✓'} {nombre}  {info.language}  {r:.3f}  {len(esperado)}→{len(oido)} palabras", flush=True)
         for h in huecos:
             print(f"      no se oye: «{h[:160]}»", flush=True)
@@ -177,9 +172,16 @@ def main(argv: list[str] | None = None) -> int:
         for guion in sorted(Path(args.piezas).rglob("script.json")):
             video = guion.with_name("video.mp4")
             if video.is_file() and not (args.pendientes and voz_al_dia(video) is not None):
+                # Un vídeo que no sale de este guion no se escucha: la marca diría que vale lo que no es.
+                motivo = V.montaje_coherente(guion.parent)
+                if motivo and args.marcar:
+                    malas += 1
+                    print(f"✗ {guion.parent.name[:48]:48}  no se comprueba: {motivo}. Vuelve a generar la pieza.", flush=True)
+                    continue
+                sello = V.sello_de_escucha(guion.parent)
                 escenas = json.loads(guion.read_text(encoding="utf-8")).get("scenes") or []
                 subt = guion.with_name("video.srt")
-                comprobar(f"{guion.parent.name[:48]:48}", video, palabras(" ".join(str(e.get("narration") or "") for e in escenas)), srt=leer_srt(subt.read_text(encoding="utf-8")) if subt.is_file() else None)
+                comprobar(f"{guion.parent.name[:48]:48}", video, palabras(" ".join(str(e.get("narration") or "") for e in escenas)), srt=leer_srt(subt.read_text(encoding="utf-8")) if subt.is_file() else None, sello=sello)
     solo = {x.strip().lower() for x in args.lecciones.split(",") if x.strip()} if args.lecciones else None
     for q in args.libros:
         book = C.load_book(q)

@@ -11,6 +11,7 @@ import array
 import hashlib
 import shutil
 import subprocess
+import time
 import wave
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -70,6 +71,21 @@ class RenderInfo:
     voices: list[str]
     frames: int
     thumbnail: Path | None = None
+    tiempos: dict[str, float] = field(default_factory=dict)  # segundos de reloj por fase (captura, voz, transiciones, sonidos, codificacion)
+
+
+class Cronometro:
+    """Segundos de reloj de cada fase del montaje. Solo mide: no cambia nada de lo que se genera."""
+
+    def __init__(self) -> None:
+        self.fases: dict[str, float] = {}
+        self._t = time.perf_counter()
+
+    def fase(self, nombre: str) -> None:
+        """Apunta a `nombre` lo transcurrido desde la marca anterior."""
+        ahora = time.perf_counter()
+        self.fases[nombre] = round(self.fases.get(nombre, 0.0) + ahora - self._t, 3)
+        self._t = ahora
 
 
 # ───────────────────────── audio ─────────────────────────
@@ -502,6 +518,7 @@ def render_episode(
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     frames_dir = frames_dir or (work_dir / "frames")
     size = (style.width, style.height)
+    reloj = Cronometro()
 
     # 1 · Fotogramas.
     states, docs = pages if pages is not None else episode_pages(episode, photo)
@@ -516,6 +533,7 @@ def render_episode(
         mov_pngs[n] = todos[k : k + len(tweens[n])]
         k += len(tweens[n])
     log(f"      ✓ {len(set(pngs))} fotogramas")
+    reloj.fase("captura")
 
     # 2 · Voz, escena a escena, y línea de tiempo.
     pcm = bytearray(_silence(style.lead_in_s))
@@ -551,6 +569,8 @@ def render_episode(
     # La duración real es la del audio (las pausas se redondean a muestras).
     total_s = len(pcm) / 2 / SAMPLE_RATE
     log(f"      ✓ locución: {total_s / 60:.1f} min [{', '.join(voices) or 'sin voz'}]")
+
+    reloj.fase("voz")
 
     # 3 · Cuándo entra cada estado.
     cuts: list[tuple[float, Path, bool]] = []
@@ -599,6 +619,8 @@ def render_episode(
     blend_dir = work_dir / "fundidos"
     video_txt = _write_concat(_video_entries(cuts, total_s, blend_dir, style.fade_scene_s, style.fade_beat_s, style.push_s, style.reveal_s, style.reveal_text_s, movimientos, style.move_s), work_dir / "video.txt")
 
+    reloj.fase("transiciones")
+
     # 4 · Capítulos: dónde empieza cada sección del índice.
     chapters: list[tuple[str, float]] = []
     con_seccion = [i for i, s in enumerate(episode.scenes) if s.section]
@@ -629,6 +651,7 @@ def render_episode(
         fx = _pista_sfx(eventos, total_s, work_dir / "efectos.wav")
         entradas += ["-i", str(fx)]  # entrada 3: va antes que los subtítulos, que aquí no se queman
         audio_filter = audio_filter.replace("[a]", "[voz]") + ";[3:a]aresample=48000[fx];[voz][fx]amix=inputs=2:duration=first:normalize=0[a]"
+    reloj.fase("sonidos")
     if style.burn_subs:
         subs_txt = _subtitle_track(chunks, total_s, work_dir / "subs")
         entradas += ["-f", "concat", "-safe", "0", "-i", str(subs_txt)]
@@ -657,6 +680,7 @@ def render_episode(
     if res.returncode != 0 or not out_mp4.exists():
         raise RuntimeError(f"ffmpeg falló al montar {out_mp4.name}: {res.stderr.strip()[-600:]}")
 
+    reloj.fase("codificacion")
     thumb = out_mp4.with_name("miniatura.png")
     # La miniatura es la portada (título y lugar en la serie), no el gancho que la precede.
     if thumb_page:
@@ -664,7 +688,7 @@ def render_episode(
     else:
         portada = next((png for st, png in zip(states, pngs) if episode.scenes[st.scene_index].kind in ("portada", "libro")), pngs[0])
     shutil.copyfile(portada, thumb)
-    return RenderInfo(out_mp4, round(total_s, 2), chapters, voices, len(set(pngs)), thumb)
+    return RenderInfo(out_mp4, round(total_s, 2), chapters, voices, len(set(pngs)), thumb, reloj.fases)
 
 
 def probe_duration(path: Path) -> float:

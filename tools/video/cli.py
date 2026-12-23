@@ -32,6 +32,7 @@ from .lint import _textos_de_vista, has_errors, lint_episode
 from .renderer import merge_videos, render_episode
 from . import compartir as K
 from . import seleccion as SEL
+from . import vigencia as V
 from .scriptwriter import FORMATS, SCRIPT_VERSION, Episode, book_series, export_script_markdown
 from .tts import DEFAULT_ENGINE, get_tts_engine
 from .tts.cache import CachedTTS
@@ -328,7 +329,7 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
     if not args.force and video.exists() and estado_path.exists():
         try:
             previo = json.loads(estado_path.read_text(encoding="utf-8"))
-            if previo.get("huella") == huella:
+            if previo.get("huella") == huella and V.archivos_intactos(p_dir, previo):
                 return Result(p.key, p.title, "sin-cambios", previo.get("duracion_s", 0.0), video=str(video), voices=previo.get("voces", []))
         except ValueError:
             pass
@@ -345,7 +346,7 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
     )
     (p_dir / "publicacion.txt").write_text(K.texto_publicacion(p, info.duration_s), encoding="utf-8")
     estado_path.write_text(
-        json.dumps({"huella": huella, "titulo": p.title, "tipo": p.tipo, "duracion_s": info.duration_s, "voces": info.voices, "avisos": [str(i) for i in issues], "capitulos": [[n, round(t, 2)] for n, t in info.chapters]}, ensure_ascii=False, indent=2),
+        json.dumps({"huella": huella, "titulo": p.title, "tipo": p.tipo, "duracion_s": info.duration_s, "voces": info.voices, "avisos": [str(i) for i in issues], "capitulos": [[n, round(t, 2)] for n, t in info.chapters], "tiempos": info.tiempos, "archivos": V.huellas_de_archivos(p_dir)}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
     if not args.keep_work:

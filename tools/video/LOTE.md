@@ -146,10 +146,19 @@ Un reconocedor de voz (Whisper, local y gratuito) escucha cada vídeo y comprueb
 ```
 pip install faster-whisper
 python -m tools.audio.verificar --piezas tools/video/output --marcar --pendientes
-python -m tools.video.subir_youtube --exigir-voz
+python -m tools.video.subir_youtube --simular      # qué subiría y, de lo demás, por qué no
 ```
 
-`--marcar` deja un `voz.json` junto a cada vídeo y `--exigir-voz` solo sube los que pasaron la escucha de ese mismo archivo. El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla la escucha se aparta en `tools/video/retenidas.csv` (libro, pieza y motivo): no se vuelve a generar ni ocupa el sitio de los que vienen detrás, y solo pone en rojo la ejecución en la que falló. Arreglada la causa, se quita su línea y vuelve a la cola.
+`--marcar` deja un `voz.json` junto a cada vídeo, atado al contenido exacto (SHA-256) del vídeo, de sus subtítulos y de su guion: si cambia cualquiera de los tres, la escucha caduca. `subir_youtube` solo sube, y `--simular` solo enseña, lo que cumple todo esto (`vigencia.py`), sin opción para saltárselo:
+
+1. el guion es el que saldría hoy de la biblioteca (si la lección se corrigió después, hay que volver a generar el vídeo);
+2. el vídeo, los subtítulos y la miniatura son los que se generaron, y el título y la descripción, los de hoy;
+3. la escucha es de ese mismo contenido y pasó;
+4. la revisión de hechos está al día para ese texto (`REVISION-HECHOS.md`).
+
+Los vídeos generados antes de este cambio no llevan huella y se vuelven a generar una vez.
+
+El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla la escucha se aparta en `tools/video/retenidas.csv` (libro, pieza y motivo): no se vuelve a generar ni ocupa el sitio de los que vienen detrás, y solo pone en rojo la ejecución en la que falló. Arreglada la causa, se quita su línea y vuelve a la cola.
 
 El latín y los nombres propios el reconocedor los escribe a su manera («fecistinos adt» por «fecisti nos ad te»). Si un vídeo queda algo por debajo del umbral sin ningún tramo sin oír, se compara letra a letra y sin espacios: si ahí coincide, pasa con un aviso. Así se vio que la voz deletreaba en inglés el «cor» de «inquietum est cor nostrum»; ahora lo dice de corrido.
 
