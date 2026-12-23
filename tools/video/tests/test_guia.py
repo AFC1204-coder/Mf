@@ -121,6 +121,13 @@ class RotulosPartidos(unittest.TestCase):
         self.assertIsNone(self.donde(["El problema: marco estrecho", "Otra cosa"], 0, "El problema real es otro."))
         self.assertIsNone(self.donde(["Elimina residuos: beta-amiloide", "Otra cosa"], 0, "Incluye beta-amiloide."))  # una sola palabra
 
+    def test_si_la_frase_ha_dicho_ya_la_etiqueta_se_enciende_ahi(self):
+        rasgos = ["Impersonal: nada contra ti", "Persistente: reaparece cada mañana"]
+        texto = "Es impersonal, porque no tiene nada contra ti en concreto; y es persistente, porque no descansa y reaparece cada mañana."
+        self.assertEqual(self.donde(rasgos, 0, texto), "impersonal,")
+        self.assertEqual(self.donde(rasgos, 1, texto), "persistente,")
+        self.assertEqual(self.donde(rasgos, 0, "Parece impersonal. No tiene nada contra ti."), "nada")  # otra frase: no se adelanta
+
     def test_la_aclaracion_entre_parentesis_no_hace_falta(self):
         self.assertEqual(self.donde(["Dos planos (lectura nuestra)", "Otro"], 0, "Conviene separar dos planos que se mezclan."), "dos")
 

@@ -604,23 +604,30 @@ def donde_nombra_pieza(titulos: list[str], j: int, tokens: list[str], partidos: 
 
       · «Rótulo (aclaración)»: basta con que se nombre el rótulo, sin el paréntesis;
       · «Etiqueta: contenido»: solo cuenta el contenido, y con dos o más palabras propias. La etiqueta («El problema»,
-        «Resultado», «Trampa») aparece en el texto con otros sentidos y no señala nada por sí sola.
+        «Resultado», «Trampa») aparece en el texto con otros sentidos y no señala nada por sí sola. Si la misma frase ha
+        dicho antes la etiqueta («es impersonal, porque no tiene nada contra ti»), se enciende ya ahí.
 
     Si ese trozo también está en otro rótulo del mismo esquema, no se sabe cuál es: ninguno."""
     entero = donde_nombra(titulos[j], tokens)
     if entero is not None or not (ROTULOS_PARTIDOS if partidos is None else partidos):
         return entero
+    etiqueta = ""
     if m := re.match(r"^([^()]+?)\s*\([^()]+\)$", titulos[j].strip()):
         trozo = m.group(1)
     elif titulos[j].count(": ") == 1:
-        trozo = titulos[j].split(": ")[1]
+        etiqueta, trozo = titulos[j].split(": ")
         if len([w for w in _limpias(trozo.split()) if w and w not in _VACIAS]) < 2:
             return None
     else:
         return None
     if any(donde_nombra(trozo, otro.split()) is not None for k, otro in enumerate(titulos) if k != j):
         return None
-    return donde_nombra(trozo, tokens)
+    i = donde_nombra(trozo, tokens)
+    if i is None or not etiqueta:
+        return i
+    frase = next((k + 1 for k in range(i - 1, -1, -1) if re.search(r"[.?!…][»\"”)]*$", tokens[k])), 0)
+    antes = donde_nombra(etiqueta, tokens[frase:i])
+    return i if antes is None else frase + antes
 
 
 def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
