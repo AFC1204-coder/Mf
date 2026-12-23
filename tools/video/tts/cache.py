@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
+import threading
 from pathlib import Path
 
 from .base import TTSEngine, TTSResult, WordTiming
@@ -22,6 +24,8 @@ class CachedTTS(TTSEngine):
         self.cache_dir = cache_dir
         self.hits = 0
         self.misses = 0
+        self._cerrojos: dict[str, threading.Lock] = {}
+        self._cerrojo = threading.Lock()
 
     def default_voice(self) -> str:
         return self.engine.default_voice()
@@ -39,6 +43,12 @@ class CachedTTS(TTSEngine):
     def synthesize(self, text: str, out_path: Path, voice: str | None = None) -> TTSResult:
         chosen = voice or self.engine.default_voice()
         key = self._key(text, chosen)
+        with self._cerrojo:
+            propio = self._cerrojos.setdefault(key, threading.Lock())
+        with propio:  # dos hilos que piden la misma locución la sintetizan una vez
+            return self._synthesize(key, text, out_path, voice, chosen)
+
+    def _synthesize(self, key: str, text: str, out_path: Path, voice: str | None, chosen: str) -> TTSResult:
         meta_path = self.cache_dir / f"{key}.json"
         if meta_path.exists():
             try:
@@ -70,7 +80,8 @@ class CachedTTS(TTSEngine):
         # pero anotando lo que sonó de verdad.
         stored = self.cache_dir / f"{key}{res.audio_path.suffix}"
         shutil.copyfile(res.audio_path, stored)
-        meta_path.write_text(
+        parcial = meta_path.with_suffix(".parcial")
+        parcial.write_text(
             json.dumps(
                 {
                     "file": stored.name,
@@ -84,4 +95,5 @@ class CachedTTS(TTSEngine):
             ),
             encoding="utf-8",
         )
+        os.replace(parcial, meta_path)  # el .json es lo último y entra entero: una locución a medias no cuenta como hecha
         return TTSResult(stored, res.duration_s, res.engine_name, res.voice, res.word_timings)
