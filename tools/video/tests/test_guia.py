@@ -104,5 +104,33 @@ class Pantallas(unittest.TestCase):
         self.assertNotIn("vf-card", con)
 
 
+class RotulosPartidos(unittest.TestCase):
+    """Un rótulo con etiqueta o aclaración se enciende por su contenido, y solo si no hay otro que pueda ser."""
+
+    def donde(self, titulos, j, texto, partidos=True):
+        from tools.video.compartir import donde_nombra_pieza
+
+        i = donde_nombra_pieza(titulos, j, texto.split(), partidos)
+        return None if i is None else texto.split()[i]
+
+    def test_el_contenido_enciende_y_la_etiqueta_no(self):
+        trampas = ["Trampa: inversión de prioridad", "Trampa: cambios constantes"]
+        texto = "Los autores advierten de dos trampas. Una es la inversión de prioridad; otra, los cambios constantes."
+        self.assertEqual(self.donde(trampas, 0, texto), "inversión")
+        self.assertEqual(self.donde(trampas, 1, texto), "cambios")
+        self.assertIsNone(self.donde(["El problema: marco estrecho", "Otra cosa"], 0, "El problema real es otro."))
+        self.assertIsNone(self.donde(["Elimina residuos: beta-amiloide", "Otra cosa"], 0, "Incluye beta-amiloide."))  # una sola palabra
+
+    def test_la_aclaracion_entre_parentesis_no_hace_falta(self):
+        self.assertEqual(self.donde(["Dos planos (lectura nuestra)", "Otro"], 0, "Conviene separar dos planos que se mezclan."), "dos")
+
+    def test_si_puede_ser_otra_pieza_no_se_enciende_ninguna(self):
+        dos = ["Antes: marco estrecho", "Después: marco estrecho y ancho"]
+        self.assertIsNone(self.donde(dos, 0, "Aquí aparece el marco estrecho."))
+
+    def test_apagado_nada_cambia(self):
+        self.assertIsNone(self.donde(["Dos planos (lectura nuestra)", "Otro"], 0, "Conviene separar dos planos.", partidos=False))
+
+
 if __name__ == "__main__":
     unittest.main()

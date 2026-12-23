@@ -594,6 +594,35 @@ def donde_nombra(titulo: str, tokens: list[str]) -> int | None:
     return None
 
 
+# Rótulos partidos («Trampa: inversión de prioridad», «Dos planos (lectura nuestra)»). Cambia lo que se ve, así que espera
+# el visto bueno del dueño sobre fotogramas de antes y después. Con False, todo queda exactamente como estaba.
+ROTULOS_PARTIDOS = False
+
+
+def donde_nombra_pieza(titulos: list[str], j: int, tokens: list[str], partidos: bool | None = None) -> int | None:
+    """En qué palabra se nombra el rótulo `j` del esquema. Primero entero (`donde_nombra`); si no, y con `partidos`:
+
+      · «Rótulo (aclaración)»: basta con que se nombre el rótulo, sin el paréntesis;
+      · «Etiqueta: contenido»: solo cuenta el contenido, y con dos o más palabras propias. La etiqueta («El problema»,
+        «Resultado», «Trampa») aparece en el texto con otros sentidos y no señala nada por sí sola.
+
+    Si ese trozo también está en otro rótulo del mismo esquema, no se sabe cuál es: ninguno."""
+    entero = donde_nombra(titulos[j], tokens)
+    if entero is not None or not (ROTULOS_PARTIDOS if partidos is None else partidos):
+        return entero
+    if m := re.match(r"^([^()]+?)\s*\([^()]+\)$", titulos[j].strip()):
+        trozo = m.group(1)
+    elif titulos[j].count(": ") == 1:
+        trozo = titulos[j].split(": ")[1]
+        if len([w for w in _limpias(trozo.split()) if w and w not in _VACIAS]) < 2:
+            return None
+    else:
+        return None
+    if any(donde_nombra(trozo, otro.split()) is not None for k, otro in enumerate(titulos) if k != j):
+        return None
+    return donde_nombra(trozo, tokens)
+
+
 def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
     """Pone el esquema de la lección junto a la explicación: sus rótulos (literales) a la vista mientras se explica,
     y cada uno se enciende **en el momento en que la voz lo nombra**. Lo que se oye se ve dos veces: escrito y
@@ -626,7 +655,7 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
         scene.view.update({"fig": fig, "fig_on": list(encendidas), "fig_act": -1})
         # Una pieza ya encendida vuelve a destacarse cuando un párrafo posterior la nombra de nuevo: el esquema
         # sigue a la voz durante toda la explicación, no solo la primera vez.
-        hallazgos = sorted((i, j) for j, p in enumerate(piezas) for i in [donde_nombra(str(p["t"]), tokens)] if i is not None)
+        hallazgos = sorted((i, j) for j in range(len(piezas)) for i in [donde_nombra_pieza([str(p["t"]) for p in piezas], j, tokens)] if i is not None)
         for i, j in hallazgos:
             if j not in encendidas:
                 encendidas.append(j)
