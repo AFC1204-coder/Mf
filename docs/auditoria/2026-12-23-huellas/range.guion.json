@@ -1,0 +1,96 @@
+{
+ "libro": "Range",
+ "libro_id": "1903788c-d5a2-475a-b026-db608bf300b5",
+ "base": "reconstruido",
+ "piezas": {
+  "presentacion": {
+   "leccion_id": "",
+   "frases": [
+    "En dominios complejos, la especialización temprana no es el mejor camino al alto rendimiento.",
+    "Del libro Range, de David Epstein.",
+    "Dominios amables y perversos.",
+    "Innovación por importación.",
+    "Grit frente a quit.",
+    "Pensar fuera de la categoría.",
+    "Aprendizaje por Dificultad Deseable: Por Qué lo Fácil no Enseña.",
+    "Las habilidades más valiosas son las que se sienten peor mientras las aprendes.",
+    "Innovación por Importación: Cómo los Outsiders Resuelven Problemas que los Expertos No Pueden.",
+    "La persona mejor posicionada para resolver tu problema es probablemente alguien que nunca ha oído hablar de él.",
+    "Y la idea que las une.",
+    "Cada idea, con su matiz, en Mente Fría."
+   ]
+  },
+  "fondo-01-dominios-amables-vs-dominios-perversos-cuand": {
+   "leccion_id": "8153db1a-ddc7-425a-9f83-7baa3a936578",
+   "frases": [
+    "Del libro Range, de David Epstein.",
+    "En una imagen: Dominios amables y perversos.",
+    "Dominios amables.",
+    "Feedback claro.",
+    "La especialización temprana funciona.",
+    "Feedback engañoso.",
+    "La especialización no sirve igual.",
+    "Hogarth, vía Epstein.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "caso-02-el-mito-de-tiger-woods-la-trampa-de-la-espec": {
+   "leccion_id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+   "frases": [
+    "La idea detrás.",
+    "Del libro Range, de David Epstein.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-02-el-mito-de-tiger-woods-la-trampa-de-la-espec": {
+   "leccion_id": "16d9951a-7ef0-4c6d-8755-f09c2ad8a193",
+   "frases": [
+    "Del libro Range, de David Epstein.",
+    "En una imagen: Woods frente a Federer.",
+    "Especialización temprana.",
+    "Golpeaba pelotas a los 18 meses.",
+    "Portada de Golf Digest.",
+    "Probó otros deportes.",
+    "Especialización tardía.",
+    "Epstein: el argumento más citado de Range.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-06-grit-vs-quit-cuando-perseverar-y-cuando-aban": {
+   "leccion_id": "5951fede-4d66-4412-8db5-fd5efbfec75d",
+   "frases": [
+    "Del libro Range, de David Epstein.",
+    "En una imagen: Grit frente a quit.",
+    "Grit.",
+    "Popularizada por Angela Duckworth.",
+    "Saber abandonar.",
+    "Cuándo perseverar y cuándo no.",
+    "Lo que Epstein reivindica.",
+    "Epstein cuestiona la virtud cardinal de Duckworth.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-08-la-ventaja-del-generalista-en-problemas-comp": {
+   "leccion_id": "ee9f4edb-287c-4068-92a8-898ae8066c62",
+   "frases": [
+    "Del libro Range, de David Epstein.",
+    "En una imagen: Zorros y erizos.",
+    "Especialistas.",
+    "Una gran idea.",
+    "Peor pronóstico en lo complejo.",
+    "Generalistas (zorros).",
+    "Muchas ideas.",
+    "Superan a los especialistas.",
+    "Tetlock en dominios complejos.",
+    "La respuesta: Cuanto más sabes de un dominio, más convencido estás de que tu modelo es correcto — las credenciales generan la sobreconfianza que produce las peores predicciones.",
+    "El matiz.",
+    "La respuesta: Porque son problemas perversos donde la expertise en un solo dominio es insuficiente y potencialmente engañosa.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  }
+ }
+}

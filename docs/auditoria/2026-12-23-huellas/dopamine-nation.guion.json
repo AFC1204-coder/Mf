@@ -1,0 +1,60 @@
+{
+ "libro": "Dopamine Nation",
+ "libro_id": "8f978a60-d21d-4788-bf8c-04d07a5b78fe",
+ "base": "reconstruido",
+ "piezas": {
+  "presentacion": {
+   "leccion_id": "",
+   "frases": [
+    "Vivimos en una era de abundancia y la búsqueda del placer produce dolor: el equilibrio dolor-placer.",
+    "Del libro Dopamine Nation, de Anna Lembke.",
+    "Cultura de la automedicación.",
+    "Identidad y narrativa.",
+    "Dolor como medicina.",
+    "Y la idea que las une.",
+    "Cada idea, con su matiz, en Mente Fría."
+   ]
+  },
+  "fondo-01-la-paradoja-de-la-sobreabundancia-mas-placer": {
+   "leccion_id": "2b0c7beb-56a7-419f-a332-0f700e603d3b",
+   "frases": [
+    "Del libro Dopamine Nation, de Anna Lembke.",
+    "En una imagen: La paradoja de la sobreabundancia.",
+    "Más acceso al placer.",
+    "Depresión y ansiedad en máximos históricos.",
+    "Suicidio y adicción en máximos históricos.",
+    "El acceso sin precedentes al placer se correlaciona con más sufrimiento, no con menos.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-02-neurociencia-del-sistema-dopaminergico-la-mo": {
+   "leccion_id": "b0e2ad69-dfbb-4fed-9edb-888e3c9390b9",
+   "frases": [
+    "Del libro Dopamine Nation, de Anna Lembke.",
+    "En una imagen: La dopamina no es placer.",
+    "Idea popular.",
+    "Recompensa inmediata.",
+    "De la anticipación y la motivación.",
+    "Lembke: la moneda del deseo.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-03-el-ayuno-dopaminergico-la-abstinencia-como-r": {
+   "leccion_id": "150d1661-90bb-4b63-add7-f24e40ac6a79",
+   "frases": [
+    "Del libro Dopamine Nation, de Anna Lembke.",
+    "En una imagen: El ayuno dopaminérgico.",
+    "Típicamente unas 4 semanas.",
+    "Un periodo definido.",
+    "El cerebro se recalibra.",
+    "Se recupera el equilibrio.",
+    "Del sistema de recompensa.",
+    "Lembke, Clínica de Adicciones de Stanford.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  }
+ }
+}

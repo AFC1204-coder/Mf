@@ -1,0 +1,62 @@
+{
+ "libro": "Hábitos Atómicos",
+ "libro_id": "982704b8-95e7-4ec3-91d3-1a5dfd9d68b4",
+ "base": "reconstruido",
+ "piezas": {
+  "presentacion": {
+   "leccion_id": "",
+   "frases": [
+    "Cambios del 1% compuestos producen transformaciones extraordinarias: se trata de identidad, entorno y sistemas.",
+    "Del libro Hábitos Atómicos, de James Clear.",
+    "Marco sistemático para la formación y eliminación de hábitos: los cambios del 1% compuestos producen transformaciones extraordinarias, el comportamiento duradero requiere cambio de identidad antes que de metas, y los sistemas superan a los objetivos como motor del progreso.",
+    "Plateau de latencia.",
+    "Diseño del entorno.",
+    "Hábitos como sistema.",
+    "Y la idea que las une.",
+    "Cada idea, con su matiz, en Mente Fría."
+   ]
+  },
+  "fondo-01-el-poder-del-1-mejora-marginal-compuesta-y-l": {
+   "leccion_id": "149ffd37-1493-4b73-82af-5eec8cfdcfef",
+   "frases": [
+    "Del libro Hábitos Atómicos, de James Clear.",
+    "En una imagen: El poder del 1 %.",
+    "Mejor al cabo de un año si mejoras un 1 % diario.",
+    "≈0.",
+    "Lo que queda si empeoras un 1 % diario.",
+    "La respuesta: Los ganadores y perdedores de cualquier competición tienen las mismas metas, por lo que las metas no explican la diferencia; además, alcanzar una meta solo cambia la vida momentáneamente mientras el sistema que la generó permanece.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-02-el-cambio-de-identidad-por-que-el-quien-prec": {
+   "leccion_id": "2532f2be-367e-4580-b1ff-b81644306e10",
+   "frases": [
+    "Del libro Hábitos Atómicos, de James Clear.",
+    "En una imagen: El quién precede al qué.",
+    "Resultado.",
+    "Proceso.",
+    "Sin cambio en la imagen de uno mismo.",
+    "Identidad.",
+    "Primero quién eres, luego qué haces.",
+    "Clear: los hábitos duraderos exigen un cambio de identidad.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-03-las-cuatro-leyes-del-cambio-de-comportamient": {
+   "leccion_id": "d0426e86-5b3f-480c-9d08-84ac97d9c460",
+   "frases": [
+    "Del libro Hábitos Atómicos, de James Clear.",
+    "En una imagen: El bucle del hábito.",
+    "Señal.",
+    "Antojo.",
+    "Respuesta.",
+    "Recompensa.",
+    "La respuesta: Hazlo obvio (señal visible), hazlo atractivo (antojo reforzado), hazlo fácil (fricción reducida), hazlo satisfactorio (recompensa inmediata).",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  }
+ }
+}

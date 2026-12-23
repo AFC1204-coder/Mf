@@ -1,4 +1,5 @@
-"""Qué falta por subir a YouTube, sin renderizar nada: de los libros de `cola_youtube.txt`, las piezas elegidas sin enlace.
+"""Qué falta por subir a YouTube, sin renderizar nada: de los libros de `cola_youtube.txt`, las piezas elegidas sin enlace
+y con la revisión de hechos al día para su texto actual (`revision.py`).
 
     python -m tools.video.cola_youtube --max 2     # los libros (y sus piezas) que cubren las próximas 2 subidas
 
@@ -14,6 +15,7 @@ from pathlib import Path
 from . import cli as C
 from . import compartir as K
 from . import publicados as P
+from . import revision as R
 from .corpus import load_book
 
 RAIZ = Path(__file__).resolve().parent
@@ -30,25 +32,14 @@ def libros_en_cola(ruta: Path = COLA) -> list[str]:
 AUDITORIA = RAIZ.parent.parent / "docs" / "auditoria"
 
 
-def _clave(texto: str) -> str:
-    import re
-    import unicodedata
-
-    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()).strip()
-
-
 def sin_revision(cola: list[str] | None = None, auditoria: Path = AUDITORIA) -> list[str]:
-    """Libros de la cola sin informe de la revisión de hechos (`REVISION-HECHOS.md`): no deberían estar en ella.
+    """Libros de la cola sin ningún informe **válido** de la revisión de hechos (`REVISION-HECHOS.md`): no deberían estar en ella.
 
-    El informe se reconoce por el nombre del fichero (`<título>.informe.json`, que puede ir recortado).
-    """
-    informes = [_clave(f.name.split(".")[0]) for f in auditoria.glob("*/*.informe.json")] if auditoria.is_dir() else []
-    faltan = []
-    for titulo in libros_en_cola() if cola is None else cola:
-        k = _clave(titulo)
-        if not any(i and (k == i or (len(i) >= 12 and k.startswith(i)) or i.startswith(k + " ")) for i in informes):
-            faltan.append(titulo)
-    return faltan
+    Un informe vale si dice qué se comprobó y está atado al guion que se leyó (`revision.leer_revisiones`). Que un libro
+    lo tenga no basta para subir una pieza: cada una se compara además frase a frase (`pendientes`)."""
+    revisados = {f"{k} " for k in R.leer_revisiones(auditoria)}
+    # En la cola el título puede ir sin su subtítulo («Attached»): vale si es el principio, por palabras enteras, del revisado.
+    return [t for t in (libros_en_cola() if cola is None else cola) if not any(k.startswith(f"{R.clave_libro(t)} ") for k in revisados)]
 
 
 RETENIDAS = RAIZ / "retenidas.csv"  # piezas que fallaron la escucha: no se vuelven a generar ni a intentar hasta que alguien quite su línea
@@ -76,21 +67,44 @@ def escribir_retenidas(retenidas: dict[tuple[str, str], str], ruta: Path | None 
             w.writerow([libro, pieza, motivo])
 
 
-def pendientes(max_piezas: int, consulta=load_book, cola: list[str] | None = None, filas: list[dict[str, str]] | None = None, retenidas: dict[tuple[str, str], str] | None = None) -> list[tuple[str, list[str]]]:
-    """[(título del libro, [claves de pieza pendientes])] hasta cubrir `max_piezas`. Pendiente = elegida, sin enlace en el registro y no retenida."""
+def piezas_elegidas(book) -> list[K.Pieza]:
+    """Las piezas de un libro que se publican: la del libro y las de sus lecciones elegidas."""
+    return C.piezas_seleccionadas(book, K.plan_libro(book, tuple(C.SELECCION_TIPOS.split(","))).piezas)
+
+
+def revisor(auditoria: Path = AUDITORIA):
+    """Función (pieza, libro) → Veredicto con los informes leídos una sola vez."""
+    revisiones, decisiones = R.leer_revisiones(auditoria), R.leer_decisiones()
+    return lambda pieza, book: R.veredicto(pieza, book, revisiones, decisiones)
+
+
+def pendientes(max_piezas: int, consulta=load_book, cola: list[str] | None = None, filas: list[dict[str, str]] | None = None, retenidas: dict[tuple[str, str], str] | None = None, revisa=None, apartadas: list[tuple[str, str, str]] | None = None) -> list[tuple[str, list[str]]]:
+    """[(título del libro, [claves de pieza pendientes])] hasta cubrir `max_piezas`.
+
+    Pendiente = elegida, sin enlace en el registro, no retenida y con la revisión de hechos **al día** para el texto que
+    saldría hoy. Lo que no lo está se salta sin bloquear lo que viene detrás y, si se pasa `apartadas`, se anota ahí
+    con su motivo: (libro, pieza, motivo)."""
     ya = {(f["libro"], f["pieza"]) for f in (P.leer_csv(CSV) if filas is None else filas) if f["youtube"]}
     ya |= set(leer_retenidas() if retenidas is None else retenidas)  # una pieza retenida no bloquea las que vienen detrás
+    revisa = revisa or revisor()
     salida: list[tuple[str, list[str]]] = []
     falta = max_piezas
     for titulo in libros_en_cola() if cola is None else cola:
         if falta <= 0:
             break
         book = consulta(titulo)
-        plan = K.plan_libro(book, tuple(C.SELECCION_TIPOS.split(",")))
-        claves = [p.key for p in C.piezas_seleccionadas(book, plan.piezas) if (book.slug, p.key) not in ya]
+        claves = []
+        for p in piezas_elegidas(book):
+            if (book.slug, p.key) in ya or len(claves) >= falta:
+                continue
+            v = revisa(p, book)
+            if v.ok:
+                claves.append(p.key)
+            elif apartadas is not None:
+                apartadas.append((book.titulo, p.key, f"{v.estado}: {v.motivo}"))
         if claves:
-            salida.append((book.titulo, claves[:falta]))
-            falta -= len(claves[:falta])
+            salida.append((book.titulo, claves))
+            falta -= len(claves)
     return salida
 
 
@@ -105,7 +119,11 @@ def main(argv: list[str] | None = None) -> int:
         faltan = sin_revision()
         print("\n".join(faltan) if faltan else "Todos los libros de la cola tienen su informe de revisión de hechos.")
         return 1 if faltan else 0
-    for titulo, claves in pendientes(args.max):
+    apartadas: list[tuple[str, str, str]] = []
+    cola = pendientes(args.max, apartadas=apartadas)
+    for libro, pieza, motivo in apartadas:
+        print(f"  apartada {libro}/{pieza}: {motivo}", file=sys.stderr)
+    for titulo, claves in cola:
         if args.plan:
             print(f"{titulo}\t{int(any(not c.startswith('fondo') for c in claves))}\t{int(any(c.startswith('fondo') for c in claves))}")
         else:
