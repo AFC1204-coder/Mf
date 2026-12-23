@@ -1,0 +1,94 @@
+{
+ "titulo": "Flujo y significado — cómo el compromiso óptimo construye una vida",
+ "duracion_s": 304.3,
+ "capitulos": [
+  [
+   "Idea",
+   0.0
+  ],
+  [
+   "Libro",
+   24.07
+  ],
+  [
+   "Explicación",
+   27.09
+  ],
+  [
+   "Esquema",
+   115.51
+  ],
+  [
+   "Ampliación",
+   137.46
+  ],
+  [
+   "Pregunta",
+   219.36
+  ],
+  [
+   "Respuesta",
+   225.83
+  ],
+  [
+   "Conexiones",
+   246.99
+  ],
+  [
+   "Matiz",
+   261.71
+  ],
+  [
+   "Práctica",
+   282.41
+  ],
+  [
+   "Repaso",
+   296.39
+  ],
+  [
+   "Cierre",
+   300.69
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural",
+  "edge-tts · en-US-AvaMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 162.986,
+  "voz": 47.523,
+  "transiciones": 171.582,
+  "sonidos": 1.606,
+  "codificacion": 116.372
+ },
+ "sonido": "2d5e115719ac3656f98df5245cd2c0d3a25a1d9fb75401fb0b4cfbb8c22774cb",
+ "miniatura": "920c7c1e6a966513426dd9e72747b70a2bca5faf3eb58c7608ff1c5e418d6234",
+ "video": "95fe14e3856bb8b333ad65ea6226cb03e6785ad850abbfbcd5b845fe3f149800",
+ "instantes": [
+  4.78,
+  17.27,
+  30.16,
+  41.14,
+  55.92,
+  66.71,
+  85.28,
+  96.03,
+  109.2,
+  119.82,
+  124.92,
+  134.04,
+  154.16,
+  166.28,
+  173.33,
+  184.47,
+  195.72,
+  209.13,
+  222.46,
+  236.94,
+  250.2,
+  260.99,
+  271.21,
+  285.11
+ ]
+}

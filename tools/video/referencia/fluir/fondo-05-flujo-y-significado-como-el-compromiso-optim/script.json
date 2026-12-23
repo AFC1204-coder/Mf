@@ -1,0 +1,4123 @@
+{
+  "key": "fondo-05-flujo-y-significado-como-el-compromiso-optim",
+  "kind": "pieza",
+  "format": "fondo",
+  "title": "Flujo y significado — cómo el compromiso óptimo construye una vida",
+  "number": 0,
+  "total": 8,
+  "book_id": "00000000-0000-0000-0000-000000000004",
+  "book_title": "Fluir",
+  "book_author": "Mihaly Csikszentmihalyi",
+  "eje": "Neurociencia y Biología",
+  "lesson_id": "214fec01-5759-4384-b034-416970d48ee3",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Idea",
+      "view": {
+        "style": "idea",
+        "kicker": "A FONDO",
+        "tema": "Flujo y significado",
+        "words": [
+          "Csikszentmihalyi",
+          "va",
+          "más",
+          "allá",
+          "de",
+          "la",
+          "psicología",
+          "positiva",
+          "superficial",
+          "con",
+          "una",
+          "propuesta",
+          "que",
+          "conecta",
+          "el",
+          "flujo",
+          "con",
+          "la",
+          "construcción",
+          "de",
+          "significado",
+          "existencial:",
+          "el",
+          "flujo",
+          "no",
+          "es",
+          "solo",
+          "un",
+          "estado",
+          "placentero",
+          "sino",
+          "el",
+          "mecanismo",
+          "mediante",
+          "el",
+          "cual",
+          "el",
+          "individuo",
+          "construye",
+          "lo",
+          "que",
+          "él",
+          "llama",
+          "complejidad",
+          "del",
+          "self",
+          "—",
+          "una",
+          "identidad",
+          "que",
+          "se",
+          "vuelve",
+          "simultáneamente",
+          "más",
+          "diferenciada",
+          "(competente",
+          "en",
+          "más",
+          "dimensiones)",
+          "y",
+          "más",
+          "integrada",
+          "(con",
+          "mayor",
+          "coherencia",
+          "interna",
+          "entre",
+          "esas",
+          "dimensiones)."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            42,
+            56
+          ],
+          [
+            56,
+            69
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Csikszentmihalyi va más allá de la psicología positiva superficial con una propuesta que conecta el flujo con la construcción de significado existencial: el flujo no es solo un estado placentero sino el mecanismo mediante el cual el individuo construye lo que él llama complejidad del self — una identidad que se vuelve simultáneamente más diferenciada (competente en más dimensiones) y más integrada (con mayor coherencia interna entre esas dimensiones).",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              12,
+              14
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              18,
+              21
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 28,
+            "hot": [
+              25,
+              28
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 42,
+            "hot": [
+              40,
+              42
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              42,
+              46
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 50,
+            "hot": [
+              46,
+              50
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 53,
+            "hot": [
+              50,
+              53
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 56,
+            "hot": [
+              53,
+              56
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 69,
+            "hot": [
+              64,
+              69
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "Csikszentmihalyi va más allá de la psicología positiva superficial con una propuesta que conecta el flujo con la construcción de significado existencial: el flujo no es solo un estado placentero sino el mecanismo mediante el cual el individuo construye lo que él llama complejidad del self — una identidad que se vuelve simultáneamente más diferenciada (competente en más dimensiones) y más integrada (con mayor coherencia interna entre esas dimensiones)."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "DEL LIBRO",
+        "title": "Fluir",
+        "author": "Mihaly Csikszentmihalyi",
+        "eje": "Neurociencia y Biología",
+        "indice": [
+          "La idea",
+          "La explicación",
+          "El esquema",
+          "Más a fondo",
+          "Una pregunta",
+          "Otros autores",
+          "El matiz",
+          "Qué probar"
+        ],
+        "indice_rotulo": "EN ESTE VÍDEO"
+      },
+      "parts": [
+        {
+          "text": "Del libro Fluir, de Mihaly Csikszentmihalyi.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Fluir, de Mihaly Csikszentmihalyi."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Flujo y significado",
+        "words": [
+          "Cada",
+          "experiencia",
+          "de",
+          "flujo",
+          "deja",
+          "al",
+          "yo",
+          "ligeramente",
+          "más",
+          "capaz",
+          "y",
+          "ligeramente",
+          "más",
+          "coherente",
+          "que",
+          "antes,",
+          "produciendo",
+          "un",
+          "efecto",
+          "acumulativo",
+          "que",
+          "es",
+          "estructuralmente",
+          "diferente",
+          "de",
+          "la",
+          "acumulación",
+          "de",
+          "placer."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            16,
+            29
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Flujo y significado",
+          "pieces": [
+            {
+              "t": "Flujo como placer",
+              "tone": "mute"
+            },
+            {
+              "t": "Flujo como mecanismo",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Cada experiencia de flujo deja al yo ligeramente más capaz y ligeramente más coherente que antes, produciendo un efecto acumulativo que es estructuralmente diferente de la acumulación de placer.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              14,
+              16
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 20,
+            "hot": [
+              16,
+              20
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              24,
+              29
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Cada experiencia de flujo deja al yo ligeramente más capaz y ligeramente más coherente que antes, produciendo un efecto acumulativo que es estructuralmente diferente de la acumulación de placer."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Flujo y significado",
+        "words": [
+          "La",
+          "distinción",
+          "entre",
+          "placer",
+          "y",
+          "disfrute",
+          "es",
+          "central",
+          "en",
+          "la",
+          "argumentación:",
+          "el",
+          "placer",
+          "(comer,",
+          "descansar,",
+          "entretenerse)",
+          "mantiene",
+          "el",
+          "orden",
+          "interno",
+          "existente",
+          "pero",
+          "no",
+          "lo",
+          "expande.",
+          "El",
+          "disfrute",
+          "(resolver",
+          "un",
+          "problema",
+          "difícil,",
+          "completar",
+          "una",
+          "escalada,",
+          "dominar",
+          "una",
+          "pieza",
+          "musical)",
+          "requiere",
+          "inversión",
+          "de",
+          "atención",
+          "en",
+          "algo",
+          "que",
+          "desafía",
+          "las",
+          "capacidades",
+          "actuales,",
+          "produciendo",
+          "crecimiento",
+          "del",
+          "self",
+          "como",
+          "efecto",
+          "secundario.",
+          "Una",
+          "vida",
+          "orientada",
+          "al",
+          "placer",
+          "produce",
+          "homeostasis",
+          "—",
+          "las",
+          "mismas",
+          "necesidades",
+          "satisfechas",
+          "una",
+          "y",
+          "otra",
+          "vez.",
+          "Una",
+          "vida",
+          "orientada",
+          "al",
+          "disfrute",
+          "produce",
+          "desarrollo",
+          "—",
+          "capacidades",
+          "nuevas",
+          "que",
+          "abren",
+          "posibilidades",
+          "nuevas."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            25
+          ],
+          [
+            25,
+            34
+          ],
+          [
+            34,
+            47
+          ],
+          [
+            47,
+            56
+          ],
+          [
+            56,
+            64
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            72,
+            86
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Flujo y significado",
+          "pieces": [
+            {
+              "t": "Flujo como placer",
+              "tone": "mute"
+            },
+            {
+              "t": "Flujo como mecanismo",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "La distinción entre placer y disfrute es central en la argumentación: el placer (comer, descansar, entretenerse) mantiene el orden interno existente pero no lo expande. El disfrute (resolver un problema difícil, completar una escalada, dominar una pieza musical) requiere inversión de atención en algo que desafía las capacidades actuales, produciendo crecimiento del self como efecto secundario. Una vida orientada al placer produce homeostasis — las mismas necesidades satisfechas una y otra vez. Una vida orientada al disfrute produce desarrollo — capacidades nuevas que abren posibilidades nuevas.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              11,
+              14
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              14,
+              17
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              29,
+              31
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              31,
+              34
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              34,
+              38
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              42,
+              47
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 49,
+            "hot": [
+              47,
+              49
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 52,
+            "hot": [
+              49,
+              52
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 56,
+            "hot": [
+              52,
+              56
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 68,
+            "hot": [
+              64,
+              68
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 76,
+            "hot": [
+              72,
+              76
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 79,
+            "hot": [
+              76,
+              79
+            ]
+          },
+          "at_word": 76,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 83,
+            "hot": [
+              79,
+              83
+            ]
+          },
+          "at_word": 79,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 86,
+            "hot": [
+              83,
+              86
+            ]
+          },
+          "at_word": 83,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "La distinción entre placer y disfrute es central en la argumentación: el placer (comer, descansar, entretenerse) mantiene el orden interno existente pero no lo expande. El disfrute (resolver un problema difícil, completar una escalada, dominar una pieza musical) requiere inversión de atención en algo que desafía las capacidades actuales, produciendo crecimiento del self como efecto secundario. Una vida orientada al placer produce homeostasis — las mismas necesidades satisfechas una y otra vez. Una vida orientada al disfrute produce desarrollo — capacidades nuevas que abren posibilidades nuevas."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Flujo y significado",
+        "words": [
+          "Csikszentmihalyi",
+          "introduce",
+          "el",
+          "concepto",
+          "de",
+          "tema",
+          "vital",
+          "—",
+          "el",
+          "hilo",
+          "narrativo",
+          "que",
+          "conecta",
+          "las",
+          "experiencias",
+          "de",
+          "flujo",
+          "dispersas",
+          "en",
+          "una",
+          "trayectoria",
+          "coherente.",
+          "Según",
+          "su",
+          "tesis,",
+          "que",
+          "argumenta",
+          "con",
+          "casos",
+          "y",
+          "no",
+          "con",
+          "mediciones,",
+          "las",
+          "personas",
+          "más",
+          "satisfechas",
+          "con",
+          "su",
+          "vida",
+          "completa",
+          "(no",
+          "solo",
+          "con",
+          "momentos",
+          "puntuales)",
+          "son",
+          "las",
+          "que",
+          "pueden",
+          "articular",
+          "un",
+          "tema",
+          "vital",
+          "que",
+          "organiza",
+          "sus",
+          "actividades",
+          "de",
+          "flujo",
+          "en",
+          "una",
+          "dirección",
+          "con",
+          "significado",
+          "personal.",
+          "El",
+          "tema",
+          "vital",
+          "no",
+          "es",
+          "un",
+          "objetivo",
+          "fijo",
+          "sino",
+          "un",
+          "marco",
+          "interpretativo",
+          "que",
+          "permite",
+          "evaluar",
+          "las",
+          "experiencias",
+          "como",
+          "convergentes",
+          "o",
+          "divergentes",
+          "respecto",
+          "a",
+          "quién",
+          "se",
+          "está",
+          "construyendo",
+          "ser.",
+          "La",
+          "implicación",
+          "práctica",
+          "es",
+          "que",
+          "la",
+          "pregunta",
+          "correcta",
+          "sobre",
+          "la",
+          "vida",
+          "no",
+          "es",
+          "qué",
+          "quieres",
+          "tener",
+          "sino",
+          "qué",
+          "actividades",
+          "producen",
+          "en",
+          "ti,",
+          "sistemáticamente,",
+          "absorción",
+          "y",
+          "crecimiento."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            22,
+            33
+          ],
+          [
+            33,
+            45
+          ],
+          [
+            45,
+            57
+          ],
+          [
+            57,
+            66
+          ],
+          [
+            66,
+            80
+          ],
+          [
+            80,
+            94
+          ],
+          [
+            94,
+            107
+          ],
+          [
+            107,
+            120
+          ]
+        ],
+        "page": 0,
+        "shown": 2,
+        "hot": [
+          0,
+          2
+        ],
+        "fig": {
+          "title": "Flujo y significado",
+          "pieces": [
+            {
+              "t": "Flujo como placer",
+              "tone": "mute"
+            },
+            {
+              "t": "Flujo como mecanismo",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Csikszentmihalyi introduce el concepto de tema vital — el hilo narrativo que conecta las experiencias de flujo dispersas en una trayectoria coherente. Según su tesis, que argumenta con casos y no con mediciones, las personas más satisfechas con su vida completa (no solo con momentos puntuales) son las que pueden articular un tema vital que organiza sus actividades de flujo en una dirección con significado personal. El tema vital no es un objetivo fijo sino un marco interpretativo que permite evaluar las experiencias como convergentes o divergentes respecto a quién se está construyendo ser. La implicación práctica es que la pregunta correcta sobre la vida no es qué quieres tener sino qué actividades producen en ti, sistemáticamente, absorción y crecimiento.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 6,
+            "hot": [
+              2,
+              6
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              6,
+              8
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              17,
+              22
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 25,
+            "hot": [
+              22,
+              25
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 37,
+            "hot": [
+              33,
+              37
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              41,
+              45
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 49,
+            "hot": [
+              45,
+              49
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              53,
+              57
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 66,
+            "hot": [
+              61,
+              66
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 70,
+            "hot": [
+              66,
+              70
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 74,
+            "hot": [
+              70,
+              74
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 80,
+            "hot": [
+              78,
+              80
+            ]
+          },
+          "at_word": 78,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 84,
+            "hot": [
+              80,
+              84
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 87,
+            "hot": [
+              84,
+              87
+            ]
+          },
+          "at_word": 84,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 91,
+            "hot": [
+              87,
+              91
+            ]
+          },
+          "at_word": 87,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 94,
+            "hot": [
+              91,
+              94
+            ]
+          },
+          "at_word": 91,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 98,
+            "hot": [
+              94,
+              98
+            ]
+          },
+          "at_word": 94,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 102,
+            "hot": [
+              98,
+              102
+            ]
+          },
+          "at_word": 98,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 107,
+            "hot": [
+              102,
+              107
+            ]
+          },
+          "at_word": 102,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 111,
+            "hot": [
+              107,
+              111
+            ]
+          },
+          "at_word": 107,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 115,
+            "hot": [
+              111,
+              115
+            ]
+          },
+          "at_word": 111,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 117,
+            "hot": [
+              115,
+              117
+            ]
+          },
+          "at_word": 115,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 120,
+            "hot": [
+              117,
+              120
+            ]
+          },
+          "at_word": 117,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Csikszentmihalyi introduce el concepto de tema vital — el hilo narrativo que conecta las experiencias de flujo dispersas en una trayectoria coherente. Según su tesis, que argumenta con casos y no con mediciones, las personas más satisfechas con su vida completa (no solo con momentos puntuales) son las que pueden articular un tema vital que organiza sus actividades de flujo en una dirección con significado personal. El tema vital no es un objetivo fijo sino un marco interpretativo que permite evaluar las experiencias como convergentes o divergentes respecto a quién se está construyendo ser. La implicación práctica es que la pregunta correcta sobre la vida no es qué quieres tener sino qué actividades producen en ti, sistemáticamente, absorción y crecimiento."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo y significado",
+          "pie": "Más allá de la psicología positiva superficial.",
+          "datos": {
+            "izq": {
+              "t": "Flujo como placer",
+              "tono": "mute",
+              "items": [
+                "Un estado agradable",
+                "Solo placer"
+              ]
+            },
+            "der": {
+              "t": "Flujo como mecanismo",
+              "tono": "ok",
+              "items": [
+                "Construye significado existencial",
+                "El compromiso óptimo construye una vida"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Flujo como placer",
+            "d": "",
+            "items": [
+              "Un estado agradable",
+              "Solo placer"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Flujo como mecanismo",
+            "d": "",
+            "items": [
+              "Construye significado existencial",
+              "El compromiso óptimo construye una vida"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo y significado",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "titulo",
+        "active": -1,
+        "shown": 0
+      },
+      "parts": [
+        {
+          "text": "En una imagen: Flujo y significado.",
+          "origin": "plantilla+esquema.titulo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "shown": 1
+          },
+          "at_word": null,
+          "at_s": 0.7
+        },
+        {
+          "patch": {
+            "shown": 2
+          },
+          "at_word": null,
+          "at_s": 1.25
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "En una imagen: Flujo y significado."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo y significado",
+          "pie": "Más allá de la psicología positiva superficial.",
+          "datos": {
+            "izq": {
+              "t": "Flujo como placer",
+              "tono": "mute",
+              "items": [
+                "Un estado agradable",
+                "Solo placer"
+              ]
+            },
+            "der": {
+              "t": "Flujo como mecanismo",
+              "tono": "ok",
+              "items": [
+                "Construye significado existencial",
+                "El compromiso óptimo construye una vida"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Flujo como placer",
+            "d": "",
+            "items": [
+              "Un estado agradable",
+              "Solo placer"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Flujo como mecanismo",
+            "d": "",
+            "items": [
+              "Construye significado existencial",
+              "El compromiso óptimo construye una vida"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo y significado",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 0,
+        "shown": 1
+      },
+      "parts": [
+        {
+          "text": "Flujo como placer.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Un estado agradable.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Solo placer.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Flujo como placer. Un estado agradable. Solo placer."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo y significado",
+          "pie": "Más allá de la psicología positiva superficial.",
+          "datos": {
+            "izq": {
+              "t": "Flujo como placer",
+              "tono": "mute",
+              "items": [
+                "Un estado agradable",
+                "Solo placer"
+              ]
+            },
+            "der": {
+              "t": "Flujo como mecanismo",
+              "tono": "ok",
+              "items": [
+                "Construye significado existencial",
+                "El compromiso óptimo construye una vida"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Flujo como placer",
+            "d": "",
+            "items": [
+              "Un estado agradable",
+              "Solo placer"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Flujo como mecanismo",
+            "d": "",
+            "items": [
+              "Construye significado existencial",
+              "El compromiso óptimo construye una vida"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo y significado",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 1,
+        "shown": 2
+      },
+      "parts": [
+        {
+          "text": "Flujo como mecanismo.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Construye significado existencial.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "El compromiso óptimo construye una vida.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Flujo como mecanismo. Construye significado existencial. El compromiso óptimo construye una vida."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo y significado",
+          "pie": "Más allá de la psicología positiva superficial.",
+          "datos": {
+            "izq": {
+              "t": "Flujo como placer",
+              "tono": "mute",
+              "items": [
+                "Un estado agradable",
+                "Solo placer"
+              ]
+            },
+            "der": {
+              "t": "Flujo como mecanismo",
+              "tono": "ok",
+              "items": [
+                "Construye significado existencial",
+                "El compromiso óptimo construye una vida"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Flujo como placer",
+            "d": "",
+            "items": [
+              "Un estado agradable",
+              "Solo placer"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Flujo como mecanismo",
+            "d": "",
+            "items": [
+              "Construye significado existencial",
+              "El compromiso óptimo construye una vida"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo y significado",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Más allá de la psicología positiva superficial."
+      },
+      "parts": [
+        {
+          "text": "Más allá de la psicología positiva superficial.",
+          "origin": "esquema.pie"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 3.2,
+      "narration": "Más allá de la psicología positiva superficial."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Ampliación",
+      "view": {
+        "style": "explica",
+        "kicker": "MÁS A FONDO",
+        "tema": "Eudaimonia vs hedoné",
+        "words": [
+          "La",
+          "propuesta",
+          "de",
+          "Csikszentmihalyi",
+          "conecta",
+          "con",
+          "la",
+          "eudaimonia",
+          "aristotélica:",
+          "no",
+          "la",
+          "felicidad",
+          "como",
+          "placer",
+          "(hedoné)",
+          "sino",
+          "como",
+          "florecimiento",
+          "mediante",
+          "el",
+          "ejercicio",
+          "de",
+          "las",
+          "propias",
+          "capacidades.",
+          "El",
+          "flujo",
+          "empiriza",
+          "algo",
+          "que",
+          "los",
+          "filósofos",
+          "griegos",
+          "intuían:",
+          "la",
+          "vida",
+          "buena",
+          "no",
+          "es",
+          "la",
+          "que",
+          "más",
+          "placer",
+          "acumula,",
+          "sino",
+          "la",
+          "que",
+          "más",
+          "activa",
+          "el",
+          "potencial",
+          "humano.",
+          "Esta",
+          "distinción",
+          "tiene",
+          "consecuencias",
+          "prácticas",
+          "enormes",
+          "para",
+          "la",
+          "toma",
+          "de",
+          "decisiones",
+          "sobre",
+          "cómo",
+          "vivir."
+        ],
+        "pages": [
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            20,
+            34
+          ],
+          [
+            34,
+            44
+          ],
+          [
+            44,
+            52
+          ],
+          [
+            52,
+            66
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "Eudaimonia vs hedoné.",
+          "origin": "leccion.detalles"
+        },
+        {
+          "text": "La propuesta de Csikszentmihalyi conecta con la eudaimonia aristotélica: no la felicidad como placer (hedoné) sino como florecimiento mediante el ejercicio de las propias capacidades. El flujo empiriza algo que los filósofos griegos intuían: la vida buena no es la que más placer acumula, sino la que más activa el potencial humano. Esta distinción tiene consecuencias prácticas enormes para la toma de decisiones sobre cómo vivir.",
+          "origin": "leccion.detalles"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 3,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              4,
+              9
+            ]
+          },
+          "at_word": 7,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 13,
+            "hot": [
+              9,
+              13
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              17,
+              20
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 25,
+            "hot": [
+              24,
+              25
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              29,
+              34
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              34,
+              38
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              42,
+              44
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 52,
+            "hot": [
+              48,
+              52
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 56,
+            "hot": [
+              52,
+              56
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 66,
+            "hot": [
+              64,
+              66
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Eudaimonia vs hedoné. La propuesta de Csikszentmihalyi conecta con la eudaimonia aristotélica: no la felicidad como placer (hedoné) sino como florecimiento mediante el ejercicio de las propias capacidades. El flujo empiriza algo que los filósofos griegos intuían: la vida buena no es la que más placer acumula, sino la que más activa el potencial humano. Esta distinción tiene consecuencias prácticas enormes para la toma de decisiones sobre cómo vivir."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Ampliación",
+      "view": {
+        "style": "explica",
+        "kicker": "MÁS A FONDO",
+        "tema": "El problema del significado moderno",
+        "words": [
+          "Hemos",
+          "desacoplado",
+          "actividad",
+          "y",
+          "valor.",
+          "Trabajamos",
+          "para",
+          "ganar",
+          "dinero",
+          "para",
+          "comprar",
+          "tiempo",
+          "libre",
+          "para...",
+          "¿qué?",
+          "Si",
+          "el",
+          "tiempo",
+          "libre",
+          "se",
+          "gasta",
+          "en",
+          "consumo",
+          "pasivo,",
+          "hemos",
+          "creado",
+          "un",
+          "ciclo",
+          "vacío.",
+          "El",
+          "flujo",
+          "rompe",
+          "este",
+          "ciclo",
+          "porque",
+          "el",
+          "significado",
+          "emerge",
+          "de",
+          "la",
+          "actividad",
+          "misma,",
+          "no",
+          "de",
+          "sus",
+          "recompensas",
+          "externas.",
+          "La",
+          "actividad",
+          "intrínsecamente",
+          "valiosa",
+          "—aquella",
+          "que",
+          "uno",
+          "haría",
+          "aunque",
+          "nadie",
+          "lo",
+          "viera",
+          "ni",
+          "lo",
+          "recompensara—",
+          "es",
+          "la",
+          "base",
+          "del",
+          "significado",
+          "auténtico."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            24,
+            35
+          ],
+          [
+            35,
+            47
+          ],
+          [
+            47,
+            57
+          ],
+          [
+            57,
+            68
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "El problema del significado moderno.",
+          "origin": "leccion.detalles"
+        },
+        {
+          "text": "Hemos desacoplado actividad y valor. Trabajamos para ganar dinero para comprar tiempo libre para... ¿qué? Si el tiempo libre se gasta en consumo pasivo, hemos creado un ciclo vacío. El flujo rompe este ciclo porque el significado emerge de la actividad misma, no de sus recompensas externas. La actividad intrínsecamente valiosa —aquella que uno haría aunque nadie lo viera ni lo recompensara— es la base del significado auténtico.",
+          "origin": "leccion.detalles"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 3,
+            "hot": [
+              0,
+              3
+            ]
+          },
+          "at_word": 5,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 5,
+            "hot": [
+              3,
+              5
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              5,
+              9
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              9,
+              14
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              14,
+              15
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              19,
+              24
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              28,
+              29
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              33,
+              35
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              39,
+              42
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              42,
+              47
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 50,
+            "hot": [
+              47,
+              50
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              50,
+              54
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              54,
+              57
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ]
+          },
+          "at_word": 62,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 68,
+            "hot": [
+              65,
+              68
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El problema del significado moderno. Hemos desacoplado actividad y valor. Trabajamos para ganar dinero para comprar tiempo libre para... ¿qué? Si el tiempo libre se gasta en consumo pasivo, hemos creado un ciclo vacío. El flujo rompe este ciclo porque el significado emerge de la actividad misma, no de sus recompensas externas. La actividad intrínsecamente valiosa —aquella que uno haría aunque nadie lo viera ni lo recompensara— es la base del significado auténtico."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Ampliación",
+      "view": {
+        "style": "explica",
+        "kicker": "MÁS A FONDO",
+        "tema": "El tema vital como narrativa unificadora",
+        "words": [
+          "Csikszentmihalyi",
+          "propone",
+          "el",
+          "concepto",
+          "de",
+          "tema",
+          "vital:",
+          "una",
+          "narrativa",
+          "coherente",
+          "que",
+          "da",
+          "unidad",
+          "a",
+          "las",
+          "experiencias",
+          "de",
+          "flujo",
+          "a",
+          "lo",
+          "largo",
+          "del",
+          "tiempo.",
+          "Las",
+          "personas",
+          "con",
+          "un",
+          "tema",
+          "vital",
+          "desarrollado",
+          "no",
+          "experimentan",
+          "fragmentación",
+          "existencial",
+          "porque",
+          "cada",
+          "actividad,",
+          "por",
+          "pequeña",
+          "que",
+          "sea,",
+          "apunta",
+          "hacia",
+          "algo",
+          "más",
+          "grande.",
+          "El",
+          "tema",
+          "vital",
+          "no",
+          "se",
+          "elige",
+          "una",
+          "vez",
+          "—se",
+          "descubre",
+          "y",
+          "refina",
+          "mediante",
+          "la",
+          "acumulación",
+          "de",
+          "experiencias",
+          "de",
+          "flujo."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            23,
+            37
+          ],
+          [
+            37,
+            51
+          ],
+          [
+            51,
+            65
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "El tema vital como narrativa unificadora.",
+          "origin": "leccion.detalles"
+        },
+        {
+          "text": "Csikszentmihalyi propone el concepto de tema vital: una narrativa coherente que da unidad a las experiencias de flujo a lo largo del tiempo. Las personas con un tema vital desarrollado no experimentan fragmentación existencial porque cada actividad, por pequeña que sea, apunta hacia algo más grande. El tema vital no se elige una vez —se descubre y refina mediante la acumulación de experiencias de flujo.",
+          "origin": "leccion.detalles"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 3,
+            "hot": [
+              0,
+              3
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              3,
+              7
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              7,
+              11
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              11,
+              13
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              21,
+              23
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              27,
+              31
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              31,
+              33
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 37,
+            "hot": [
+              33,
+              37
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              41,
+              45
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              45,
+              46
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 51,
+            "hot": [
+              46,
+              51
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              51,
+              55
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              55,
+              59
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 63,
+            "hot": [
+              59,
+              63
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 65,
+            "hot": [
+              63,
+              65
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El tema vital como narrativa unificadora. Csikszentmihalyi propone el concepto de tema vital: una narrativa coherente que da unidad a las experiencias de flujo a lo largo del tiempo. Las personas con un tema vital desarrollado no experimentan fragmentación existencial porque cada actividad, por pequeña que sea, apunta hacia algo más grande. El tema vital no se elige una vez —se descubre y refina mediante la acumulación de experiencias de flujo."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Pregunta",
+      "view": {
+        "style": "pregunta",
+        "kicker": "COMPRUÉBALO",
+        "tema": "",
+        "words": [
+          "¿Qué",
+          "produce",
+          "el",
+          "flujo",
+          "en",
+          "la",
+          "identidad",
+          "personal",
+          "según",
+          "Csikszentmihalyi?"
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "¿Qué produce el flujo en la identidad personal según Csikszentmihalyi?",
+          "origin": "pregunta.texto"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.15,
+      "narration": "¿Qué produce el flujo en la identidad personal según Csikszentmihalyi?"
+    },
+    {
+      "kind": "c-pausa",
+      "section": "Pregunta",
+      "view": {
+        "kicker": "PIÉNSALO",
+        "question": "¿Qué produce el flujo en la identidad personal según Csikszentmihalyi?",
+        "countdown": 3
+      },
+      "parts": [],
+      "beats": [
+        {
+          "patch": {
+            "countdown": 2
+          },
+          "at_word": null,
+          "at_s": 1.0
+        },
+        {
+          "patch": {
+            "countdown": 1
+          },
+          "at_word": null,
+          "at_s": 2.0
+        }
+      ],
+      "hold_s": 3.0,
+      "pause_after_s": 0.0,
+      "narration": ""
+    },
+    {
+      "kind": "c-frase",
+      "section": "Respuesta",
+      "view": {
+        "style": "respuesta",
+        "kicker": "LA RESPUESTA",
+        "tema": "",
+        "words": [
+          "Genera",
+          "complejidad",
+          "del",
+          "self:",
+          "el",
+          "yo",
+          "sale",
+          "más",
+          "integrado",
+          "y",
+          "rico",
+          "tras",
+          "cada",
+          "experiencia",
+          "óptima.",
+          "Csikszentmihalyi",
+          "llama",
+          "a",
+          "esto",
+          "\"complejidad",
+          "del",
+          "self\":",
+          "cada",
+          "experiencia",
+          "de",
+          "flujo",
+          "deja",
+          "al",
+          "yo",
+          "más",
+          "diferenciado",
+          "(más",
+          "competente)",
+          "y",
+          "más",
+          "integrado",
+          "(más",
+          "coherente).",
+          "No",
+          "es",
+          "solo",
+          "placer",
+          "temporal",
+          "—",
+          "es",
+          "construcción",
+          "acumulativa",
+          "de",
+          "identidad."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            22,
+            36
+          ],
+          [
+            36,
+            49
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "La respuesta:",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Genera complejidad del self: el yo sale más integrado y rico tras cada experiencia óptima.",
+          "origin": "pregunta.opcion"
+        },
+        {
+          "text": "Csikszentmihalyi llama a esto \"complejidad del self\": cada experiencia de flujo deja al yo más diferenciado (más competente) y más integrado (más coherente). No es solo placer temporal — es construcción acumulativa de identidad.",
+          "origin": "pregunta.explicacion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              12,
+              15
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              19,
+              22
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              22,
+              26
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              30,
+              33
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              33,
+              36
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              36,
+              38
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              42,
+              44
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              44,
+              47
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 49,
+            "hot": [
+              47,
+              49
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "La respuesta: Genera complejidad del self: el yo sale más integrado y rico tras cada experiencia óptima. Csikszentmihalyi llama a esto \"complejidad del self\": cada experiencia de flujo deja al yo más diferenciado (más competente) y más integrado (más coherente). No es solo placer temporal — es construcción acumulativa de identidad."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Conexiones",
+      "view": {
+        "style": "conexion",
+        "kicker": "CONECTA CON",
+        "tema": "",
+        "words": [
+          "El",
+          "concepto",
+          "de",
+          "tema",
+          "vital",
+          "conecta",
+          "con",
+          "la",
+          "narrativa",
+          "de",
+          "identidad",
+          "de",
+          "McAdams",
+          "(la",
+          "vida",
+          "como",
+          "historia",
+          "que",
+          "nos",
+          "contamos),",
+          "con",
+          "el",
+          "ikigai",
+          "japonés",
+          "(aquello",
+          "por",
+          "lo",
+          "que",
+          "merece",
+          "la",
+          "pena",
+          "vivir),",
+          "y",
+          "con",
+          "la",
+          "propuesta",
+          "de",
+          "Viktor",
+          "Frankl",
+          "sobre",
+          "la",
+          "búsqueda",
+          "de",
+          "sentido",
+          "como",
+          "motivación",
+          "primaria."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            20,
+            32
+          ],
+          [
+            32,
+            40
+          ],
+          [
+            40,
+            47
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "El concepto de tema vital conecta con la narrativa de identidad de McAdams (la vida como historia que nos contamos), con el ikigai japonés (aquello por lo que merece la pena vivir), y con la propuesta de Viktor Frankl sobre la búsqueda de sentido como motivación primaria.",
+          "origin": "leccion.conexion_cruzada"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              16,
+              20
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 47,
+            "hot": [
+              44,
+              47
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El concepto de tema vital conecta con la narrativa de identidad de McAdams (la vida como historia que nos contamos), con el ikigai japonés (aquello por lo que merece la pena vivir), y con la propuesta de Viktor Frankl sobre la búsqueda de sentido como motivación primaria."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Matiz",
+      "view": {
+        "style": "matiz",
+        "kicker": "EL MATIZ",
+        "tema": "",
+        "words": [
+          "El",
+          "riesgo",
+          "del",
+          "concepto",
+          "tema",
+          "vital",
+          "es",
+          "la",
+          "retrospectiva",
+          "ilusoria:",
+          "Csikszentmihalyi",
+          "tiende",
+          "a",
+          "encontrar",
+          "coherencia",
+          "narrativa",
+          "donde",
+          "puede",
+          "haber",
+          "contingencia",
+          "y",
+          "accidente.",
+          "Además,",
+          "su",
+          "énfasis",
+          "en",
+          "la",
+          "construcción",
+          "individual",
+          "del",
+          "significado",
+          "puede",
+          "invisibilizar",
+          "las",
+          "condiciones",
+          "materiales",
+          "que",
+          "hacen",
+          "imposible",
+          "esa",
+          "construcción",
+          "para",
+          "grandes",
+          "segmentos",
+          "de",
+          "la",
+          "población",
+          "global."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            22
+          ],
+          [
+            22,
+            35
+          ],
+          [
+            35,
+            48
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "El matiz.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "El riesgo del concepto tema vital es la retrospectiva ilusoria: Csikszentmihalyi tiende a encontrar coherencia narrativa donde puede haber contingencia y accidente. Además, su énfasis en la construcción individual del significado puede invisibilizar las condiciones materiales que hacen imposible esa construcción para grandes segmentos de la población global.",
+          "origin": "leccion.autocorreccion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 13,
+            "hot": [
+              10,
+              13
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              13,
+              16
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              16,
+              20
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              20,
+              22
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              22,
+              26
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              26,
+              29
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              33,
+              35
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 48,
+            "hot": [
+              43,
+              48
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El matiz. El riesgo del concepto tema vital es la retrospectiva ilusoria: Csikszentmihalyi tiende a encontrar coherencia narrativa donde puede haber contingencia y accidente. Además, su énfasis en la construcción individual del significado puede invisibilizar las condiciones materiales que hacen imposible esa construcción para grandes segmentos de la población global."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Práctica",
+      "view": {
+        "style": "practica",
+        "kicker": "PRUÉBALO",
+        "tema": "",
+        "words": [
+          "Escribe",
+          "tu",
+          "tema",
+          "vital",
+          "provisional",
+          "en",
+          "una",
+          "sola",
+          "oración.",
+          "Evalúa",
+          "tus",
+          "últimas",
+          "10",
+          "decisiones",
+          "importantes:",
+          "¿cuántas",
+          "apuntaron",
+          "hacia",
+          "ese",
+          "tema?",
+          "Si",
+          "menos",
+          "de",
+          "5,",
+          "identifica",
+          "qué",
+          "narrativa",
+          "rival",
+          "está",
+          "compitiendo",
+          "con",
+          "la",
+          "tuya."
+        ],
+        "pages": [
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            20,
+            33
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "pieces": [
+            {
+              "t": "salud mental",
+              "tone": "info"
+            },
+            {
+              "t": "toma de decisiones",
+              "tone": "info"
+            },
+            {
+              "t": "relaciones",
+              "tone": "info"
+            }
+          ],
+          "patron": "ambitos",
+          "kicker": "DÓNDE SE APLICA"
+        },
+        "fig_on": [
+          0,
+          1,
+          2
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Escribe tu tema vital provisional en una sola oración. Evalúa tus últimas 10 decisiones importantes: ¿cuántas apuntaron hacia ese tema? Si menos de 5, identifica qué narrativa rival está compitiendo con la tuya.",
+          "origin": "leccion.aplicacion_practica"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              4,
+              9
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 13,
+            "hot": [
+              9,
+              13
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              13,
+              15
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              15,
+              20
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              28,
+              33
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Escribe tu tema vital provisional en una sola oración. Evalúa tus últimas 10 decisiones importantes: ¿cuántas apuntaron hacia ese tema? Si menos de 5, identifica qué narrativa rival está compitiendo con la tuya."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Repaso",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo y significado",
+          "pie": "Más allá de la psicología positiva superficial.",
+          "datos": {
+            "izq": {
+              "t": "Flujo como placer",
+              "tono": "mute",
+              "items": [
+                "Un estado agradable",
+                "Solo placer"
+              ]
+            },
+            "der": {
+              "t": "Flujo como mecanismo",
+              "tono": "ok",
+              "items": [
+                "Construye significado existencial",
+                "El compromiso óptimo construye una vida"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Flujo como placer",
+            "d": "",
+            "items": [
+              "Un estado agradable",
+              "Solo placer"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Flujo como mecanismo",
+            "d": "",
+            "items": [
+              "Construye significado existencial",
+              "El compromiso óptimo construye una vida"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo y significado",
+        "kicker": "REPASO",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Más allá de la psicología positiva superficial."
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.0,
+      "pause_after_s": 0.3,
+      "narration": ""
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Más ideas como esta, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Fluir",
+        "author": "Mihaly Csikszentmihalyi",
+        "recuerda": "Csikszentmihalyi va más allá de la psicología positiva superficial con una propuesta que conecta el flujo con la construcción de significado existencial…",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Más ideas como esta, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Más ideas como esta, en Mente Fría."
+    }
+  ],
+  "summary": "Csikszentmihalyi va más allá de la psicología positiva superficial con una propuesta que conecta el flujo con la construcción de significado existencial: el flujo no es solo un estado placentero sino el mecanismo mediante el cual el individuo construye lo que él llama complejidad del self — una identidad que se vuelve simultáneamente más diferenciada (competente en más dimensiones) y más integrada (con mayor coherencia interna entre esas dimensiones).",
+  "tipo": "fondo",
+  "leccion_n": 5,
+  "gancho": "Csikszentmihalyi va más allá de la psicología positiva superficial con una propuesta que conecta el flujo con la construcción de significado existencial: el flujo no es solo un estado placentero sino el mecanismo mediante el cual el individuo construye lo que él llama complejidad del self — una identidad que se vuelve simultáneamente más diferenciada (competente en más dimensiones) y más integrada (con mayor coherencia interna entre esas dimensiones).",
+  "gancho_origen": "leccion.cuerpo",
+  "arco": "",
+  "titulo_pub": "A fondo: Flujo y significado",
+  "descripcion_pub": "Csikszentmihalyi va más allá de la psicología positiva superficial con una propuesta que conecta el flujo con la construcción de significado existencial: el flujo no es solo un estado placentero sino el mecanismo mediante el cual el individuo construye lo que él llama complejidad del self — una identidad que se vuelve simultáneamente más diferenciada (competente en más dimensiones) y más integrada (con mayor coherencia interna entre esas dimensiones).\n\nEl matiz: El riesgo del concepto tema vital es la retrospectiva ilusoria: Csikszentmihalyi tiende a encontrar coherencia narrativa donde puede haber contingencia y accidente.\n\nDel libro «Fluir», de Mihaly Csikszentmihalyi.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#neurociencia",
+    "#ciencia",
+    "#MihalyCsikszentmihalyi",
+    "#saludmental",
+    "#tomadedecisiones"
+  ],
+  "portada": {
+    "tag": "A FONDO",
+    "text": "Csikszentmihalyi va más allá de la psicología positiva superficial con una propuesta que conecta el flujo con la construcción de significado existencial…",
+    "tema": "Flujo y significado"
+  },
+  "script_version": 3,
+  "total_words": 754,
+  "estimated_seconds": 290.7,
+  "compartir_version": 9
+}

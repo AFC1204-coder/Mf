@@ -1,0 +1,3601 @@
+{
+  "key": "fondo-03-sesgo-de-supervivencia-los-cementerios-silen",
+  "kind": "pieza",
+  "format": "fondo",
+  "title": "Sesgo de Supervivencia: Los Cementerios Silenciosos",
+  "number": 0,
+  "total": 8,
+  "book_id": "8ef29386-e514-4f97-a8e8-291c71660320",
+  "book_title": "Fooled by Randomness",
+  "book_author": "Nassim Nicholas Taleb",
+  "eje": "Psicología y Conducta",
+  "lesson_id": "34db93ea-2c60-4d5a-88eb-e227a6394212",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Idea",
+      "view": {
+        "style": "idea",
+        "kicker": "A FONDO",
+        "tema": "Sesgo de Supervivencia",
+        "words": [
+          "El",
+          "cementerio",
+          "de",
+          "los",
+          "traders",
+          "arruinados",
+          "no",
+          "tiene",
+          "voz.",
+          "Los",
+          "supervivientes",
+          "publican",
+          "libros",
+          "sobre",
+          "su",
+          "genialidad",
+          "mientras",
+          "miles",
+          "con",
+          "la",
+          "misma",
+          "estrategia",
+          "desaparecieron",
+          "en",
+          "silencio."
+        ],
+        "pages": [
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            17,
+            25
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio.",
+          "origin": "leccion.cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              4,
+              9
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 12,
+            "hot": [
+              9,
+              12
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              12,
+              17
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 23,
+            "hot": [
+              21,
+              23
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 25,
+            "hot": [
+              23,
+              25
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "DEL LIBRO",
+        "title": "Fooled by Randomness",
+        "author": "Nassim Nicholas Taleb",
+        "eje": "Psicología y Conducta",
+        "indice": [
+          "La idea",
+          "La explicación",
+          "El esquema",
+          "Otros autores",
+          "El matiz",
+          "Qué probar"
+        ],
+        "indice_rotulo": "EN ESTE VÍDEO"
+      },
+      "parts": [
+        {
+          "text": "Del libro Fooled by Randomness, de Nassim Nicholas Taleb.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Fooled by Randomness, de Nassim Nicholas Taleb."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Sesgo de Supervivencia",
+        "words": [
+          "El",
+          "capítulo",
+          "más",
+          "directamente",
+          "aplicable",
+          "a",
+          "la",
+          "evaluación",
+          "del",
+          "éxito",
+          "ajeno",
+          "—",
+          "y",
+          "del",
+          "propio",
+          "—",
+          "es",
+          "el",
+          "que",
+          "Taleb",
+          "dedica",
+          "al",
+          "sesgo",
+          "de",
+          "supervivencia:",
+          "el",
+          "error",
+          "sistemático",
+          "de",
+          "inferir",
+          "sobre",
+          "la",
+          "población",
+          "total",
+          "a",
+          "partir",
+          "de",
+          "la",
+          "subpoblación",
+          "que",
+          "sobrevivió",
+          "y",
+          "es",
+          "visible,",
+          "ignorando",
+          "la",
+          "subpoblación",
+          "que",
+          "fracasó",
+          "y",
+          "es",
+          "invisible."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            25
+          ],
+          [
+            25,
+            39
+          ],
+          [
+            39,
+            52
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Sesgo de supervivencia",
+          "pieces": [
+            {
+              "t": "Lo visible",
+              "tone": "info"
+            },
+            {
+              "t": "Lo ignorado",
+              "tone": "mal"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El capítulo más directamente aplicable a la evaluación del éxito ajeno — y del propio — es el que Taleb dedica al sesgo de supervivencia: el error sistemático de inferir sobre la población total a partir de la subpoblación que sobrevivió y es visible, ignorando la subpoblación que fracasó y es invisible.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              16,
+              20
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              20,
+              25
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 37,
+            "hot": [
+              33,
+              37
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              37,
+              39
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              43,
+              47
+            ],
+            "fig_on": [
+              0
+            ],
+            "fig_act": 0
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 52,
+            "hot": [
+              47,
+              52
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El capítulo más directamente aplicable a la evaluación del éxito ajeno — y del propio — es el que Taleb dedica al sesgo de supervivencia: el error sistemático de inferir sobre la población total a partir de la subpoblación que sobrevivió y es visible, ignorando la subpoblación que fracasó y es invisible."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Sesgo de Supervivencia",
+        "words": [
+          "El",
+          "ejemplo",
+          "más",
+          "vívido",
+          "de",
+          "Taleb",
+          "es",
+          "el",
+          "de",
+          "los",
+          "traders",
+          "exitosos",
+          "de",
+          "Wall",
+          "Street.",
+          "Considera",
+          "una",
+          "cohorte",
+          "de",
+          "10.000",
+          "traders",
+          "que",
+          "al",
+          "inicio",
+          "aplican",
+          "estrategias",
+          "completamente",
+          "aleatorias",
+          "—",
+          "sin",
+          "habilidad,",
+          "sin",
+          "información",
+          "superior,",
+          "sin",
+          "ventaja",
+          "sistemática.",
+          "Por",
+          "azar",
+          "puro,",
+          "aproximadamente",
+          "la",
+          "mitad",
+          "tendrá",
+          "un",
+          "buen",
+          "primer",
+          "año:",
+          "5.000.",
+          "De",
+          "esos,",
+          "la",
+          "mitad",
+          "tendrá",
+          "un",
+          "buen",
+          "segundo",
+          "año:",
+          "2.500.",
+          "Después",
+          "de",
+          "cinco",
+          "años,",
+          "habrá",
+          "aproximadamente",
+          "313",
+          "traders",
+          "con",
+          "cinco",
+          "años",
+          "consecutivos",
+          "de",
+          "rendimiento",
+          "positivo.",
+          "Estos",
+          "313",
+          "traders",
+          "tendrán",
+          "libros",
+          "publicados,",
+          "entrevistas",
+          "en",
+          "Bloomberg",
+          "y",
+          "gestoras",
+          "de",
+          "fondos",
+          "que",
+          "les",
+          "pagarán",
+          "fortunas.",
+          "El",
+          "hecho",
+          "de",
+          "que",
+          "su",
+          "rendimiento",
+          "sea",
+          "estadísticamente",
+          "indistinguible",
+          "del",
+          "azar",
+          "no",
+          "es",
+          "visible",
+          "—",
+          "los",
+          "9.687",
+          "que",
+          "fracasaron",
+          "no",
+          "están",
+          "en",
+          "los",
+          "datos",
+          "porque",
+          "ya",
+          "no",
+          "están",
+          "en",
+          "el",
+          "mercado."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            37
+          ],
+          [
+            37,
+            49
+          ],
+          [
+            49,
+            59
+          ],
+          [
+            59,
+            72
+          ],
+          [
+            72,
+            80
+          ],
+          [
+            80,
+            91
+          ],
+          [
+            91,
+            101
+          ],
+          [
+            101,
+            111
+          ],
+          [
+            111,
+            122
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Sesgo de supervivencia",
+          "pieces": [
+            {
+              "t": "Lo visible",
+              "tone": "info"
+            },
+            {
+              "t": "Lo ignorado",
+              "tone": "mal"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [
+          0
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El ejemplo más vívido de Taleb es el de los traders exitosos de Wall Street. Considera una cohorte de 10.000 traders que al inicio aplican estrategias completamente aleatorias — sin habilidad, sin información superior, sin ventaja sistemática. Por azar puro, aproximadamente la mitad tendrá un buen primer año: 5.000. De esos, la mitad tendrá un buen segundo año: 2.500. Después de cinco años, habrá aproximadamente 313 traders con cinco años consecutivos de rendimiento positivo. Estos 313 traders tendrán libros publicados, entrevistas en Bloomberg y gestoras de fondos que les pagarán fortunas. El hecho de que su rendimiento sea estadísticamente indistinguible del azar no es visible — los 9.687 que fracasaron no están en los datos porque ya no están en el mercado.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              12,
+              14
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              14,
+              15
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              23,
+              26
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 28,
+            "hot": [
+              26,
+              28
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              28,
+              31
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              31,
+              34
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 37,
+            "hot": [
+              34,
+              37
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 40,
+            "hot": [
+              37,
+              40
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 49,
+            "hot": [
+              44,
+              49
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 51,
+            "hot": [
+              49,
+              51
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              51,
+              55
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              55,
+              59
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 63,
+            "hot": [
+              59,
+              63
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 66,
+            "hot": [
+              63,
+              66
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 70,
+            "hot": [
+              66,
+              70
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              70,
+              72
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 74,
+            "hot": [
+              72,
+              74
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 80,
+            "hot": [
+              78,
+              80
+            ]
+          },
+          "at_word": 78,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 84,
+            "hot": [
+              80,
+              84
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 88,
+            "hot": [
+              84,
+              88
+            ]
+          },
+          "at_word": 84,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 91,
+            "hot": [
+              88,
+              91
+            ]
+          },
+          "at_word": 88,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 95,
+            "hot": [
+              91,
+              95
+            ]
+          },
+          "at_word": 91,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 99,
+            "hot": [
+              95,
+              99
+            ]
+          },
+          "at_word": 95,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 101,
+            "hot": [
+              99,
+              101
+            ]
+          },
+          "at_word": 99,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 105,
+            "hot": [
+              101,
+              105
+            ],
+            "fig_on": [
+              0
+            ],
+            "fig_act": 0
+          },
+          "at_word": 101,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 109,
+            "hot": [
+              105,
+              109
+            ]
+          },
+          "at_word": 105,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 111,
+            "hot": [
+              109,
+              111
+            ]
+          },
+          "at_word": 109,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 115,
+            "hot": [
+              111,
+              115
+            ]
+          },
+          "at_word": 111,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 119,
+            "hot": [
+              115,
+              119
+            ]
+          },
+          "at_word": 115,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 122,
+            "hot": [
+              119,
+              122
+            ]
+          },
+          "at_word": 119,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El ejemplo más vívido de Taleb es el de los traders exitosos de Wall Street. Considera una cohorte de 10.000 traders que al inicio aplican estrategias completamente aleatorias — sin habilidad, sin información superior, sin ventaja sistemática. Por azar puro, aproximadamente la mitad tendrá un buen primer año: 5.000. De esos, la mitad tendrá un buen segundo año: 2.500. Después de cinco años, habrá aproximadamente 313 traders con cinco años consecutivos de rendimiento positivo. Estos 313 traders tendrán libros publicados, entrevistas en Bloomberg y gestoras de fondos que les pagarán fortunas. El hecho de que su rendimiento sea estadísticamente indistinguible del azar no es visible — los 9.687 que fracasaron no están en los datos porque ya no están en el mercado."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Sesgo de Supervivencia",
+        "words": [
+          "Taleb",
+          "extiende",
+          "el",
+          "sesgo",
+          "de",
+          "supervivencia",
+          "más",
+          "allá",
+          "de",
+          "los",
+          "mercados:",
+          "las",
+          "autobiografías",
+          "de",
+          "emprendedores",
+          "exitosos,",
+          "los",
+          "libros",
+          "de",
+          "management",
+          "que",
+          "extraen",
+          "lecciones",
+          "de",
+          "las",
+          "empresas",
+          "más",
+          "rentables,",
+          "los",
+          "estudios",
+          "sobre",
+          "los",
+          "hábitos",
+          "de",
+          "las",
+          "personas",
+          "más",
+          "longevas",
+          "—",
+          "todos",
+          "están",
+          "sesgados",
+          "por",
+          "la",
+          "supervivencia.",
+          "Las",
+          "empresas",
+          "que",
+          "siguieron",
+          "las",
+          "mismas",
+          "prácticas",
+          "que",
+          "las",
+          "del",
+          "estudio",
+          "pero",
+          "fracasaron",
+          "no",
+          "están",
+          "en",
+          "el",
+          "estudio.",
+          "Los",
+          "emprendedores",
+          "que",
+          "tomaron",
+          "los",
+          "mismos",
+          "riesgos",
+          "que",
+          "los",
+          "exitosos",
+          "pero",
+          "no",
+          "tuvieron",
+          "suerte",
+          "no",
+          "escriben",
+          "autobiografías."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            25
+          ],
+          [
+            25,
+            39
+          ],
+          [
+            39,
+            53
+          ],
+          [
+            53,
+            63
+          ],
+          [
+            63,
+            71
+          ],
+          [
+            71,
+            80
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Sesgo de supervivencia",
+          "pieces": [
+            {
+              "t": "Lo visible",
+              "tone": "info"
+            },
+            {
+              "t": "Lo ignorado",
+              "tone": "mal"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [
+          0
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Taleb extiende el sesgo de supervivencia más allá de los mercados: las autobiografías de emprendedores exitosos, los libros de management que extraen lecciones de las empresas más rentables, los estudios sobre los hábitos de las personas más longevas — todos están sesgados por la supervivencia. Las empresas que siguieron las mismas prácticas que las del estudio pero fracasaron no están en el estudio. Los emprendedores que tomaron los mismos riesgos que los exitosos pero no tuvieron suerte no escriben autobiografías.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              23,
+              25
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              25,
+              28
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              36,
+              39
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              43,
+              45
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 49,
+            "hot": [
+              45,
+              49
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              53,
+              57
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 63,
+            "hot": [
+              61,
+              63
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 67,
+            "hot": [
+              63,
+              67
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 71,
+            "hot": [
+              67,
+              71
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 75,
+            "hot": [
+              71,
+              75
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 80,
+            "hot": [
+              75,
+              80
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Taleb extiende el sesgo de supervivencia más allá de los mercados: las autobiografías de emprendedores exitosos, los libros de management que extraen lecciones de las empresas más rentables, los estudios sobre los hábitos de las personas más longevas — todos están sesgados por la supervivencia. Las empresas que siguieron las mismas prácticas que las del estudio pero fracasaron no están en el estudio. Los emprendedores que tomaron los mismos riesgos que los exitosos pero no tuvieron suerte no escriben autobiografías."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Sesgo de Supervivencia",
+        "words": [
+          "La",
+          "implicación",
+          "epistémica",
+          "es",
+          "radical:",
+          "la",
+          "mayor",
+          "parte",
+          "de",
+          "la",
+          "sabiduría",
+          "convencional",
+          "sobre",
+          "el",
+          "éxito",
+          "—",
+          "en",
+          "negocios,",
+          "en",
+          "inversión,",
+          "en",
+          "salud,",
+          "en",
+          "carrera",
+          "—",
+          "está",
+          "construida",
+          "sobre",
+          "datos",
+          "sesgados",
+          "por",
+          "la",
+          "supervivencia",
+          "y",
+          "puede",
+          "ser",
+          "estadísticamente",
+          "inútil",
+          "o",
+          "activamente",
+          "perjudicial."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            25,
+            33
+          ],
+          [
+            33,
+            41
+          ]
+        ],
+        "page": 0,
+        "shown": 3,
+        "hot": [
+          0,
+          3
+        ],
+        "fig": {
+          "title": "Sesgo de supervivencia",
+          "pieces": [
+            {
+              "t": "Lo visible",
+              "tone": "info"
+            },
+            {
+              "t": "Lo ignorado",
+              "tone": "mal"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [
+          0
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "La implicación epistémica es radical: la mayor parte de la sabiduría convencional sobre el éxito — en negocios, en inversión, en salud, en carrera — está construida sobre datos sesgados por la supervivencia y puede ser estadísticamente inútil o activamente perjudicial.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 5,
+            "hot": [
+              3,
+              5
+            ]
+          },
+          "at_word": 3,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              5,
+              9
+            ]
+          },
+          "at_word": 5,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              9,
+              12
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              12,
+              14
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              14,
+              16
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              16,
+              18
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              18,
+              20
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              20,
+              22
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              22,
+              25
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 37,
+            "hot": [
+              33,
+              37
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "La implicación epistémica es radical: la mayor parte de la sabiduría convencional sobre el éxito — en negocios, en inversión, en salud, en carrera — está construida sobre datos sesgados por la supervivencia y puede ser estadísticamente inútil o activamente perjudicial."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Sesgo de supervivencia",
+          "pie": "Los cementerios silenciosos.",
+          "datos": {
+            "izq": {
+              "t": "Lo visible",
+              "tono": "info",
+              "items": [
+                "La subpoblación que sobrevivió",
+                "Sus éxitos"
+              ]
+            },
+            "der": {
+              "t": "Lo ignorado",
+              "tono": "mal",
+              "items": [
+                "Los que fracasaron",
+                "Quedan invisibles"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Lo visible",
+            "d": "",
+            "items": [
+              "La subpoblación que sobrevivió",
+              "Sus éxitos"
+            ],
+            "tone": "info"
+          },
+          {
+            "t": "Lo ignorado",
+            "d": "",
+            "items": [
+              "Los que fracasaron",
+              "Quedan invisibles"
+            ],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Sesgo de supervivencia",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "titulo",
+        "active": -1,
+        "shown": 0
+      },
+      "parts": [
+        {
+          "text": "En una imagen: Sesgo de supervivencia.",
+          "origin": "plantilla+esquema.titulo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "shown": 1
+          },
+          "at_word": null,
+          "at_s": 0.7
+        },
+        {
+          "patch": {
+            "shown": 2
+          },
+          "at_word": null,
+          "at_s": 1.25
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "En una imagen: Sesgo de supervivencia."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Sesgo de supervivencia",
+          "pie": "Los cementerios silenciosos.",
+          "datos": {
+            "izq": {
+              "t": "Lo visible",
+              "tono": "info",
+              "items": [
+                "La subpoblación que sobrevivió",
+                "Sus éxitos"
+              ]
+            },
+            "der": {
+              "t": "Lo ignorado",
+              "tono": "mal",
+              "items": [
+                "Los que fracasaron",
+                "Quedan invisibles"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Lo visible",
+            "d": "",
+            "items": [
+              "La subpoblación que sobrevivió",
+              "Sus éxitos"
+            ],
+            "tone": "info"
+          },
+          {
+            "t": "Lo ignorado",
+            "d": "",
+            "items": [
+              "Los que fracasaron",
+              "Quedan invisibles"
+            ],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Sesgo de supervivencia",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 0,
+        "shown": 1
+      },
+      "parts": [
+        {
+          "text": "Lo visible.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "La subpoblación que sobrevivió.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Sus éxitos.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Lo visible. La subpoblación que sobrevivió. Sus éxitos."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Sesgo de supervivencia",
+          "pie": "Los cementerios silenciosos.",
+          "datos": {
+            "izq": {
+              "t": "Lo visible",
+              "tono": "info",
+              "items": [
+                "La subpoblación que sobrevivió",
+                "Sus éxitos"
+              ]
+            },
+            "der": {
+              "t": "Lo ignorado",
+              "tono": "mal",
+              "items": [
+                "Los que fracasaron",
+                "Quedan invisibles"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Lo visible",
+            "d": "",
+            "items": [
+              "La subpoblación que sobrevivió",
+              "Sus éxitos"
+            ],
+            "tone": "info"
+          },
+          {
+            "t": "Lo ignorado",
+            "d": "",
+            "items": [
+              "Los que fracasaron",
+              "Quedan invisibles"
+            ],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Sesgo de supervivencia",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 1,
+        "shown": 2
+      },
+      "parts": [
+        {
+          "text": "Lo ignorado.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Los que fracasaron.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Quedan invisibles.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Lo ignorado. Los que fracasaron. Quedan invisibles."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Sesgo de supervivencia",
+          "pie": "Los cementerios silenciosos.",
+          "datos": {
+            "izq": {
+              "t": "Lo visible",
+              "tono": "info",
+              "items": [
+                "La subpoblación que sobrevivió",
+                "Sus éxitos"
+              ]
+            },
+            "der": {
+              "t": "Lo ignorado",
+              "tono": "mal",
+              "items": [
+                "Los que fracasaron",
+                "Quedan invisibles"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Lo visible",
+            "d": "",
+            "items": [
+              "La subpoblación que sobrevivió",
+              "Sus éxitos"
+            ],
+            "tone": "info"
+          },
+          {
+            "t": "Lo ignorado",
+            "d": "",
+            "items": [
+              "Los que fracasaron",
+              "Quedan invisibles"
+            ],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Sesgo de supervivencia",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Los cementerios silenciosos."
+      },
+      "parts": [
+        {
+          "text": "Los cementerios silenciosos.",
+          "origin": "esquema.pie"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 3.2,
+      "narration": "Los cementerios silenciosos."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Conexiones",
+      "view": {
+        "style": "conexion",
+        "kicker": "CONECTA CON",
+        "tema": "",
+        "words": [
+          "El",
+          "sesgo",
+          "de",
+          "supervivencia",
+          "como",
+          "fuente",
+          "de",
+          "conocimiento",
+          "ilusorio",
+          "conecta",
+          "directamente",
+          "con",
+          "Tetlock",
+          "(Superforecasting):",
+          "Tetlock",
+          "documenta",
+          "que",
+          "los",
+          "expertos",
+          "que",
+          "aparecen",
+          "en",
+          "los",
+          "medios",
+          "—",
+          "los",
+          "que",
+          "sobrevivieron",
+          "en",
+          "la",
+          "selección",
+          "de",
+          "visibilidad",
+          "mediática",
+          "—",
+          "no",
+          "predicen",
+          "mejor",
+          "que",
+          "el",
+          "azar",
+          "en",
+          "dominios",
+          "complejos,",
+          "exactamente",
+          "el",
+          "mecanismo",
+          "de",
+          "sesgo",
+          "de",
+          "supervivencia",
+          "que",
+          "Taleb",
+          "describe.",
+          "Epstein",
+          "(Range)",
+          "añade",
+          "el",
+          "mismo",
+          "argumento",
+          "aplicado",
+          "a",
+          "la",
+          "especialización",
+          "temprana:",
+          "los",
+          "casos",
+          "visibles",
+          "de",
+          "especialistas",
+          "exitosos",
+          "son",
+          "los",
+          "supervivientes",
+          "de",
+          "un",
+          "proceso",
+          "de",
+          "selección",
+          "que",
+          "excluye",
+          "a",
+          "todos",
+          "los",
+          "que",
+          "se",
+          "especializaron",
+          "temprano",
+          "y",
+          "no",
+          "llegaron",
+          "a",
+          "la",
+          "élite."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            25,
+            35
+          ],
+          [
+            35,
+            44
+          ],
+          [
+            44,
+            54
+          ],
+          [
+            54,
+            65
+          ],
+          [
+            65,
+            75
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            85,
+            94
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "El sesgo de supervivencia como fuente de conocimiento ilusorio conecta directamente con Tetlock (Superforecasting): Tetlock documenta que los expertos que aparecen en los medios — los que sobrevivieron en la selección de visibilidad mediática — no predicen mejor que el azar en dominios complejos, exactamente el mecanismo de sesgo de supervivencia que Taleb describe. Epstein (Range) añade el mismo argumento aplicado a la especialización temprana: los casos visibles de especialistas exitosos son los supervivientes de un proceso de selección que excluye a todos los que se especializaron temprano y no llegaron a la élite.",
+          "origin": "leccion.conexion_cruzada"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              11,
+              14
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              22,
+              25
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              33,
+              35
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              39,
+              44
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 52,
+            "hot": [
+              48,
+              52
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              52,
+              54
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 58,
+            "hot": [
+              54,
+              58
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 62,
+            "hot": [
+              58,
+              62
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              62,
+              65
+            ]
+          },
+          "at_word": 62,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 69,
+            "hot": [
+              65,
+              69
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 72,
+            "hot": [
+              69,
+              72
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 75,
+            "hot": [
+              72,
+              75
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 79,
+            "hot": [
+              75,
+              79
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 83,
+            "hot": [
+              79,
+              83
+            ]
+          },
+          "at_word": 79,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 85,
+            "hot": [
+              83,
+              85
+            ]
+          },
+          "at_word": 83,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 88,
+            "hot": [
+              85,
+              88
+            ]
+          },
+          "at_word": 85,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 92,
+            "hot": [
+              88,
+              92
+            ]
+          },
+          "at_word": 88,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 94,
+            "hot": [
+              92,
+              94
+            ]
+          },
+          "at_word": 92,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El sesgo de supervivencia como fuente de conocimiento ilusorio conecta directamente con Tetlock (Superforecasting): Tetlock documenta que los expertos que aparecen en los medios — los que sobrevivieron en la selección de visibilidad mediática — no predicen mejor que el azar en dominios complejos, exactamente el mecanismo de sesgo de supervivencia que Taleb describe. Epstein (Range) añade el mismo argumento aplicado a la especialización temprana: los casos visibles de especialistas exitosos son los supervivientes de un proceso de selección que excluye a todos los que se especializaron temprano y no llegaron a la élite."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Matiz",
+      "view": {
+        "style": "matiz",
+        "kicker": "EL MATIZ",
+        "tema": "",
+        "words": [
+          "Taleb",
+          "presenta",
+          "el",
+          "sesgo",
+          "de",
+          "supervivencia",
+          "como",
+          "si",
+          "su",
+          "reconocimiento",
+          "fuera",
+          "suficiente",
+          "para",
+          "corregirlo,",
+          "pero",
+          "la",
+          "investigación",
+          "sobre",
+          "sesgos",
+          "cognitivos",
+          "muestra",
+          "que",
+          "el",
+          "conocimiento",
+          "de",
+          "un",
+          "sesgo",
+          "raramente",
+          "elimina",
+          "su",
+          "efecto",
+          "sobre",
+          "el",
+          "comportamiento.",
+          "Los",
+          "traders",
+          "que",
+          "conocen",
+          "perfectamente",
+          "el",
+          "sesgo",
+          "de",
+          "supervivencia",
+          "siguen",
+          "evaluando",
+          "el",
+          "rendimiento",
+          "histórico",
+          "como",
+          "evidencia",
+          "de",
+          "habilidad",
+          "futura",
+          "porque",
+          "no",
+          "tienen",
+          "alternativa",
+          "práctica",
+          "—",
+          "los",
+          "datos",
+          "de",
+          "los",
+          "fracasos",
+          "frecuentemente",
+          "no",
+          "existen",
+          "o",
+          "son",
+          "inasequibles.",
+          "Taleb",
+          "diagnostica",
+          "el",
+          "problema",
+          "con",
+          "precisión",
+          "pero",
+          "la",
+          "prescripción",
+          "práctica",
+          "de",
+          "recordar",
+          "el",
+          "sesgo",
+          "es",
+          "insuficiente",
+          "para",
+          "modificar",
+          "el",
+          "comportamiento",
+          "en",
+          "la",
+          "mayoría",
+          "de",
+          "los",
+          "contextos."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            42
+          ],
+          [
+            42,
+            56
+          ],
+          [
+            56,
+            70
+          ],
+          [
+            70,
+            83
+          ],
+          [
+            83,
+            96
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "El matiz.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Taleb presenta el sesgo de supervivencia como si su reconocimiento fuera suficiente para corregirlo, pero la investigación sobre sesgos cognitivos muestra que el conocimiento de un sesgo raramente elimina su efecto sobre el comportamiento. Los traders que conocen perfectamente el sesgo de supervivencia siguen evaluando el rendimiento histórico como evidencia de habilidad futura porque no tienen alternativa práctica — los datos de los fracasos frecuentemente no existen o son inasequibles. Taleb diagnostica el problema con precisión pero la prescripción práctica de recordar el sesgo es insuficiente para modificar el comportamiento en la mayoría de los contextos.",
+          "origin": "leccion.autocorreccion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              12,
+              14
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              18,
+              21
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 28,
+            "hot": [
+              25,
+              28
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              32,
+              34
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 38,
+            "hot": [
+              34,
+              38
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              42,
+              45
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 49,
+            "hot": [
+              45,
+              49
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 56,
+            "hot": [
+              53,
+              56
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              56,
+              59
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 63,
+            "hot": [
+              59,
+              63
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 66,
+            "hot": [
+              63,
+              66
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 70,
+            "hot": [
+              66,
+              70
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 74,
+            "hot": [
+              70,
+              74
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 76,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 83,
+            "hot": [
+              78,
+              83
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 87,
+            "hot": [
+              83,
+              87
+            ]
+          },
+          "at_word": 85,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 90,
+            "hot": [
+              87,
+              90
+            ]
+          },
+          "at_word": 89,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 94,
+            "hot": [
+              90,
+              94
+            ]
+          },
+          "at_word": 92,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 96,
+            "hot": [
+              94,
+              96
+            ]
+          },
+          "at_word": 96,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El matiz. Taleb presenta el sesgo de supervivencia como si su reconocimiento fuera suficiente para corregirlo, pero la investigación sobre sesgos cognitivos muestra que el conocimiento de un sesgo raramente elimina su efecto sobre el comportamiento. Los traders que conocen perfectamente el sesgo de supervivencia siguen evaluando el rendimiento histórico como evidencia de habilidad futura porque no tienen alternativa práctica — los datos de los fracasos frecuentemente no existen o son inasequibles. Taleb diagnostica el problema con precisión pero la prescripción práctica de recordar el sesgo es insuficiente para modificar el comportamiento en la mayoría de los contextos."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Práctica",
+      "view": {
+        "style": "practica",
+        "kicker": "PRUÉBALO",
+        "tema": "",
+        "words": [
+          "Aplica",
+          "el",
+          "filtro",
+          "del",
+          "sesgo",
+          "de",
+          "supervivencia",
+          "a",
+          "la",
+          "última",
+          "pieza",
+          "de",
+          "consejo",
+          "sobre",
+          "el",
+          "éxito",
+          "que",
+          "consumiste",
+          "—",
+          "un",
+          "libro",
+          "de",
+          "negocios,",
+          "una",
+          "entrevista",
+          "con",
+          "un",
+          "emprendedor",
+          "exitoso,",
+          "un",
+          "estudio",
+          "sobre",
+          "hábitos",
+          "de",
+          "alto",
+          "rendimiento.",
+          "Pregunta:",
+          "¿los",
+          "datos",
+          "incluyen",
+          "solo",
+          "los",
+          "casos",
+          "exitosos",
+          "o",
+          "también",
+          "los",
+          "casos",
+          "que",
+          "siguieron",
+          "el",
+          "mismo",
+          "camino",
+          "y",
+          "fracasaron?",
+          "Si",
+          "solo",
+          "incluyen",
+          "los",
+          "exitosos,",
+          "el",
+          "consejo",
+          "puede",
+          "ser",
+          "estadísticamente",
+          "vacío.",
+          "Esto",
+          "no",
+          "significa",
+          "que",
+          "todo",
+          "consejo",
+          "basado",
+          "en",
+          "casos",
+          "de",
+          "éxito",
+          "sea",
+          "inútil",
+          "—",
+          "significa",
+          "que",
+          "requiere",
+          "un",
+          "nivel",
+          "adicional",
+          "de",
+          "escepticismo",
+          "que",
+          "la",
+          "presentación",
+          "habitual",
+          "no",
+          "invita."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            23,
+            36
+          ],
+          [
+            36,
+            48
+          ],
+          [
+            48,
+            60
+          ],
+          [
+            60,
+            71
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            80,
+            94
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Aplica el filtro del sesgo de supervivencia a la última pieza de consejo sobre el éxito que consumiste — un libro de negocios, una entrevista con un emprendedor exitoso, un estudio sobre hábitos de alto rendimiento. Pregunta: ¿los datos incluyen solo los casos exitosos o también los casos que siguieron el mismo camino y fracasaron? Si solo incluyen los exitosos, el consejo puede ser estadísticamente vacío. Esto no significa que todo consejo basado en casos de éxito sea inútil — significa que requiere un nivel adicional de escepticismo que la presentación habitual no invita.",
+          "origin": "leccion.aplicacion_practica"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              17,
+              19
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              27,
+              29
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              33,
+              36
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 52,
+            "hot": [
+              48,
+              52
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              52,
+              55
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 60,
+            "hot": [
+              55,
+              60
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 66,
+            "hot": [
+              64,
+              66
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 71,
+            "hot": [
+              66,
+              71
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 75,
+            "hot": [
+              71,
+              75
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 80,
+            "hot": [
+              75,
+              80
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 84,
+            "hot": [
+              80,
+              84
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 88,
+            "hot": [
+              84,
+              88
+            ]
+          },
+          "at_word": 84,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 92,
+            "hot": [
+              88,
+              92
+            ]
+          },
+          "at_word": 88,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 94,
+            "hot": [
+              92,
+              94
+            ]
+          },
+          "at_word": 92,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Aplica el filtro del sesgo de supervivencia a la última pieza de consejo sobre el éxito que consumiste — un libro de negocios, una entrevista con un emprendedor exitoso, un estudio sobre hábitos de alto rendimiento. Pregunta: ¿los datos incluyen solo los casos exitosos o también los casos que siguieron el mismo camino y fracasaron? Si solo incluyen los exitosos, el consejo puede ser estadísticamente vacío. Esto no significa que todo consejo basado en casos de éxito sea inútil — significa que requiere un nivel adicional de escepticismo que la presentación habitual no invita."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Repaso",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Sesgo de supervivencia",
+          "pie": "Los cementerios silenciosos.",
+          "datos": {
+            "izq": {
+              "t": "Lo visible",
+              "tono": "info",
+              "items": [
+                "La subpoblación que sobrevivió",
+                "Sus éxitos"
+              ]
+            },
+            "der": {
+              "t": "Lo ignorado",
+              "tono": "mal",
+              "items": [
+                "Los que fracasaron",
+                "Quedan invisibles"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Lo visible",
+            "d": "",
+            "items": [
+              "La subpoblación que sobrevivió",
+              "Sus éxitos"
+            ],
+            "tone": "info"
+          },
+          {
+            "t": "Lo ignorado",
+            "d": "",
+            "items": [
+              "Los que fracasaron",
+              "Quedan invisibles"
+            ],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Sesgo de supervivencia",
+        "kicker": "REPASO",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Los cementerios silenciosos."
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.0,
+      "pause_after_s": 0.3,
+      "narration": ""
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Más ideas como esta, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Fooled by Randomness",
+        "author": "Nassim Nicholas Taleb",
+        "recuerda": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio.",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Más ideas como esta, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Más ideas como esta, en Mente Fría."
+    }
+  ],
+  "summary": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio.",
+  "tipo": "fondo",
+  "leccion_n": 3,
+  "gancho": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio.",
+  "gancho_origen": "leccion.cita_memorable",
+  "arco": "",
+  "titulo_pub": "A fondo: Sesgo de Supervivencia",
+  "descripcion_pub": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio.\n\nEl matiz: Taleb presenta el sesgo de supervivencia como si su reconocimiento fuera suficiente para corregirlo, pero la investigación sobre sesgos cognitivos muestra que el conocimiento de un sesgo raramente elimina su efecto sobre el comportamiento.\n\nDel libro «Fooled by Randomness», de Nassim Nicholas Taleb.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#psicología",
+    "#comportamiento",
+    "#NassimNicholasTaleb"
+  ],
+  "portada": {
+    "tag": "A FONDO",
+    "text": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio.",
+    "tema": "Sesgo de Supervivencia"
+  },
+  "script_version": 3,
+  "total_words": 646,
+  "estimated_seconds": 242.8,
+  "compartir_version": 9
+}

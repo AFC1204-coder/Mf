@@ -1,0 +1,2556 @@
+{
+  "key": "fondo-07-el-flujo-en-actividades-simbolicas-como-el-p",
+  "kind": "pieza",
+  "format": "fondo",
+  "title": "El flujo en actividades simbólicas — cómo el pensamiento abstracto puede generar estados óptimos",
+  "number": 0,
+  "total": 8,
+  "book_id": "00000000-0000-0000-0000-000000000004",
+  "book_title": "Fluir",
+  "book_author": "Mihaly Csikszentmihalyi",
+  "eje": "Neurociencia y Biología",
+  "lesson_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Idea",
+      "view": {
+        "style": "idea",
+        "kicker": "A FONDO",
+        "tema": "El flujo en actividades simbólicas",
+        "words": [
+          "Lectura",
+          "nuestra",
+          "de",
+          "Csikszentmihalyi,",
+          "que",
+          "trata",
+          "el",
+          "flujo",
+          "del",
+          "cuerpo",
+          "y",
+          "el",
+          "del",
+          "pensamiento",
+          "como",
+          "vías",
+          "paralelas:",
+          "las",
+          "actividades",
+          "simbólicas",
+          "tienen",
+          "un",
+          "potencial",
+          "de",
+          "flujo",
+          "que",
+          "la",
+          "intuición",
+          "popular",
+          "suele",
+          "pasar",
+          "por",
+          "alto."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            22
+          ],
+          [
+            22,
+            33
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Lectura nuestra de Csikszentmihalyi, que trata el flujo del cuerpo y el del pensamiento como vías paralelas: las actividades simbólicas tienen un potencial de flujo que la intuición popular suele pasar por alto.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              15,
+              17
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              17,
+              20
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              20,
+              22
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              22,
+              26
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              30,
+              33
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "Lectura nuestra de Csikszentmihalyi, que trata el flujo del cuerpo y el del pensamiento como vías paralelas: las actividades simbólicas tienen un potencial de flujo que la intuición popular suele pasar por alto."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "DEL LIBRO",
+        "title": "Fluir",
+        "author": "Mihaly Csikszentmihalyi",
+        "eje": "Neurociencia y Biología",
+        "indice": [
+          "La idea",
+          "La explicación",
+          "El esquema",
+          "Otros autores",
+          "El matiz",
+          "Qué probar"
+        ],
+        "indice_rotulo": "EN ESTE VÍDEO"
+      },
+      "parts": [
+        {
+          "text": "Del libro Fluir, de Mihaly Csikszentmihalyi.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Fluir, de Mihaly Csikszentmihalyi."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El flujo en actividades simbólicas",
+        "words": [
+          "El",
+          "ajedrez,",
+          "la",
+          "matemática,",
+          "la",
+          "programación,",
+          "la",
+          "composición",
+          "musical",
+          "y",
+          "el",
+          "análisis",
+          "profundo",
+          "de",
+          "mercados",
+          "pueden",
+          "generar",
+          "estados",
+          "de",
+          "absorción",
+          "duraderos",
+          "e",
+          "intensos.",
+          "La",
+          "razón",
+          "es",
+          "estructural:",
+          "las",
+          "actividades",
+          "simbólicas",
+          "permiten",
+          "gradaciones",
+          "infinitas",
+          "de",
+          "dificultad.",
+          "La",
+          "complejidad",
+          "de",
+          "un",
+          "sistema",
+          "de",
+          "pensamiento",
+          "puede",
+          "escalarse",
+          "indefinidamente.",
+          "Un",
+          "trader",
+          "o",
+          "inversor",
+          "puede",
+          "pasar",
+          "de",
+          "analizar",
+          "empresas",
+          "individuales",
+          "a",
+          "sistemas",
+          "enteros",
+          "de",
+          "asignación",
+          "de",
+          "capital,",
+          "aumentando",
+          "la",
+          "complejidad",
+          "cada",
+          "vez",
+          "que",
+          "domina",
+          "el",
+          "nivel",
+          "anterior.",
+          "Lectura",
+          "nuestra:",
+          "esto",
+          "ayudaría",
+          "a",
+          "entender",
+          "por",
+          "qué",
+          "algunos",
+          "especialistas",
+          "en",
+          "campos",
+          "cognitivos",
+          "encuentran",
+          "tanta",
+          "satisfacción",
+          "en",
+          "su",
+          "trabajo:",
+          "no",
+          "porque",
+          "tengan",
+          "vidas",
+          "más",
+          "fáciles,",
+          "sino",
+          "porque",
+          "sus",
+          "actividades",
+          "centrales",
+          "tienen",
+          "una",
+          "arquitectura",
+          "propicia",
+          "para",
+          "generar",
+          "flujo.",
+          "El",
+          "filósofo,",
+          "el",
+          "matemático,",
+          "el",
+          "compositor",
+          "no",
+          "persiguen",
+          "la",
+          "felicidad",
+          "—",
+          "están",
+          "demasiado",
+          "ocupados",
+          "resolviendo",
+          "el",
+          "problema",
+          "siguiente.",
+          "La",
+          "trampa",
+          "es",
+          "la",
+          "especialización",
+          "prematura:",
+          "entrar",
+          "en",
+          "actividades",
+          "simbólicas",
+          "complejas",
+          "sin",
+          "construir",
+          "las",
+          "bases",
+          "necesarias",
+          "genera",
+          "ansiedad,",
+          "no",
+          "flujo.",
+          "El",
+          "flujo",
+          "requiere",
+          "competencia",
+          "real",
+          "como",
+          "punto",
+          "de",
+          "partida.",
+          "Sin",
+          "ella,",
+          "la",
+          "complejidad",
+          "simbólica",
+          "es",
+          "intimidante,",
+          "no",
+          "estimulante."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            27
+          ],
+          [
+            27,
+            41
+          ],
+          [
+            41,
+            55
+          ],
+          [
+            55,
+            69
+          ],
+          [
+            69,
+            83
+          ],
+          [
+            83,
+            97
+          ],
+          [
+            97,
+            109
+          ],
+          [
+            109,
+            120
+          ],
+          [
+            120,
+            127
+          ],
+          [
+            127,
+            140
+          ],
+          [
+            140,
+            152
+          ],
+          [
+            152,
+            165
+          ]
+        ],
+        "page": 0,
+        "shown": 2,
+        "hot": [
+          0,
+          2
+        ],
+        "fig": {
+          "title": "Dónde nace el flujo",
+          "pieces": [
+            {
+              "t": "Intuición popular",
+              "tone": "mute"
+            },
+            {
+              "t": "Actividades simbólicas",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El ajedrez, la matemática, la programación, la composición musical y el análisis profundo de mercados pueden generar estados de absorción duraderos e intensos. La razón es estructural: las actividades simbólicas permiten gradaciones infinitas de dificultad. La complejidad de un sistema de pensamiento puede escalarse indefinidamente. Un trader o inversor puede pasar de analizar empresas individuales a sistemas enteros de asignación de capital, aumentando la complejidad cada vez que domina el nivel anterior. Lectura nuestra: esto ayudaría a entender por qué algunos especialistas en campos cognitivos encuentran tanta satisfacción en su trabajo: no porque tengan vidas más fáciles, sino porque sus actividades centrales tienen una arquitectura propicia para generar flujo. El filósofo, el matemático, el compositor no persiguen la felicidad — están demasiado ocupados resolviendo el problema siguiente. La trampa es la especialización prematura: entrar en actividades simbólicas complejas sin construir las bases necesarias genera ansiedad, no flujo. El flujo requiere competencia real como punto de partida. Sin ella, la complejidad simbólica es intimidante, no estimulante.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              2,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 6,
+            "hot": [
+              4,
+              6
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              6,
+              10
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              22,
+              23
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              27,
+              30
+            ],
+            "fig_on": [
+              1
+            ],
+            "fig_act": 1
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              30,
+              33
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              33,
+              35
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 41,
+            "hot": [
+              39,
+              41
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              41,
+              44
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              44,
+              45
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 49,
+            "hot": [
+              45,
+              49
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 55,
+            "hot": [
+              53,
+              55
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              55,
+              59
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 62,
+            "hot": [
+              59,
+              62
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 65,
+            "hot": [
+              62,
+              65
+            ]
+          },
+          "at_word": 62,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 69,
+            "hot": [
+              65,
+              69
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              69,
+              72
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 74,
+            "hot": [
+              72,
+              74
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 83,
+            "hot": [
+              78,
+              83
+            ]
+          },
+          "at_word": 78,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 86,
+            "hot": [
+              83,
+              86
+            ]
+          },
+          "at_word": 83,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 90,
+            "hot": [
+              86,
+              90
+            ]
+          },
+          "at_word": 86,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 94,
+            "hot": [
+              90,
+              94
+            ]
+          },
+          "at_word": 90,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 97,
+            "hot": [
+              94,
+              97
+            ]
+          },
+          "at_word": 94,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 101,
+            "hot": [
+              97,
+              101
+            ]
+          },
+          "at_word": 97,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 105,
+            "hot": [
+              101,
+              105
+            ]
+          },
+          "at_word": 101,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 109,
+            "hot": [
+              105,
+              109
+            ]
+          },
+          "at_word": 105,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 111,
+            "hot": [
+              109,
+              111
+            ]
+          },
+          "at_word": 109,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 113,
+            "hot": [
+              111,
+              113
+            ]
+          },
+          "at_word": 111,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 117,
+            "hot": [
+              113,
+              117
+            ]
+          },
+          "at_word": 113,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 120,
+            "hot": [
+              117,
+              120
+            ]
+          },
+          "at_word": 117,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 124,
+            "hot": [
+              120,
+              124
+            ]
+          },
+          "at_word": 120,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 127,
+            "hot": [
+              124,
+              127
+            ]
+          },
+          "at_word": 124,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 131,
+            "hot": [
+              127,
+              131
+            ]
+          },
+          "at_word": 127,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 133,
+            "hot": [
+              131,
+              133
+            ]
+          },
+          "at_word": 131,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 137,
+            "hot": [
+              133,
+              137
+            ]
+          },
+          "at_word": 133,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 140,
+            "hot": [
+              137,
+              140
+            ]
+          },
+          "at_word": 137,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 11,
+            "shown": 144,
+            "hot": [
+              140,
+              144
+            ]
+          },
+          "at_word": 140,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 11,
+            "shown": 147,
+            "hot": [
+              144,
+              147
+            ]
+          },
+          "at_word": 144,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 11,
+            "shown": 152,
+            "hot": [
+              147,
+              152
+            ]
+          },
+          "at_word": 147,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 12,
+            "shown": 156,
+            "hot": [
+              152,
+              156
+            ]
+          },
+          "at_word": 152,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 12,
+            "shown": 158,
+            "hot": [
+              156,
+              158
+            ]
+          },
+          "at_word": 156,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 12,
+            "shown": 162,
+            "hot": [
+              158,
+              162
+            ]
+          },
+          "at_word": 158,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 12,
+            "shown": 165,
+            "hot": [
+              162,
+              165
+            ]
+          },
+          "at_word": 162,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El ajedrez, la matemática, la programación, la composición musical y el análisis profundo de mercados pueden generar estados de absorción duraderos e intensos. La razón es estructural: las actividades simbólicas permiten gradaciones infinitas de dificultad. La complejidad de un sistema de pensamiento puede escalarse indefinidamente. Un trader o inversor puede pasar de analizar empresas individuales a sistemas enteros de asignación de capital, aumentando la complejidad cada vez que domina el nivel anterior. Lectura nuestra: esto ayudaría a entender por qué algunos especialistas en campos cognitivos encuentran tanta satisfacción en su trabajo: no porque tengan vidas más fáciles, sino porque sus actividades centrales tienen una arquitectura propicia para generar flujo. El filósofo, el matemático, el compositor no persiguen la felicidad — están demasiado ocupados resolviendo el problema siguiente. La trampa es la especialización prematura: entrar en actividades simbólicas complejas sin construir las bases necesarias genera ansiedad, no flujo. El flujo requiere competencia real como punto de partida. Sin ella, la complejidad simbólica es intimidante, no estimulante."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Dónde nace el flujo",
+          "pie": "Lectura nuestra: el flujo no es solo cosa del cuerpo.",
+          "datos": {
+            "izq": {
+              "t": "Intuición popular",
+              "tono": "mute",
+              "items": [
+                "El flujo es físico o sensorial",
+                "Sale del deporte o del cuerpo"
+              ]
+            },
+            "der": {
+              "t": "Actividades simbólicas",
+              "tono": "ok",
+              "items": [
+                "Ajedrez, matemática, programación",
+                "Composición musical y análisis de mercados"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Intuición popular",
+            "d": "",
+            "items": [
+              "El flujo es físico o sensorial",
+              "Sale del deporte o del cuerpo"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Actividades simbólicas",
+            "d": "",
+            "items": [
+              "Ajedrez, matemática, programación",
+              "Composición musical y análisis de mercados"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Dónde nace el flujo",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "titulo",
+        "active": -1,
+        "shown": 0
+      },
+      "parts": [
+        {
+          "text": "En una imagen: Dónde nace el flujo.",
+          "origin": "plantilla+esquema.titulo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "shown": 1
+          },
+          "at_word": null,
+          "at_s": 0.7
+        },
+        {
+          "patch": {
+            "shown": 2
+          },
+          "at_word": null,
+          "at_s": 1.25
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "En una imagen: Dónde nace el flujo."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Dónde nace el flujo",
+          "pie": "Lectura nuestra: el flujo no es solo cosa del cuerpo.",
+          "datos": {
+            "izq": {
+              "t": "Intuición popular",
+              "tono": "mute",
+              "items": [
+                "El flujo es físico o sensorial",
+                "Sale del deporte o del cuerpo"
+              ]
+            },
+            "der": {
+              "t": "Actividades simbólicas",
+              "tono": "ok",
+              "items": [
+                "Ajedrez, matemática, programación",
+                "Composición musical y análisis de mercados"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Intuición popular",
+            "d": "",
+            "items": [
+              "El flujo es físico o sensorial",
+              "Sale del deporte o del cuerpo"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Actividades simbólicas",
+            "d": "",
+            "items": [
+              "Ajedrez, matemática, programación",
+              "Composición musical y análisis de mercados"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Dónde nace el flujo",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 0,
+        "shown": 1
+      },
+      "parts": [
+        {
+          "text": "Intuición popular.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "El flujo es físico o sensorial.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Sale del deporte o del cuerpo.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Intuición popular. El flujo es físico o sensorial. Sale del deporte o del cuerpo."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Dónde nace el flujo",
+          "pie": "Lectura nuestra: el flujo no es solo cosa del cuerpo.",
+          "datos": {
+            "izq": {
+              "t": "Intuición popular",
+              "tono": "mute",
+              "items": [
+                "El flujo es físico o sensorial",
+                "Sale del deporte o del cuerpo"
+              ]
+            },
+            "der": {
+              "t": "Actividades simbólicas",
+              "tono": "ok",
+              "items": [
+                "Ajedrez, matemática, programación",
+                "Composición musical y análisis de mercados"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Intuición popular",
+            "d": "",
+            "items": [
+              "El flujo es físico o sensorial",
+              "Sale del deporte o del cuerpo"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Actividades simbólicas",
+            "d": "",
+            "items": [
+              "Ajedrez, matemática, programación",
+              "Composición musical y análisis de mercados"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Dónde nace el flujo",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 1,
+        "shown": 2
+      },
+      "parts": [
+        {
+          "text": "Actividades simbólicas.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Ajedrez, matemática, programación.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Composición musical y análisis de mercados.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Actividades simbólicas. Ajedrez, matemática, programación. Composición musical y análisis de mercados."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Dónde nace el flujo",
+          "pie": "Lectura nuestra: el flujo no es solo cosa del cuerpo.",
+          "datos": {
+            "izq": {
+              "t": "Intuición popular",
+              "tono": "mute",
+              "items": [
+                "El flujo es físico o sensorial",
+                "Sale del deporte o del cuerpo"
+              ]
+            },
+            "der": {
+              "t": "Actividades simbólicas",
+              "tono": "ok",
+              "items": [
+                "Ajedrez, matemática, programación",
+                "Composición musical y análisis de mercados"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Intuición popular",
+            "d": "",
+            "items": [
+              "El flujo es físico o sensorial",
+              "Sale del deporte o del cuerpo"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Actividades simbólicas",
+            "d": "",
+            "items": [
+              "Ajedrez, matemática, programación",
+              "Composición musical y análisis de mercados"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Dónde nace el flujo",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Lectura nuestra: el flujo no es solo cosa del cuerpo."
+      },
+      "parts": [
+        {
+          "text": "Lectura nuestra: el flujo no es solo cosa del cuerpo.",
+          "origin": "esquema.pie"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 3.2,
+      "narration": "Lectura nuestra: el flujo no es solo cosa del cuerpo."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Conexiones",
+      "view": {
+        "style": "conexion",
+        "kicker": "CONECTA CON",
+        "tema": "",
+        "words": [
+          "Hofstadter",
+          "en",
+          "GEB",
+          "muestra",
+          "cómo",
+          "los",
+          "sistemas",
+          "formales",
+          "generan",
+          "bucles",
+          "de",
+          "complejidad",
+          "emergente",
+          "—",
+          "exactamente",
+          "el",
+          "tipo",
+          "de",
+          "estructura",
+          "que",
+          "produce",
+          "flujo",
+          "sostenido.",
+          "McGilchrist",
+          "añade",
+          "que",
+          "el",
+          "hemisferio",
+          "izquierdo,",
+          "más",
+          "ligado",
+          "a",
+          "los",
+          "sistemas",
+          "simbólicos",
+          "abstractos,",
+          "aporta",
+          "una",
+          "atención",
+          "estrecha",
+          "y",
+          "focalizada",
+          "en",
+          "el",
+          "detalle,",
+          "mientras",
+          "que",
+          "la",
+          "atención",
+          "sostenida",
+          "y",
+          "vigilante",
+          "corresponde",
+          "sobre",
+          "todo",
+          "al",
+          "derecho.",
+          "Deutsch",
+          "señala",
+          "que",
+          "el",
+          "conocimiento",
+          "genuino",
+          "siempre",
+          "abre",
+          "más",
+          "preguntas",
+          "de",
+          "las",
+          "que",
+          "cierra",
+          "—",
+          "estructura",
+          "perfecta",
+          "para",
+          "flujo",
+          "indefinido."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            23
+          ],
+          [
+            23,
+            36
+          ],
+          [
+            36,
+            50
+          ],
+          [
+            50,
+            64
+          ],
+          [
+            64,
+            77
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "pieces": [
+            {
+              "t": "Hofstadter",
+              "tone": "info",
+              "icon": "grupo"
+            },
+            {
+              "t": "McGilchrist",
+              "tone": "info",
+              "icon": "grupo"
+            },
+            {
+              "t": "Deutsch",
+              "tone": "info",
+              "icon": "grupo"
+            }
+          ],
+          "patron": "nombres"
+        },
+        "fig_on": [
+          0
+        ],
+        "fig_act": 0
+      },
+      "parts": [
+        {
+          "text": "Hofstadter en GEB muestra cómo los sistemas formales generan bucles de complejidad emergente — exactamente el tipo de estructura que produce flujo sostenido. McGilchrist añade que el hemisferio izquierdo, más ligado a los sistemas simbólicos abstractos, aporta una atención estrecha y focalizada en el detalle, mientras que la atención sostenida y vigilante corresponde sobre todo al derecho. Deutsch señala que el conocimiento genuino siempre abre más preguntas de las que cierra — estructura perfecta para flujo indefinido.",
+          "origin": "leccion.conexion_cruzada"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              12,
+              14
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              18,
+              23
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ],
+            "fig_on": [
+              0,
+              1
+            ],
+            "fig_act": 1
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              27,
+              29
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              33,
+              36
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 50,
+            "hot": [
+              48,
+              50
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              50,
+              54
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              54,
+              57
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ],
+            "fig_on": [
+              0,
+              1,
+              2
+            ],
+            "fig_act": 2
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 64,
+            "hot": [
+              61,
+              64
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 68,
+            "hot": [
+              64,
+              68
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 77,
+            "hot": [
+              72,
+              77
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Hofstadter en GEB muestra cómo los sistemas formales generan bucles de complejidad emergente — exactamente el tipo de estructura que produce flujo sostenido. McGilchrist añade que el hemisferio izquierdo, más ligado a los sistemas simbólicos abstractos, aporta una atención estrecha y focalizada en el detalle, mientras que la atención sostenida y vigilante corresponde sobre todo al derecho. Deutsch señala que el conocimiento genuino siempre abre más preguntas de las que cierra — estructura perfecta para flujo indefinido."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Matiz",
+      "view": {
+        "style": "matiz",
+        "kicker": "EL MATIZ",
+        "tema": "",
+        "words": [
+          "Las",
+          "primeras",
+          "entrevistas",
+          "de",
+          "Csikszentmihalyi",
+          "fueron",
+          "a",
+          "expertos",
+          "y",
+          "artistas",
+          "—",
+          "personas",
+          "con",
+          "años",
+          "de",
+          "práctica",
+          "deliberada",
+          "—,",
+          "aunque",
+          "después",
+          "estudió",
+          "también",
+          "a",
+          "trabajadores",
+          "y",
+          "adolescentes.",
+          "Sus",
+          "conclusiones",
+          "sobre",
+          "flujo",
+          "en",
+          "actividades",
+          "simbólicas",
+          "pueden",
+          "no",
+          "aplicarse",
+          "a",
+          "quienes",
+          "están",
+          "en",
+          "fases",
+          "tempranas",
+          "de",
+          "aprendizaje,",
+          "donde",
+          "la",
+          "misma",
+          "actividad",
+          "genera",
+          "frustración.",
+          "El",
+          "modelo",
+          "ignora",
+          "también",
+          "el",
+          "agotamiento",
+          "cognitivo:",
+          "el",
+          "flujo",
+          "simbólico",
+          "intenso",
+          "consume",
+          "recursos",
+          "que",
+          "no",
+          "se",
+          "recuperan",
+          "con",
+          "más",
+          "flujo",
+          "simbólico."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            23
+          ],
+          [
+            23,
+            35
+          ],
+          [
+            35,
+            44
+          ],
+          [
+            44,
+            57
+          ],
+          [
+            57,
+            71
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "El matiz.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Las primeras entrevistas de Csikszentmihalyi fueron a expertos y artistas — personas con años de práctica deliberada —, aunque después estudió también a trabajadores y adolescentes. Sus conclusiones sobre flujo en actividades simbólicas pueden no aplicarse a quienes están en fases tempranas de aprendizaje, donde la misma actividad genera frustración. El modelo ignora también el agotamiento cognitivo: el flujo simbólico intenso consume recursos que no se recuperan con más flujo simbólico.",
+          "origin": "leccion.autocorreccion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              4,
+              7
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              7,
+              11
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              15,
+              18
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              18,
+              23
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              23,
+              26
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              30,
+              33
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              33,
+              35
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              39,
+              44
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 50,
+            "hot": [
+              48,
+              50
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              50,
+              54
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              54,
+              57
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 61,
+            "hot": [
+              57,
+              61
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 69,
+            "hot": [
+              65,
+              69
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 71,
+            "hot": [
+              69,
+              71
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El matiz. Las primeras entrevistas de Csikszentmihalyi fueron a expertos y artistas — personas con años de práctica deliberada —, aunque después estudió también a trabajadores y adolescentes. Sus conclusiones sobre flujo en actividades simbólicas pueden no aplicarse a quienes están en fases tempranas de aprendizaje, donde la misma actividad genera frustración. El modelo ignora también el agotamiento cognitivo: el flujo simbólico intenso consume recursos que no se recuperan con más flujo simbólico."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Práctica",
+      "view": {
+        "style": "practica",
+        "kicker": "PRUÉBALO",
+        "tema": "",
+        "words": [
+          "Elige",
+          "una",
+          "actividad",
+          "cognitiva",
+          "central",
+          "(análisis",
+          "de",
+          "mercados,",
+          "programación,",
+          "escritura",
+          "técnica).",
+          "Mapea",
+          "explícitamente",
+          "los",
+          "niveles",
+          "de",
+          "complejidad",
+          "disponibles:",
+          "¿qué",
+          "harías",
+          "si",
+          "dominases",
+          "completamente",
+          "el",
+          "nivel",
+          "actual?",
+          "Define",
+          "el",
+          "siguiente",
+          "nivel",
+          "concreto.",
+          "Trabaja",
+          "en",
+          "ese",
+          "nivel",
+          "durante",
+          "90",
+          "minutos",
+          "sin",
+          "interrupciones.",
+          "Evalúa",
+          "si",
+          "apareció",
+          "absorción."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            18,
+            31
+          ],
+          [
+            31,
+            44
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "pieces": [
+            {
+              "t": "aprendizaje",
+              "tone": "info"
+            },
+            {
+              "t": "inversión",
+              "tone": "info"
+            },
+            {
+              "t": "productividad",
+              "tone": "info"
+            }
+          ],
+          "patron": "ambitos",
+          "kicker": "DÓNDE SE APLICA"
+        },
+        "fig_on": [
+          0,
+          1,
+          2
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Elige una actividad cognitiva central (análisis de mercados, programación, escritura técnica). Mapea explícitamente los niveles de complejidad disponibles: ¿qué harías si dominases completamente el nivel actual? Define el siguiente nivel concreto. Trabaja en ese nivel durante 90 minutos sin interrupciones. Evalúa si apareció absorción.",
+          "origin": "leccion.aplicacion_practica"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              15,
+              18
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              22,
+              26
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              26,
+              31
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 35,
+            "hot": [
+              31,
+              35
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 40,
+            "hot": [
+              39,
+              40
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Elige una actividad cognitiva central (análisis de mercados, programación, escritura técnica). Mapea explícitamente los niveles de complejidad disponibles: ¿qué harías si dominases completamente el nivel actual? Define el siguiente nivel concreto. Trabaja en ese nivel durante 90 minutos sin interrupciones. Evalúa si apareció absorción."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Repaso",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Dónde nace el flujo",
+          "pie": "Lectura nuestra: el flujo no es solo cosa del cuerpo.",
+          "datos": {
+            "izq": {
+              "t": "Intuición popular",
+              "tono": "mute",
+              "items": [
+                "El flujo es físico o sensorial",
+                "Sale del deporte o del cuerpo"
+              ]
+            },
+            "der": {
+              "t": "Actividades simbólicas",
+              "tono": "ok",
+              "items": [
+                "Ajedrez, matemática, programación",
+                "Composición musical y análisis de mercados"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Intuición popular",
+            "d": "",
+            "items": [
+              "El flujo es físico o sensorial",
+              "Sale del deporte o del cuerpo"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Actividades simbólicas",
+            "d": "",
+            "items": [
+              "Ajedrez, matemática, programación",
+              "Composición musical y análisis de mercados"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Dónde nace el flujo",
+        "kicker": "REPASO",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Lectura nuestra: el flujo no es solo cosa del cuerpo."
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.0,
+      "pause_after_s": 0.3,
+      "narration": ""
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Más ideas como esta, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Fluir",
+        "author": "Mihaly Csikszentmihalyi",
+        "recuerda": "Lectura nuestra de Csikszentmihalyi, que trata el flujo del cuerpo y el del pensamiento como vías paralelas: las actividades simbólicas tienen un potencial de flujo que la intuición popular suele pasar por alto.",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Más ideas como esta, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Más ideas como esta, en Mente Fría."
+    }
+  ],
+  "summary": "Lectura nuestra de Csikszentmihalyi, que trata el flujo del cuerpo y el del pensamiento como vías paralelas: las actividades simbólicas tienen un potencial de flujo que la intuición popular suele pasar por alto.",
+  "tipo": "fondo",
+  "leccion_n": 7,
+  "gancho": "Lectura nuestra de Csikszentmihalyi, que trata el flujo del cuerpo y el del pensamiento como vías paralelas: las actividades simbólicas tienen un potencial de flujo que la intuición popular suele pasar por alto.",
+  "gancho_origen": "leccion.cuerpo",
+  "arco": "",
+  "titulo_pub": "A fondo: El flujo en actividades simbólicas",
+  "descripcion_pub": "Lectura nuestra de Csikszentmihalyi, que trata el flujo del cuerpo y el del pensamiento como vías paralelas: las actividades simbólicas tienen un potencial de flujo que la intuición popular suele pasar por alto.\n\nEl matiz: Las primeras entrevistas de Csikszentmihalyi fueron a expertos y artistas — personas con años de práctica deliberada —, aunque después estudió también a trabajadores y adolescentes.\n\nDel libro «Fluir», de Mihaly Csikszentmihalyi.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#neurociencia",
+    "#ciencia",
+    "#MihalyCsikszentmihalyi",
+    "#aprendizaje",
+    "#inversión"
+  ],
+  "portada": {
+    "tag": "A FONDO",
+    "text": "Lectura nuestra de Csikszentmihalyi, que trata el flujo del cuerpo y el del pensamiento como vías paralelas…",
+    "tema": "El flujo en actividades simbólicas"
+  },
+  "script_version": 3,
+  "total_words": 447,
+  "estimated_seconds": 189.8,
+  "compartir_version": 9
+}

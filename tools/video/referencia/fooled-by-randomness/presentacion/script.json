@@ -1,0 +1,638 @@
+{
+  "key": "presentacion",
+  "kind": "pieza",
+  "format": "presentacion",
+  "title": "Fooled by Randomness",
+  "number": 0,
+  "total": 8,
+  "book_id": "8ef29386-e514-4f97-a8e8-291c71660320",
+  "book_title": "Fooled by Randomness",
+  "book_author": "Nassim Nicholas Taleb",
+  "eje": "Psicología y Conducta",
+  "lesson_id": "",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Libro",
+      "view": {
+        "style": "idea",
+        "kicker": "EL LIBRO EN UNA FRASE",
+        "tema": "",
+        "words": [
+          "Taleb",
+          "muestra",
+          "nuestra",
+          "incapacidad",
+          "para",
+          "percibir",
+          "el",
+          "papel",
+          "del",
+          "azar",
+          "y",
+          "por",
+          "qué",
+          "confundimos",
+          "suerte",
+          "con",
+          "habilidad."
+        ],
+        "pages": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            17
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad.",
+          "origin": "mapa.cierre"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              12,
+              17
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "title": "Fooled by Randomness",
+        "author": "Nassim Nicholas Taleb",
+        "eje": "Psicología y Conducta"
+      },
+      "parts": [
+        {
+          "text": "Del libro Fooled by Randomness, de Nassim Nicholas Taleb.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Fooled by Randomness, de Nassim Nicholas Taleb."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 0,
+        "n": 5,
+        "icon": "escudo",
+        "label": "Sesgo de supervivencia",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "Sesgo de supervivencia.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "Sesgo de supervivencia."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 1,
+        "n": 5,
+        "icon": "libro",
+        "label": "La falacia narrativa",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "La falacia narrativa.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "La falacia narrativa."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 2,
+        "n": 5,
+        "icon": "pregunta",
+        "label": "Inducción y cisnes negros",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "Inducción y cisnes negros.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "Inducción y cisnes negros."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 3,
+        "n": 5,
+        "icon": "balanza",
+        "label": "Estoicismo y aleatoriedad",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "Estoicismo y aleatoriedad.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "Estoicismo y aleatoriedad."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 4,
+        "n": 5,
+        "icon": "grafico",
+        "label": "La estrategia de la barra",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "La estrategia de la barra.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "La estrategia de la barra."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 0,
+        "n": 7,
+        "icon": "bombilla",
+        "label": "Aleatoriedad Invisible: Por Qué el Cerebro No Ve la Suerte",
+        "text": "Un cerebro que ve patrones falsos ocasionalmente tiene menor coste adaptativo que uno que deja de ver patrones reales. Estamos diseñados para encontrar señal incluso donde solo hay ruido.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "Aleatoriedad Invisible: Por Qué el Cerebro No Ve la Suerte.",
+          "origin": "leccion[1].titulo"
+        },
+        {
+          "text": "Un cerebro que ve patrones falsos ocasionalmente tiene menor coste adaptativo que uno que deja de ver patrones reales. Estamos diseñados para encontrar señal incluso donde solo hay ruido.",
+          "origin": "leccion[1].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 10,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "Aleatoriedad Invisible: Por Qué el Cerebro No Ve la Suerte. Un cerebro que ve patrones falsos ocasionalmente tiene menor coste adaptativo que uno que deja de ver patrones reales. Estamos diseñados para encontrar señal incluso donde solo hay ruido."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 1,
+        "n": 7,
+        "icon": "bombilla",
+        "label": "El Problema de la Inducción y los Cisnes Negros Embrionarios",
+        "text": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "El Problema de la Inducción y los Cisnes Negros Embrionarios.",
+          "origin": "leccion[2].titulo"
+        },
+        {
+          "text": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto.",
+          "origin": "leccion[2].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 10,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "El Problema de la Inducción y los Cisnes Negros Embrionarios. La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 2,
+        "n": 7,
+        "icon": "bombilla",
+        "label": "Sesgo de Supervivencia: Los Cementerios Silenciosos",
+        "text": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "Sesgo de Supervivencia: Los Cementerios Silenciosos.",
+          "origin": "leccion[3].titulo"
+        },
+        {
+          "text": "El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio.",
+          "origin": "leccion[3].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 6,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "Sesgo de Supervivencia: Los Cementerios Silenciosos. El cementerio de los traders arruinados no tiene voz. Los supervivientes publican libros sobre su genialidad mientras miles con la misma estrategia desaparecieron en silencio."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 3,
+        "n": 7,
+        "icon": "bombilla",
+        "label": "La Falacia Narrativa: Cómo el Cerebro Convierte el Azar en Historia",
+        "text": "La diferencia entre una narrativa brillante y una narrativa ilusoria depende del resultado, no de la calidad de la decisión. Si juzgas estrategias por resultados, estás siendo engañado por la aleatoriedad.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "La Falacia Narrativa: Cómo el Cerebro Convierte el Azar en Historia.",
+          "origin": "leccion[5].titulo"
+        },
+        {
+          "text": "La diferencia entre una narrativa brillante y una narrativa ilusoria depende del resultado, no de la calidad de la decisión. Si juzgas estrategias por resultados, estás siendo engañado por la aleatoriedad.",
+          "origin": "leccion[5].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 11,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "La Falacia Narrativa: Cómo el Cerebro Convierte el Azar en Historia. La diferencia entre una narrativa brillante y una narrativa ilusoria depende del resultado, no de la calidad de la decisión. Si juzgas estrategias por resultados, estás siendo engañado por la aleatoriedad."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 4,
+        "n": 7,
+        "icon": "bombilla",
+        "label": "La Estrategia de la Barra: Asimetría como Principio de Diseño",
+        "text": "El riesgo moderado es la posición más peligrosa porque te expone al downside sin el upside que lo compensa. La barra extrema es más segura que el centro aparentemente prudente.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "La Estrategia de la Barra: Asimetría como Principio de Diseño.",
+          "origin": "leccion[6].titulo"
+        },
+        {
+          "text": "El riesgo moderado es la posición más peligrosa porque te expone al downside sin el upside que lo compensa. La barra extrema es más segura que el centro aparentemente prudente.",
+          "origin": "leccion[6].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 10,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "La Estrategia de la Barra: Asimetría como Principio de Diseño. El riesgo moderado es la posición más peligrosa porque te expone al downside sin el upside que lo compensa. La barra extrema es más segura que el centro aparentemente prudente."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 5,
+        "n": 7,
+        "icon": "bombilla",
+        "label": "Estoicismo y Aleatoriedad: Actuar Bien, Aceptar el Resultado",
+        "text": "No puedo evitar sentir el dolor de la pérdida. Lo que puedo evitar es actuar desde ese dolor. Esa es la única libertad que el estoico necesita.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "Estoicismo y Aleatoriedad: Actuar Bien, Aceptar el Resultado.",
+          "origin": "leccion[7].titulo"
+        },
+        {
+          "text": "No puedo evitar sentir el dolor de la pérdida. Lo que puedo evitar es actuar desde ese dolor. Esa es la única libertad que el estoico necesita.",
+          "origin": "leccion[7].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 8,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "Estoicismo y Aleatoriedad: Actuar Bien, Aceptar el Resultado. No puedo evitar sentir el dolor de la pérdida. Lo que puedo evitar es actuar desde ese dolor. Esa es la única libertad que el estoico necesita."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 6,
+        "n": 7,
+        "icon": "bombilla",
+        "label": "Probabilidad e Impacto: Más Allá del Valor Esperado",
+        "text": "Ante la incertidumbre radical, la primera regla no es maximizar el retorno — es sobrevivir. La supervivencia es la condición de toda optionalidad futura.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "Probabilidad e Impacto: Más Allá del Valor Esperado.",
+          "origin": "leccion[8].titulo"
+        },
+        {
+          "text": "Ante la incertidumbre radical, la primera regla no es maximizar el retorno — es sobrevivir. La supervivencia es la condición de toda optionalidad futura.",
+          "origin": "leccion[8].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 8,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "Probabilidad e Impacto: Más Allá del Valor Esperado. Ante la incertidumbre radical, la primera regla no es maximizar el retorno — es sobrevivir. La supervivencia es la condición de toda optionalidad futura."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Cierre",
+      "view": {
+        "style": "idea",
+        "kicker": "LA IDEA QUE LAS UNE",
+        "tema": "",
+        "words": [
+          "Taleb",
+          "muestra",
+          "nuestra",
+          "incapacidad",
+          "para",
+          "percibir",
+          "el",
+          "papel",
+          "del",
+          "azar",
+          "y",
+          "por",
+          "qué",
+          "confundimos",
+          "suerte",
+          "con",
+          "habilidad."
+        ],
+        "pages": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            17
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "Y la idea que las une.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad.",
+          "origin": "mapa.cierre"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              12,
+              17
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Y la idea que las une. Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad."
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Cada idea, con su matiz, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Fooled by Randomness",
+        "author": "Nassim Nicholas Taleb",
+        "recuerda": "Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad.",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Cada idea, con su matiz, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Cada idea, con su matiz, en Mente Fría."
+    }
+  ],
+  "summary": "Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad.",
+  "tipo": "presentacion",
+  "leccion_n": 0,
+  "gancho": "Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad.",
+  "gancho_origen": "mapa.cierre",
+  "arco": "",
+  "titulo_pub": "Idea a idea: Fooled by Randomness",
+  "descripcion_pub": "Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad.\n\nAleatoriedad Invisible: Por Qué el Cerebro No Ve la Suerte · El Problema de la Inducción y los Cisnes Negros Embrionarios · Sesgo de Supervivencia: Los Cementerios Silenciosos · La Falacia Narrativa: Cómo el Cerebro Convierte el Azar en Historia · La Estrategia de la Barra: Asimetría como Principio de Diseño · Estoicismo y Aleatoriedad: Actuar Bien, Aceptar el Resultado · Probabilidad e Impacto: Más Allá del Valor Esperado\n\nDel libro «Fooled by Randomness», de Nassim Nicholas Taleb.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#psicología",
+    "#comportamiento",
+    "#NassimNicholasTaleb"
+  ],
+  "portada": {
+    "tag": "EL LIBRO, IDEA A IDEA",
+    "text": "Taleb muestra nuestra incapacidad para percibir el papel del azar y por qué confundimos suerte con habilidad.",
+    "tema": ""
+  },
+  "script_version": 3,
+  "total_words": 334,
+  "estimated_seconds": 128.4,
+  "compartir_version": 9
+}

@@ -1,0 +1,57 @@
+{
+ "titulo": "Fluir",
+ "duracion_s": 39.07,
+ "capitulos": [
+  [
+   "Libro",
+   0.0
+  ],
+  [
+   "Ideas",
+   8.99
+  ],
+  [
+   "Cierre",
+   28.1
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 13.26,
+  "voz": 7.324,
+  "transiciones": 15.054,
+  "sonidos": 0.21,
+  "codificacion": 11.521
+ },
+ "sonido": "94dab10641fccc2f921da0cb4564905a1dfcf7bdd9d6216f5ce7e5b7682df8be",
+ "miniatura": "8dfb14340de6a810a17869802ef118021d796b50c4b8183babca4398829165f8",
+ "video": "ad6b3a24cfb976e16a90159c010e451d31b2e66a96f3f796901e9fb399d9b79d",
+ "instantes": [
+  4.56,
+  4.56,
+  8.47,
+  8.47,
+  10.25,
+  12.63,
+  12.63,
+  14.26,
+  16.14,
+  16.14,
+  18.06,
+  18.06,
+  20.5,
+  22.41,
+  22.41,
+  24.26,
+  25.98,
+  25.98,
+  27.58,
+  27.58,
+  29.47,
+  34.27,
+  34.27,
+  37.75
+ ]
+}

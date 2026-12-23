@@ -1,0 +1,4102 @@
+{
+  "key": "fondo-06-flujo-en-las-relaciones-por-que-la-conexion",
+  "kind": "pieza",
+  "format": "fondo",
+  "title": "Flujo en las relaciones — por qué la conexión profunda es estructuralmente difícil",
+  "number": 0,
+  "total": 8,
+  "book_id": "00000000-0000-0000-0000-000000000004",
+  "book_title": "Fluir",
+  "book_author": "Mihaly Csikszentmihalyi",
+  "eje": "Neurociencia y Biología",
+  "lesson_id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Idea",
+      "view": {
+        "style": "idea",
+        "kicker": "A FONDO",
+        "tema": "Flujo en las relaciones",
+        "words": [
+          "Csikszentmihalyi",
+          "extiende",
+          "el",
+          "modelo",
+          "del",
+          "flujo",
+          "a",
+          "las",
+          "relaciones",
+          "interpersonales",
+          "con",
+          "una",
+          "observación",
+          "que",
+          "desafía",
+          "la",
+          "comprensión",
+          "convencional",
+          "del",
+          "amor",
+          "y",
+          "la",
+          "amistad:",
+          "las",
+          "relaciones",
+          "más",
+          "satisfactorias",
+          "a",
+          "largo",
+          "plazo",
+          "no",
+          "son",
+          "las",
+          "más",
+          "cómodas",
+          "sino",
+          "las",
+          "que",
+          "generan",
+          "mayor",
+          "crecimiento",
+          "mutuo."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            42
+          ]
+        ],
+        "page": 0,
+        "shown": 2,
+        "hot": [
+          0,
+          2
+        ],
+        "afi": [
+          35,
+          42
+        ]
+      },
+      "parts": [
+        {
+          "text": "Csikszentmihalyi extiende el modelo del flujo a las relaciones interpersonales con una observación que desafía la comprensión convencional del amor y la amistad: las relaciones más satisfactorias a largo plazo no son las más cómodas sino las que generan mayor crecimiento mutuo.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 6,
+            "hot": [
+              2,
+              6
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              6,
+              10
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              22,
+              26
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 28,
+            "hot": [
+              26,
+              28
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 42,
+            "hot": [
+              40,
+              42
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "Csikszentmihalyi extiende el modelo del flujo a las relaciones interpersonales con una observación que desafía la comprensión convencional del amor y la amistad: las relaciones más satisfactorias a largo plazo no son las más cómodas sino las que generan mayor crecimiento mutuo."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "DEL LIBRO",
+        "title": "Fluir",
+        "author": "Mihaly Csikszentmihalyi",
+        "eje": "Neurociencia y Biología",
+        "indice": [
+          "La idea",
+          "Una pregunta",
+          "La explicación",
+          "El esquema",
+          "Más a fondo",
+          "Otros autores",
+          "El matiz",
+          "Qué probar"
+        ],
+        "indice_rotulo": "EN ESTE VÍDEO"
+      },
+      "parts": [
+        {
+          "text": "Del libro Fluir, de Mihaly Csikszentmihalyi.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Fluir, de Mihaly Csikszentmihalyi."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Pregunta",
+      "view": {
+        "style": "pregunta",
+        "kicker": "ANTES DE EMPEZAR",
+        "tema": "",
+        "words": [
+          "¿Por",
+          "qué",
+          "las",
+          "relaciones",
+          "cómodas",
+          "sin",
+          "desafío",
+          "pueden",
+          "degradarse",
+          "según",
+          "la",
+          "extensión",
+          "del",
+          "modelo",
+          "de",
+          "flujo?"
+        ],
+        "pages": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "¿Por qué las relaciones cómodas sin desafío pueden degradarse según la extensión del modelo de flujo?",
+          "origin": "pregunta.texto"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.15,
+      "narration": "¿Por qué las relaciones cómodas sin desafío pueden degradarse según la extensión del modelo de flujo?"
+    },
+    {
+      "kind": "c-pausa",
+      "section": "Pregunta",
+      "view": {
+        "kicker": "PIÉNSALO",
+        "question": "¿Por qué las relaciones cómodas sin desafío pueden degradarse según la extensión del modelo de flujo?",
+        "countdown": 3
+      },
+      "parts": [],
+      "beats": [
+        {
+          "patch": {
+            "countdown": 2
+          },
+          "at_word": null,
+          "at_s": 1.0
+        },
+        {
+          "patch": {
+            "countdown": 1
+          },
+          "at_word": null,
+          "at_s": 2.0
+        }
+      ],
+      "hold_s": 3.0,
+      "pause_after_s": 0.0,
+      "narration": ""
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Flujo en las relaciones",
+        "words": [
+          "Una",
+          "amistad",
+          "o",
+          "pareja",
+          "que",
+          "solo",
+          "ofrece",
+          "confort",
+          "sin",
+          "desafío",
+          "se",
+          "convierte",
+          "en",
+          "un",
+          "entorno",
+          "de",
+          "baja",
+          "activación",
+          "que,",
+          "según",
+          "el",
+          "modelo",
+          "desafío-habilidad,",
+          "produce",
+          "inevitablemente",
+          "aburrimiento",
+          "y",
+          "vacío",
+          "relacional",
+          "—",
+          "exactamente",
+          "el",
+          "patrón",
+          "que",
+          "los",
+          "terapeutas",
+          "de",
+          "pareja",
+          "observan",
+          "en",
+          "relaciones",
+          "de",
+          "larga",
+          "duración",
+          "que",
+          "pierden",
+          "vitalidad."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            23,
+            35
+          ],
+          [
+            35,
+            47
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Flujo en las relaciones",
+          "pieces": [
+            {
+              "t": "Relaciones cómodas",
+              "tone": "mute"
+            },
+            {
+              "t": "Relaciones que desafían",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Una amistad o pareja que solo ofrece confort sin desafío se convierte en un entorno de baja activación que, según el modelo desafío-habilidad, produce inevitablemente aburrimiento y vacío relacional — exactamente el patrón que los terapeutas de pareja observan en relaciones de larga duración que pierden vitalidad.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              16,
+              19
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              23,
+              26
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              30,
+              35
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              43,
+              47
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Una amistad o pareja que solo ofrece confort sin desafío se convierte en un entorno de baja activación que, según el modelo desafío-habilidad, produce inevitablemente aburrimiento y vacío relacional — exactamente el patrón que los terapeutas de pareja observan en relaciones de larga duración que pierden vitalidad."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Flujo en las relaciones",
+        "words": [
+          "El",
+          "flujo",
+          "relacional",
+          "requiere",
+          "las",
+          "mismas",
+          "condiciones",
+          "que",
+          "el",
+          "flujo",
+          "individual",
+          "pero",
+          "añade",
+          "complejidades",
+          "propias:",
+          "las",
+          "metas",
+          "deben",
+          "ser",
+          "compartidas",
+          "(o",
+          "al",
+          "menos",
+          "compatibles),",
+          "la",
+          "retroalimentación",
+          "debe",
+          "ser",
+          "recíproca",
+          "y",
+          "honesta,",
+          "y",
+          "el",
+          "nivel",
+          "de",
+          "desafío",
+          "debe",
+          "ser",
+          "mutuamente",
+          "calibrado",
+          "—",
+          "lo",
+          "que",
+          "significa",
+          "que",
+          "el",
+          "crecimiento",
+          "de",
+          "ambos",
+          "individuos",
+          "debe",
+          "avanzar",
+          "a",
+          "velocidades",
+          "compatibles.",
+          "Cuando",
+          "un",
+          "miembro",
+          "de",
+          "la",
+          "pareja",
+          "crece",
+          "significativamente",
+          "más",
+          "rápido",
+          "que",
+          "el",
+          "otro",
+          "en",
+          "alguna",
+          "dimensión,",
+          "el",
+          "equilibrio",
+          "desafío-habilidad",
+          "se",
+          "rompe",
+          "para",
+          "ambos:",
+          "el",
+          "que",
+          "creció",
+          "experimenta",
+          "aburrimiento,",
+          "el",
+          "que",
+          "no",
+          "experimenta",
+          "ansiedad",
+          "o",
+          "insuficiencia."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            24
+          ],
+          [
+            24,
+            37
+          ],
+          [
+            37,
+            50
+          ],
+          [
+            50,
+            63
+          ],
+          [
+            63,
+            77
+          ],
+          [
+            77,
+            90
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "Flujo en las relaciones",
+          "pieces": [
+            {
+              "t": "Relaciones cómodas",
+              "tone": "mute"
+            },
+            {
+              "t": "Relaciones que desafían",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El flujo relacional requiere las mismas condiciones que el flujo individual pero añade complejidades propias: las metas deben ser compartidas (o al menos compatibles), la retroalimentación debe ser recíproca y honesta, y el nivel de desafío debe ser mutuamente calibrado — lo que significa que el crecimiento de ambos individuos debe avanzar a velocidades compatibles. Cuando un miembro de la pareja crece significativamente más rápido que el otro en alguna dimensión, el equilibrio desafío-habilidad se rompe para ambos: el que creció experimenta aburrimiento, el que no experimenta ansiedad o insuficiencia.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              13,
+              15
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              15,
+              19
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              19,
+              24
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              24,
+              27
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              27,
+              31
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              31,
+              35
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 37,
+            "hot": [
+              35,
+              37
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              41,
+              45
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 50,
+            "hot": [
+              45,
+              50
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              50,
+              54
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              54,
+              55
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              55,
+              59
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 63,
+            "hot": [
+              59,
+              63
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 67,
+            "hot": [
+              63,
+              67
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 71,
+            "hot": [
+              67,
+              71
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 74,
+            "hot": [
+              71,
+              74
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 77,
+            "hot": [
+              74,
+              77
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 81,
+            "hot": [
+              77,
+              81
+            ]
+          },
+          "at_word": 77,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 83,
+            "hot": [
+              81,
+              83
+            ]
+          },
+          "at_word": 81,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 87,
+            "hot": [
+              83,
+              87
+            ]
+          },
+          "at_word": 83,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 90,
+            "hot": [
+              87,
+              90
+            ]
+          },
+          "at_word": 87,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El flujo relacional requiere las mismas condiciones que el flujo individual pero añade complejidades propias: las metas deben ser compartidas (o al menos compatibles), la retroalimentación debe ser recíproca y honesta, y el nivel de desafío debe ser mutuamente calibrado — lo que significa que el crecimiento de ambos individuos debe avanzar a velocidades compatibles. Cuando un miembro de la pareja crece significativamente más rápido que el otro en alguna dimensión, el equilibrio desafío-habilidad se rompe para ambos: el que creció experimenta aburrimiento, el que no experimenta ansiedad o insuficiencia."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "Flujo en las relaciones",
+        "words": [
+          "Csikszentmihalyi",
+          "propone",
+          "que",
+          "las",
+          "familias",
+          "con",
+          "mayor",
+          "frecuencia",
+          "de",
+          "experiencias",
+          "de",
+          "flujo",
+          "compartido",
+          "—",
+          "proyectos",
+          "conjuntos,",
+          "conversaciones",
+          "intelectualmente",
+          "estimulantes,",
+          "actividades",
+          "físicas",
+          "o",
+          "creativas",
+          "desafiantes",
+          "realizadas",
+          "juntos",
+          "—",
+          "tienen",
+          "relaciones",
+          "más",
+          "satisfactorias",
+          "que",
+          "las",
+          "familias",
+          "que",
+          "optimizan",
+          "para",
+          "la",
+          "comodidad;",
+          "es",
+          "una",
+          "propuesta",
+          "del",
+          "autor,",
+          "no",
+          "una",
+          "medición.",
+          "La",
+          "prescripción",
+          "no",
+          "es",
+          "generar",
+          "conflicto",
+          "artificial",
+          "sino",
+          "diseñar",
+          "experiencias",
+          "compartidas",
+          "que",
+          "requieran",
+          "habilidad",
+          "real",
+          "y",
+          "produzcan",
+          "crecimiento",
+          "conjunto:",
+          "aprender",
+          "un",
+          "idioma",
+          "juntos,",
+          "construir",
+          "algo,",
+          "resolver",
+          "un",
+          "problema",
+          "intelectual",
+          "o",
+          "logístico",
+          "como",
+          "equipo.",
+          "La",
+          "comodidad",
+          "mutua",
+          "es",
+          "la",
+          "base",
+          "necesaria",
+          "pero",
+          "insuficiente",
+          "—",
+          "sin",
+          "desafío",
+          "compartido,",
+          "la",
+          "relación",
+          "produce",
+          "la",
+          "misma",
+          "apatía",
+          "que",
+          "cualquier",
+          "otra",
+          "actividad",
+          "por",
+          "debajo",
+          "del",
+          "nivel",
+          "de",
+          "habilidad",
+          "de",
+          "sus",
+          "participantes."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            27
+          ],
+          [
+            27,
+            39
+          ],
+          [
+            39,
+            47
+          ],
+          [
+            47,
+            60
+          ],
+          [
+            60,
+            72
+          ],
+          [
+            72,
+            85
+          ],
+          [
+            85,
+            99
+          ],
+          [
+            99,
+            112
+          ]
+        ],
+        "page": 0,
+        "shown": 3,
+        "hot": [
+          0,
+          3
+        ],
+        "fig": {
+          "title": "Flujo en las relaciones",
+          "pieces": [
+            {
+              "t": "Relaciones cómodas",
+              "tone": "mute"
+            },
+            {
+              "t": "Relaciones que desafían",
+              "tone": "ok"
+            }
+          ],
+          "patron": "contraste"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Csikszentmihalyi propone que las familias con mayor frecuencia de experiencias de flujo compartido — proyectos conjuntos, conversaciones intelectualmente estimulantes, actividades físicas o creativas desafiantes realizadas juntos — tienen relaciones más satisfactorias que las familias que optimizan para la comodidad; es una propuesta del autor, no una medición. La prescripción no es generar conflicto artificial sino diseñar experiencias compartidas que requieran habilidad real y produzcan crecimiento conjunto: aprender un idioma juntos, construir algo, resolver un problema intelectual o logístico como equipo. La comodidad mutua es la base necesaria pero insuficiente — sin desafío compartido, la relación produce la misma apatía que cualquier otra actividad por debajo del nivel de habilidad de sus participantes.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              3,
+              7
+            ]
+          },
+          "at_word": 3,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              7,
+              10
+            ]
+          },
+          "at_word": 7,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              14,
+              16
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              16,
+              18
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              18,
+              20
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 27,
+            "hot": [
+              24,
+              27
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              27,
+              31
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              31,
+              35
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              43,
+              47
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 51,
+            "hot": [
+              47,
+              51
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              51,
+              54
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              54,
+              57
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 60,
+            "hot": [
+              57,
+              60
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 66,
+            "hot": [
+              64,
+              66
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 70,
+            "hot": [
+              66,
+              70
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              70,
+              72
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 76,
+            "hot": [
+              72,
+              76
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 80,
+            "hot": [
+              76,
+              80
+            ]
+          },
+          "at_word": 76,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 85,
+            "hot": [
+              80,
+              85
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 89,
+            "hot": [
+              85,
+              89
+            ]
+          },
+          "at_word": 85,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 93,
+            "hot": [
+              89,
+              93
+            ],
+            "fig_on": [
+              1
+            ],
+            "fig_act": 1
+          },
+          "at_word": 89,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 97,
+            "hot": [
+              93,
+              97
+            ]
+          },
+          "at_word": 93,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 99,
+            "hot": [
+              97,
+              99
+            ]
+          },
+          "at_word": 97,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 103,
+            "hot": [
+              99,
+              103
+            ]
+          },
+          "at_word": 99,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 107,
+            "hot": [
+              103,
+              107
+            ]
+          },
+          "at_word": 103,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 112,
+            "hot": [
+              107,
+              112
+            ]
+          },
+          "at_word": 107,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Csikszentmihalyi propone que las familias con mayor frecuencia de experiencias de flujo compartido — proyectos conjuntos, conversaciones intelectualmente estimulantes, actividades físicas o creativas desafiantes realizadas juntos — tienen relaciones más satisfactorias que las familias que optimizan para la comodidad; es una propuesta del autor, no una medición. La prescripción no es generar conflicto artificial sino diseñar experiencias compartidas que requieran habilidad real y produzcan crecimiento conjunto: aprender un idioma juntos, construir algo, resolver un problema intelectual o logístico como equipo. La comodidad mutua es la base necesaria pero insuficiente — sin desafío compartido, la relación produce la misma apatía que cualquier otra actividad por debajo del nivel de habilidad de sus participantes."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo en las relaciones",
+          "pie": "Csikszentmihalyi desafía la visión convencional.",
+          "datos": {
+            "izq": {
+              "t": "Relaciones cómodas",
+              "tono": "mute",
+              "items": [
+                "No son las más satisfactorias a largo plazo",
+                "Cómodas pero poco exigentes"
+              ]
+            },
+            "der": {
+              "t": "Relaciones que desafían",
+              "tono": "ok",
+              "items": [
+                "Generan mayor complejidad",
+                "Conexión profunda y estructuralmente difícil"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Relaciones cómodas",
+            "d": "",
+            "items": [
+              "No son las más satisfactorias a largo plazo",
+              "Cómodas pero poco exigentes"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Relaciones que desafían",
+            "d": "",
+            "items": [
+              "Generan mayor complejidad",
+              "Conexión profunda y estructuralmente difícil"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo en las relaciones",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "titulo",
+        "active": -1,
+        "shown": 0
+      },
+      "parts": [
+        {
+          "text": "En una imagen: Flujo en las relaciones.",
+          "origin": "plantilla+esquema.titulo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "shown": 1
+          },
+          "at_word": null,
+          "at_s": 0.7
+        },
+        {
+          "patch": {
+            "shown": 2
+          },
+          "at_word": null,
+          "at_s": 1.25
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "En una imagen: Flujo en las relaciones."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo en las relaciones",
+          "pie": "Csikszentmihalyi desafía la visión convencional.",
+          "datos": {
+            "izq": {
+              "t": "Relaciones cómodas",
+              "tono": "mute",
+              "items": [
+                "No son las más satisfactorias a largo plazo",
+                "Cómodas pero poco exigentes"
+              ]
+            },
+            "der": {
+              "t": "Relaciones que desafían",
+              "tono": "ok",
+              "items": [
+                "Generan mayor complejidad",
+                "Conexión profunda y estructuralmente difícil"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Relaciones cómodas",
+            "d": "",
+            "items": [
+              "No son las más satisfactorias a largo plazo",
+              "Cómodas pero poco exigentes"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Relaciones que desafían",
+            "d": "",
+            "items": [
+              "Generan mayor complejidad",
+              "Conexión profunda y estructuralmente difícil"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo en las relaciones",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 0,
+        "shown": 1
+      },
+      "parts": [
+        {
+          "text": "Relaciones cómodas.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "No son las más satisfactorias a largo plazo.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Cómodas pero poco exigentes.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Relaciones cómodas. No son las más satisfactorias a largo plazo. Cómodas pero poco exigentes."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo en las relaciones",
+          "pie": "Csikszentmihalyi desafía la visión convencional.",
+          "datos": {
+            "izq": {
+              "t": "Relaciones cómodas",
+              "tono": "mute",
+              "items": [
+                "No son las más satisfactorias a largo plazo",
+                "Cómodas pero poco exigentes"
+              ]
+            },
+            "der": {
+              "t": "Relaciones que desafían",
+              "tono": "ok",
+              "items": [
+                "Generan mayor complejidad",
+                "Conexión profunda y estructuralmente difícil"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Relaciones cómodas",
+            "d": "",
+            "items": [
+              "No son las más satisfactorias a largo plazo",
+              "Cómodas pero poco exigentes"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Relaciones que desafían",
+            "d": "",
+            "items": [
+              "Generan mayor complejidad",
+              "Conexión profunda y estructuralmente difícil"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo en las relaciones",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pieza",
+        "active": 1,
+        "shown": 2
+      },
+      "parts": [
+        {
+          "text": "Relaciones que desafían.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Generan mayor complejidad.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Conexión profunda y estructuralmente difícil.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Relaciones que desafían. Generan mayor complejidad. Conexión profunda y estructuralmente difícil."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo en las relaciones",
+          "pie": "Csikszentmihalyi desafía la visión convencional.",
+          "datos": {
+            "izq": {
+              "t": "Relaciones cómodas",
+              "tono": "mute",
+              "items": [
+                "No son las más satisfactorias a largo plazo",
+                "Cómodas pero poco exigentes"
+              ]
+            },
+            "der": {
+              "t": "Relaciones que desafían",
+              "tono": "ok",
+              "items": [
+                "Generan mayor complejidad",
+                "Conexión profunda y estructuralmente difícil"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Relaciones cómodas",
+            "d": "",
+            "items": [
+              "No son las más satisfactorias a largo plazo",
+              "Cómodas pero poco exigentes"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Relaciones que desafían",
+            "d": "",
+            "items": [
+              "Generan mayor complejidad",
+              "Conexión profunda y estructuralmente difícil"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo en las relaciones",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Csikszentmihalyi desafía la visión convencional."
+      },
+      "parts": [
+        {
+          "text": "Csikszentmihalyi desafía la visión convencional.",
+          "origin": "esquema.pie"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 3.2,
+      "narration": "Csikszentmihalyi desafía la visión convencional."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Ampliación",
+      "view": {
+        "style": "explica",
+        "kicker": "MÁS A FONDO",
+        "tema": "Las condiciones del flujo relacional",
+        "words": [
+          "El",
+          "flujo",
+          "relacional",
+          "requiere",
+          "las",
+          "mismas",
+          "condiciones",
+          "que",
+          "el",
+          "flujo",
+          "individual:",
+          "metas",
+          "compartidas",
+          "(aunque",
+          "sean",
+          "implícitas),",
+          "retroalimentación",
+          "mutua",
+          "honesta,",
+          "y",
+          "un",
+          "nivel",
+          "de",
+          "desafío",
+          "que",
+          "mantenga",
+          "a",
+          "ambas",
+          "partes",
+          "en",
+          "la",
+          "zona",
+          "de",
+          "crecimiento.",
+          "Las",
+          "relaciones",
+          "que",
+          "cumplen",
+          "estas",
+          "condiciones",
+          "son",
+          "raras",
+          "porque",
+          "requieren",
+          "vulnerabilidad",
+          "sostenida",
+          "—estar",
+          "dispuesto",
+          "a",
+          "ser",
+          "desafiado",
+          "por",
+          "alguien",
+          "a",
+          "quien",
+          "le",
+          "importas."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            19,
+            32
+          ],
+          [
+            32,
+            44
+          ],
+          [
+            44,
+            57
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "Las condiciones del flujo relacional.",
+          "origin": "leccion.detalles"
+        },
+        {
+          "text": "El flujo relacional requiere las mismas condiciones que el flujo individual: metas compartidas (aunque sean implícitas), retroalimentación mutua honesta, y un nivel de desafío que mantenga a ambas partes en la zona de crecimiento. Las relaciones que cumplen estas condiciones son raras porque requieren vulnerabilidad sostenida —estar dispuesto a ser desafiado por alguien a quien le importas.",
+          "origin": "leccion.detalles"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 5,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              11,
+              14
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              14,
+              16
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              16,
+              19
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              27,
+              32
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 34,
+            "hot": [
+              32,
+              34
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              34,
+              38
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              42,
+              44
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 47,
+            "hot": [
+              44,
+              47
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 51,
+            "hot": [
+              47,
+              51
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              51,
+              55
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 57,
+            "hot": [
+              55,
+              57
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Las condiciones del flujo relacional. El flujo relacional requiere las mismas condiciones que el flujo individual: metas compartidas (aunque sean implícitas), retroalimentación mutua honesta, y un nivel de desafío que mantenga a ambas partes en la zona de crecimiento. Las relaciones que cumplen estas condiciones son raras porque requieren vulnerabilidad sostenida —estar dispuesto a ser desafiado por alguien a quien le importas."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Ampliación",
+      "view": {
+        "style": "explica",
+        "kicker": "MÁS A FONDO",
+        "tema": "La ilusión de conexión en la era digital",
+        "words": [
+          "Lectura",
+          "nuestra",
+          "(el",
+          "libro",
+          "es",
+          "de",
+          "1990,",
+          "anterior",
+          "a",
+          "las",
+          "redes",
+          "sociales):",
+          "la",
+          "mayoría",
+          "de",
+          "las",
+          "interacciones",
+          "sociales",
+          "modernas",
+          "son",
+          "el",
+          "equivalente",
+          "relacional",
+          "del",
+          "entretenimiento",
+          "pasivo:",
+          "consumo",
+          "de",
+          "presencia",
+          "sin",
+          "compromiso",
+          "real.",
+          "Las",
+          "redes",
+          "sociales",
+          "amplifican",
+          "esto",
+          "creando",
+          "la",
+          "ilusión",
+          "de",
+          "conexión",
+          "sin",
+          "sus",
+          "condiciones",
+          "estructurales.",
+          "Puedes",
+          "tener",
+          "500",
+          "contactos",
+          "y",
+          "cero",
+          "relaciones",
+          "de",
+          "flujo.",
+          "Tener",
+          "muchas",
+          "interacciones",
+          "sociales",
+          "no",
+          "garantiza",
+          "una",
+          "conexión",
+          "profunda."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            26,
+            39
+          ],
+          [
+            39,
+            51
+          ],
+          [
+            51,
+            64
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "La ilusión de conexión en la era digital.",
+          "origin": "leccion.detalles"
+        },
+        {
+          "text": "Lectura nuestra (el libro es de 1990, anterior a las redes sociales): la mayoría de las interacciones sociales modernas son el equivalente relacional del entretenimiento pasivo: consumo de presencia sin compromiso real. Las redes sociales amplifican esto creando la ilusión de conexión sin sus condiciones estructurales. Puedes tener 500 contactos y cero relaciones de flujo. Tener muchas interacciones sociales no garantiza una conexión profunda.",
+          "origin": "leccion.detalles"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              4,
+              7
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              7,
+              12
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              16,
+              19
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              23,
+              26
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              30,
+              32
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              36,
+              39
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              43,
+              46
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 51,
+            "hot": [
+              46,
+              51
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              51,
+              55
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 58,
+            "hot": [
+              55,
+              58
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 62,
+            "hot": [
+              58,
+              62
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 64,
+            "hot": [
+              62,
+              64
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "La ilusión de conexión en la era digital. Lectura nuestra (el libro es de 1990, anterior a las redes sociales): la mayoría de las interacciones sociales modernas son el equivalente relacional del entretenimiento pasivo: consumo de presencia sin compromiso real. Las redes sociales amplifican esto creando la ilusión de conexión sin sus condiciones estructurales. Puedes tener 500 contactos y cero relaciones de flujo. Tener muchas interacciones sociales no garantiza una conexión profunda."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Ampliación",
+      "view": {
+        "style": "explica",
+        "kicker": "MÁS A FONDO",
+        "tema": "El proyecto compartido como sustrato del vínculo",
+        "words": [
+          "Csikszentmihalyi",
+          "propone",
+          "que",
+          "las",
+          "familias",
+          "que",
+          "resuelven",
+          "problemas",
+          "juntas,",
+          "comparten",
+          "proyectos",
+          "creativos",
+          "o",
+          "aprenden",
+          "habilidades",
+          "conjuntamente",
+          "tienen",
+          "vínculos",
+          "más",
+          "sólidos",
+          "que",
+          "aquellas",
+          "que",
+          "simplemente",
+          "conviven.",
+          "El",
+          "proyecto",
+          "compartido",
+          "—no",
+          "el",
+          "afecto",
+          "declarado—",
+          "es",
+          "el",
+          "sustrato",
+          "del",
+          "vínculo",
+          "profundo.",
+          "Esto",
+          "tiene",
+          "implicaciones",
+          "directas",
+          "para",
+          "el",
+          "diseño",
+          "de",
+          "relaciones:",
+          "la",
+          "conexión",
+          "se",
+          "construye",
+          "haciendo",
+          "cosas",
+          "juntos,",
+          "no",
+          "hablando",
+          "sobre",
+          "la",
+          "conexión."
+        ],
+        "pages": [
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            21,
+            32
+          ],
+          [
+            32,
+            46
+          ],
+          [
+            46,
+            59
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "El proyecto compartido como sustrato del vínculo.",
+          "origin": "leccion.detalles"
+        },
+        {
+          "text": "Csikszentmihalyi propone que las familias que resuelven problemas juntas, comparten proyectos creativos o aprenden habilidades conjuntamente tienen vínculos más sólidos que aquellas que simplemente conviven. El proyecto compartido —no el afecto declarado— es el sustrato del vínculo profundo. Esto tiene implicaciones directas para el diseño de relaciones: la conexión se construye haciendo cosas juntos, no hablando sobre la conexión.",
+          "origin": "leccion.detalles"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 3,
+            "hot": [
+              0,
+              3
+            ]
+          },
+          "at_word": 7,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              3,
+              7
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              7,
+              9
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 12,
+            "hot": [
+              9,
+              12
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              16,
+              21
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              29,
+              32
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              36,
+              38
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              42,
+              46
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 50,
+            "hot": [
+              46,
+              50
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              50,
+              54
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              54,
+              59
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El proyecto compartido como sustrato del vínculo. Csikszentmihalyi propone que las familias que resuelven problemas juntas, comparten proyectos creativos o aprenden habilidades conjuntamente tienen vínculos más sólidos que aquellas que simplemente conviven. El proyecto compartido —no el afecto declarado— es el sustrato del vínculo profundo. Esto tiene implicaciones directas para el diseño de relaciones: la conexión se construye haciendo cosas juntos, no hablando sobre la conexión."
+    },
+    {
+      "kind": "c-pausa",
+      "section": "Pregunta",
+      "view": {
+        "kicker": "LO QUE PREGUNTÁBAMOS",
+        "question": "¿Por qué las relaciones cómodas sin desafío pueden degradarse según la extensión del modelo de flujo?",
+        "countdown": 0
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.444444444444445,
+      "pause_after_s": 0.0,
+      "narration": ""
+    },
+    {
+      "kind": "c-frase",
+      "section": "Respuesta",
+      "view": {
+        "style": "respuesta",
+        "kicker": "LA RESPUESTA",
+        "tema": "",
+        "words": [
+          "Porque",
+          "el",
+          "confort",
+          "sostenido",
+          "sin",
+          "crecimiento",
+          "mutuo",
+          "produce",
+          "baja",
+          "activación",
+          "y",
+          "eventualmente",
+          "aburrimiento.",
+          "Csikszentmihalyi",
+          "extiende",
+          "el",
+          "modelo",
+          "a",
+          "las",
+          "relaciones:",
+          "las",
+          "más",
+          "satisfactorias",
+          "no",
+          "son",
+          "las",
+          "más",
+          "cómodas",
+          "sino",
+          "las",
+          "que",
+          "generan",
+          "crecimiento.",
+          "Una",
+          "relación",
+          "que",
+          "solo",
+          "ofrece",
+          "confort",
+          "sin",
+          "desafío",
+          "se",
+          "vuelve",
+          "un",
+          "entorno",
+          "de",
+          "baja",
+          "activación",
+          "—",
+          "exactamente",
+          "el",
+          "estado",
+          "que",
+          "produce",
+          "aburrimiento",
+          "en",
+          "el",
+          "modelo."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            20,
+            33
+          ],
+          [
+            33,
+            45
+          ],
+          [
+            45,
+            58
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "La respuesta:",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Porque el confort sostenido sin crecimiento mutuo produce baja activación y eventualmente aburrimiento.",
+          "origin": "pregunta.opcion"
+        },
+        {
+          "text": "Csikszentmihalyi extiende el modelo a las relaciones: las más satisfactorias no son las más cómodas sino las que generan crecimiento. Una relación que solo ofrece confort sin desafío se vuelve un entorno de baja activación — exactamente el estado que produce aburrimiento en el modelo.",
+          "origin": "pregunta.explicacion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              13,
+              15
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              15,
+              20
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              28,
+              33
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 37,
+            "hot": [
+              33,
+              37
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              41,
+              45
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 49,
+            "hot": [
+              45,
+              49
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 58,
+            "hot": [
+              53,
+              58
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "La respuesta: Porque el confort sostenido sin crecimiento mutuo produce baja activación y eventualmente aburrimiento. Csikszentmihalyi extiende el modelo a las relaciones: las más satisfactorias no son las más cómodas sino las que generan crecimiento. Una relación que solo ofrece confort sin desafío se vuelve un entorno de baja activación — exactamente el estado que produce aburrimiento en el modelo."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Conexiones",
+      "view": {
+        "style": "conexion",
+        "kicker": "CONECTA CON",
+        "tema": "",
+        "words": [
+          "Conecta",
+          "con",
+          "la",
+          "investigación",
+          "de",
+          "John",
+          "Gottman",
+          "sobre",
+          "relaciones",
+          "duraderas",
+          "(la",
+          "ratio",
+          "positivo-negativo,",
+          "la",
+          "importancia",
+          "de",
+          "los",
+          "momentos",
+          "de",
+          "ruptura",
+          "y",
+          "reparación)",
+          "y",
+          "con",
+          "el",
+          "concepto",
+          "de",
+          "flow",
+          "colectivo",
+          "estudiado",
+          "en",
+          "equipos",
+          "deportivos",
+          "y",
+          "orquestas.",
+          "También",
+          "resuena",
+          "con",
+          "el",
+          "argumento",
+          "de",
+          "Fromm",
+          "en",
+          "El",
+          "Arte",
+          "de",
+          "Amar:",
+          "el",
+          "amor",
+          "como",
+          "práctica",
+          "activa,",
+          "no",
+          "como",
+          "estado",
+          "pasivo."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            24
+          ],
+          [
+            24,
+            35
+          ],
+          [
+            35,
+            47
+          ],
+          [
+            47,
+            56
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Conecta con la investigación de John Gottman sobre relaciones duraderas (la ratio positivo-negativo, la importancia de los momentos de ruptura y reparación) y con el concepto de flow colectivo estudiado en equipos deportivos y orquestas. También resuena con el argumento de Fromm en El Arte de Amar: el amor como práctica activa, no como estado pasivo.",
+          "origin": "leccion.conexion_cruzada"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              21,
+              24
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              32,
+              35
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              43,
+              47
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 51,
+            "hot": [
+              47,
+              51
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 56,
+            "hot": [
+              51,
+              56
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Conecta con la investigación de John Gottman sobre relaciones duraderas (la ratio positivo-negativo, la importancia de los momentos de ruptura y reparación) y con el concepto de flow colectivo estudiado en equipos deportivos y orquestas. También resuena con el argumento de Fromm en El Arte de Amar: el amor como práctica activa, no como estado pasivo."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Matiz",
+      "view": {
+        "style": "matiz",
+        "kicker": "EL MATIZ",
+        "tema": "",
+        "words": [
+          "Csikszentmihalyi",
+          "extiende",
+          "el",
+          "modelo",
+          "flujo-desafío",
+          "al",
+          "dominio",
+          "relacional",
+          "con",
+          "escasa",
+          "evidencia",
+          "empírica",
+          "específica.",
+          "La",
+          "afirmación",
+          "de",
+          "que",
+          "las",
+          "relaciones",
+          "desafiantes",
+          "son",
+          "más",
+          "satisfactorias",
+          "puede",
+          "confundirse",
+          "peligrosamente",
+          "con",
+          "la",
+          "justificación",
+          "de",
+          "relaciones",
+          "conflictivas",
+          "o",
+          "abusivas.",
+          "El",
+          "modelo",
+          "necesita",
+          "especificidad",
+          "sobre",
+          "el",
+          "tipo",
+          "de",
+          "desafío",
+          "relacional",
+          "que",
+          "genera",
+          "crecimiento",
+          "versus",
+          "el",
+          "que",
+          "genera",
+          "daño."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            26,
+            39
+          ],
+          [
+            39,
+            52
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "El matiz.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Csikszentmihalyi extiende el modelo flujo-desafío al dominio relacional con escasa evidencia empírica específica. La afirmación de que las relaciones desafiantes son más satisfactorias puede confundirse peligrosamente con la justificación de relaciones conflictivas o abusivas. El modelo necesita especificidad sobre el tipo de desafío relacional que genera crecimiento versus el que genera daño.",
+          "origin": "leccion.autocorreccion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 2,
+            "hot": [
+              0,
+              2
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 6,
+            "hot": [
+              2,
+              6
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              6,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              10,
+              13
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              17,
+              20
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              24,
+              26
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              30,
+              33
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              33,
+              34
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 39,
+            "hot": [
+              34,
+              39
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              43,
+              47
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 52,
+            "hot": [
+              47,
+              52
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El matiz. Csikszentmihalyi extiende el modelo flujo-desafío al dominio relacional con escasa evidencia empírica específica. La afirmación de que las relaciones desafiantes son más satisfactorias puede confundirse peligrosamente con la justificación de relaciones conflictivas o abusivas. El modelo necesita especificidad sobre el tipo de desafío relacional que genera crecimiento versus el que genera daño."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Práctica",
+      "view": {
+        "style": "practica",
+        "kicker": "PRUÉBALO",
+        "tema": "",
+        "words": [
+          "Identifica",
+          "tu",
+          "relación",
+          "más",
+          "importante.",
+          "¿Cuándo",
+          "fue",
+          "la",
+          "última",
+          "vez",
+          "que",
+          "hicieron",
+          "algo",
+          "genuinamente",
+          "nuevo",
+          "y",
+          "difícil",
+          "juntos?",
+          "Propón",
+          "un",
+          "proyecto",
+          "compartido",
+          "(no",
+          "vacaciones",
+          "—un",
+          "desafío",
+          "creativo,",
+          "intelectual",
+          "o",
+          "físico)",
+          "en",
+          "los",
+          "próximos",
+          "30",
+          "días."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            24
+          ],
+          [
+            24,
+            35
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "pieces": [
+            {
+              "t": "relaciones",
+              "tone": "info"
+            },
+            {
+              "t": "salud mental",
+              "tone": "info"
+            }
+          ],
+          "patron": "ambitos",
+          "kicker": "DÓNDE SE APLICA"
+        },
+        "fig_on": [
+          0,
+          1
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Identifica tu relación más importante. ¿Cuándo fue la última vez que hicieron algo genuinamente nuevo y difícil juntos? Propón un proyecto compartido (no vacaciones —un desafío creativo, intelectual o físico) en los próximos 30 días.",
+          "origin": "leccion.aplicacion_practica"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 5,
+            "hot": [
+              4,
+              5
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              5,
+              9
+            ]
+          },
+          "at_word": 5,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              9,
+              12
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              16,
+              18
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              22,
+              24
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              24,
+              27
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              27,
+              31
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              31,
+              35
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Identifica tu relación más importante. ¿Cuándo fue la última vez que hicieron algo genuinamente nuevo y difícil juntos? Propón un proyecto compartido (no vacaciones —un desafío creativo, intelectual o físico) en los próximos 30 días."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Repaso",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "comparar",
+          "titulo": "Flujo en las relaciones",
+          "pie": "Csikszentmihalyi desafía la visión convencional.",
+          "datos": {
+            "izq": {
+              "t": "Relaciones cómodas",
+              "tono": "mute",
+              "items": [
+                "No son las más satisfactorias a largo plazo",
+                "Cómodas pero poco exigentes"
+              ]
+            },
+            "der": {
+              "t": "Relaciones que desafían",
+              "tono": "ok",
+              "items": [
+                "Generan mayor complejidad",
+                "Conexión profunda y estructuralmente difícil"
+              ]
+            }
+          }
+        },
+        "pieces": [
+          {
+            "t": "Relaciones cómodas",
+            "d": "",
+            "items": [
+              "No son las más satisfactorias a largo plazo",
+              "Cómodas pero poco exigentes"
+            ],
+            "tone": "mute"
+          },
+          {
+            "t": "Relaciones que desafían",
+            "d": "",
+            "items": [
+              "Generan mayor complejidad",
+              "Conexión profunda y estructuralmente difícil"
+            ],
+            "tone": "ok"
+          }
+        ],
+        "order": [
+          0,
+          1
+        ],
+        "n": 2,
+        "title": "Flujo en las relaciones",
+        "kicker": "REPASO",
+        "patron": "contraste",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 2,
+        "pie": "Csikszentmihalyi desafía la visión convencional."
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.0,
+      "pause_after_s": 0.3,
+      "narration": ""
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Más ideas como esta, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Fluir",
+        "author": "Mihaly Csikszentmihalyi",
+        "recuerda": "Csikszentmihalyi extiende el modelo del flujo a las relaciones interpersonales con una observación que desafía la comprensión convencional del amor y la amistad…",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Más ideas como esta, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Más ideas como esta, en Mente Fría."
+    }
+  ],
+  "summary": "Csikszentmihalyi extiende el modelo del flujo a las relaciones interpersonales con una observación que desafía la comprensión convencional del amor y la amistad: las relaciones más satisfactorias a largo plazo no son las más cómodas sino las que generan mayor crecimiento mutuo.",
+  "tipo": "fondo",
+  "leccion_n": 6,
+  "gancho": "Csikszentmihalyi extiende el modelo del flujo a las relaciones interpersonales con una observación que desafía la comprensión convencional del amor y la amistad: las relaciones más satisfactorias a largo plazo no son las más cómodas sino las que generan mayor crecimiento mutuo.",
+  "gancho_origen": "leccion.cuerpo",
+  "arco": "",
+  "titulo_pub": "A fondo: Flujo en las relaciones",
+  "descripcion_pub": "Csikszentmihalyi extiende el modelo del flujo a las relaciones interpersonales con una observación que desafía la comprensión convencional del amor y la amistad: las relaciones más satisfactorias a largo plazo no son las más cómodas sino las que generan mayor crecimiento mutuo.\n\nEl matiz: Csikszentmihalyi extiende el modelo flujo-desafío al dominio relacional con escasa evidencia empírica específica.\n\nDel libro «Fluir», de Mihaly Csikszentmihalyi.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#neurociencia",
+    "#ciencia",
+    "#MihalyCsikszentmihalyi",
+    "#relaciones",
+    "#saludmental"
+  ],
+  "portada": {
+    "tag": "A FONDO",
+    "text": "Csikszentmihalyi extiende el modelo del flujo a las relaciones interpersonales con una observación que desafía la comprensión convencional del amor y la amistad…",
+    "tema": "Flujo en las relaciones"
+  },
+  "script_version": 3,
+  "total_words": 762,
+  "estimated_seconds": 312.6,
+  "compartir_version": 9
+}

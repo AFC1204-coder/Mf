@@ -1,0 +1,102 @@
+{
+ "titulo": "El Problema de la Inducción y los Cisnes Negros Embrionarios",
+ "duracion_s": 333.38,
+ "capitulos": [
+  [
+   "Idea",
+   0.0
+  ],
+  [
+   "Libro",
+   10.45
+  ],
+  [
+   "Pregunta",
+   14.23
+  ],
+  [
+   "Explicación",
+   20.09
+  ],
+  [
+   "Esquema",
+   124.67
+  ],
+  [
+   "Pregunta",
+   150.76
+  ],
+  [
+   "Respuesta",
+   152.98
+  ],
+  [
+   "Conexiones",
+   181.41
+  ],
+  [
+   "Matiz",
+   219.1
+  ],
+  [
+   "Práctica",
+   250.79
+  ],
+  [
+   "Pregunta",
+   285.44
+  ],
+  [
+   "Respuesta",
+   292.89
+  ],
+  [
+   "Repaso",
+   325.47
+  ],
+  [
+   "Cierre",
+   329.77
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural",
+  "edge-tts · en-US-AvaMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 192.459,
+  "voz": 54.247,
+  "transiciones": 217.148,
+  "sonidos": 1.909,
+  "codificacion": 111.578
+ },
+ "sonido": "c48f736b4c52481771b62123fa271ace7bbbfe15b608c4800d5dc9fecf94bace",
+ "miniatura": "5328aa36c8e5a09192dcac44e4ee43f3039af3fa12d616aa98b415576621682f",
+ "video": "0258135ae7dc9217f2636b6bc97f7d809ffb8c379b9bbc07acf873b031680617",
+ "instantes": [
+  2.95,
+  13.71,
+  30.57,
+  46.51,
+  58.36,
+  74.69,
+  90.34,
+  100.08,
+  114.26,
+  127.45,
+  135.75,
+  142.94,
+  161.91,
+  177.31,
+  187.89,
+  202.86,
+  218.38,
+  228.97,
+  240.04,
+  254.36,
+  270.42,
+  281.8,
+  298.7,
+  317.36
+ ]
+}

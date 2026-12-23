@@ -1,0 +1,5095 @@
+{
+  "key": "fondo-02-el-problema-de-la-induccion-y-los-cisnes-neg",
+  "kind": "pieza",
+  "format": "fondo",
+  "title": "El Problema de la Inducción y los Cisnes Negros Embrionarios",
+  "number": 0,
+  "total": 8,
+  "book_id": "8ef29386-e514-4f97-a8e8-291c71660320",
+  "book_title": "Fooled by Randomness",
+  "book_author": "Nassim Nicholas Taleb",
+  "eje": "Psicología y Conducta",
+  "lesson_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Idea",
+      "view": {
+        "style": "idea",
+        "kicker": "A FONDO",
+        "tema": "El Problema de la Inducción y los Cisnes Negros…",
+        "words": [
+          "La",
+          "inducción",
+          "funciona",
+          "hasta",
+          "que",
+          "deja",
+          "de",
+          "funcionar.",
+          "El",
+          "pavo",
+          "que",
+          "fue",
+          "alimentado",
+          "cada",
+          "día",
+          "durante",
+          "mil",
+          "días",
+          "descubre",
+          "en",
+          "el",
+          "día",
+          "mil",
+          "uno",
+          "que",
+          "su",
+          "modelo",
+          "era",
+          "peligrosamente",
+          "incompleto."
+        ],
+        "pages": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            19
+          ],
+          [
+            19,
+            30
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto.",
+          "origin": "leccion.cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              16,
+              19
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              27,
+              30
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "DEL LIBRO",
+        "title": "Fooled by Randomness",
+        "author": "Nassim Nicholas Taleb",
+        "eje": "Psicología y Conducta",
+        "indice": [
+          "La idea",
+          "Una pregunta",
+          "La explicación",
+          "El esquema",
+          "Otros autores",
+          "El matiz",
+          "Qué probar"
+        ],
+        "indice_rotulo": "EN ESTE VÍDEO"
+      },
+      "parts": [
+        {
+          "text": "Del libro Fooled by Randomness, de Nassim Nicholas Taleb.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Fooled by Randomness, de Nassim Nicholas Taleb."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Pregunta",
+      "view": {
+        "style": "pregunta",
+        "kicker": "ANTES DE EMPEZAR",
+        "tema": "",
+        "words": [
+          "¿Qué",
+          "distingue",
+          "al",
+          "pavo",
+          "del",
+          "estadístico",
+          "bien",
+          "calibrado?"
+        ],
+        "pages": [
+          [
+            0,
+            8
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "¿Qué distingue al pavo del estadístico bien calibrado?",
+          "origin": "pregunta.texto"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.15,
+      "narration": "¿Qué distingue al pavo del estadístico bien calibrado?"
+    },
+    {
+      "kind": "c-pausa",
+      "section": "Pregunta",
+      "view": {
+        "kicker": "PIÉNSALO",
+        "question": "¿Qué distingue al pavo del estadístico bien calibrado?",
+        "countdown": 3
+      },
+      "parts": [],
+      "beats": [
+        {
+          "patch": {
+            "countdown": 2
+          },
+          "at_word": null,
+          "at_s": 1.0
+        },
+        {
+          "patch": {
+            "countdown": 1
+          },
+          "at_word": null,
+          "at_s": 2.0
+        }
+      ],
+      "hold_s": 3.0,
+      "pause_after_s": 0.0,
+      "narration": ""
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El Problema de la Inducción y los Cisnes Negros…",
+        "words": [
+          "El",
+          "capítulo",
+          "epistemológico",
+          "más",
+          "denso",
+          "del",
+          "libro",
+          "es",
+          "el",
+          "que",
+          "Taleb",
+          "dedica",
+          "al",
+          "problema",
+          "de",
+          "la",
+          "inducción",
+          "—",
+          "la",
+          "limitación",
+          "filosófica",
+          "fundamental",
+          "del",
+          "aprendizaje",
+          "por",
+          "experiencia",
+          "que",
+          "David",
+          "Hume",
+          "articuló",
+          "en",
+          "el",
+          "siglo",
+          "XVIII",
+          "y",
+          "que",
+          "Taleb",
+          "convierte",
+          "en",
+          "herramienta",
+          "de",
+          "análisis",
+          "financiero",
+          "y",
+          "de",
+          "vida."
+        ],
+        "pages": [
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            18,
+            27
+          ],
+          [
+            27,
+            37
+          ],
+          [
+            37,
+            46
+          ]
+        ],
+        "page": 0,
+        "shown": 3,
+        "hot": [
+          0,
+          3
+        ],
+        "fig": {
+          "title": "El problema de la inducción en Taleb",
+          "pieces": [
+            {
+              "t": "Aprendemos de la experiencia",
+              "tone": "a"
+            },
+            {
+              "t": "Limitación filosófica fundamental",
+              "tone": "a"
+            },
+            {
+              "t": "Taleb lo convierte en herramienta",
+              "tone": "a"
+            },
+            {
+              "t": "Cisnes negros embrionarios",
+              "tone": "mal"
+            }
+          ],
+          "patron": "cadena"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El capítulo epistemológico más denso del libro es el que Taleb dedica al problema de la inducción — la limitación filosófica fundamental del aprendizaje por experiencia que David Hume articuló en el siglo XVIII y que Taleb convierte en herramienta de análisis financiero y de vida.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              3,
+              7
+            ]
+          },
+          "at_word": 3,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              7,
+              9
+            ]
+          },
+          "at_word": 7,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 13,
+            "hot": [
+              9,
+              13
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              13,
+              18
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ],
+            "fig_on": [
+              1
+            ],
+            "fig_act": 1
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              22,
+              27
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 31,
+            "hot": [
+              27,
+              31
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 35,
+            "hot": [
+              31,
+              35
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 37,
+            "hot": [
+              35,
+              37
+            ],
+            "fig_on": [
+              1,
+              2
+            ],
+            "fig_act": 2
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 46,
+            "hot": [
+              41,
+              46
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El capítulo epistemológico más denso del libro es el que Taleb dedica al problema de la inducción — la limitación filosófica fundamental del aprendizaje por experiencia que David Hume articuló en el siglo XVIII y que Taleb convierte en herramienta de análisis financiero y de vida."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El Problema de la Inducción y los Cisnes Negros…",
+        "words": [
+          "El",
+          "problema",
+          "de",
+          "la",
+          "inducción",
+          "es",
+          "simple",
+          "en",
+          "su",
+          "formulación:",
+          "ningún",
+          "número",
+          "de",
+          "observaciones",
+          "confirma",
+          "una",
+          "ley",
+          "universal,",
+          "pero",
+          "una",
+          "sola",
+          "observación",
+          "la",
+          "refuta.",
+          "Taleb",
+          "lo",
+          "ilustrará",
+          "en",
+          "su",
+          "libro",
+          "posterior,",
+          "El",
+          "Cisne",
+          "Negro,",
+          "con",
+          "un",
+          "pavo:",
+          "alimentado",
+          "cada",
+          "día",
+          "durante",
+          "1000",
+          "días,",
+          "desarrolla",
+          "la",
+          "expectativa",
+          "inductiva",
+          "de",
+          "que",
+          "mañana",
+          "también",
+          "será",
+          "alimentado",
+          "—",
+          "y",
+          "acierta",
+          "cada",
+          "uno",
+          "de",
+          "esos",
+          "días.",
+          "El",
+          "día",
+          "1001",
+          "es",
+          "el",
+          "día",
+          "de",
+          "Acción",
+          "de",
+          "Gracias.",
+          "La",
+          "inducción",
+          "funciona",
+          "hasta",
+          "que",
+          "deja",
+          "de",
+          "funcionar,",
+          "y",
+          "la",
+          "frecuencia",
+          "pasada",
+          "de",
+          "su",
+          "funcionamiento",
+          "no",
+          "proporciona",
+          "información",
+          "sobre",
+          "cuándo",
+          "dejará",
+          "de",
+          "funcionar."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            24,
+            34
+          ],
+          [
+            34,
+            43
+          ],
+          [
+            43,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            71
+          ],
+          [
+            71,
+            79
+          ],
+          [
+            79,
+            87
+          ],
+          [
+            87,
+            94
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "El problema de la inducción en Taleb",
+          "pieces": [
+            {
+              "t": "Aprendemos de la experiencia",
+              "tone": "a"
+            },
+            {
+              "t": "Limitación filosófica fundamental",
+              "tone": "a"
+            },
+            {
+              "t": "Taleb lo convierte en herramienta",
+              "tone": "a"
+            },
+            {
+              "t": "Cisnes negros embrionarios",
+              "tone": "mal"
+            }
+          ],
+          "patron": "cadena"
+        },
+        "fig_on": [
+          1,
+          2
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El problema de la inducción es simple en su formulación: ningún número de observaciones confirma una ley universal, pero una sola observación la refuta. Taleb lo ilustrará en su libro posterior, El Cisne Negro, con un pavo: alimentado cada día durante 1000 días, desarrolla la expectativa inductiva de que mañana también será alimentado — y acierta cada uno de esos días. El día 1001 es el día de Acción de Gracias. La inducción funciona hasta que deja de funcionar, y la frecuencia pasada de su funcionamiento no proporciona información sobre cuándo dejará de funcionar.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 24,
+            "hot": [
+              22,
+              24
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 28,
+            "hot": [
+              24,
+              28
+            ]
+          },
+          "at_word": 24,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 31,
+            "hot": [
+              28,
+              31
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 34,
+            "hot": [
+              31,
+              34
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 37,
+            "hot": [
+              34,
+              37
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 43,
+            "hot": [
+              41,
+              43
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 46,
+            "hot": [
+              43,
+              46
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 51,
+            "hot": [
+              46,
+              51
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 54,
+            "hot": [
+              51,
+              54
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 58,
+            "hot": [
+              54,
+              58
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 61,
+            "hot": [
+              58,
+              61
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 69,
+            "hot": [
+              65,
+              69
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 71,
+            "hot": [
+              69,
+              71
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 75,
+            "hot": [
+              71,
+              75
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 79,
+            "hot": [
+              75,
+              79
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 83,
+            "hot": [
+              79,
+              83
+            ]
+          },
+          "at_word": 79,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 87,
+            "hot": [
+              83,
+              87
+            ]
+          },
+          "at_word": 83,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 90,
+            "hot": [
+              87,
+              90
+            ]
+          },
+          "at_word": 87,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 94,
+            "hot": [
+              90,
+              94
+            ]
+          },
+          "at_word": 90,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El problema de la inducción es simple en su formulación: ningún número de observaciones confirma una ley universal, pero una sola observación la refuta. Taleb lo ilustrará en su libro posterior, El Cisne Negro, con un pavo: alimentado cada día durante 1000 días, desarrolla la expectativa inductiva de que mañana también será alimentado — y acierta cada uno de esos días. El día 1001 es el día de Acción de Gracias. La inducción funciona hasta que deja de funcionar, y la frecuencia pasada de su funcionamiento no proporciona información sobre cuándo dejará de funcionar."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El Problema de la Inducción y los Cisnes Negros…",
+        "words": [
+          "Taleb",
+          "extiende",
+          "este",
+          "análisis",
+          "a",
+          "los",
+          "mercados",
+          "financieros",
+          "con",
+          "una",
+          "precisión",
+          "que",
+          "en",
+          "2001",
+          "parecía",
+          "teórica",
+          "y",
+          "en",
+          "2008",
+          "resultó",
+          "ser",
+          "descripción",
+          "exacta:",
+          "los",
+          "modelos",
+          "de",
+          "riesgo",
+          "de",
+          "los",
+          "grandes",
+          "bancos",
+          "estaban",
+          "calibrados",
+          "con",
+          "datos",
+          "históricos",
+          "que",
+          "excluían",
+          "los",
+          "eventos",
+          "extremos",
+          "porque",
+          "estos",
+          "eran",
+          "estadísticamente",
+          "raros.",
+          "Los",
+          "gestores",
+          "de",
+          "riesgo",
+          "habían",
+          "observado",
+          "que",
+          "sus",
+          "modelos",
+          "funcionaban",
+          "durante",
+          "años",
+          "y",
+          "habían",
+          "concluido",
+          "inductivamente",
+          "que",
+          "seguirían",
+          "funcionando.",
+          "Los",
+          "cisnes",
+          "negros",
+          "que",
+          "describía",
+          "Taleb",
+          "en",
+          "2001",
+          "materializaron",
+          "en",
+          "2008",
+          "con",
+          "una",
+          "precisión",
+          "que",
+          "convirtió",
+          "el",
+          "libro",
+          "de",
+          "curiosidad",
+          "intelectual",
+          "en",
+          "texto",
+          "de",
+          "cabecera",
+          "de",
+          "la",
+          "gestión",
+          "de",
+          "riesgo."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            38,
+            46
+          ],
+          [
+            46,
+            56
+          ],
+          [
+            56,
+            65
+          ],
+          [
+            65,
+            75
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            85,
+            95
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "El problema de la inducción en Taleb",
+          "pieces": [
+            {
+              "t": "Aprendemos de la experiencia",
+              "tone": "a"
+            },
+            {
+              "t": "Limitación filosófica fundamental",
+              "tone": "a"
+            },
+            {
+              "t": "Taleb lo convierte en herramienta",
+              "tone": "a"
+            },
+            {
+              "t": "Cisnes negros embrionarios",
+              "tone": "mal"
+            }
+          ],
+          "patron": "cadena"
+        },
+        "fig_on": [
+          1,
+          2
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Taleb extiende este análisis a los mercados financieros con una precisión que en 2001 parecía teórica y en 2008 resultó ser descripción exacta: los modelos de riesgo de los grandes bancos estaban calibrados con datos históricos que excluían los eventos extremos porque estos eran estadísticamente raros. Los gestores de riesgo habían observado que sus modelos funcionaban durante años y habían concluido inductivamente que seguirían funcionando. Los cisnes negros que describía Taleb en 2001 materializaron en 2008 con una precisión que convirtió el libro de curiosidad intelectual en texto de cabecera de la gestión de riesgo.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              14,
+              19
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              27,
+              29
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              33,
+              38
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 46,
+            "hot": [
+              42,
+              46
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 50,
+            "hot": [
+              46,
+              50
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 54,
+            "hot": [
+              50,
+              54
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 56,
+            "hot": [
+              54,
+              56
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 63,
+            "hot": [
+              60,
+              63
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 65,
+            "hot": [
+              63,
+              65
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 69,
+            "hot": [
+              65,
+              69
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 73,
+            "hot": [
+              69,
+              73
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 75,
+            "hot": [
+              73,
+              75
+            ]
+          },
+          "at_word": 73,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 79,
+            "hot": [
+              75,
+              79
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 83,
+            "hot": [
+              79,
+              83
+            ]
+          },
+          "at_word": 79,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 85,
+            "hot": [
+              83,
+              85
+            ]
+          },
+          "at_word": 83,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 89,
+            "hot": [
+              85,
+              89
+            ]
+          },
+          "at_word": 85,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 93,
+            "hot": [
+              89,
+              93
+            ]
+          },
+          "at_word": 89,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 95,
+            "hot": [
+              93,
+              95
+            ]
+          },
+          "at_word": 93,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Taleb extiende este análisis a los mercados financieros con una precisión que en 2001 parecía teórica y en 2008 resultó ser descripción exacta: los modelos de riesgo de los grandes bancos estaban calibrados con datos históricos que excluían los eventos extremos porque estos eran estadísticamente raros. Los gestores de riesgo habían observado que sus modelos funcionaban durante años y habían concluido inductivamente que seguirían funcionando. Los cisnes negros que describía Taleb en 2001 materializaron en 2008 con una precisión que convirtió el libro de curiosidad intelectual en texto de cabecera de la gestión de riesgo."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El Problema de la Inducción y los Cisnes Negros…",
+        "words": [
+          "La",
+          "distinción",
+          "crucial",
+          "entre",
+          "el",
+          "pavo",
+          "y",
+          "el",
+          "estadístico",
+          "es",
+          "la",
+          "consciencia",
+          "del",
+          "límite",
+          "de",
+          "la",
+          "inducción:",
+          "el",
+          "pavo",
+          "no",
+          "sabe",
+          "que",
+          "su",
+          "modelo",
+          "puede",
+          "fallar;",
+          "el",
+          "estadístico",
+          "bien",
+          "calibrado",
+          "sabe",
+          "que",
+          "su",
+          "modelo",
+          "es",
+          "una",
+          "aproximación",
+          "que",
+          "fallará",
+          "bajo",
+          "condiciones",
+          "fuera",
+          "de",
+          "su",
+          "dominio",
+          "de",
+          "calibración.",
+          "La",
+          "consciencia",
+          "del",
+          "límite",
+          "no",
+          "elimina",
+          "el",
+          "riesgo",
+          "—",
+          "no",
+          "hay",
+          "forma",
+          "de",
+          "conocer",
+          "el",
+          "día",
+          "de",
+          "Acción",
+          "de",
+          "Gracias",
+          "antes",
+          "de",
+          "que",
+          "llegue",
+          "—",
+          "pero",
+          "cambia",
+          "radicalmente",
+          "la",
+          "actitud",
+          "ante",
+          "la",
+          "incertidumbre",
+          "residual."
+        ],
+        "pages": [
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            17,
+            26
+          ],
+          [
+            26,
+            35
+          ],
+          [
+            35,
+            44
+          ],
+          [
+            44,
+            53
+          ],
+          [
+            53,
+            62
+          ],
+          [
+            62,
+            72
+          ],
+          [
+            72,
+            81
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "El problema de la inducción en Taleb",
+          "pieces": [
+            {
+              "t": "Aprendemos de la experiencia",
+              "tone": "a"
+            },
+            {
+              "t": "Limitación filosófica fundamental",
+              "tone": "a"
+            },
+            {
+              "t": "Taleb lo convierte en herramienta",
+              "tone": "a"
+            },
+            {
+              "t": "Cisnes negros embrionarios",
+              "tone": "mal"
+            }
+          ],
+          "patron": "cadena"
+        },
+        "fig_on": [
+          1,
+          2
+        ],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "La distinción crucial entre el pavo y el estadístico es la consciencia del límite de la inducción: el pavo no sabe que su modelo puede fallar; el estadístico bien calibrado sabe que su modelo es una aproximación que fallará bajo condiciones fuera de su dominio de calibración. La consciencia del límite no elimina el riesgo — no hay forma de conocer el día de Acción de Gracias antes de que llegue — pero cambia radicalmente la actitud ante la incertidumbre residual.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 9,
+            "hot": [
+              4,
+              9
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 13,
+            "hot": [
+              9,
+              13
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              21,
+              26
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 35,
+            "hot": [
+              30,
+              35
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 44,
+            "hot": [
+              39,
+              44
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 47,
+            "hot": [
+              44,
+              47
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 51,
+            "hot": [
+              47,
+              51
+            ]
+          },
+          "at_word": 47,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 53,
+            "hot": [
+              51,
+              53
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 56,
+            "hot": [
+              53,
+              56
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 62,
+            "hot": [
+              60,
+              62
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 66,
+            "hot": [
+              62,
+              66
+            ]
+          },
+          "at_word": 62,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 70,
+            "hot": [
+              66,
+              70
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 72,
+            "hot": [
+              70,
+              72
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 76,
+            "hot": [
+              72,
+              76
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 81,
+            "hot": [
+              76,
+              81
+            ]
+          },
+          "at_word": 76,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "La distinción crucial entre el pavo y el estadístico es la consciencia del límite de la inducción: el pavo no sabe que su modelo puede fallar; el estadístico bien calibrado sabe que su modelo es una aproximación que fallará bajo condiciones fuera de su dominio de calibración. La consciencia del límite no elimina el riesgo — no hay forma de conocer el día de Acción de Gracias antes de que llegue — pero cambia radicalmente la actitud ante la incertidumbre residual."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El problema de la inducción en Taleb",
+          "pie": "Hume lo articuló en el siglo XVIII.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "Aprendemos de la experiencia",
+                "d": "Y generalizamos"
+              },
+              {
+                "t": "Limitación filosófica fundamental",
+                "d": "La observó David Hume"
+              },
+              {
+                "t": "Taleb lo convierte en herramienta",
+                "d": "De análisis financiero y de vida"
+              },
+              {
+                "t": "Cisnes negros embrionarios",
+                "d": "Lo no visto en la muestra",
+                "tono": "mal"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "Aprendemos de la experiencia",
+            "d": "Y generalizamos",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Limitación filosófica fundamental",
+            "d": "La observó David Hume",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Taleb lo convierte en herramienta",
+            "d": "De análisis financiero y de vida",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Cisnes negros embrionarios",
+            "d": "Lo no visto en la muestra",
+            "items": [],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El problema de la inducción en Taleb",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "titulo",
+        "active": -1,
+        "shown": 0
+      },
+      "parts": [
+        {
+          "text": "En una imagen: El problema de la inducción en Taleb.",
+          "origin": "plantilla+esquema.titulo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "shown": 1
+          },
+          "at_word": null,
+          "at_s": 0.7
+        },
+        {
+          "patch": {
+            "shown": 2
+          },
+          "at_word": null,
+          "at_s": 1.25
+        },
+        {
+          "patch": {
+            "shown": 3
+          },
+          "at_word": null,
+          "at_s": 1.8
+        },
+        {
+          "patch": {
+            "shown": 4
+          },
+          "at_word": null,
+          "at_s": 2.35
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "En una imagen: El problema de la inducción en Taleb."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El problema de la inducción en Taleb",
+          "pie": "Hume lo articuló en el siglo XVIII.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "Aprendemos de la experiencia",
+                "d": "Y generalizamos"
+              },
+              {
+                "t": "Limitación filosófica fundamental",
+                "d": "La observó David Hume"
+              },
+              {
+                "t": "Taleb lo convierte en herramienta",
+                "d": "De análisis financiero y de vida"
+              },
+              {
+                "t": "Cisnes negros embrionarios",
+                "d": "Lo no visto en la muestra",
+                "tono": "mal"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "Aprendemos de la experiencia",
+            "d": "Y generalizamos",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Limitación filosófica fundamental",
+            "d": "La observó David Hume",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Taleb lo convierte en herramienta",
+            "d": "De análisis financiero y de vida",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Cisnes negros embrionarios",
+            "d": "Lo no visto en la muestra",
+            "items": [],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El problema de la inducción en Taleb",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pieza",
+        "active": 0,
+        "shown": 1
+      },
+      "parts": [
+        {
+          "text": "Aprendemos de la experiencia.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Y generalizamos.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Aprendemos de la experiencia. Y generalizamos."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El problema de la inducción en Taleb",
+          "pie": "Hume lo articuló en el siglo XVIII.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "Aprendemos de la experiencia",
+                "d": "Y generalizamos"
+              },
+              {
+                "t": "Limitación filosófica fundamental",
+                "d": "La observó David Hume"
+              },
+              {
+                "t": "Taleb lo convierte en herramienta",
+                "d": "De análisis financiero y de vida"
+              },
+              {
+                "t": "Cisnes negros embrionarios",
+                "d": "Lo no visto en la muestra",
+                "tono": "mal"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "Aprendemos de la experiencia",
+            "d": "Y generalizamos",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Limitación filosófica fundamental",
+            "d": "La observó David Hume",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Taleb lo convierte en herramienta",
+            "d": "De análisis financiero y de vida",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Cisnes negros embrionarios",
+            "d": "Lo no visto en la muestra",
+            "items": [],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El problema de la inducción en Taleb",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pieza",
+        "active": 1,
+        "shown": 2
+      },
+      "parts": [
+        {
+          "text": "Limitación filosófica fundamental.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "La observó David Hume.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Limitación filosófica fundamental. La observó David Hume."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El problema de la inducción en Taleb",
+          "pie": "Hume lo articuló en el siglo XVIII.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "Aprendemos de la experiencia",
+                "d": "Y generalizamos"
+              },
+              {
+                "t": "Limitación filosófica fundamental",
+                "d": "La observó David Hume"
+              },
+              {
+                "t": "Taleb lo convierte en herramienta",
+                "d": "De análisis financiero y de vida"
+              },
+              {
+                "t": "Cisnes negros embrionarios",
+                "d": "Lo no visto en la muestra",
+                "tono": "mal"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "Aprendemos de la experiencia",
+            "d": "Y generalizamos",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Limitación filosófica fundamental",
+            "d": "La observó David Hume",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Taleb lo convierte en herramienta",
+            "d": "De análisis financiero y de vida",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Cisnes negros embrionarios",
+            "d": "Lo no visto en la muestra",
+            "items": [],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El problema de la inducción en Taleb",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pieza",
+        "active": 2,
+        "shown": 3
+      },
+      "parts": [
+        {
+          "text": "Taleb lo convierte en herramienta.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "De análisis financiero y de vida.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Taleb lo convierte en herramienta. De análisis financiero y de vida."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El problema de la inducción en Taleb",
+          "pie": "Hume lo articuló en el siglo XVIII.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "Aprendemos de la experiencia",
+                "d": "Y generalizamos"
+              },
+              {
+                "t": "Limitación filosófica fundamental",
+                "d": "La observó David Hume"
+              },
+              {
+                "t": "Taleb lo convierte en herramienta",
+                "d": "De análisis financiero y de vida"
+              },
+              {
+                "t": "Cisnes negros embrionarios",
+                "d": "Lo no visto en la muestra",
+                "tono": "mal"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "Aprendemos de la experiencia",
+            "d": "Y generalizamos",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Limitación filosófica fundamental",
+            "d": "La observó David Hume",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Taleb lo convierte en herramienta",
+            "d": "De análisis financiero y de vida",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Cisnes negros embrionarios",
+            "d": "Lo no visto en la muestra",
+            "items": [],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El problema de la inducción en Taleb",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pieza",
+        "active": 3,
+        "shown": 4
+      },
+      "parts": [
+        {
+          "text": "Cisnes negros embrionarios.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Lo no visto en la muestra.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Cisnes negros embrionarios. Lo no visto en la muestra."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El problema de la inducción en Taleb",
+          "pie": "Hume lo articuló en el siglo XVIII.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "Aprendemos de la experiencia",
+                "d": "Y generalizamos"
+              },
+              {
+                "t": "Limitación filosófica fundamental",
+                "d": "La observó David Hume"
+              },
+              {
+                "t": "Taleb lo convierte en herramienta",
+                "d": "De análisis financiero y de vida"
+              },
+              {
+                "t": "Cisnes negros embrionarios",
+                "d": "Lo no visto en la muestra",
+                "tono": "mal"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "Aprendemos de la experiencia",
+            "d": "Y generalizamos",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Limitación filosófica fundamental",
+            "d": "La observó David Hume",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Taleb lo convierte en herramienta",
+            "d": "De análisis financiero y de vida",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Cisnes negros embrionarios",
+            "d": "Lo no visto en la muestra",
+            "items": [],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El problema de la inducción en Taleb",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 4,
+        "pie": "Hume lo articuló en el siglo XVIII."
+      },
+      "parts": [
+        {
+          "text": "Hume lo articuló en el siglo XVIII.",
+          "origin": "esquema.pie"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 3.2,
+      "narration": "Hume lo articuló en el siglo XVIII."
+    },
+    {
+      "kind": "c-pausa",
+      "section": "Pregunta",
+      "view": {
+        "kicker": "LO QUE PREGUNTÁBAMOS",
+        "question": "¿Qué distingue al pavo del estadístico bien calibrado?",
+        "countdown": 0
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 2.2222222222222223,
+      "pause_after_s": 0.0,
+      "narration": ""
+    },
+    {
+      "kind": "c-frase",
+      "section": "Respuesta",
+      "view": {
+        "style": "respuesta",
+        "kicker": "LA RESPUESTA",
+        "tema": "",
+        "words": [
+          "La",
+          "consciencia",
+          "del",
+          "límite",
+          "de",
+          "la",
+          "inducción:",
+          "el",
+          "estadístico",
+          "sabe",
+          "que",
+          "su",
+          "modelo",
+          "es",
+          "una",
+          "aproximación",
+          "que",
+          "fallará",
+          "bajo",
+          "condiciones",
+          "fuera",
+          "de",
+          "su",
+          "dominio",
+          "de",
+          "calibración.",
+          "La",
+          "distinción",
+          "crucial",
+          "es",
+          "la",
+          "consciencia",
+          "del",
+          "límite:",
+          "el",
+          "pavo",
+          "no",
+          "sabe",
+          "que",
+          "su",
+          "modelo",
+          "puede",
+          "fallar;",
+          "el",
+          "estadístico",
+          "calibrado",
+          "sí",
+          "lo",
+          "sabe.",
+          "Esta",
+          "consciencia",
+          "no",
+          "elimina",
+          "el",
+          "riesgo",
+          "ni",
+          "permite",
+          "predecir",
+          "el",
+          "día",
+          "de",
+          "Acción",
+          "de",
+          "Gracias,",
+          "pero",
+          "cambia",
+          "radicalmente",
+          "la",
+          "actitud",
+          "ante",
+          "la",
+          "incertidumbre",
+          "residual",
+          "—",
+          "desde",
+          "la",
+          "confianza",
+          "ciega",
+          "a",
+          "la",
+          "preparación",
+          "para",
+          "el",
+          "fallo",
+          "del",
+          "modelo."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            26,
+            34
+          ],
+          [
+            34,
+            43
+          ],
+          [
+            43,
+            54
+          ],
+          [
+            54,
+            64
+          ],
+          [
+            64,
+            74
+          ],
+          [
+            74,
+            86
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "La respuesta:",
+          "origin": "plantilla"
+        },
+        {
+          "text": "La consciencia del límite de la inducción: el estadístico sabe que su modelo es una aproximación que fallará bajo condiciones fuera de su dominio de calibración.",
+          "origin": "pregunta.opcion"
+        },
+        {
+          "text": "La distinción crucial es la consciencia del límite: el pavo no sabe que su modelo puede fallar; el estadístico calibrado sí lo sabe. Esta consciencia no elimina el riesgo ni permite predecir el día de Acción de Gracias, pero cambia radicalmente la actitud ante la incertidumbre residual — desde la confianza ciega a la preparación para el fallo del modelo.",
+          "origin": "pregunta.explicacion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              4,
+              7
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              7,
+              12
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              16,
+              20
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 24,
+            "hot": [
+              20,
+              24
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              24,
+              26
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              30,
+              34
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 38,
+            "hot": [
+              34,
+              38
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 43,
+            "hot": [
+              38,
+              43
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 47,
+            "hot": [
+              43,
+              47
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 49,
+            "hot": [
+              47,
+              49
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 54,
+            "hot": [
+              49,
+              54
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 58,
+            "hot": [
+              54,
+              58
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 62,
+            "hot": [
+              58,
+              62
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 64,
+            "hot": [
+              62,
+              64
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 68,
+            "hot": [
+              64,
+              68
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 74,
+            "hot": [
+              72,
+              74
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 76,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 82,
+            "hot": [
+              78,
+              82
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 86,
+            "hot": [
+              82,
+              86
+            ]
+          },
+          "at_word": 84,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "La respuesta: La consciencia del límite de la inducción: el estadístico sabe que su modelo es una aproximación que fallará bajo condiciones fuera de su dominio de calibración. La distinción crucial es la consciencia del límite: el pavo no sabe que su modelo puede fallar; el estadístico calibrado sí lo sabe. Esta consciencia no elimina el riesgo ni permite predecir el día de Acción de Gracias, pero cambia radicalmente la actitud ante la incertidumbre residual — desde la confianza ciega a la preparación para el fallo del modelo."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Conexiones",
+      "view": {
+        "style": "conexion",
+        "kicker": "CONECTA CON",
+        "tema": "",
+        "words": [
+          "El",
+          "problema",
+          "de",
+          "la",
+          "inducción",
+          "aplicado",
+          "a",
+          "los",
+          "mercados",
+          "conecta",
+          "con",
+          "Deutsch",
+          "(El",
+          "Comienzo",
+          "del",
+          "Infinito):",
+          "Deutsch",
+          "argumenta",
+          "que",
+          "el",
+          "conocimiento",
+          "crece",
+          "mediante",
+          "conjeturas",
+          "audaces",
+          "y",
+          "refutaciones,",
+          "no",
+          "mediante",
+          "inducción",
+          "acumulativa",
+          "—",
+          "exactamente",
+          "la",
+          "epistemología",
+          "de",
+          "Popper",
+          "que",
+          "Taleb",
+          "implementa",
+          "en",
+          "el",
+          "análisis",
+          "financiero.",
+          "Ambos",
+          "son",
+          "popperianos",
+          "aplicados:",
+          "Deutsch",
+          "en",
+          "filosofía",
+          "de",
+          "la",
+          "ciencia,",
+          "Taleb",
+          "en",
+          "gestión",
+          "de",
+          "riesgo.",
+          "Schwartz",
+          "(The",
+          "Art",
+          "of",
+          "the",
+          "Long",
+          "View)",
+          "añade",
+          "la",
+          "dimensión",
+          "práctica",
+          "de",
+          "la",
+          "planificación",
+          "por",
+          "escenarios",
+          "como",
+          "método",
+          "para",
+          "anticipar",
+          "las",
+          "condiciones",
+          "bajo",
+          "las",
+          "que",
+          "el",
+          "modelo",
+          "inductivo",
+          "actual",
+          "fallaría",
+          "—",
+          "los",
+          "escenarios",
+          "de",
+          "Schwartz",
+          "son",
+          "explicitaciones",
+          "sistemáticas",
+          "de",
+          "los",
+          "cisnes",
+          "negros",
+          "embrionarios",
+          "que",
+          "Taleb",
+          "describe."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            27
+          ],
+          [
+            27,
+            40
+          ],
+          [
+            40,
+            54
+          ],
+          [
+            54,
+            67
+          ],
+          [
+            67,
+            80
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            90,
+            98
+          ],
+          [
+            98,
+            105
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "El problema de la inducción aplicado a los mercados conecta con Deutsch (El Comienzo del Infinito): Deutsch argumenta que el conocimiento crece mediante conjeturas audaces y refutaciones, no mediante inducción acumulativa — exactamente la epistemología de Popper que Taleb implementa en el análisis financiero. Ambos son popperianos aplicados: Deutsch en filosofía de la ciencia, Taleb en gestión de riesgo. Schwartz (The Art of the Long View) añade la dimensión práctica de la planificación por escenarios como método para anticipar las condiciones bajo las que el modelo inductivo actual fallaría — los escenarios de Schwartz son explicitaciones sistemáticas de los cisnes negros embrionarios que Taleb describe.",
+          "origin": "leccion.conexion_cruzada"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              13,
+              16
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              16,
+              20
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              20,
+              23
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              27,
+              31
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              31,
+              35
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 40,
+            "hot": [
+              35,
+              40
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 48,
+            "hot": [
+              44,
+              48
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 52,
+            "hot": [
+              48,
+              52
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 54,
+            "hot": [
+              52,
+              54
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 58,
+            "hot": [
+              54,
+              58
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 59,
+            "hot": [
+              58,
+              59
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 63,
+            "hot": [
+              59,
+              63
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 67,
+            "hot": [
+              63,
+              67
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 71,
+            "hot": [
+              67,
+              71
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 75,
+            "hot": [
+              71,
+              75
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 80,
+            "hot": [
+              75,
+              80
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 84,
+            "hot": [
+              80,
+              84
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 88,
+            "hot": [
+              84,
+              88
+            ]
+          },
+          "at_word": 84,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 90,
+            "hot": [
+              88,
+              90
+            ]
+          },
+          "at_word": 88,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 94,
+            "hot": [
+              90,
+              94
+            ]
+          },
+          "at_word": 90,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 98,
+            "hot": [
+              94,
+              98
+            ]
+          },
+          "at_word": 94,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 102,
+            "hot": [
+              98,
+              102
+            ]
+          },
+          "at_word": 98,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 105,
+            "hot": [
+              102,
+              105
+            ]
+          },
+          "at_word": 102,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El problema de la inducción aplicado a los mercados conecta con Deutsch (El Comienzo del Infinito): Deutsch argumenta que el conocimiento crece mediante conjeturas audaces y refutaciones, no mediante inducción acumulativa — exactamente la epistemología de Popper que Taleb implementa en el análisis financiero. Ambos son popperianos aplicados: Deutsch en filosofía de la ciencia, Taleb en gestión de riesgo. Schwartz (The Art of the Long View) añade la dimensión práctica de la planificación por escenarios como método para anticipar las condiciones bajo las que el modelo inductivo actual fallaría — los escenarios de Schwartz son explicitaciones sistemáticas de los cisnes negros embrionarios que Taleb describe."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Matiz",
+      "view": {
+        "style": "matiz",
+        "kicker": "EL MATIZ",
+        "tema": "",
+        "words": [
+          "Taleb",
+          "presenta",
+          "el",
+          "problema",
+          "de",
+          "la",
+          "inducción",
+          "como",
+          "si",
+          "su",
+          "solución",
+          "práctica",
+          "fuera",
+          "más",
+          "clara",
+          "de",
+          "lo",
+          "que",
+          "es.",
+          "Reconocer",
+          "que",
+          "el",
+          "modelo",
+          "inductivo",
+          "puede",
+          "fallar",
+          "no",
+          "proporciona",
+          "orientación",
+          "sobre",
+          "cuándo",
+          "fallará",
+          "ni",
+          "sobre",
+          "cómo",
+          "ajustar",
+          "el",
+          "comportamiento",
+          "ante",
+          "esa",
+          "posibilidad",
+          "—",
+          "excepto",
+          "en",
+          "la",
+          "forma",
+          "muy",
+          "general",
+          "de",
+          "mantener",
+          "exposición",
+          "asimétrica.",
+          "La",
+          "prescripción",
+          "de",
+          "asumir",
+          "que",
+          "los",
+          "eventos",
+          "de",
+          "cola",
+          "ocurrirán",
+          "más",
+          "frecuentemente",
+          "de",
+          "lo",
+          "que",
+          "los",
+          "modelos",
+          "predicen",
+          "es",
+          "correcta",
+          "en",
+          "dirección",
+          "pero",
+          "difícil",
+          "de",
+          "implementar",
+          "sin",
+          "incurrir",
+          "en",
+          "costes",
+          "de",
+          "cobertura",
+          "que",
+          "eliminan",
+          "los",
+          "retornos",
+          "del",
+          "portfolio",
+          "en",
+          "los",
+          "períodos",
+          "normales,",
+          "que",
+          "son",
+          "la",
+          "mayor",
+          "parte",
+          "del",
+          "tiempo."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            26,
+            38
+          ],
+          [
+            38,
+            52
+          ],
+          [
+            52,
+            64
+          ],
+          [
+            64,
+            76
+          ],
+          [
+            76,
+            88
+          ],
+          [
+            88,
+            101
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "El matiz.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Taleb presenta el problema de la inducción como si su solución práctica fuera más clara de lo que es. Reconocer que el modelo inductivo puede fallar no proporciona orientación sobre cuándo fallará ni sobre cómo ajustar el comportamiento ante esa posibilidad — excepto en la forma muy general de mantener exposición asimétrica. La prescripción de asumir que los eventos de cola ocurrirán más frecuentemente de lo que los modelos predicen es correcta en dirección pero difícil de implementar sin incurrir en costes de cobertura que eliminan los retornos del portfolio en los períodos normales, que son la mayor parte del tiempo.",
+          "origin": "leccion.autocorreccion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              17,
+              19
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 26,
+            "hot": [
+              23,
+              26
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              26,
+              29
+            ]
+          },
+          "at_word": 28,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 31,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 38,
+            "hot": [
+              33,
+              38
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              42,
+              46
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 50,
+            "hot": [
+              46,
+              50
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 52,
+            "hot": [
+              50,
+              52
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 56,
+            "hot": [
+              52,
+              56
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 62,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 68,
+            "hot": [
+              64,
+              68
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 70,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 76,
+            "hot": [
+              72,
+              76
+            ]
+          },
+          "at_word": 74,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 80,
+            "hot": [
+              76,
+              80
+            ]
+          },
+          "at_word": 78,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 84,
+            "hot": [
+              80,
+              84
+            ]
+          },
+          "at_word": 82,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 88,
+            "hot": [
+              84,
+              88
+            ]
+          },
+          "at_word": 86,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 92,
+            "hot": [
+              88,
+              92
+            ]
+          },
+          "at_word": 90,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 94,
+            "hot": [
+              92,
+              94
+            ]
+          },
+          "at_word": 94,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 98,
+            "hot": [
+              94,
+              98
+            ]
+          },
+          "at_word": 96,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 101,
+            "hot": [
+              98,
+              101
+            ]
+          },
+          "at_word": 100,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El matiz. Taleb presenta el problema de la inducción como si su solución práctica fuera más clara de lo que es. Reconocer que el modelo inductivo puede fallar no proporciona orientación sobre cuándo fallará ni sobre cómo ajustar el comportamiento ante esa posibilidad — excepto en la forma muy general de mantener exposición asimétrica. La prescripción de asumir que los eventos de cola ocurrirán más frecuentemente de lo que los modelos predicen es correcta en dirección pero difícil de implementar sin incurrir en costes de cobertura que eliminan los retornos del portfolio en los períodos normales, que son la mayor parte del tiempo."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Práctica",
+      "view": {
+        "style": "practica",
+        "kicker": "PRUÉBALO",
+        "tema": "",
+        "words": [
+          "Identifica",
+          "en",
+          "tu",
+          "área",
+          "de",
+          "mayor",
+          "confianza",
+          "—",
+          "donde",
+          "tienes",
+          "más",
+          "experiencia",
+          "y",
+          "más",
+          "éxito",
+          "pasado",
+          "—",
+          "el",
+          "equivalente",
+          "del",
+          "día",
+          "de",
+          "Acción",
+          "de",
+          "Gracias:",
+          "¿qué",
+          "evento",
+          "o",
+          "cambio",
+          "de",
+          "condiciones",
+          "invalidaría",
+          "el",
+          "modelo",
+          "que",
+          "has",
+          "construido",
+          "inductivamente?",
+          "No",
+          "para",
+          "paralizarte",
+          "ante",
+          "la",
+          "incertidumbre",
+          "sino",
+          "para",
+          "calibrar",
+          "cuánta",
+          "de",
+          "tu",
+          "confianza",
+          "actual",
+          "descansa",
+          "sobre",
+          "la",
+          "continuidad",
+          "de",
+          "condiciones",
+          "que",
+          "podrían",
+          "cambiar.",
+          "En",
+          "los",
+          "mercados",
+          "financieros",
+          "esto",
+          "se",
+          "llama",
+          "análisis",
+          "de",
+          "escenario",
+          "de",
+          "cola;",
+          "en",
+          "la",
+          "vida",
+          "personal",
+          "se",
+          "llama",
+          "planificación",
+          "de",
+          "contingencia.",
+          "La",
+          "pregunta",
+          "de",
+          "Taleb:",
+          "¿has",
+          "pensado",
+          "explícitamente",
+          "en",
+          "los",
+          "escenarios",
+          "que",
+          "refutarían",
+          "tu",
+          "modelo,",
+          "o",
+          "solo",
+          "en",
+          "los",
+          "que",
+          "lo",
+          "confirman?"
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            25
+          ],
+          [
+            25,
+            38
+          ],
+          [
+            38,
+            51
+          ],
+          [
+            51,
+            61
+          ],
+          [
+            61,
+            73
+          ],
+          [
+            73,
+            82
+          ],
+          [
+            82,
+            96
+          ],
+          [
+            96,
+            103
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Identifica en tu área de mayor confianza — donde tienes más experiencia y más éxito pasado — el equivalente del día de Acción de Gracias: ¿qué evento o cambio de condiciones invalidaría el modelo que has construido inductivamente? No para paralizarte ante la incertidumbre sino para calibrar cuánta de tu confianza actual descansa sobre la continuidad de condiciones que podrían cambiar. En los mercados financieros esto se llama análisis de escenario de cola; en la vida personal se llama planificación de contingencia. La pregunta de Taleb: ¿has pensado explícitamente en los escenarios que refutarían tu modelo, o solo en los que lo confirman?",
+          "origin": "leccion.aplicacion_practica"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              8,
+              13
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              29,
+              32
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 36,
+            "hot": [
+              32,
+              36
+            ]
+          },
+          "at_word": 32,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 38,
+            "hot": [
+              36,
+              38
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              42,
+              46
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 51,
+            "hot": [
+              46,
+              51
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              51,
+              55
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 58,
+            "hot": [
+              55,
+              58
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              58,
+              61
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 61,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 69,
+            "hot": [
+              65,
+              69
+            ]
+          },
+          "at_word": 65,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 73,
+            "hot": [
+              69,
+              73
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 77,
+            "hot": [
+              73,
+              77
+            ]
+          },
+          "at_word": 73,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 82,
+            "hot": [
+              77,
+              82
+            ]
+          },
+          "at_word": 77,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 86,
+            "hot": [
+              82,
+              86
+            ]
+          },
+          "at_word": 82,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 89,
+            "hot": [
+              86,
+              89
+            ]
+          },
+          "at_word": 86,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 93,
+            "hot": [
+              89,
+              93
+            ]
+          },
+          "at_word": 89,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 96,
+            "hot": [
+              93,
+              96
+            ]
+          },
+          "at_word": 93,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 100,
+            "hot": [
+              96,
+              100
+            ]
+          },
+          "at_word": 96,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 103,
+            "hot": [
+              100,
+              103
+            ]
+          },
+          "at_word": 100,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Identifica en tu área de mayor confianza — donde tienes más experiencia y más éxito pasado — el equivalente del día de Acción de Gracias: ¿qué evento o cambio de condiciones invalidaría el modelo que has construido inductivamente? No para paralizarte ante la incertidumbre sino para calibrar cuánta de tu confianza actual descansa sobre la continuidad de condiciones que podrían cambiar. En los mercados financieros esto se llama análisis de escenario de cola; en la vida personal se llama planificación de contingencia. La pregunta de Taleb: ¿has pensado explícitamente en los escenarios que refutarían tu modelo, o solo en los que lo confirman?"
+    },
+    {
+      "kind": "c-frase",
+      "section": "Pregunta",
+      "view": {
+        "style": "pregunta",
+        "kicker": "OTRA COMPROBACIÓN",
+        "tema": "",
+        "words": [
+          "¿Cómo",
+          "conecta",
+          "Taleb",
+          "el",
+          "problema",
+          "de",
+          "la",
+          "inducción",
+          "con",
+          "la",
+          "crisis",
+          "financiera",
+          "de",
+          "2008?"
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "¿Cómo conecta Taleb el problema de la inducción con la crisis financiera de 2008?",
+          "origin": "pregunta.texto"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              12,
+              14
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.15,
+      "narration": "¿Cómo conecta Taleb el problema de la inducción con la crisis financiera de 2008?"
+    },
+    {
+      "kind": "c-pausa",
+      "section": "Pregunta",
+      "view": {
+        "kicker": "PIÉNSALO",
+        "question": "¿Cómo conecta Taleb el problema de la inducción con la crisis financiera de 2008?",
+        "countdown": 3
+      },
+      "parts": [],
+      "beats": [
+        {
+          "patch": {
+            "countdown": 2
+          },
+          "at_word": null,
+          "at_s": 1.0
+        },
+        {
+          "patch": {
+            "countdown": 1
+          },
+          "at_word": null,
+          "at_s": 2.0
+        }
+      ],
+      "hold_s": 3.0,
+      "pause_after_s": 0.0,
+      "narration": ""
+    },
+    {
+      "kind": "c-frase",
+      "section": "Respuesta",
+      "view": {
+        "style": "respuesta",
+        "kicker": "LA RESPUESTA",
+        "tema": "",
+        "words": [
+          "Los",
+          "modelos",
+          "de",
+          "riesgo",
+          "bancario",
+          "estaban",
+          "calibrados",
+          "con",
+          "datos",
+          "históricos",
+          "que",
+          "excluían",
+          "eventos",
+          "extremos,",
+          "y",
+          "los",
+          "gestores",
+          "concluyeron",
+          "inductivamente",
+          "que",
+          "seguirían",
+          "funcionando",
+          "—",
+          "hasta",
+          "que",
+          "no",
+          "lo",
+          "hicieron.",
+          "Los",
+          "modelos",
+          "de",
+          "riesgo",
+          "bancario",
+          "excluían",
+          "eventos",
+          "extremos",
+          "por",
+          "ser",
+          "estadísticamente",
+          "raros,",
+          "y",
+          "los",
+          "gestores",
+          "habían",
+          "observado",
+          "que",
+          "funcionaban",
+          "durante",
+          "años",
+          "—",
+          "inducción",
+          "clásica.",
+          "Taleb",
+          "describió",
+          "este",
+          "mecanismo",
+          "en",
+          "2001",
+          "como",
+          "vulnerabilidad",
+          "teórica;",
+          "en",
+          "2008",
+          "materializó",
+          "como",
+          "descripción",
+          "exacta,",
+          "convirtiendo",
+          "el",
+          "libro",
+          "de",
+          "curiosidad",
+          "intelectual",
+          "en",
+          "texto",
+          "de",
+          "cabecera",
+          "de",
+          "gestión",
+          "de",
+          "riesgo."
+        ],
+        "pages": [
+          [
+            0,
+            14
+          ],
+          [
+            14,
+            28
+          ],
+          [
+            28,
+            40
+          ],
+          [
+            40,
+            52
+          ],
+          [
+            52,
+            61
+          ],
+          [
+            61,
+            67
+          ],
+          [
+            67,
+            81
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "La respuesta:",
+          "origin": "plantilla"
+        },
+        {
+          "text": "Los modelos de riesgo bancario estaban calibrados con datos históricos que excluían eventos extremos, y los gestores concluyeron inductivamente que seguirían funcionando — hasta que no lo hicieron.",
+          "origin": "pregunta.opcion"
+        },
+        {
+          "text": "Los modelos de riesgo bancario excluían eventos extremos por ser estadísticamente raros, y los gestores habían observado que funcionaban durante años — inducción clásica. Taleb describió este mecanismo en 2001 como vulnerabilidad teórica; en 2008 materializó como descripción exacta, convirtiendo el libro de curiosidad intelectual en texto de cabecera de gestión de riesgo.",
+          "origin": "pregunta.explicacion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              4,
+              7
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              7,
+              11
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 14,
+            "hot": [
+              11,
+              14
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              18,
+              21
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              21,
+              23
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 28,
+            "hot": [
+              23,
+              28
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 32,
+            "hot": [
+              28,
+              32
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              32,
+              35
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 40,
+            "hot": [
+              35,
+              40
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 44,
+            "hot": [
+              40,
+              44
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 47,
+            "hot": [
+              44,
+              47
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 50,
+            "hot": [
+              47,
+              50
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 52,
+            "hot": [
+              50,
+              52
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 56,
+            "hot": [
+              52,
+              56
+            ]
+          },
+          "at_word": 54,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              56,
+              61
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 65,
+            "hot": [
+              61,
+              65
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 67,
+            "hot": [
+              65,
+              67
+            ]
+          },
+          "at_word": 67,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 71,
+            "hot": [
+              67,
+              71
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 74,
+            "hot": [
+              71,
+              74
+            ]
+          },
+          "at_word": 73,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 78,
+            "hot": [
+              74,
+              78
+            ]
+          },
+          "at_word": 76,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 81,
+            "hot": [
+              78,
+              81
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "La respuesta: Los modelos de riesgo bancario estaban calibrados con datos históricos que excluían eventos extremos, y los gestores concluyeron inductivamente que seguirían funcionando — hasta que no lo hicieron. Los modelos de riesgo bancario excluían eventos extremos por ser estadísticamente raros, y los gestores habían observado que funcionaban durante años — inducción clásica. Taleb describió este mecanismo en 2001 como vulnerabilidad teórica; en 2008 materializó como descripción exacta, convirtiendo el libro de curiosidad intelectual en texto de cabecera de gestión de riesgo."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Repaso",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El problema de la inducción en Taleb",
+          "pie": "Hume lo articuló en el siglo XVIII.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "Aprendemos de la experiencia",
+                "d": "Y generalizamos"
+              },
+              {
+                "t": "Limitación filosófica fundamental",
+                "d": "La observó David Hume"
+              },
+              {
+                "t": "Taleb lo convierte en herramienta",
+                "d": "De análisis financiero y de vida"
+              },
+              {
+                "t": "Cisnes negros embrionarios",
+                "d": "Lo no visto en la muestra",
+                "tono": "mal"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "Aprendemos de la experiencia",
+            "d": "Y generalizamos",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Limitación filosófica fundamental",
+            "d": "La observó David Hume",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Taleb lo convierte en herramienta",
+            "d": "De análisis financiero y de vida",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Cisnes negros embrionarios",
+            "d": "Lo no visto en la muestra",
+            "items": [],
+            "tone": "mal"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El problema de la inducción en Taleb",
+        "kicker": "REPASO",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 4,
+        "pie": "Hume lo articuló en el siglo XVIII."
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.0,
+      "pause_after_s": 0.3,
+      "narration": ""
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Más ideas como esta, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Fooled by Randomness",
+        "author": "Nassim Nicholas Taleb",
+        "recuerda": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto.",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Más ideas como esta, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Más ideas como esta, en Mente Fría."
+    }
+  ],
+  "summary": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto.",
+  "tipo": "fondo",
+  "leccion_n": 2,
+  "gancho": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto.",
+  "gancho_origen": "leccion.cita_memorable",
+  "arco": "",
+  "titulo_pub": "A fondo: El Problema de la Inducción y los Cisnes Negros Embrionarios",
+  "descripcion_pub": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto.\n\nEl matiz: Taleb presenta el problema de la inducción como si su solución práctica fuera más clara de lo que es.\n\nDel libro «Fooled by Randomness», de Nassim Nicholas Taleb.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#psicología",
+    "#comportamiento",
+    "#NassimNicholasTaleb"
+  ],
+  "portada": {
+    "tag": "A FONDO",
+    "text": "La inducción funciona hasta que deja de funcionar. El pavo que fue alimentado cada día durante mil días descubre en el día mil uno que su modelo era peligrosamente incompleto.",
+    "tema": "El Problema de la Inducción y los Cisnes Negros…"
+  },
+  "script_version": 3,
+  "total_words": 916,
+  "estimated_seconds": 333.5,
+  "compartir_version": 9
+}

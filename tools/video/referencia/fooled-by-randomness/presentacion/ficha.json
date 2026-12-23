@@ -1,0 +1,61 @@
+{
+ "titulo": "Fooled by Randomness",
+ "duracion_s": 133.46,
+ "capitulos": [
+  [
+   "Libro",
+   0.0
+  ],
+  [
+   "Mapa",
+   10.05
+  ],
+  [
+   "Ideas",
+   19.76
+  ],
+  [
+   "Cierre",
+   121.4
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 26.823,
+  "voz": 13.972,
+  "transiciones": 24.236,
+  "sonidos": 0.775,
+  "codificacion": 42.48
+ },
+ "sonido": "b35aab4f5f0131eb0b9c11f34c90205d1e160c22118c21313e1ac0fc4f421a24",
+ "miniatura": "c41ae89252e82a64cf51cd704ba2ecd5dd01145f88e23fc83ceb2d79b638a623",
+ "video": "6c6ce91a58e7baa1b2a1759822525e8c4ab55b372131458c852e27e9a8f1dc34",
+ "instantes": [
+  2.85,
+  5.65,
+  11.47,
+  13.14,
+  17.45,
+  23.29,
+  27.05,
+  34.1,
+  41.26,
+  44.72,
+  52.03,
+  55.34,
+  61.78,
+  70.31,
+  73.5,
+  82.88,
+  89.14,
+  93.24,
+  100.9,
+  103.8,
+  111.02,
+  120.73,
+  122.77,
+  128.65
+ ]
+}

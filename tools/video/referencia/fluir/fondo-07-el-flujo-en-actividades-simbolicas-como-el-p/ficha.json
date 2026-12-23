@@ -1,0 +1,82 @@
+{
+ "titulo": "El flujo en actividades simbólicas — cómo el pensamiento abstracto puede generar estados óptimos",
+ "duracion_s": 194.48,
+ "capitulos": [
+  [
+   "Idea",
+   0.0
+  ],
+  [
+   "Libro",
+   11.41
+  ],
+  [
+   "Explicación",
+   14.43
+  ],
+  [
+   "Esquema",
+   82.43
+  ],
+  [
+   "Conexiones",
+   106.72
+  ],
+  [
+   "Matiz",
+   136.05
+  ],
+  [
+   "Práctica",
+   164.08
+  ],
+  [
+   "Repaso",
+   186.57
+  ],
+  [
+   "Cierre",
+   190.87
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural",
+  "edge-tts · en-US-AvaMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 121.332,
+  "voz": 24.017,
+  "transiciones": 113.267,
+  "sonidos": 1.313,
+  "codificacion": 63.799
+ },
+ "sonido": "2b0ce7c587f28bdda3e9692dea31b86feb5a99e0e75b9a61524afe433edd9f71",
+ "miniatura": "44721bff78336c9b98b743c06682dd475b79f83fdc288403c8a7e8151515833b",
+ "video": "01add7acb2ad54b4c9a15d18f9afbc703c6ed7655341356ee40be84893da3bcf",
+ "instantes": [
+  3.51,
+  10.79,
+  19.38,
+  29.24,
+  38.38,
+  47.54,
+  56.93,
+  64.78,
+  73.46,
+  81.66,
+  86.44,
+  91.27,
+  96.42,
+  103.3,
+  115.31,
+  123.75,
+  131.97,
+  136.66,
+  146.51,
+  155.56,
+  163.36,
+  173.04,
+  178.71,
+  185.85
+ ]
+}
