@@ -2,6 +2,8 @@
 
 16 de diciembre de 2026 · Fase 1 parcial · Base `claude/video-compartible` en `7e37217ed6db1fad70f05fe8af55d50207742927`.
 
+> **Actualización del 23 de diciembre de 2026.** Las entregas 0 a 5 están hechas; ver la sección 6. Lo que sigue es el diagnóstico de partida y se conserva como estaba.
+
 **Primera prioridad.** Vincular cada decisión editorial y cada escucha al material exacto que se va a publicar. El sistema puede aceptar una escucha antigua. La prueba descrita abajo lo reproduce. No hay evidencia de que se haya publicado una pieza incorrecta.
 
 **Decisión pendiente.** Completar la referencia de Drive con acceso al corpus, Edge y Chromium antes de modificar el generador. No empezar la fase 2 sin aprobación del dueño. Este documento es el único cambio en Git.
@@ -105,6 +107,61 @@ Fijar primero el mismo equipo, versión de navegador, ffmpeg, voz, modelo local,
 La prueba histórica de DISEÑO-COMPARTIBLE.md produjo 280 piezas en otra máquina y con otra selección. No usarla como denominador. Tras validar los tres libros, ejecutar en fase 3 diez libros reales con la misma selección de referencia antes y después, entregar el HTML y la tabla completa, y dejar la publicación desactivada.
 
 **Decisiones del dueño.** Recomiendo validar inicialmente presentación vertical y fondos horizontales, conservar las versiones antiguas en cuarentena sin borrado automático y exigir revisión expresa de las dudas pendientes de Drive antes de habilitar su cola. Si se necesitan también fondos verticales, incluirlos en ambas mediciones desde el principio.
+
+## 6. Hecho y medido, 23 de diciembre de 2026
+
+Rama `claude/funny-brown-gz9q2u`. Máquina de la nube con 4 núcleos y 15 GB de memoria, Chromium 1 por núcleo, ffmpeg 6.1.1, voz Edge y Whisper `small`.
+
+| Entrega | Qué hay ahora | Cómo se comprobó |
+|---|---|---|
+| 0 · Referencia | `referencia.py` y `referencia/`: Drive, Fluir y Fooled by Randomness tal como salían (guion, subtítulos, huella del sonido, 24 fotogramas y tiempos) | Mover el instante de los fotogramas 0,9 s se detecta en 14 de 24 celdas |
+| 1 · Verificación | `revision.py` y `vigencia.py`: el informe vale para un texto exacto, frase a frase. La escucha y la subida, para un archivo exacto (SHA-256) | Mismo tamaño con otro contenido y lección corregida tras su informe dejan de valer |
+| 2 · Audio | Una grabación que falla conserva la anterior, marcada como desactualizada si lo está | Fallos inyectados en cada paso |
+| 3 · Lote | `cli lote libros.txt`, se corta y se retoma | Prueba automática que corta en cada pieza y en cada paso, y dos cortes en seco (`kill -9`) y uno ordenado en el lote real |
+| 4 · Selección | El registro solo admite piezas elegidas hoy: quedan 290 filas y 258 pasan a `publicados-apartadas.csv` con su motivo. `retirada` en `seleccion.csv` quita una lección de todas las piezas | Ninguna fila del registro queda fuera de la selección de hoy |
+| 5 · Velocidad | Tabla de abajo | Guion, subtítulos y sonido idénticos a la referencia, y los mismos fotogramas |
+| 6 · Página | `index.html` de cada lote | Enlaces comprobados, también con vídeos que cambiaron |
+| 6 · Esquemas | Regla nueva para rótulos partidos, **apagada** hasta el visto bueno (`ROTULOS_PARTIDOS`) | 15 rótulos más encendidos en los libros de la cola (281 → 296 de 560). Revisados uno a uno, sin error |
+| 7 · Publicación | `subir_youtube` simula salvo que se pida `--subir` | Prueba con la red cortada: cero llamadas |
+
+### Render
+
+*Drive*, `fondo-03`, 246 s de vídeo, voz en caché, tres pasadas alternas sin otra carga:
+
+| Fase | Antes (mediana) | Ahora (mediana) |
+|---|---|---|
+| Captura | 127,6 s | 23,5 s |
+| Transiciones y codificación | 215,5 s | 48,8 s |
+| Voz y sonidos | 3,2 s | 3,0 s |
+| **Total** | **348 s** | **75 s** |
+
+De dónde salía el tiempo: comprimir en PNG cada fotograma de transición para que ffmpeg lo abriera después, convertir el color 30 veces por segundo en imágenes quietas, y capturar con cuatro pestañas de un solo Chrome, que dibujan por turnos.
+
+### Escucha
+
+Al medir apareció un fallo que ya estaba: con siete segundos de voz en silencio, el reconocedor inventaba unas palabras en el hueco y el vídeo pasaba. Ahora una frase dudosa solo se acepta si se oyen al menos siete de cada diez de sus palabras, en su sitio. Las escuchas con el criterio anterior dejan de valer. Además, solo se vuelve a oír el tramo dudoso: ese vídeo pasa de 154 a 75 s.
+
+### Lote real de diez libros
+
+`python -m tools.video.cli lote tools/video/lotes/2026-12-23-prueba.txt`: 40 piezas; 33 listas y 7 esperando una decisión sobre sus hechos. Se cortó tres veces (dos con `kill -9`, una de forma ordenada) y se siguió con la misma orden. Como mucho se repitió la pieza que estaba a medias. Relanzado al final sin cambios: 0 locuciones, 0 vídeos, 0 escuchas, 20 s.
+
+| | Antes | Ahora |
+|---|---|---|
+| Render de las 8 piezas comunes con la referencia, sin contar la voz (28 min de vídeo) | 2.364 s | 568 s (4,2 veces menos) |
+| Render de las 33 piezas (114 min de vídeo) | no se midió | 2.260 s |
+| Escucha de las 33 piezas | no se midió | 1.241 s |
+| Pruebas | 268 | 346 |
+
+La voz estaba ya en caché. Grabarla por primera vez se suma a esos tiempos y depende del servicio. Los tiempos de «antes» de esta tabla se tomaron con algo de carga ajena; la medida limpia es la de *Drive* `fondo-03`.
+
+Las 8 piezas comunes son iguales a la referencia en guion, subtítulos, sonido y fotogramas. Las otras 3 de la referencia no se generan hoy: `fondo-07` de *Fluir* y `fondo-02` de *Fooled by Randomness* esperan una decisión, y la presentación de este último incluía una lección retirada.
+
+### Lo que no está comprobado
+
+- La escucha solo señala huecos de seis palabras o más. El criterio nuevo se probó silenciando siete segundos en dos vídeos, no con todos los tipos de fallo.
+- La revisión de hechos de este lote se hizo con resúmenes de búsqueda, sin abrir los libros.
+- Las pruebas de JavaScript no se ejecutaron en esta máquina. No se tocó ese código.
+- La subida real a YouTube no se ha probado, solo su simulación.
 
 ## Adenda · piloto editorial, 16 de diciembre
 
