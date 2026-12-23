@@ -2,7 +2,7 @@
 
 16 de diciembre de 2026 · Fase 1 parcial · Base `claude/video-compartible` en `7e37217ed6db1fad70f05fe8af55d50207742927`.
 
-> **Actualización del 23 de diciembre de 2026.** Las entregas 0 a 5 están hechas; ver la sección 6. Lo que sigue es el diagnóstico de partida y se conserva como estaba.
+> **Actualización del 23 de diciembre de 2026.** Las entregas 0 a 6 están hechas y de la 7, la simulación; ver la sección 6. Lo que sigue es el diagnóstico de partida y se conserva como estaba.
 
 **Primera prioridad.** Vincular cada decisión editorial y cada escucha al material exacto que se va a publicar. El sistema puede aceptar una escucha antigua. La prueba descrita abajo lo reproduce. No hay evidencia de que se haya publicado una pieza incorrecta.
 
@@ -118,10 +118,10 @@ Rama `claude/funny-brown-gz9q2u`. Máquina de la nube con 4 núcleos y 15 GB de 
 | 1 · Verificación | `revision.py` y `vigencia.py`: el informe vale para un texto exacto, frase a frase. La escucha y la subida, para un archivo exacto (SHA-256) | Mismo tamaño con otro contenido y lección corregida tras su informe dejan de valer |
 | 2 · Audio | Una grabación que falla conserva la anterior, marcada como desactualizada si lo está | Fallos inyectados en cada paso |
 | 3 · Lote | `cli lote libros.txt`, se corta y se retoma | Prueba automática que corta en cada pieza y en cada paso, y dos cortes en seco (`kill -9`) y uno ordenado en el lote real |
-| 4 · Selección | El registro solo admite piezas elegidas hoy: quedan 290 filas y 258 pasan a `publicados-apartadas.csv` con su motivo. `retirada` en `seleccion.csv` quita una lección de todas las piezas | Ninguna fila del registro queda fuera de la selección de hoy |
+| 4 · Selección | El registro solo admite piezas elegidas hoy: quedan 289 filas y 259 pasan a `publicados-apartadas.csv` con su motivo. `retirada` en `seleccion.csv` quita una lección de todas las piezas | Ninguna fila del registro queda fuera de la selección de hoy |
 | 5 · Velocidad | Tabla de abajo | Guion, subtítulos y sonido idénticos a la referencia, y los mismos fotogramas |
 | 6 · Página | `index.html` de cada lote | Enlaces comprobados, también con vídeos que cambiaron |
-| 6 · Esquemas | Regla nueva para rótulos partidos, **apagada** hasta el visto bueno (`ROTULOS_PARTIDOS`) | 15 rótulos más encendidos en los libros de la cola (281 → 296 de 560). Revisados uno a uno, sin error |
+| 6 · Esquemas | Regla nueva para rótulos partidos (`ROTULOS_PARTIDOS`), activada el 23 de diciembre con el visto bueno del dueño. Cambia 12 vídeos a fondo de la cola, ninguno del lote de prueba | 15 rótulos más encendidos en los libros de la cola (281 → 296 de 560). Revisados uno a uno, sin error |
 | 7 · Publicación | `subir_youtube` simula salvo que se pida `--subir` | Prueba con la red cortada: cero llamadas |
 
 ### Render

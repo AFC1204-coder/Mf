@@ -1,0 +1,17 @@
+[
+ {
+  "tabla": "lecciones",
+  "id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+  "campo": "cuerpo",
+  "libro": "Why We Sleep",
+  "sustituciones": [
+   {
+    "antes": "Un baño caliente paradójicamente ayuda porque eleva temporalmente la temperatura periférica, que al enfriarse después activa los mecanismos de inicio del sueño.",
+    "despues": "Un baño caliente paradójicamente ayuda porque lleva sangre a la superficie de la piel: al salir, el cuerpo pierde calor por ahí y la temperatura central baja, lo que facilita el inicio del sueño."
+   }
+  ],
+  "motivo": "ERROR del informe: lo que favorece el sueño es la bajada de la temperatura central, no que se enfríe la piel.",
+  "verificado": "Revisor independiente, veredicto OK con resúmenes de PubMed (doi 10.1016/j.smrv.2019.04.008, 10.1152/ajpregu.2000.278.3.R741, 10.1016/j.csm.2004.12.009). No se pudo leer el libro.",
+  "fecha": "2026-12-23"
+ }
+]

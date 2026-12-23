@@ -594,9 +594,9 @@ def donde_nombra(titulo: str, tokens: list[str]) -> int | None:
     return None
 
 
-# Rótulos partidos («Trampa: inversión de prioridad», «Dos planos (lectura nuestra)»). Cambia lo que se ve, así que espera
-# el visto bueno del dueño sobre fotogramas de antes y después. Con False, todo queda exactamente como estaba.
-ROTULOS_PARTIDOS = False
+# Rótulos partidos («Trampa: inversión de prioridad», «Dos planos (lectura nuestra)»). El dueño dio el visto bueno el
+# 23 de diciembre de 2026 sobre fotogramas de antes y después. Con False, los esquemas se iluminan como antes.
+ROTULOS_PARTIDOS = True
 
 
 def donde_nombra_pieza(titulos: list[str], j: int, tokens: list[str], partidos: bool | None = None) -> int | None:
