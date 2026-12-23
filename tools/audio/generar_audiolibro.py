@@ -13,6 +13,11 @@ Salida:
 
 La huella del texto (`h`) se calcula igual aquí y en `lib/audio.js`: si la lección cambia después de grabarla, la app
 deja de usar ese audio (ya no dice lo mismo que el texto) hasta que se vuelva a generar.
+
+Una grabación que falla nunca se lleva por delante la anterior: el MP3 nuevo se monta aparte y solo ocupa su sitio cuando
+está entero. Si falla, se conservan el archivo y su línea del índice, con `"desactualizado": true` si el texto o la receta
+de voz ya son otros. Cuando los audios viven fuera (R2), lo recién grabado espera en `por_subir` y pasa a `lecciones` al
+subirlo (`subir_r2`): hasta entonces la app no puede creer que el audio de allí ya dice el texto nuevo.
 """
 
 from __future__ import annotations
@@ -20,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -116,6 +122,19 @@ def _duracion(mp3: Path) -> float:
     return float(res.stdout.strip())
 
 
+def montar_entero(partes: list[list[Path]], out_mp3: Path, etiquetas: dict[str, str], esperado: float) -> float:
+    """Monta el MP3 aparte y solo lo pone en su sitio si dura lo que debe: lo que hubiera antes no se toca hasta entonces."""
+    parcial = out_mp3.with_name(f".{out_mp3.stem}.parcial.mp3")
+    try:
+        dur = montar(partes, parcial, etiquetas)
+        if abs(dur - esperado) > TOLERANCIA_S:
+            raise RuntimeError(f"el montaje dura {dur:.1f} s y sus locuciones suman {esperado:.1f} s")
+        os.replace(parcial, out_mp3)
+        return dur
+    finally:
+        parcial.unlink(missing_ok=True)
+
+
 def montar(partes: list[list[Path]], out_mp3: Path, etiquetas: dict[str, str] | None = None) -> float:
     """Une las locuciones con una pausa corta entre párrafos y una más larga entre partes. MP3 mono de 48 kbps."""
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
@@ -156,9 +175,9 @@ def unir(mp3s: list[Path], out_mp3: Path) -> None:
 # ───────────────────────── índice ─────────────────────────
 
 
-def leer_indice(ruta: Path = INDICE) -> dict[str, Any]:
+def leer_indice(ruta: Path | None = None) -> dict[str, Any]:
     try:
-        d = json.loads(ruta.read_text(encoding="utf-8"))
+        d = json.loads((INDICE if ruta is None else ruta).read_text(encoding="utf-8"))
         if isinstance(d, dict) and isinstance(d.get("lecciones"), dict):
             return d
     except (ValueError, OSError):
@@ -166,18 +185,21 @@ def leer_indice(ruta: Path = INDICE) -> dict[str, Any]:
     return {"v": VERSION, "base": "audio/", "lecciones": {}}
 
 
-def escribir_indice(indice: dict[str, Any], ruta: Path = INDICE) -> None:
+def escribir_indice(indice: dict[str, Any], ruta: Path | None = None) -> None:
+    ruta = INDICE if ruta is None else ruta
     indice["v"], indice["base"] = VERSION, indice.get("base") or "audio/"
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(json.dumps(indice, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def anotar(leccion_id: str | None, entrada: dict[str, Any] | None, ruta: Path = INDICE, base: str | None = None) -> None:
+def anotar(leccion_id: str | None, entrada: dict[str, Any] | None, ruta: Path | None = None, base: str | None = None, por_subir: bool = False) -> None:
     """Apunta (o borra, con None) una lección en el índice del disco sin tocar las demás; con `base`, cambia dónde
-    viven los audios (y entonces `leccion_id` puede ser None).
+    viven los audios (y entonces `leccion_id` puede ser None). Con `por_subir`, la apunta como grabada aquí y aún no
+    subida: su línea de `lecciones` se queda como estaba. Apuntarla en `lecciones` la quita de `por_subir`.
 
     Se relee el índice cada vez para que dos tandas a la vez, con libros distintos, no se pisen.
     """
+    ruta = INDICE if ruta is None else ruta
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with open(ruta.with_suffix(".lock"), "w") as cerrojo:
         try:
@@ -191,11 +213,27 @@ def anotar(leccion_id: str | None, entrada: dict[str, Any] | None, ruta: Path = 
             en_disco["base"] = base
         if leccion_id is None:
             pass
-        elif entrada is None:
-            en_disco["lecciones"].pop(leccion_id, None)
+        elif por_subir:
+            en_disco.setdefault("por_subir", {})[leccion_id] = entrada
         else:
-            en_disco["lecciones"][leccion_id] = entrada
+            (en_disco.get("por_subir") or {}).pop(leccion_id, None)
+            if entrada is None:
+                en_disco["lecciones"].pop(leccion_id, None)
+            else:
+                en_disco["lecciones"][leccion_id] = entrada
+        if not en_disco.get("por_subir"):
+            en_disco.pop("por_subir", None)
         escribir_indice(en_disco, ruta)
+
+
+def marcar_desactualizado(leccion_id: str) -> None:
+    """Deja dicho en el índice que esa grabación ya no corresponde al texto o a la receta de hoy. No quita nada."""
+    indice = leer_indice()
+    entrada, espera = indice["lecciones"].get(leccion_id), (indice.get("por_subir") or {}).get(leccion_id)
+    if isinstance(entrada, dict):
+        anotar(leccion_id, {**entrada, "desactualizado": True})
+        if espera:
+            anotar(leccion_id, espera, por_subir=True)
 
 
 def al_dia(entrada: Any, h: str, r: str, mp3: Path, fuera: bool = False) -> bool:
@@ -215,6 +253,7 @@ def generar_libro(book: C.Book, tts: Any, voz: str, indice: dict[str, Any], *, c
     r = huella_receta(voz, getattr(tts, "ajustes", lambda: "")(), con_matiz)
     cuenta = {"nuevos": 0, "sin_cambios": 0, "fallidos": 0}
     items, m3u = [], ["#EXTM3U"]
+    fuera = str(indice.get("base") or "").startswith("https://")
     print(f"\n{book.titulo} ({book.autor}) — {len(book.lessons)} lecciones", flush=True)
     for n, lec in enumerate(book.lessons, start=1):
         mp3 = salida / f"{lec.id}.mp3"
@@ -226,9 +265,9 @@ def generar_libro(book: C.Book, tts: Any, voz: str, indice: dict[str, Any], *, c
                 continue
             cuenta["sin_cambios"] += 1
             dur = float(previa.get("s") or 0)
-        elif solo is None and al_dia(previa, h, r, mp3, fuera=str(indice.get("base") or "").startswith("https://")):
+        elif solo is None and (vale := next((e for e, f in ((previa, fuera), ((indice.get("por_subir") or {}).get(lec.id), False)) if al_dia(e, h, r, mp3, fuera=f)), None)):
             cuenta["sin_cambios"] += 1
-            dur = float(previa.get("s") or 0)
+            dur = float(vale.get("s") or 0)
             print(f"  ↷ {n:02d} {lec.titulo[:60]} — sin cambios", flush=True)
         else:
             try:
@@ -243,18 +282,26 @@ def generar_libro(book: C.Book, tts: Any, voz: str, indice: dict[str, Any], *, c
                         hechas = [[f.result() for f in parte] for parte in pedidas]
                     rutas = [[res.audio_path for res in parte] for parte in hechas]
                     esperado = duracion_esperada([[res.duration_s for res in parte] for parte in hechas])
-                    dur = montar(rutas, mp3, {"title": f"{n:02d}. {lec.titulo}", "artist": book.autor, "album": f"{book.titulo} · Mente Fría", "track": str(n)})
-                    if abs(dur - esperado) > TOLERANCIA_S:
-                        raise RuntimeError(f"el montaje dura {dur:.1f} s y sus locuciones suman {esperado:.1f} s")
+                    dur = montar_entero(rutas, mp3, {"title": f"{n:02d}. {lec.titulo}", "artist": book.autor, "album": f"{book.titulo} · Mente Fría", "track": str(n)}, esperado)
             except Exception as exc:  # noqa: BLE001 (una lección que falla no detiene el libro)
                 cuenta["fallidos"] += 1
-                indice["lecciones"].pop(lec.id, None)
-                anotar(lec.id, None)
-                mp3.unlink(missing_ok=True)
-                print(f"  ✗ {n:02d} {lec.titulo[:60]} — {exc}", flush=True)
+                queda = "no había una grabación anterior"
+                if isinstance(previa, dict):
+                    queda = "se conserva la grabación anterior"
+                    if previa.get("h") != h or previa.get("r") != r:
+                        cambio = "el texto ha cambiado: la app no la usa" if previa.get("h") != h else "es de otra voz o montaje"
+                        queda += f", marcada como desactualizada ({cambio})"
+                        if not previa.get("desactualizado"):
+                            previa["desactualizado"] = True
+                            marcar_desactualizado(lec.id)
+                print(f"  ✗ {n:02d} {lec.titulo[:60]} — {exc}. {queda[0].upper()}{queda[1:]}.", flush=True)
                 continue
-            indice["lecciones"][lec.id] = {"s": int(round(dur)), "h": h, "r": r, "b": mp3.stat().st_size}
-            anotar(lec.id, indice["lecciones"][lec.id])  # ya: si la tanda se corta, esta lección no se repite
+            entrada = {"s": int(round(dur)), "h": h, "r": r, "b": mp3.stat().st_size}
+            if fuera:
+                indice.setdefault("por_subir", {})[lec.id] = entrada
+            else:
+                indice["lecciones"][lec.id] = entrada
+            anotar(lec.id, entrada, por_subir=fuera)  # ya: si la tanda se corta, esta lección no se repite
             cuenta["nuevos"] += 1
             print(f"  ✓ {n:02d} {lec.titulo[:60]} — {dur:.0f} s ({mp3.stat().st_size // 1024} KB)", flush=True)
         items.append({"orden": n, "id": lec.id, "titulo": lec.titulo, "archivo": str(mp3.relative_to(REPO_ROOT)) if mp3.is_relative_to(REPO_ROOT) else str(mp3), "duracion_s": dur})
@@ -302,6 +349,9 @@ def main(argv: list[str] | None = None) -> int:
     mb = sum(int(e.get("b") or 0) for e in indice["lecciones"].values()) / 1_048_576
     print(f"\nListo: {total['nuevos']} nuevos, {total['sin_cambios']} sin cambios, {total['fallidos']} fallidos. "
           f"En el índice: {len(indice['lecciones'])} lecciones, {seg / 60:.0f} min, {mb:.1f} MB.", flush=True)
+    viejas = sum(1 for e in indice["lecciones"].values() if e.get("desactualizado"))
+    if viejas or indice.get("por_subir"):
+        print(f"Desactualizadas: {viejas}. Grabadas y sin subir: {len(indice.get('por_subir') or {})} (tools/audio/subir_r2.py).", flush=True)
     return 1 if total["fallidos"] else 0
 
 
