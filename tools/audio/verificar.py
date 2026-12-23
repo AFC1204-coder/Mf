@@ -91,26 +91,20 @@ def voz_al_dia(video: Path) -> dict | None:
     return V.escucha_al_dia(video)
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m tools.audio.verificar", description=__doc__.split("\n")[0])
-    ap.add_argument("libros", nargs="*")
-    ap.add_argument("--piezas", help="En lugar de audiolibros: una carpeta con vídeos de tools/video (busca cada script.json con su video.mp4) y comprueba que la voz dice todo el guion.")
-    ap.add_argument("--marcar", action="store_true", help="Con --piezas: deja junto a cada vídeo un voz.json con el resultado (lo lee subir_youtube).")
-    ap.add_argument("--pendientes", action="store_true", help="Con --piezas: solo los vídeos sin un voz.json al día.")
-    ap.add_argument("--lecciones", help="De esos libros, solo estas lecciones (ids separados por comas).")
-    ap.add_argument("--modelo", default="small", help="Modelo de Whisper o ruta a uno ya descargado (por defecto: small).")
-    args = ap.parse_args(argv)
-    try:
-        import numpy as np
-        from faster_whisper import WhisperModel
-    except ImportError:
-        print("Falta el reconocedor: pip install faster-whisper", file=sys.stderr)
-        return 2
-    modelo = WhisperModel(args.modelo, device="cpu", compute_type="int8")
-    malas = 0
+class Oyente:
+    """El reconocedor de voz, cargado una sola vez, y la comprobación de un audio contra su texto."""
 
-    def comprobar(nombre: str, medio, esperado: list[str], srt=None, sello=None) -> None:
-        nonlocal malas
+    def __init__(self, modelo: str = "small") -> None:
+        from faster_whisper import WhisperModel
+
+        self.nombre = modelo
+        self.modelo = WhisperModel(modelo, device="cpu", compute_type="int8")
+
+    def escuchar(self, medio: Path, esperado: list[str], srt: list[tuple[float, float, list[str]]] | None = None) -> dict:
+        """Transcribe `medio` y dice si se oye todo lo esperado, en orden y en español."""
+        import numpy as np
+
+        modelo = self.modelo
         pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(medio), "-vn", "-f", "f32le", "-ac", "1", "-ar", str(MUESTREO), "-"], capture_output=True, check=True).stdout
         audio = np.frombuffer(pcm, dtype=np.float32)
         segmentos, info = modelo.transcribe(audio, language=None, beam_size=1)
@@ -156,32 +150,61 @@ def main(argv: list[str] | None = None) -> int:
                 avisos.append(f"palabras que el reconocedor escribe de otra manera (latín, nombres): por letras coincide {letras:.3f}")
                 r = UMBRAL
         mal = info.language != "es" or r < UMBRAL or bool(huecos)
-        malas += mal
-        if args.marcar and sello is not None:
-            # El resultado queda junto al vídeo: `subir_youtube` solo sube lo que pasó esta escucha.
-            # El sello se tomó antes de escuchar: si algo cambia mientras tanto, la marca nace caducada.
-            marca = {"ok": not mal, "idioma": info.language, "parecido": round(r, 3), "no_se_oye": huecos, "avisos": avisos, "modelo": args.modelo, "umbral": UMBRAL, **(sello or {})}
-            medio.with_name(V.MARCA).write_text(json.dumps(marca, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"{'✗' if mal else '✓'} {nombre}  {info.language}  {r:.3f}  {len(esperado)}→{len(oido)} palabras", flush=True)
-        for h in huecos:
-            print(f"      no se oye: «{h[:160]}»", flush=True)
-        for h in avisos:
-            print(f"      aviso, {h}" if h.startswith("palabras que") else f"      aviso, hay voz pero no se reconoce (lleva inglés): «{h[:120]}»", flush=True)
+        return {"ok": not mal, "idioma": info.language, "parecido": round(r, 3), "no_se_oye": huecos, "avisos": avisos, "modelo": self.nombre, "umbral": UMBRAL, "palabras": [len(esperado), len(oido)]}
 
+    def pieza(self, carpeta: Path) -> dict:
+        """Escucha el vídeo de una pieza y deja su `voz.json`, atado al contenido exacto. {"ok": False, "motivo"} si el
+        vídeo no sale de ese guion: entonces no se escucha, porque la marca diría que vale lo que no es."""
+        motivo = V.montaje_coherente(carpeta)
+        if motivo:
+            return {"ok": False, "motivo": motivo}
+        sello = V.sello_de_escucha(carpeta)  # antes de escuchar: si algo cambia mientras tanto, la marca nace caducada
+        marca = {**self.escuchar(carpeta / "video.mp4", *esperado_de(carpeta)), **sello}
+        V.escribir_json(carpeta / V.MARCA, marca)
+        return marca
+
+
+def esperado_de(carpeta: Path) -> tuple[list[str], list | None]:
+    """Lo que debe oírse en una pieza (las palabras de su guion) y sus subtítulos."""
+    escenas = json.loads((carpeta / "script.json").read_text(encoding="utf-8")).get("scenes") or []
+    subt = carpeta / "video.srt"
+    return palabras(" ".join(str(e.get("narration") or "") for e in escenas)), leer_srt(subt.read_text(encoding="utf-8")) if subt.is_file() else None
+
+
+def informar(nombre: str, res: dict) -> None:
+    if res.get("motivo"):
+        print(f"✗ {nombre}  no se comprueba: {res['motivo']}. Vuelve a generar la pieza.", flush=True)
+        return
+    print(f"{'✓' if res['ok'] else '✗'} {nombre}  {res['idioma']}  {res['parecido']:.3f}  {res['palabras'][0]}→{res['palabras'][1]} palabras", flush=True)
+    for h in res["no_se_oye"]:
+        print(f"      no se oye: «{h[:160]}»", flush=True)
+    for h in res["avisos"]:
+        print(f"      aviso, {h}" if h.startswith("palabras que") else f"      aviso, hay voz pero no se reconoce (lleva inglés): «{h[:120]}»", flush=True)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m tools.audio.verificar", description=__doc__.split("\n")[0])
+    ap.add_argument("libros", nargs="*")
+    ap.add_argument("--piezas", help="En lugar de audiolibros: una carpeta con vídeos de tools/video (busca cada script.json con su video.mp4) y comprueba que la voz dice todo el guion.")
+    ap.add_argument("--marcar", action="store_true", help="Con --piezas: deja junto a cada vídeo un voz.json con el resultado (lo lee subir_youtube).")
+    ap.add_argument("--pendientes", action="store_true", help="Con --piezas: solo los vídeos sin un voz.json al día.")
+    ap.add_argument("--lecciones", help="De esos libros, solo estas lecciones (ids separados por comas).")
+    ap.add_argument("--modelo", default="small", help="Modelo de Whisper o ruta a uno ya descargado (por defecto: small).")
+    args = ap.parse_args(argv)
+    try:
+        oyente = Oyente(args.modelo)
+    except ImportError:
+        print("Falta el reconocedor: pip install faster-whisper", file=sys.stderr)
+        return 2
+    malas = 0
     if args.piezas:
         for guion in sorted(Path(args.piezas).rglob("script.json")):
-            video = guion.with_name("video.mp4")
+            carpeta = guion.parent
+            video = carpeta / "video.mp4"
             if video.is_file() and not (args.pendientes and voz_al_dia(video) is not None):
-                # Un vídeo que no sale de este guion no se escucha: la marca diría que vale lo que no es.
-                motivo = V.montaje_coherente(guion.parent)
-                if motivo and args.marcar:
-                    malas += 1
-                    print(f"✗ {guion.parent.name[:48]:48}  no se comprueba: {motivo}. Vuelve a generar la pieza.", flush=True)
-                    continue
-                sello = V.sello_de_escucha(guion.parent)
-                escenas = json.loads(guion.read_text(encoding="utf-8")).get("scenes") or []
-                subt = guion.with_name("video.srt")
-                comprobar(f"{guion.parent.name[:48]:48}", video, palabras(" ".join(str(e.get("narration") or "") for e in escenas)), srt=leer_srt(subt.read_text(encoding="utf-8")) if subt.is_file() else None, sello=sello)
+                res = oyente.pieza(carpeta) if args.marcar else oyente.escuchar(video, *esperado_de(carpeta))
+                malas += not res["ok"]
+                informar(f"{carpeta.name[:48]:48}", res)
     solo = {x.strip().lower() for x in args.lecciones.split(",") if x.strip()} if args.lecciones else None
     for q in args.libros:
         book = C.load_book(q)
@@ -190,7 +213,9 @@ def main(argv: list[str] | None = None) -> int:
             if not mp3.is_file() or (solo is not None and lec.id.lower() not in solo):
                 continue
             esperado = palabras(" ".join(t for p in G.partes_de_leccion(n, lec.titulo, lec.cuerpo, lec.autocorreccion) for t in p))
-            comprobar(f"{book.titulo[:28]:28} {n:02d}", mp3, esperado)
+            res = oyente.escuchar(mp3, esperado)
+            malas += not res["ok"]
+            informar(f"{book.titulo[:28]:28} {n:02d}", res)
     print(f"\n{'Todo se oye entero.' if not malas else f'{malas} lecciones por revisar.'}", flush=True)
     return 1 if malas else 0
 

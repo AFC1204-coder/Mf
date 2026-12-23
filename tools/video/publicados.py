@@ -7,18 +7,23 @@ Los vídeos no viven en el repositorio: se suben a YouTube y aquí solo se apunt
   - `guion` es el vídeo y la huella del guion de la pieza **en el momento de registrarlo** (`<vídeo>:<huella>`). Si la pieza se vuelve
     a generar y su guion cambia (porque cambió la lección o el formato), el vídeo subido ya no dice lo mismo
     que el texto: deja de salir en la web hasta que se suba el nuevo y se cambie el enlace.
+  - `publicados-apartadas.csv`: las filas que ya no corresponden a una pieza elegida (excluida, de una lección desactivada
+    o retirada, o de una selección anterior), con su motivo. Se apartan, no se borran: si la pieza se vuelve a elegir, su
+    fila vuelve. Una fila con enlace no se aparta nunca, porque ese vídeo existe; se avisa.
   - `datos/videos.json`: por lección y por libro, el identificador de YouTube y la duración de cada tipo de pieza.
 """
 
 from __future__ import annotations
 
 import csv
+import datetime
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 COLUMNAS = ["libro", "pieza", "tipo", "titulo", "youtube", "guion"]
+COLUMNAS_APARTADAS = ["libro", "pieza", "tipo", "titulo", "motivo", "fecha"]
 ID_YT = re.compile(r"[A-Za-z0-9_-]{11}")
 # Las formas de enlace que da YouTube al copiar: vídeo normal, Short, enlace corto, incrustado y Studio.
 _EN_ENLACE = re.compile(r"(?:[?&]v=|youtu\.be/|/shorts/|/embed/|/live/|/video/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])")
@@ -49,6 +54,57 @@ def escribir_csv(ruta: Path, filas: list[dict[str, str]]) -> None:
         w = csv.DictWriter(f, fieldnames=COLUMNAS, lineterminator="\n")
         w.writeheader()
         w.writerows({c: fila.get(c, "") for c in COLUMNAS} for fila in filas)
+
+
+def leer_apartadas(ruta: Path) -> dict[tuple[str, str], dict[str, str]]:
+    if not ruta.is_file():
+        return {}
+    with ruta.open(encoding="utf-8", newline="") as f:
+        return {(x["libro"], x["pieza"]): x for x in csv.DictReader(f) if x.get("libro") and x.get("pieza")}
+
+
+def escribir_apartadas(ruta: Path, apartadas: dict[tuple[str, str], dict[str, str]]) -> None:
+    with ruta.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNAS_APARTADAS, lineterminator="\n")
+        w.writeheader()
+        w.writerows({c: x.get(c, "") for c in COLUMNAS_APARTADAS} for _, x in sorted(apartadas.items()))
+
+
+def apartar(filas: list[dict[str, str]], hechas: dict[tuple[str, str], dict[str, Any]], motivo_de: Callable[[str, str], str | None], apartadas: dict[tuple[str, str], dict[str, str]]) -> tuple[list[dict[str, str]], dict[tuple[str, str], dict[str, Any]], list[str]]:
+    """Quita del registro y de lo que va a entrar en él lo que hoy no es una pieza elegida, y lo anota en `apartadas`.
+
+    `motivo_de(libro, pieza)`: "" si es de las elegidas, el motivo si no, o None si no se pudo saber (sin red): entonces
+    una fila que ya estaba se deja como está y una pieza nueva no entra. Devuelve (filas, hechas, avisos)."""
+    hoy = datetime.date.today().isoformat()
+    avisos: list[str] = []
+    quedan: list[dict[str, str]] = []
+    dudas: set[str] = set()
+    for f in filas:
+        clave = (f["libro"], f["pieza"])
+        motivo = motivo_de(*clave)
+        if motivo is None:
+            dudas.add(f["libro"])
+        if motivo and f["youtube"]:
+            avisos.append(f"{f['libro']}/{f['pieza']}: {motivo}, pero tiene un vídeo subido; decide si se retira de YouTube.")
+        if motivo and not f["youtube"]:
+            apartadas[clave] = {"libro": f["libro"], "pieza": f["pieza"], "tipo": f["tipo"], "titulo": f["titulo"], "motivo": motivo, "fecha": hoy}
+        else:
+            quedan.append(f)
+            if not motivo and motivo is not None:
+                apartadas.pop(clave, None)
+    registradas = {(f["libro"], f["pieza"]) for f in quedan}
+    entran: dict[tuple[str, str], dict[str, Any]] = {}
+    for clave, p in hechas.items():
+        motivo = "" if clave in registradas else motivo_de(*clave)
+        if motivo == "":
+            entran[clave] = p
+            apartadas.pop(clave, None)
+        elif motivo is None:
+            dudas.add(clave[0])
+        else:
+            apartadas.setdefault(clave, {"libro": clave[0], "pieza": clave[1], "tipo": p["tipo"], "titulo": p["titulo"], "motivo": motivo, "fecha": hoy})
+    avisos += [f"{libro}: no se pudo comprobar qué piezas siguen elegidas; su registro se deja como estaba." for libro in sorted(dudas)]
+    return quedan, entran, avisos
 
 
 def piezas_renderizadas(output: Path, carpeta: str = "9x16") -> dict[tuple[str, str], dict[str, Any]]:
@@ -184,10 +240,20 @@ def construir_indice(filas: list[dict[str, str]], hechas: dict[tuple[str, str], 
     return indice, avisos
 
 
-def actualizar(csv_ruta: Path, indice_ruta: Path, output: Path, carpeta: str = "9x16") -> tuple[dict[str, int], list[str]]:
-    """Todo el paso: sincroniza el registro, escribe el índice y devuelve (recuento, avisos)."""
+def actualizar(csv_ruta: Path, indice_ruta: Path, output: Path, carpeta: str = "9x16", motivo_de: Callable[[str, str], str | None] | None = None) -> tuple[dict[str, int], list[str]]:
+    """Todo el paso: sincroniza el registro, escribe el índice y devuelve (recuento, avisos).
+
+    Con `motivo_de`, antes aparta lo que hoy no es una pieza elegida (ver `apartar`)."""
     hechas = piezas_para_publicar(output, carpeta)
-    filas, avisos = sincronizar(leer_csv(csv_ruta), hechas)
+    filas, previos = leer_csv(csv_ruta), []
+    ruta_apartadas = csv_ruta.with_name(csv_ruta.stem + "-apartadas.csv")
+    apartadas = leer_apartadas(ruta_apartadas)
+    if motivo_de is not None:
+        filas, hechas, previos = apartar(filas, hechas, motivo_de, apartadas)
+        if apartadas or ruta_apartadas.is_file():
+            escribir_apartadas(ruta_apartadas, apartadas)
+    filas, avisos = sincronizar(filas, hechas)
+    avisos = previos + avisos
     try:
         previo = json.loads(indice_ruta.read_text(encoding="utf-8"))
     except (ValueError, OSError):
@@ -197,5 +263,5 @@ def actualizar(csv_ruta: Path, indice_ruta: Path, output: Path, carpeta: str = "
     indice_ruta.parent.mkdir(parents=True, exist_ok=True)
     indice_ruta.write_text(json.dumps(indice, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     publicados = sum(len(t) for g in ("lecciones", "libros") for t in indice[g].values())
-    recuento = {"filas": len(filas), "con_enlace": sum(1 for f in filas if f["youtube"]), "publicados": publicados}
+    recuento = {"filas": len(filas), "con_enlace": sum(1 for f in filas if f["youtube"]), "publicados": publicados, "apartadas": len(apartadas)}
     return recuento, avisos + mas

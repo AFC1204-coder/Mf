@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,13 @@ def _json(ruta: Path) -> dict[str, Any]:
         return d if isinstance(d, dict) else {}
     except (OSError, ValueError):
         return {}
+
+
+def escribir_json(ruta: Path, datos: Any) -> None:
+    """Escribe entero o no escribe: un corte a mitad nunca deja medio archivo."""
+    parcial = ruta.with_name(f".{ruta.name}.parcial")
+    parcial.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    os.replace(parcial, ruta)
 
 
 def huellas_de_archivos(carpeta: Path) -> dict[str, str]:

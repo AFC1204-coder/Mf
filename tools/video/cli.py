@@ -18,6 +18,7 @@ import shutil
 import sys
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -185,9 +186,18 @@ def piezas_seleccionadas(book: Book, piezas: list[K.Pieza]) -> list[K.Pieza]:
     """Del plan, las del libro (un solo vídeo, el de la primera clase que haya) y las de sus lecciones elegidas."""
     quiero = SEL.elegidas(book) | {0}
     # De «caso» solo entran las anécdotas elegidas a mano (anecdotas.csv), sean de la lección que sean.
+    fuera = SEL.retiradas(book)
     piezas = [p for p in piezas if (p.lesson_id in K.anecdotas() if p.tipo == "caso" else p.leccion_n in quiero)]
+    # Una lección retirada por los hechos no sale en nada: ni en su pieza ni nombrada en la del libro.
+    piezas = [p for p in piezas if p.leccion_n not in fuera and not SEL.con_material_retirado(book, p.scenes, fuera)]
     del_libro = [t for t in PIEZA_DE_LIBRO if any(p.tipo == t for p in piezas)][:1]
     return [p for p in piezas if p.leccion_n != 0 or p.tipo in del_libro]
+
+
+def apartadas_por_retirada(book: Book, piezas: list[K.Pieza]) -> dict[str, str]:
+    """Las piezas del libro que no salen porque llevan material de una lección retirada: clave → motivo."""
+    fuera = SEL.retiradas(book)
+    return {p.key: f"lleva {' y '.join(que)}, retirada en seleccion.csv" for p in piezas if p.leccion_n == 0 and (que := SEL.con_material_retirado(book, p.scenes, fuera))}
 
 
 def _tipos(args: argparse.Namespace) -> tuple[str, ...]:
@@ -221,15 +231,63 @@ def _filtra_plan(plan: K.Plan, args: argparse.Namespace) -> K.Plan:
     return K.Plan(quedan, omitidas, K.orden_sugerido(quedan))
 
 
+def motivo_de_no_elegida(filas: list[dict[str, Any]] | None = None, carga=load_book_by_row, libros: set[str] | None = None):
+    """Función (libro, pieza) → "" si hoy es una pieza elegida; el motivo si no; None si no se pudo leer la biblioteca.
+
+    Lee la biblioteca una vez por libro (los de `libros`, por adelantado y varios a la vez). Un libro que ya no es público, una lección desactivada, una pieza de otro tipo
+    o una lección no elegida dejan fuera a sus piezas."""
+    try:
+        por_slug = {T.slugify(T.clean(f.get("titulo"))): f for f in (list_book_rows() if filas is None else filas)}
+    except Exception:  # noqa: BLE001 (sin red no se aparta nada)
+        return lambda libro, pieza: None
+    planes: dict[str, Any] = {}
+
+    def planear(libro: str) -> None:
+        try:
+            book = carga(por_slug[libro])
+            todas = K.plan_libro(book, K.TIPOS).piezas
+            elegidas = {p.key for p in piezas_seleccionadas(book, [p for p in todas if p.tipo in SELECCION_TIPOS.split(",")])}
+            planes[libro] = (elegidas, {p.key: p for p in todas}, apartadas_por_retirada(book, todas), SEL.retiradas(book))
+        except LookupError:
+            planes[libro] = "su libro no tiene lecciones activas"
+        except Exception:  # noqa: BLE001
+            planes[libro] = None
+
+    if libros:
+        with ThreadPoolExecutor(max_workers=6) as grupo:
+            list(grupo.map(planear, [x for x in sorted(libros) if x in por_slug]))
+
+    def motivo(libro: str, pieza: str) -> str | None:
+        if libro not in por_slug:
+            return "su libro ya no está en la biblioteca con ese título"
+        if libro not in planes:
+            planear(libro)
+        plan = planes[libro]
+        if plan is None or isinstance(plan, str):
+            return plan
+        elegidas, todas, retiradas, fuera = plan
+        if pieza in elegidas:
+            return ""
+        p = todas.get(pieza)
+        if p is None:
+            return "esa pieza ya no sale de la biblioteca (lección desactivada, renombrada o sin material)"
+        if pieza in retiradas or p.leccion_n in fuera:
+            return retiradas.get(pieza) or "su lección está retirada en seleccion.csv"
+        return f"las piezas de tipo «{p.tipo}» no se publican" if p.tipo not in SELECCION_TIPOS.split(",") else "no está entre las elegidas (seleccion.csv, anecdotas.csv)"
+
+    return motivo
+
+
 def publicados(args: argparse.Namespace) -> int:
     """Registro de vídeos subidos (`tools/video/publicados.csv`) → índice de la web (`datos/videos.json`)."""
     from . import publicados as P
 
     registro, indice = VIDEO_DIR / "publicados.csv", REPO_ROOT / "datos" / "videos.json"
-    recuento, avisos = P.actualizar(registro, indice, OUTPUT, args.aspecto.replace(":", "x"))
+    libros = {f["libro"] for f in P.leer_csv(registro)} | {mf.parent.parent.parent.name for mf in OUTPUT.glob("*/compartir/*/manifiesto.json")}
+    recuento, avisos = P.actualizar(registro, indice, OUTPUT, args.aspecto.replace(":", "x"), motivo_de=motivo_de_no_elegida(libros=libros))
     for a in avisos:
         print(f"  [aviso] {a}")
-    print(f"Registro: {recuento['filas']} piezas, {recuento['con_enlace']} con enlace → {registro}")
+    print(f"Registro: {recuento['filas']} piezas, {recuento['con_enlace']} con enlace → {registro}" + (f" · {recuento['apartadas']} apartadas, con su motivo, en publicados-apartadas.csv" if recuento["apartadas"] else ""))
     print(f"Índice de la web: {recuento['publicados']} vídeos publicados → {indice}")
     return 0
 

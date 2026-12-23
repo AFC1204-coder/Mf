@@ -99,6 +99,10 @@ Qué avisa la orden:
 - **Guion cambiado:** si regeneras una pieza y su guion ya no es el del vídeo subido, ese vídeo deja de salir en la web. Sube el nuevo y cambia el enlace de la fila.
 - Si lanzas la orden en un equipo donde no están generados todos los libros, los vídeos ya publicados de los demás se conservan.
 
+Qué piezas entran en el registro: solo las elegidas hoy. Lo que ya no lo es (otro tipo de pieza, lección no elegida, desactivada o retirada) pasa a `tools/video/publicados-apartadas.csv` con su motivo; no se borra, y vuelve si se elige otra vez. Una fila con enlace no se aparta nunca: se avisa para que decidas si retirar ese vídeo de YouTube.
+
+En `tools/video/seleccion.csv`, `no` quita la pieza propia de una lección. **`retirada`** es para un problema de hechos: esa lección no sale en ningún vídeo, tampoco nombrada en la presentación del libro.
+
 ## Subir a YouTube
 
 `python -m tools.video.subir_youtube` sube las piezas renderizadas que aún no tienen enlace (las largas, en su versión horizontal si existe) y apunta cada enlace en `publicados.csv`. Quedan **privadas** salvo que se pida otra cosa con `--privacidad`. `--simular` enseña qué subiría.
