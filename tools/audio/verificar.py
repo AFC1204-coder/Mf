@@ -45,10 +45,15 @@ def parecido_letras(esperado: list[str], oido: list[str]) -> float:
     return difflib.SequenceMatcher(None, "".join(esperado), "".join(oido), autojunk=False).ratio()
 
 
-def faltan(esperado: list[str], oido: list[str], minimo: int = 6) -> list[str]:
-    """Los tramos del texto, de `minimo` palabras o más, que no aparecen en lo oído."""
+def donde_falta(esperado: list[str], oido: list[str], minimo: int = 6) -> list[tuple[int, int]]:
+    """Dónde están (primera palabra, última + 1) los tramos del texto, de `minimo` palabras o más, que no aparecen en lo oído."""
     sm = difflib.SequenceMatcher(None, esperado, oido, autojunk=False)
-    return [" ".join(esperado[a:b]) for op, a, b, c, d in sm.get_opcodes() if op in ("delete", "replace") and (b - a) - (d - c) >= minimo]
+    return [(a, b) for op, a, b, c, d in sm.get_opcodes() if op in ("delete", "replace") and (b - a) - (d - c) >= minimo]
+
+
+def faltan(esperado: list[str], oido: list[str], minimo: int = 6) -> list[str]:
+    """Esos mismos tramos, con sus palabras."""
+    return [" ".join(esperado[a:b]) for a, b in donde_falta(esperado, oido, minimo)]
 
 
 TRAMO_S, SOLAPE_S = 30, 3  # la segunda escucha va por tramos de 30 s que se pisan 3 s
@@ -70,6 +75,35 @@ def tramo_de(hueco: str, srt: list[tuple[float, float, list[str]]]) -> tuple[flo
     """Dónde cae en el vídeo un tramo de texto: los subtítulos cuyas palabras están, casi todas y seguidas, en él."""
     dentro = [(a, b) for a, b, p in srt if p and (" ".join(p) in hueco or sum(1 for i in range(len(p) - 2) if " ".join(p[i : i + 3]) in hueco) >= max(1, (len(p) - 2) * 0.6))]
     return (min(a for a, _ in dentro), max(b for _, b in dentro)) if dentro else None
+
+
+def reloj_de(esperado: list[str], srt: list[tuple[float, float, list[str]]] | None) -> list[tuple[float, float]] | None:
+    """Para cada palabra del texto, cuándo se dice (el inicio y el fin de su subtítulo). None si los subtítulos no son ese texto."""
+    if not srt or [w for _, _, p in srt for w in p] != esperado:
+        return None
+    return [(a, b) for a, b, p in srt for _ in p]
+
+
+def que_repetir(huecos: list[tuple[int, int]], esperado: list[str], reloj: list[tuple[float, float]] | None, dura_s: float) -> list[tuple[list[int], int, int]]:
+    """Qué tramos de 30 s hay que volver a escuchar y qué parte del texto (de tal palabra a tal otra) toca en cada grupo seguido.
+
+    Si se sabe cuándo se dice cada palabra bastan los tramos de los huecos, que son los mismos que se escucharían
+    repasándolo todo. Si no, se repasa el audio entero contra el texto entero."""
+    n = max(1, -(-int(dura_s * MUESTREO) // (TRAMO_S * MUESTREO)))
+    if reloj is None:
+        return [(list(range(n)), 0, len(esperado))]
+    tramos = sorted({k for a, b in huecos for k in range(int(reloj[a][0] // TRAMO_S), min(n - 1, int(reloj[b - 1][1] // TRAMO_S)) + 1)})
+    grupos: list[list[int]] = []
+    for k in tramos:
+        if grupos and grupos[-1][-1] == k - 1:
+            grupos[-1].append(k)
+        else:
+            grupos.append([k])
+    out = []
+    for g in grupos:
+        dentro = [i for i, (a, b) in enumerate(reloj) if b > g[0] * TRAMO_S and a < (g[-1] + 1) * TRAMO_S + SOLAPE_S]
+        out.append((g, dentro[0], dentro[-1] + 1))
+    return out
 
 
 def con_voz(audio, tramo: tuple[float, float] | None) -> bool:
@@ -116,23 +150,30 @@ class Oyente:
             otra = palabras(" ".join(s.text for s in segmentos))
             if parecido(esperado, otra) >= UMBRAL:
                 oido, info = otra, forzado
-        r, huecos = parecido(esperado, oido), faltan(esperado, oido)
+        r, sitios = parecido(esperado, oido), donde_falta(esperado, oido)
+        huecos = [" ".join(esperado[a:b]) for a, b in sitios]
         avisos: list[str] = []
         if huecos and info.language == "es":
             # Segunda escucha, por tramos: de un tirón el reconocedor se salta a veces una frase entera (sobre todo
             # tras un silencio o con inglés mezclado) que sí está dicha.
-            oido2: list[str] = []
-            for ini in range(0, len(audio), MUESTREO * TRAMO_S):
-                tramo, _ = modelo.transcribe(audio[ini : ini + MUESTREO * (TRAMO_S + SOLAPE_S)], language="es", beam_size=5)
-                oido2 += palabras(" ".join(s.text for s in tramo))
-            aun = set(faltan(esperado, oido2))
-            huecos = [h for h in huecos if any(h in a or a in h for a in aun)]
+            reloj = reloj_de(esperado, srt)
+            aun: list[tuple[int, int]] = []
+            for tramos, desde, hasta in que_repetir(sitios, esperado, reloj, len(audio) / MUESTREO):
+                oido2: list[str] = []
+                for k in tramos:
+                    ini = k * MUESTREO * TRAMO_S
+                    tramo, _ = modelo.transcribe(audio[ini : ini + MUESTREO * (TRAMO_S + SOLAPE_S)], language="es", beam_size=5)
+                    oido2 += palabras(" ".join(s.text for s in tramo))
+                aun += [(desde + a, desde + b) for a, b in donde_falta(esperado[desde:hasta], oido2)]
+            sitios = [(a, b) for a, b in sitios if any(a < d and c < b for c, d in aun)]  # sigue faltando lo que coincide en el sitio
+            huecos = [" ".join(esperado[a:b]) for a, b in sitios]
+            cuando = {h: (reloj[a][0], reloj[b - 1][1]) if reloj else tramo_de(h, srt or []) for h, (a, b) in zip(huecos, sitios)}
             # Tercera: lo que sigue sin reconocerse y lleva inglés (un título, un nombre) no es un corte si en su
             # tramo del vídeo hay voz. Queda como aviso, para oírlo; con texto solo en español sigue siendo fallo.
             if srt is not None and huecos:
                 # …y cada tramo que sigue sin oírse, escuchado él solo (un título en inglés justo antes despista al reconocedor).
                 def se_oye(h: str) -> bool:
-                    t = tramo_de(h, srt)
+                    t = cuando[h]
                     if t is None:
                         return False
                     solo, _ = modelo.transcribe(audio[int(max(0.0, t[0] - 0.3) * MUESTREO) : int((t[1] + 0.3) * MUESTREO)], language="es", beam_size=5)
@@ -140,7 +181,7 @@ class Oyente:
 
                 huecos = [h for h in huecos if not se_oye(h)]
             if srt is not None:
-                dudosos = [h for h in huecos if INGLES.search(h) and con_voz(audio, tramo_de(h, srt))]
+                dudosos = [h for h in huecos if INGLES.search(h) and con_voz(audio, cuando[h])]
                 avisos, huecos = dudosos, [h for h in huecos if h not in dudosos]
             if not huecos:
                 r = max(r, UMBRAL)

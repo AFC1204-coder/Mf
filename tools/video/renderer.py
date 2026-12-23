@@ -669,7 +669,7 @@ def render_episode(
             f"[{ultimo}][pb]overlay=x='-W+W*t/{total_s:.3f}':y=0:shortest=0:eof_action=pass[v2]"
         )
         ultimo = "v2"
-    parcial = work_dir / "video.parcial.mp4"
+    parcial = work_dir / f"video.{os.getpid()}.parcial.mp4"  # con su número: si el proceso anterior murió de golpe, su ffmpeg puede seguir escribiendo el suyo
     cmd = [
         "ffmpeg", "-y", "-v", "error",
         *entradas,
