@@ -321,6 +321,13 @@ class Lote:
             self.registrar()
             (self.carpeta / "cola-propuesta.txt").write_text(self.propuesta(), encoding="utf-8")
             self.guardar()
+            if not cortado:
+                try:
+                    from . import pagina
+
+                    print(f"\nPágina de revisión: {pagina.escribir(V._json(self.carpeta / 'estado.json'), self.carpeta)}")
+                except Exception as exc:  # noqa: BLE001 (sin página, el lote vale igual)
+                    print(f"\n[aviso] No se pudo escribir la página de revisión: {exc}")
             codigo = self.informe()
             return 130 if cortado else codigo
 

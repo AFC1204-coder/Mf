@@ -8,15 +8,18 @@ import contextlib
 import copy
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
+from urllib.parse import unquote
 
 from tools.audio import verificar as VF
 from tools.video import cli as C
 from tools.video import lote as L
+from tools.video import pagina as L_pagina
 from tools.video import publicados as P
 from tools.video import renderer as RD
 from tools.video import vigencia as V
@@ -60,7 +63,7 @@ class LoteTest(unittest.TestCase):
         self.libros = {"Uno": libro_con(), "Dos": otro_libro()}
         self.montados: list[str] = []
         self.al_montar = lambda clave: None
-        for p in (mock.patch.object(C, "OUTPUT", self.dir / "output"), mock.patch.object(C, "render_episode", self.montar)):
+        for p in (mock.patch.object(C, "OUTPUT", self.dir / "output"), mock.patch.object(C, "render_episode", self.montar), mock.patch.object(L_pagina.REF, "hoja", self.dibujar_hoja)):
             p.start()
             self.addCleanup(p.stop)
         self.args = argparse.Namespace(**vars(C.build_parser().parse_args(["lote", "x.txt", "--engine", "mudo"])))
@@ -73,6 +76,12 @@ class LoteTest(unittest.TestCase):
         video.with_name("miniatura.png").write_bytes(b"png")
         self.montados.append(p.key)
         return RD.RenderInfo(video, 60.0, [("Idea", 0.0)], ["mudo"], 3)
+
+    def dibujar_hoja(self, video, momentos, destino):
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(b"jpg")
+        self.hojas = getattr(self, "hojas", 0) + 1
+        return destino
 
     def lote(self, titulos=("Uno", "Dos"), oyente=None, revisar=True):
         if revisar:
@@ -234,6 +243,26 @@ class LoteTest(unittest.TestCase):
     def test_dos_veces_el_mismo_lote_a_la_vez_no(self):
         with L.candado(self.dir / "output" / "lotes" / "prueba"), self.assertRaises(SystemExit):
             self.lote()
+
+    def test_la_pagina_ensena_todas_las_piezas_y_sus_enlaces_existen(self):
+        self.informar_todo(["Uno"])
+        self.libros["Tres"] = LookupError("<b>no está</b>")
+        lote, _ = self.lote(["Uno", "Dos", "Tres"], oyente=Escucha(falla=("fondo-02",)), revisar=False)
+        html = (lote.carpeta / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count("<article"), len(lote.piezas))
+        for texto in ("no se oye: «una frase»", "Sin vídeo", "Espera revisión", "Retenida", "&lt;b&gt;no está&lt;/b&gt;", "Leer el guion"):
+            self.assertIn(texto, html)
+        enlaces = re.findall(r'(?:src|poster)="([^"]+)"', html)
+        self.assertEqual(len(enlaces), 3 * len(self.montados))
+        self.assertTrue(all((lote.carpeta / unquote(e)).resolve().is_file() for e in enlaces))
+        # Relanzar no vuelve a sacar fotogramas; un vídeo que ya no es el que se montó no se enseña como si lo fuera.
+        hechas = self.hojas
+        self.lote(["Uno", "Dos", "Tres"], oyente=Escucha(falla=("fondo-02",)), revisar=False)
+        self.assertEqual(self.hojas, hechas)
+        estado = json.loads((lote.carpeta / "estado.json").read_text(encoding="utf-8"))
+        for v in (self.dir / "output").glob("*/compartir/*/presentacion/video.mp4"):
+            v.write_bytes(b"otro")
+        self.assertEqual(L_pagina.escribir(estado, lote.carpeta).read_text(encoding="utf-8").count("<video"), len(self.montados) - 1)
 
     def test_leer_lista(self):
         f = self.dir / "l.txt"

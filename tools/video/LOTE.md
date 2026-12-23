@@ -16,7 +16,34 @@ python3 -m venv tools/video/.venv
 tools/video/.venv/bin/pip install -r tools/video/requirements.txt
 ```
 
-## Lanzar el lote
+## Un lote con una sola orden
+
+Escribe los títulos completos en un archivo de texto, uno por línea (`libros.txt`), y lanza:
+
+```bash
+tools/video/.venv/bin/python -m tools.video.cli lote libros.txt
+```
+
+Por cada libro hace, en orden: guion → revisión de hechos → voz → render → escucha → registro → propuesta de cola.
+
+- **Se puede cortar cuando quieras** (Ctrl-C, apagar el equipo) y retomar con la misma orden. Lo terminado no se repite: solo se pierde la pieza que estaba a medias. Relanzar sin cambios no rehace nada.
+- **Si a una pieza le falta la revisión de hechos, espera y las demás siguen.** El lote deja el guion que hay que revisar en `docs/auditoria/lote-<nombre>/`. Cuando el informe esté al lado (`REVISION-HECHOS.md`), lanza la misma orden otra vez.
+- **Un fallo no lo detiene.** La pieza se reintenta al final y, si vuelve a fallar, dice por qué.
+- **No publica nada ni toca la cola.** Solo entra en el registro lo que ha pasado todas las comprobaciones, y la cola se propone en un archivo aparte para que la copies tú.
+
+Todo queda en `tools/video/output/lotes/<nombre>/`:
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | **La página de revisión**: ábrela con doble clic. Cada pieza con su vídeo, 24 fotogramas, duración, resultado de la escucha, avisos y guion. |
+| `cola-propuesta.txt` | Qué libros se pueden añadir a `cola_youtube.txt` y qué les falta a los demás. |
+| `estado.json` | El estado de cada pieza con su motivo y lo que ha tardado. Se puede mirar mientras corre. |
+
+En qué puede quedar una pieza: **lista**; **espera revisión** (de hechos); **espera una decisión** (el informe señala una frase: se corrige o decides que se queda); **retenida** (no ha pasado la escucha u otra comprobación); **fallo**.
+
+La orden termina con código 0 si todo está listo o en espera, y 1 si algo está retenido o ha fallado.
+
+## Lanzar libros sueltos
 
 Un libro entero, con todas sus piezas y con la voz elegida:
 
@@ -38,7 +65,7 @@ tools/video/.venv/bin/python -m tools.video.cli biblioteca --format compartir --
 
 ## Qué esperar
 
-- **Tiempo.** Cada pieza tarda más o menos lo que dura (algo más en un equipo lento). Un libro son unas 25 piezas y 40 minutos de vídeo: cuenta con una hora por libro.
+- **Tiempo.** Con cuatro núcleos, una pieza se monta en menos de la mitad de lo que dura. Las medidas están en `PLAN-MEJORA.md`.
 - **Se puede cortar y retomar.** Si lo paras o se va la red, vuelve a lanzar la misma orden: las piezas ya hechas se saltan («sin cambios») y sigue por donde iba.
 - **Un fallo no detiene el lote.** La pieza que falle queda anotada y las demás siguen. Al terminar, lanza la misma orden otra vez: solo reintenta las que faltan.
 - **La voz necesita conexión.** Es un servicio gratuito en línea y a ratos no responde; el generador reintenta solo durante minuto y medio antes de dar la pieza por fallida.

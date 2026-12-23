@@ -255,8 +255,12 @@ pregunta-03-…/  practica-03-…/
 | `compartir.py` | Las piezas compartibles: qué texto se elige (siempre literal), páginas y ráfagas del texto cinético, plan y orden de publicación de un libro. Las fórmulas fijas están en `FORMULAS`. |
 | `compartir_frames.py` + `assets/compartir.*` | Los fotogramas de las piezas: sin cabecera de aplicación, zona segura para la interfaz de las redes, tres aspectos. |
 | `frames.py` + `assets/` | Cada estado de cada escena en HTML, capturado con Chrome sin cabeza. |
-| `cdp.py` | La captura: un solo Chrome y todas las capturas por DevTools. Si falla, se vuelve a un Chrome por fotograma (`VF_CAPTURA=clasica` lo fuerza). |
+| `cdp.py` | La captura: hasta cuatro Chrome a la vez, uno por núcleo, y todas las capturas por DevTools. Si falla, se vuelve a un Chrome por fotograma (`VF_CAPTURA=clasica` lo fuerza). |
 | `renderer.py` | Línea de tiempo mandada por la voz, fundidos, subtítulos, capítulos y mezcla con ffmpeg. |
+| `crudo.py` | Los fotogramas van de Python a ffmpeg sin comprimir y sin pasar por el disco. |
+| `lote.py` + `pagina.py` | Un lote de libros con una sola orden que se puede cortar y retomar, y su página de revisión (`LOTE.md`). |
+| `revision.py` + `vigencia.py` | Qué guion se revisó, frase a frase, y si el vídeo, la escucha y el guion siguen siendo los mismos. |
+| `referencia.py` | Congela cómo era un vídeo y comprueba, tras un cambio técnico, que dice, suena y se ve igual. |
 | `tts/` | Motores intercambiables (Edge, Kokoro, mudo, Gemini) y caché de locuciones. |
 | `visuals.py` | Fondo fotográfico opcional (`--photos`). |
 
