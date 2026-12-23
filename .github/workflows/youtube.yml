@@ -120,7 +120,7 @@ jobs:
           if [ "$SIMULAR" = "true" ]; then
             python -m tools.video.cola_youtube --max "$CUANTAS"
           else
-            python -m tools.video.subir_youtube --max "$CUANTAS" --privacidad "$PRIVACIDAD"
+            python -m tools.video.subir_youtube --subir --max "$CUANTAS" --privacidad "$PRIVACIDAD"
             python -m tools.video.cli publicados
           fi
       - name: Guardar los enlaces

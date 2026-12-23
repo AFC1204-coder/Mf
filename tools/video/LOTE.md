@@ -132,7 +132,7 @@ En `tools/video/seleccion.csv`, `no` quita la pieza propia de una lección. **`r
 
 ## Subir a YouTube
 
-`python -m tools.video.subir_youtube` sube las piezas renderizadas que aún no tienen enlace (las largas, en su versión horizontal si existe) y apunta cada enlace en `publicados.csv`. Quedan **privadas** salvo que se pida otra cosa con `--privacidad`. `--simular` enseña qué subiría.
+`python -m tools.video.subir_youtube` **simula**: dice qué archivo exacto subiría, con qué título, y qué no y por qué. Con `--subir` sube las piezas renderizadas que aún no tienen enlace (las largas, en su versión horizontal si existe) y apunta cada enlace en `publicados.csv`. Quedan **privadas** salvo que se pida otra cosa con `--privacidad`.
 
 Hace falta, una sola vez, dar permiso de subida al canal (pasos en Google Cloud con la cuenta dueña del canal; los nombres de los menús pueden variar):
 
@@ -177,7 +177,7 @@ Un reconocedor de voz (Whisper, local y gratuito) escucha cada vídeo y comprueb
 ```
 pip install faster-whisper
 python -m tools.audio.verificar --piezas tools/video/output --marcar --pendientes
-python -m tools.video.subir_youtube --simular      # qué subiría y, de lo demás, por qué no
+python -m tools.video.subir_youtube                # simulación: qué subiría y, de lo demás, por qué no
 ```
 
 `--marcar` deja un `voz.json` junto a cada vídeo, atado al contenido exacto (SHA-256) del vídeo, de sus subtítulos y de su guion: si cambia cualquiera de los tres, la escucha caduca. `subir_youtube` solo sube, y `--simular` solo enseña, lo que cumple todo esto (`vigencia.py`), sin opción para saltárselo:

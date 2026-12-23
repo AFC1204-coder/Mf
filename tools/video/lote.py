@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime
+import shutil
 import signal
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -234,6 +235,7 @@ class Lote:
                     print(f"\nSe reintentan {len(cola)} piezas que han fallado.", flush=True)
         finally:
             grupo.shutdown(wait=False, cancel_futures=True)
+            shutil.rmtree(self.carpeta / "_voz", ignore_errors=True)  # lo que vale está en la caché de voz
             if self._tts is not None:
                 self.hecho["voces"] = getattr(self._tts, "misses", 0) - antes
 

@@ -1,7 +1,9 @@
 """Sube a YouTube las piezas ya renderizadas que aún no tienen enlace y lo apunta en `publicados.csv`.
 
-    python -m tools.video.subir_youtube --simular                    # qué subiría, sin tocar nada
-    python -m tools.video.subir_youtube --libro decisive --max 4     # sube hasta 4 piezas de ese libro
+    python -m tools.video.subir_youtube                                      # simulación: qué subiría, sin tocar nada
+    python -m tools.video.subir_youtube --subir --libro decisive --max 4     # sube hasta 4 piezas de ese libro
+
+Sin `--subir` solo se simula: no se piden credenciales ni se llama a YouTube. La simulación hace las mismas comprobaciones.
 
 Credenciales (del dueño del canal; nunca en el repositorio): `YT_CLIENT_ID`, `YT_CLIENT_SECRET` y `YT_REFRESH_TOKEN`,
 con permiso `youtube.upload` (y `youtube.force-ssl` para subtítulos y listas). En GitHub Actions van como secretos del repositorio.
@@ -220,8 +222,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--aspecto", default="9:16")
     ap.add_argument("--token-del-proxy", action="store_true", help="En una sesión en la nube: el permiso lo pone el proxy de red (credencial guardada para www.googleapis.com), no hay claves aquí.")
     ap.add_argument("--exigir-voz", action="store_true", help=argparse.SUPPRESS)  # compatibilidad: ya se exige siempre, junto con el guion, el vídeo y la revisión de hechos
-    ap.add_argument("--simular", action="store_true", help="Lista lo que subiría, con su título, y no sube nada.")
+    ap.add_argument("--simular", action="store_true", help="Lista lo que subiría, con su título, y no sube nada. Es lo que se hace si no se pide --subir.")
+    ap.add_argument("--subir", action="store_true", help="Sube de verdad. Sin esta opción, solo se simula.")
     args = ap.parse_args(argv)
+    args.simular = args.simular or not args.subir  # ante la duda, no se sube
     carpeta = args.aspecto.replace(":", "x")
     hechas = P.piezas_para_publicar(OUTPUT, carpeta)  # las piezas largas, en horizontal si existen así
     filas, _ = P.sincronizar(P.leer_csv(CSV), hechas)
@@ -266,7 +270,10 @@ def main(argv: list[str] | None = None) -> int:
             cuerpo = metadatos(json.loads((base / "publicacion.json").read_text(encoding="utf-8")), hechas[(f["libro"], f["pieza"])]["duracion_s"], args.privacidad, estado.get("capitulos"))
             if args.simular:
                 print(f"  · {f['libro']}/{f['pieza']} → «{cuerpo['snippet']['title']}» ({args.privacidad})")
+                print(f"      {base / 'video.mp4'} · {(base / 'video.mp4').stat().st_size / 1e6:.1f} MB · SHA-256 {estado['archivos']['video.mp4'][:16]}… · {len(cuerpo['snippet']['description'])} caracteres de descripción")
                 continue
+            if not V.archivos_intactos(base):
+                raise RuntimeError("el vídeo ha cambiado desde que se comprobó")
             f["youtube"] = subir(base / "video.mp4", cuerpo, token)
             P.escribir_csv(CSV, filas)  # cada subida se apunta al momento
             print(f"  ✓ {f['libro']}/{f['pieza']} → https://youtu.be/{f['youtube']}", flush=True)
@@ -287,7 +294,9 @@ def main(argv: list[str] | None = None) -> int:
             if "Quota exceeded" in str(exc) or "quotaExceeded" in str(exc) or "uploadLimitExceeded" in str(exc):
                 print("  Se acabó el cupo de subidas de hoy: el resto queda para mañana.", flush=True)
                 break  # seguir solo gasta intentos
-    if not args.simular:
+    if args.simular:
+        print(f"Simulación: {len(cola)} piezas listas para subir y {len(fuera)} que no. No se ha subido nada (para subir, --subir).")
+    else:
         print("Ahora: python -m tools.video.cli publicados")
     return 1 if fallos or sin_pasar else 0
 

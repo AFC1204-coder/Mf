@@ -22,6 +22,7 @@ from tools.video import lote as L
 from tools.video import pagina as L_pagina
 from tools.video import publicados as P
 from tools.video import renderer as RD
+from tools.video import subir_youtube as Y
 from tools.video import vigencia as V
 from tools.video.corpus import book_from_rows
 from tools.video.tests import fixtures as F
@@ -263,6 +264,44 @@ class LoteTest(unittest.TestCase):
         for v in (self.dir / "output").glob("*/compartir/*/presentacion/video.mp4"):
             v.write_bytes(b"otro")
         self.assertEqual(L_pagina.escribir(estado, lote.carpeta).read_text(encoding="utf-8").count("<video"), len(self.montados) - 1)
+
+    def simular(self, *opciones):
+        """`subir_youtube` sobre lo que ha dejado el lote, con YouTube desconectado: cualquier petición es un fallo."""
+        por_id = {str(b.id): b for b in self.libros.values() if not isinstance(b, Exception)}
+        nunca = mock.Mock(side_effect=AssertionError("ha llamado a la red"))
+        salida = io.StringIO()
+        with (
+            mock.patch.object(Y, "OUTPUT", self.dir / "output"), mock.patch.object(Y, "CSV", self.dir / "publicados.csv"),
+            mock.patch.object(Y, "load_book", lambda i: por_id[i]), mock.patch.object(L.Q.revisor, "__defaults__", (self.dir / "auditoria",)),
+            mock.patch.object(L.Q, "leer_retenidas", lambda *a: {}), mock.patch.object(L.Q, "escribir_retenidas", nunca),
+            mock.patch.object(Y.requests, "post", nunca), mock.patch.object(Y.requests, "put", nunca), mock.patch.object(Y.requests, "get", nunca),
+            contextlib.redirect_stdout(salida),
+        ):
+            codigo = Y.main(["--max", "50", *opciones])
+        self.assertEqual(nunca.call_count, 0)
+        return codigo, salida.getvalue()
+
+    def test_sin_pedir_la_subida_solo_se_simula(self):
+        """De lo que hay en disco, la simulación enseña solo lo listo: ni lo publicado, ni lo retenido, ni lo que ha cambiado."""
+        lote, _ = self.lote(oyente=Escucha(falla=("el-libro-de-prueba/compartir/16x9/fondo-02",)))
+        listas = [x for x in lote.piezas if x.estado == L.LISTA]
+        antes = (self.dir / "publicados.csv").read_bytes()
+        codigo, texto = self.simular()
+        self.assertEqual(texto.count("SHA-256"), len(listas))
+        for x in listas:
+            self.assertIn(V.sha256_archivo(x.carpeta / "video.mp4")[:16], texto)
+        self.assertIn("No se ha subido nada", texto)
+        self.assertEqual((self.dir / "publicados.csv").read_bytes(), antes)
+        # Una ya tiene enlace, a otra le han cambiado el vídeo y de otra se ha corregido la lección: ninguna de las tres.
+        filas = P.leer_csv(self.dir / "publicados.csv")
+        filas[0]["youtube"] = "dQw4w9WgXcQ"
+        P.escribir_csv(self.dir / "publicados.csv", filas)
+        otra = next(x for x in listas if (x.book.slug, x.pieza.key) != (filas[0]["libro"], filas[0]["pieza"]))
+        (otra.carpeta / "video.mp4").write_bytes(b"otro video")
+        _, texto = self.simular()
+        self.assertEqual(texto.count("SHA-256"), len(listas) - 2)
+        self.assertIn(f"✗ {otra.book.slug}/{otra.pieza.key}: no se sube", texto)
+        self.assertNotIn(f"· {filas[0]['libro']}/{filas[0]['pieza']} ", texto)
 
     def test_leer_lista(self):
         f = self.dir / "l.txt"
