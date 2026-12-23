@@ -1,0 +1,16 @@
+{
+ "libro": "Fluir",
+ "huella_guion": "fe68436f0feb4e04b4739da9",
+ "hallazgos": [
+  {
+   "pieza": "fondo-07-el-flujo-en-actividades-simbolicas-como-el-p",
+   "lesson_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+   "severidad": "DUDA",
+   "frase": "Lectura nuestra: el flujo no es solo cosa del cuerpo.",
+   "problema": "Se presenta como interpretación nuestra algo que es tesis expresa del propio libro: el oyente puede creer que Csikszentmihalyi no lo dice. Además choca con el arranque de la pieza, que reconoce que él trata el flujo del cuerpo y el del pensamiento como vías paralelas.",
+   "correcto": "El libro dedica el capítulo 5 a «The Body in Flow» y el 6 a «The Flow of Thought» (ciencia, juegos mentales, palabras, historia). Que el flujo no es solo corporal es de Csikszentmihalyi; «lectura nuestra» sería, como mucho, que la intuición popular lo pasa por alto.",
+   "evidencia": "Índice de Flow, visto en el resultado de búsqueda de una copia en archive.org (no se abrió): https://archive.org/download/2wisdomoke/2%20WISDOM%20OKE.rar/2%20WISDOM%20OKE%2FWISDOM%20OKE%2FENG%2FOKE%2FMihaly-Csikszentmihalyi-Flow1.pdf"
+  }
+ ],
+ "comprobado": "Con web (resultados de búsqueda): frase «▶» del tema vital completa (McAdams: identidad narrativa como historia de vida; ikigai como aquello que hace que la vida valga la pena, y origen occidental del diagrama de círculos que se retiró; Frankl: búsqueda de sentido como motivación primaria), correcta, y la sustitución mejora la frase retirada; frase «▶» del flujo y el cuerpo, contra el índice del libro. Quitar «Csikszentmihalyi contradice la intuición popular» no deja nada falso. Solo de memoria: complejidad del self, placer/disfrute, tema vital, eudaimonia, Hofstadter, McGilchrist, Deutsch y muestras de Csikszentmihalyi."
+}

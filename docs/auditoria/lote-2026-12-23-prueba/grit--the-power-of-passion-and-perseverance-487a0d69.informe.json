@@ -1,0 +1,16 @@
+{
+ "libro": "Grit: The Power of Passion and Perseverance",
+ "huella_guion": "487a0d69d7d2301d95b335e4",
+ "hallazgos": [
+  {
+   "pieza": "fondo-04-interes-proposito-y-esperanza-como-fuentes-d",
+   "lesson_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
+   "severidad": "DUDA",
+   "frase": "En su exposición, estas piezas se presentan como etapas que suelen sucederse aunque se refuerzan entre sí.",
+   "problema": "Mete la esperanza como una etapa más de la sucesión. Duckworth sí ordena los componentes, pero dice que la esperanza caracteriza todas las etapas. La frase ▶ de pantalla («Secuencia de interés, práctica, propósito y esperanza: organización del libro…») repite esa simplificación.",
+   "correcto": "Interés, práctica y propósito suelen desarrollarse en ese orden; la esperanza, según Duckworth, está presente en todas las etapas, no solo al final.",
+   "evidencia": "https://www.weforum.org/stories/2016/10/a-psychologist-explains-why-grit-could-be-key-to-your-success/"
+  }
+ ],
+ "comprobado": "Con web: estudio de 2007 (escala de autoinforme, varias muestras, West Point), interés no descubierto por introspección, los cuatro componentes y su orden, esperanza en todas las etapas, Sisk et al. 2018 (efecto global pequeño). La ▶ de fondo-01: con web el estudio y la escala; que sea correlacional y no pruebe causalidad, de memoria. La ▶ de fondo-04: con web el orden y el papel de la esperanza (ver DUDA); que no sea un modelo comprobado en etapas, de memoria. Solo de memoria: jerarquía de metas y vínculos con Godin, Newport, Pink, Deci y Csikszentmihalyi. Acceso: solo se vieron resúmenes de resultados de WebSearch; WebFetch falló por la red de la sesión (collabfund.com, swyx.io) y no se consultó el texto íntegro del libro."
+}
