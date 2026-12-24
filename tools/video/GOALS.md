@@ -16,7 +16,7 @@ duda, no se saca la pieza.
 | 3 | **Se lee en el móvil** | la misma orden: piezas con algún texto por debajo de 30 px | 84 de 291 (mínimo, 22,5 px) | 0 de 291 (15.835 fotogramas); ningún rótulo puede encoger por debajo | 0, siempre |
 | 4 | **El texto se sigue sin esfuerzo** | cortes de página a media cláusula, y tras un artículo, preposición o similar, en la cola | 36 % (tras el ciclo 3); 1.567 | 24,6 %; 1 | menos del 20 % sin alargar las páginas; 0 |
 | 5 | **La voz dice el guion entero** | `verificar --piezas --marcar`: escucha atada al vídeo y al guion exactos | valía si el archivo pesaba lo mismo | atada por huella; guardia en la subida | 100 % de lo que se publica |
-| 6 | **Rápido** | *Drive*, pieza larga 02 (4 min 20 s), en la misma máquina de 4 núcleos | 284 s | 81 s | cumplido (menos de 95 s); que no pase de 95 s |
+| 6 | **Rápido** | *Drive*, pieza larga 02 (4 min 20 s), sistema original y actual medidos uno detrás de otro | 460 s | 131 s (3,5 veces más rápido) | cumplido (3 veces); que no baje de 3 |
 | 7 | **Un lote, una orden** | órdenes a mano por lote de diez libros, y que se pueda cortar y retomar | una docena, según `docs/prompts` | 1: `python -m tools.video.lote`; con *Drive* entero, cortado y retomado | probada con un lote de diez libros |
 | 8 | **El esquema acompaña a la voz** | en la cola: piezas del esquema que se iluminan alguna vez mientras se explica, y vídeos en los que no se ilumina ninguna | 281 de 560 (50 %); 40 de 192 vídeos sin luz | 410 de 560 (73 %); 12 de 192 | 75 %, sin ningún falso acierto en una muestra de 50 revisada a mano |
 | 9 | **Se revisa de un vistazo** | `revision_lote`: página con fotogramas, avisos y motivos de retención | no existía | hecha y vista con los 4 vídeos de *Drive* | Alejandro la usa y le basta para decidir |
@@ -29,12 +29,13 @@ Matices de las cifras:
   «Autonomía» tapaba el principio de las líneas).
 - **2 y 3.** Se mide el fotograma con cada página de texto entera, no los intermedios. El render sí mide todos los estados.
 - **4.** La lista de palabras que «piden otra detrás» es la misma que usa el reparto (`_ENLAZA`).
-- **6.** Con la voz ya guardada. Pide unos 6 GB de disco libre mientras monta cada vídeo; si no los hay, trabaja como
+- **6.** Con la voz ya guardada en los dos. La velocidad de la máquina cambia mucho de un rato a otro (el mismo vídeo ha
+  tardado de 81 a 142 s), así que solo vale comparar medidas seguidas; las cifras sueltas de ciclos anteriores no sirven.
+- **6.** Pide unos 6 GB de disco libre mientras monta cada vídeo; si no los hay, trabaja como
   antes, más despacio y con el mismo resultado.
 - **8.** Antes se medía por tramos de texto, con las listas de ámbitos incluidas (426 de 1.025). Se cambió porque muchos
   párrafos no hablan de ninguna pieza y no deben iluminar nada. Solo con esquemas de verdad, por tramos se pasa de 275 a
-  348 de 744. Muestra revisada por Claude: 50 aciertos nuevos, ninguno claramente falso.
-- **6.** De los 284 s iniciales, unos 14 eran de pedir la voz, que en la segunda medida ya estaba guardada.
+  372 de 744 (ciclo 10). Muestra del ciclo 9 revisada por Claude: 50 aciertos nuevos, ninguno claramente falso.
 
 ## Siguiente ciclo, por orden
 
@@ -59,4 +60,5 @@ Matices de las cifras:
 - **24-dic-2026, ciclo 10.** También se ilumina una pieza si la voz dice su nombre corto, cuando todas lo tienen («Cheng» en
   «Cheng: fuerza directa»), o una línea entera de su descripción. Muestra de 60 revisada por Claude, sin falsos claros.
 - **24-dic-2026, ciclo 11.** Una página puede llevar dos palabras más si así acaba en un signo de puntuación.
-- **24-dic-2026, ciclo 12.** Las imágenes de paso ya no se comprimen: el vídeo sale idéntico byte a byte.
+- **24-dic-2026, ciclo 12.** Las imágenes de paso ya no se comprimen: el vídeo sale
+  idéntico byte a byte y tarda entre un 20 % y un 30 % menos (177 y 183 s frente a 142 y 127 s, por turnos).
