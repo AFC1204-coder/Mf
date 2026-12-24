@@ -637,6 +637,39 @@ def frases_que_cuentan(piezas: list[dict[str, Any]], tokens: list[str]) -> list[
     return salida
 
 
+_NO_ES_CABEZA = frozenset("dentro fuera antes despues ejemplo resultado problema error causa".split())
+
+
+def _cabezas(rotulos: list[str]) -> list[str]:
+    """El nombre corto de cada pieza, si **todas** lo tienen: «Cheng» en «Cheng: fuerza directa», «Woods» en «Tiger Woods»
+    frente a «Roger Federer». Con que falte en una, ninguna (un «Ejemplo: …» suelto no es un nombre)."""
+    cabezas = [r.split(":", 1)[0].strip() if ":" in r else "" for r in rotulos]
+    if not all(cabezas):
+        cabezas = [r.split()[-1] if re.fullmatch(r"[A-ZÁÉÍÓÚÑ][\w.]*(?: [A-ZÁÉÍÓÚÑ][\w.-]+){1,2}", r) else "" for r in rotulos]
+    limpias = [T.norm(c) for c in cabezas]
+    return cabezas if all(c and len(c.split()) <= 2 and c not in _NO_ES_CABEZA for c in limpias) and len(set(limpias)) == len(limpias) else []
+
+
+def dicho_literal(piezas: list[dict[str, Any]], tokens: list[str]) -> list[tuple[int, int]]:
+    """Piezas que el texto dice sin su rótulo entero, pero al pie de la letra: por su nombre corto (`_cabezas`) o porque
+    dice una línea de su descripción, con tres palabras de contenido o más, en orden y casi seguidas."""
+    limpias = _limpias(tokens)
+    cabezas = _cabezas([str(p.get("t") or "") for p in piezas])
+    salida: list[tuple[int, int]] = []
+    for j, p in enumerate(piezas):
+        sitios = []
+        if cabezas:
+            sitios.append(_nombra_estricto([_raiz(w) for w in T.norm(cabezas[j]).split()], limpias))
+        for linea in [str(p.get("d") or ""), *map(str, p.get("items") or [])]:
+            buscadas = [w for w in _limpias(linea.split()) if w and w not in _VACIAS]
+            if len(buscadas) >= 3:
+                sitios.append(_nombra_estricto(buscadas, limpias))
+        sitios = [i for i in sitios if i is not None]
+        if sitios:
+            salida.append((min(sitios), j))
+    return salida
+
+
 def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
     """Pone el esquema de la lección junto a la explicación: sus rótulos (literales) a la vista mientras se explica,
     y cada uno se enciende **en el momento en que la voz lo nombra**. Lo que se oye se ve dos veces: escrito y
@@ -674,7 +707,10 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
         # sigue a la voz durante toda la explicación, no solo la primera vez.
         hallazgos = sorted((i, j) for j, p in enumerate(piezas) for i in [donde_nombra(str(p["t"]), tokens)] if i is not None)
         nombradas |= {j for _, j in hallazgos}
-        hallazgos = sorted({*hallazgos, *((i, j) for i, j in frases_que_cuentan(completas, tokens) if (j not in {x for _, x in hallazgos}))})
+        for otros in (dicho_literal(completas, tokens), frases_que_cuentan(completas, tokens)):
+            ya = {j for _, j in hallazgos}
+            hallazgos += [(i, j) for i, j in otros if j not in ya]
+        hallazgos.sort()
         for i, j in hallazgos:
             if j not in encendidas:
                 encendidas.append(j)
@@ -882,12 +918,15 @@ def _coste_corte(tokens: list[str], c: int) -> float:
     return 3.5 if tokens[c].strip("«»\"“”'()¿¡").lower() in _ABRE else 7.0
 
 
+PAGINA_HOLGURA = 2  # palabras de más que se admiten en una página si así acaba en un signo de puntuación
+
+
 def paginar(tokens: list[str], max_words: int = PAGINA) -> list[tuple[int, int]]:
-    """Reparte el texto en páginas [a, b) de como mucho `max_words` palabras.
+    """Reparte el texto en páginas [a, b) de como mucho `max_words` palabras (y `PAGINA_HOLGURA` más si cierra con puntuación).
 
     Mira todos los repartos posibles y se queda con el que menos parte las ideas: mejor cortar en un final de frase que
     en una coma, en una coma que a media cláusula, y casi nunca tras un artículo o una preposición. A igualdad, páginas
-    parecidas entre sí, las menos posibles y ninguna con dos palabras sueltas.
+    parecidas entre sí, pocas y ninguna con dos palabras sueltas.
     """
     n = len(tokens)
     if n <= max_words:
@@ -895,9 +934,11 @@ def paginar(tokens: list[str], max_words: int = PAGINA) -> list[tuple[int, int]]
     ideal = n / -(-n // max_words)
     mejor: list[tuple[float, int]] = [(0.0, 0)] + [(float("inf"), 0)] * n  # hasta cada palabra: (coste, dónde empieza su última página)
     for b in range(1, n + 1):
-        for a in range(max(0, b - max_words), b):
+        corte = _coste_corte(tokens, b) if b < n else 0.0
+        tope = max_words + (PAGINA_HOLGURA if corte <= 1.0 else 0)
+        for a in range(max(0, b - tope), b):
             largo = b - a
-            coste = mejor[a][0] + 2.0 + 5.0 * ((largo - ideal) / ideal) ** 2 + (12.0 if largo < 3 else 0.0) + (_coste_corte(tokens, b) if b < n else 0.0)
+            coste = mejor[a][0] + 1.0 + 3.0 * ((largo - ideal) / ideal) ** 2 + (12.0 if largo < 3 else 3.0 if largo < 5 else 0.0) + corte
             if coste < mejor[b][0]:
                 mejor[b] = (coste, a)
     paginas: list[tuple[int, int]] = []

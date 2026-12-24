@@ -126,7 +126,10 @@ class CineticoTest(unittest.TestCase):
             self.assertEqual(paginas[-1][1], n)
             for (a, b), (c, _) in zip(paginas, paginas[1:]):
                 self.assertEqual(b, c)
-            self.assertTrue(all(0 < b - a <= K.PAGINA for a, b in paginas), (n, paginas))
+            # Solo se pasa del máximo, y poco, la página que así acaba en puntuación o con el texto.
+            for a, b in paginas:
+                tope = K.PAGINA + (K.PAGINA_HOLGURA if b == n or tokens[b - 1][-1] in ".," else 0)
+                self.assertTrue(0 < b - a <= tope, (n, paginas))
             if n > K.PAGINA:
                 self.assertTrue(all(b - a >= 3 for a, b in paginas), (n, paginas))
 
