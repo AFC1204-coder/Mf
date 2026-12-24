@@ -122,6 +122,33 @@ def con_voz_comprobada(cola: list[dict[str, str]], video_de: Any) -> tuple[list[
     return pasan, fuera
 
 
+def con_hechos_vigentes(cola: list[dict[str, str]], guion_de: Any, revisado: Any = None) -> tuple[list[dict[str, str]], list[tuple[dict[str, str], str]]]:
+    """Separa las piezas cuyo guion renderizado es, frase a frase, el que pasó la revisión de hechos."""
+    from . import revision_hechos as H
+    from .corpus import load_book
+
+    def del_libro(guion: dict[str, Any]) -> Any:
+        b = load_book(guion["book_id"])
+        return H.revisado(b.titulo, [l.id for l in b.lessons], preguntas={q.id: l.id for l in b.lessons for q in l.preguntas})
+
+    vistos: dict[str, Any] = {}
+    pasan, fuera = [], []
+    for f in cola:
+        try:
+            guion = json.loads(guion_de(f).read_text(encoding="utf-8"))
+            if f["libro"] not in vistos:
+                vistos[f["libro"]] = (revisado or del_libro)(guion)
+            estado, _ = H.estado(guion, vistos[f["libro"]])
+        except (OSError, ValueError, KeyError):
+            fuera.append((f, "no se puede leer su guion"))
+            continue
+        if estado == H.VIGENTE:
+            pasan.append(f)
+        else:
+            fuera.append((f, H.MOTIVOS[estado]))
+    return pasan, fuera
+
+
 def token_de_acceso() -> str:
     faltan = [v for v in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.getenv(v)]
     if faltan:
@@ -200,8 +227,15 @@ def main(argv: list[str] | None = None) -> int:
     hechas = P.piezas_para_publicar(OUTPUT, carpeta)  # las piezas largas, en horizontal si existen así
     filas, _ = P.sincronizar(P.leer_csv(CSV), hechas)
     cola = pendientes(filas, hechas, args.libro, set(args.tipos.split(",")) if args.tipos else None)
+    def base_de(f: dict[str, str]) -> Path:
+        return OUTPUT / f["libro"] / "compartir" / hechas[(f["libro"], f["pieza"])].get("carpeta", carpeta) / f["pieza"]
+
+    # Siempre, también al simular: lo que se sube tiene que ser el texto que pasó la revisión de hechos.
+    cola, sin_hechos = con_hechos_vigentes(cola, lambda f: base_de(f) / "script.json")
+    for f, motivo in sin_hechos:
+        print(f"  ✗ {f['libro']}/{f['pieza']}: no se sube, {motivo}", flush=True)
     if args.exigir_voz:
-        cola, sin_voz = con_voz_comprobada(cola, lambda f: OUTPUT / f["libro"] / "compartir" / hechas[(f["libro"], f["pieza"])].get("carpeta", carpeta) / f["pieza"] / "video.mp4")
+        cola, sin_voz = con_voz_comprobada(cola, lambda f: base_de(f) / "video.mp4")
         for f, motivo in sin_voz:
             print(f"  ✗ {f['libro']}/{f['pieza']}: no se sube, {motivo}", flush=True)
         # Lo que se escuchó y falló se aparta de la cola (retenidas.csv): si no, cada ejecución lo volvería a generar,
@@ -226,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
     token = "" if args.simular else "proxy-injected" if args.token_del_proxy else token_de_acceso()
     fallos = 0
     for f in cola:
-        base = OUTPUT / f["libro"] / "compartir" / hechas[(f["libro"], f["pieza"])].get("carpeta", carpeta) / f["pieza"]
+        base = base_de(f)
         try:
             try:
                 estado = json.loads((base / "pieza.json").read_text(encoding="utf-8"))

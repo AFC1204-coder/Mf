@@ -76,21 +76,26 @@ class VozComprobadaTest(unittest.TestCase):
         import tempfile
         from pathlib import Path
 
+        from tools.audio import verificar as V
         from tools.video import subir_youtube as S
 
+        guion = json.dumps({"scenes": [{"narration": "hola"}]})
         with tempfile.TemporaryDirectory() as tmp:
             videos = {}
-            for nombre, marca in (("bien", {"ok": True}), ("mal", {"ok": False, "idioma": "en", "parecido": 0.1, "no_se_oye": ["una frase"]}), ("sin", None), ("cambiado", {"ok": True})):
+            for nombre, marca in (("bien", {"ok": True}), ("mal", {"ok": False, "idioma": "en", "parecido": 0.1, "no_se_oye": ["una frase"]}), ("sin", None), ("cambiado", {"ok": True}), ("guion", {"ok": True}), ("antigua", {"ok": True})):
                 d = Path(tmp) / nombre
                 d.mkdir()
                 v = d / "video.mp4"
                 v.write_bytes(b"x" * 10)
                 if marca is not None:
-                    (d / "voz.json").write_text(json.dumps({**marca, "video_bytes": 10}), encoding="utf-8")
+                    (d / "script.json").write_text(guion, encoding="utf-8")
+                    (d / "voz.json").write_text(json.dumps({**marca, "video_sha256": V.sha256(v), "guion_sha256": V.huella_palabras(["hola"])}), encoding="utf-8")
                 videos[nombre] = v
-            videos["cambiado"].write_bytes(b"x" * 11)  # se volvió a generar después de escucharlo
+            videos["cambiado"].write_bytes(b"y" * 10)  # se volvió a generar después de escucharlo, y pesa lo mismo
+            (videos["guion"].parent / "script.json").write_text(guion.replace("hola", "adiós"), encoding="utf-8")
+            (videos["antigua"].parent / "voz.json").write_text(json.dumps({"ok": True, "video_bytes": 10}), encoding="utf-8")
             cola = [{"libro": "l", "pieza": n} for n in videos]
             pasan, fuera = S.con_voz_comprobada(cola, lambda f: videos[f["pieza"]])
             self.assertEqual([f["pieza"] for f in pasan], ["bien"])
-            self.assertEqual({f["pieza"] for f, _ in fuera}, {"mal", "sin", "cambiado"})
+            self.assertEqual({f["pieza"] for f, _ in fuera}, {"mal", "sin", "cambiado", "guion", "antigua"})
             self.assertIn("una frase", dict((f["pieza"], m) for f, m in fuera)["mal"])

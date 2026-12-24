@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import json
 import re
 import subprocess
@@ -88,11 +89,32 @@ def con_voz(audio, tramo: tuple[float, float] | None) -> bool:
 MARCA = "voz.json"
 
 
+def sha256(ruta: Path) -> str:
+    with ruta.open("rb") as fh:
+        return hashlib.file_digest(fh, "sha256").hexdigest()
+
+
+def palabras_del_guion(guion: Path) -> list[str]:
+    """Lo que la voz tiene que decir, según el script.json de la pieza."""
+    escenas = json.loads(guion.read_text(encoding="utf-8")).get("scenes") or []
+    return palabras(" ".join(str(e.get("narration") or "") for e in escenas))
+
+
+def huella_palabras(esperado: list[str]) -> str:
+    return hashlib.sha256(" ".join(esperado).encode("utf-8")).hexdigest()
+
+
 def voz_al_dia(video: Path) -> dict | None:
-    """La escucha guardada de un vídeo, si es de ese mismo archivo; None si no la hay o el vídeo ha cambiado."""
+    """La escucha guardada de un vídeo, si es de ese mismo archivo (byte a byte) contra ese mismo guion.
+
+    None si no la hay, si el vídeo o el guion han cambiado, o si es de las antiguas, que solo guardaban el tamaño."""
     try:
         marca = json.loads(video.with_name(MARCA).read_text(encoding="utf-8"))
-        return marca if isinstance(marca, dict) and marca.get("video_bytes") == video.stat().st_size else None
+        if not isinstance(marca, dict) or not marca.get("video_sha256") or not marca.get("guion_sha256"):
+            return None
+        if marca["guion_sha256"] != huella_palabras(palabras_del_guion(video.with_name("script.json"))):
+            return None
+        return marca if marca["video_sha256"] == sha256(video) else None
     except (OSError, ValueError):
         return None
 
@@ -165,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
         malas += mal
         if args.marcar and srt is not None:
             # El resultado queda junto al vídeo: `subir_youtube --exigir-voz` solo sube lo que pasó esta escucha.
-            marca = {"ok": not mal, "idioma": info.language, "parecido": round(r, 3), "no_se_oye": huecos, "avisos": avisos, "video_bytes": medio.stat().st_size}
+            marca = {"ok": not mal, "idioma": info.language, "parecido": round(r, 3), "no_se_oye": huecos, "avisos": avisos, "video_sha256": sha256(medio), "guion_sha256": huella_palabras(esperado), "modelo": args.modelo}
             medio.with_name(MARCA).write_text(json.dumps(marca, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{'✗' if mal else '✓'} {nombre}  {info.language}  {r:.3f}  {len(esperado)}→{len(oido)} palabras", flush=True)
         for h in huecos:
@@ -177,9 +199,8 @@ def main(argv: list[str] | None = None) -> int:
         for guion in sorted(Path(args.piezas).rglob("script.json")):
             video = guion.with_name("video.mp4")
             if video.is_file() and not (args.pendientes and voz_al_dia(video) is not None):
-                escenas = json.loads(guion.read_text(encoding="utf-8")).get("scenes") or []
                 subt = guion.with_name("video.srt")
-                comprobar(f"{guion.parent.name[:48]:48}", video, palabras(" ".join(str(e.get("narration") or "") for e in escenas)), srt=leer_srt(subt.read_text(encoding="utf-8")) if subt.is_file() else None)
+                comprobar(f"{guion.parent.name[:48]:48}", video, palabras_del_guion(guion), srt=leer_srt(subt.read_text(encoding="utf-8")) if subt.is_file() else None)
     solo = {x.strip().lower() for x in args.lecciones.split(",") if x.strip()} if args.lecciones else None
     for q in args.libros:
         book = C.load_book(q)

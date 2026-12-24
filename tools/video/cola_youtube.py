@@ -10,10 +10,12 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
+from typing import Any
 
 from . import cli as C
 from . import compartir as K
 from . import publicados as P
+from . import revision_hechos as H
 from .corpus import load_book
 
 RAIZ = Path(__file__).resolve().parent
@@ -76,8 +78,11 @@ def escribir_retenidas(retenidas: dict[tuple[str, str], str], ruta: Path | None 
             w.writerow([libro, pieza, motivo])
 
 
-def pendientes(max_piezas: int, consulta=load_book, cola: list[str] | None = None, filas: list[dict[str, str]] | None = None, retenidas: dict[tuple[str, str], str] | None = None) -> list[tuple[str, list[str]]]:
-    """[(título del libro, [claves de pieza pendientes])] hasta cubrir `max_piezas`. Pendiente = elegida, sin enlace en el registro y no retenida."""
+def pendientes(max_piezas: int, consulta=load_book, cola: list[str] | None = None, filas: list[dict[str, str]] | None = None, retenidas: dict[tuple[str, str], str] | None = None, hechos: Any = None) -> list[tuple[str, list[str]]]:
+    """[(título del libro, [claves de pieza pendientes])] hasta cubrir `max_piezas`. Pendiente = elegida, sin enlace en el registro y no retenida.
+
+    `hechos(libro, piezas)` → {clave: (estado, …)} (`revision_hechos.de_libro`): si se da, solo cuentan las piezas cuyo
+    texto actual es el que se revisó. Las demás se saltan sin ocupar el sitio de las que vienen detrás."""
     ya = {(f["libro"], f["pieza"]) for f in (P.leer_csv(CSV) if filas is None else filas) if f["youtube"]}
     ya |= set(leer_retenidas() if retenidas is None else retenidas)  # una pieza retenida no bloquea las que vienen detrás
     salida: list[tuple[str, list[str]]] = []
@@ -87,7 +92,14 @@ def pendientes(max_piezas: int, consulta=load_book, cola: list[str] | None = Non
             break
         book = consulta(titulo)
         plan = K.plan_libro(book, tuple(C.SELECCION_TIPOS.split(",")))
-        claves = [p.key for p in C.piezas_seleccionadas(book, plan.piezas) if (book.slug, p.key) not in ya]
+        piezas = [p for p in C.piezas_seleccionadas(book, plan.piezas) if (book.slug, p.key) not in ya]
+        if hechos is not None:
+            estados = hechos(book, piezas)
+            for p in piezas:
+                if estados[p.key][0] != H.VIGENTE:
+                    print(f"  retenida {book.slug}/{p.key}: {H.MOTIVOS[estados[p.key][0]]}", file=sys.stderr)
+            piezas = [p for p in piezas if estados[p.key][0] == H.VIGENTE]
+        claves = [p.key for p in piezas]
         if claves:
             salida.append((book.titulo, claves[:falta]))
             falta -= len(claves[:falta])
@@ -105,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
         faltan = sin_revision()
         print("\n".join(faltan) if faltan else "Todos los libros de la cola tienen su informe de revisión de hechos.")
         return 1 if faltan else 0
-    for titulo, claves in pendientes(args.max):
+    for titulo, claves in pendientes(args.max, hechos=H.de_libro):
         if args.plan:
             print(f"{titulo}\t{int(any(not c.startswith('fondo') for c in claves))}\t{int(any(c.startswith('fondo') for c in claves))}")
         else:
