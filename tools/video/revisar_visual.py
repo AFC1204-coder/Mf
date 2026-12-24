@@ -41,7 +41,9 @@ def resumir(revisiones: list[dict[str, Any]]) -> dict[str, Any]:
     ejemplos: list[str] = []
     for r in malas:
         ejemplos += [g for g in r["graves"] if g not in ejemplos]
+    con = [r["reparto"] for r in revisiones if r.get("reparto")]
     return {
+        "con_esquema": len(con), "descompensados": sum(1 for x in con if 1 - x["abajo"] - x["arriba"] > 0.3), "vacio_medio": round(sum(1 - x["abajo"] + x["arriba"] for x in con) / len(con), 3) if con else None,
         "fotogramas": len(revisiones), "defectuosos": len(malas), "ejemplos": ejemplos[:3],
         "letra_min": round(min(letras), 1) if letras else None,
         "letra_en": min((r for r in revisiones if r.get("letra")), key=lambda r: r["letra"], default={}).get("letraEn"),
@@ -49,13 +51,25 @@ def resumir(revisiones: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def paginas_de(p: K.Pieza, aspecto: str, motivo: int, rapida: bool = False) -> list[str]:
-    """Los fotogramas distintos de una pieza y su miniatura. `rapida`: de cada página de texto, solo cuando ya está entera."""
+def paginas_de(p: K.Pieza, aspecto: str, motivo: int, rapida: bool = False) -> dict[str, int]:
+    """Los fotogramas distintos de una pieza y su miniatura, cada uno con el número de su escena (-1, la miniatura). `rapida`: de cada página de texto, solo cuando ya está entera."""
     estados, docs = CF.pieza_pages(p, aspecto, motivo)
     if rapida:
-        docs = [d for i, d in enumerate(docs) if p.scenes[estados[i].scene_index].kind != "c-frase" or i + 1 == len(docs)
+        pares = [(d, estados[i].scene_index) for i, d in enumerate(docs) if p.scenes[estados[i].scene_index].kind != "c-frase" or i + 1 == len(docs)
                 or (estados[i + 1].scene_index, estados[i + 1].view.get("page")) != (estados[i].scene_index, estados[i].view.get("page"))]
-    return list(dict.fromkeys([*docs, CF.portada_html(p, aspecto, motivo)]))
+    else:
+        pares = [(d, e.scene_index) for d, e in zip(docs, estados)]
+    salida: dict[str, int] = {}
+    for d, n in [*pares, (CF.portada_html(p, aspecto, motivo), -1)]:
+        salida.setdefault(d, n)
+    return salida
+
+
+def saltos(escenas: list[int], revisiones: list[dict[str, Any]], minimo: int = 12) -> int:
+    """Cuántas veces el esquema de al lado se mueve de sitio entre dos fotogramas seguidos de la misma escena."""
+    pares = zip(zip(escenas, revisiones), zip(escenas[1:], revisiones[1:]))
+    return sum(1 for (e1, a), (e2, b) in pares if e1 == e2 and a.get("reparto") and b.get("reparto")
+               and abs(a["reparto"]["esquema"] - b["reparto"]["esquema"]) > minimo)
 
 
 def revisar_libro(book: Book, chrome: str, workers: int = 4, rapida: bool = False) -> list[dict[str, Any]]:
@@ -67,15 +81,18 @@ def revisar_libro(book: Book, chrome: str, workers: int = 4, rapida: bool = Fals
         for aspecto in dict.fromkeys(aspecto_de(p) for p in piezas):
             trabajos: list[tuple[Path, Path | None]] = []
             de: dict[str, list[Path]] = {}
+            escenas: dict[str, list[int]] = {}
             for p in (x for x in piezas if aspecto_de(x) == aspecto):
-                for i, doc in enumerate(paginas_de(p, aspecto, motivo, rapida)):
+                for i, (doc, escena) in enumerate(paginas_de(p, aspecto, motivo, rapida).items()):
                     f = Path(tmp) / f"{aspecto.replace(':', 'x')}-{p.key}-{i}.html"
                     f.write_text(doc, encoding="utf-8")
                     trabajos.append((f, None))
                     de.setdefault(p.key, []).append(f)
+                    escenas.setdefault(p.key, []).append(escena)
             medidas = capture_pages(chrome, trabajos, *K.ASPECTOS[aspecto], workers=workers)
             for clave, ficheros in de.items():
-                filas.append({"libro": book.slug, "pieza": clave, "aspecto": aspecto, **resumir([medidas.get(f, {"graves": ["sin medir"]}) for f in ficheros])})
+                revs = [medidas.get(f, {"graves": ["sin medir"]}) for f in ficheros]
+                filas.append({"libro": book.slug, "pieza": clave, "aspecto": aspecto, **resumir(revs), "saltos": saltos(escenas[clave], revs)})
     return filas
 
 
@@ -109,6 +126,8 @@ def main(argv: list[str] | None = None) -> int:
     con = sum(1 for f in todo if f["defectuosos"])
     n = sum(f["fotogramas"] for f in todo)
     print(f"\n{len(todo)} piezas, {con} con algún defecto grave · {n} fotogramas, {sum(f['defectuosos'] for f in todo)} defectuosos, {sum(f['letra_pequena'] for f in todo)} con letra por debajo de 30 px")
+    largos = [f for f in todo if f["aspecto"] == "16:9"]
+    print(f"Horizontal con esquema al lado: {sum(f['con_esquema'] for f in largos)} fotogramas, {sum(f['descompensados'] for f in largos)} descompensados (el hueco de abajo pasa al de arriba en un 30 % del alto), {sum(f['saltos'] for f in largos)} saltos del esquema")
     return 1 if con else 0
 
 

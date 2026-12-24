@@ -11,6 +11,7 @@ from tools.video import compartir as K
 from tools.video import compartir_frames as CF
 from tools.video import frames as F
 from tools.video import renderer as R
+from tools.video import revisar_visual as V
 from tools.video.cdp import CDPError, capture_pages
 from tools.video.tests import fixtures
 
@@ -50,6 +51,17 @@ class MedidasTest(unittest.TestCase):
         self.assertEqual([medidas[r]["graves"] for r in rutas[:-2] if medidas[r]["graves"]], [])
         self.assertTrue(any(g.startswith("tapado") for g in medidas[rutas[-2]]["graves"]))
         self.assertTrue(any(g.startswith(("recortado", "desbordado")) for g in medidas[rutas[-1]]["graves"]))
+
+
+class RepartoTest(unittest.TestCase):
+    def test_el_esquema_que_se_mueve_dentro_de_una_escena_cuenta_como_salto(self):
+        en = lambda y: {"reparto": {"arriba": 0.1, "abajo": 0.9, "esquema": y}}  # noqa: E731
+        self.assertEqual(V.saltos([1, 1, 1, 2, 2], [en(200), en(204), en(260), en(400), {"graves": []}]), 1)
+
+    def test_pegado_arriba_es_descompensado_y_centrado_no(self):
+        filas = [{"reparto": {"arriba": 0.02, "abajo": 0.45, "esquema": 9}}, {"reparto": {"arriba": 0.25, "abajo": 0.75, "esquema": 9}}]
+        r = V.resumir(filas)
+        self.assertEqual((r["con_esquema"], r["descompensados"], r["vacio_medio"]), (2, 1, 0.535))
 
 
 class TransicionesTest(unittest.TestCase):

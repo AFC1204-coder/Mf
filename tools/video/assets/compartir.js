@@ -106,6 +106,12 @@
     while (sil && esc.scrollHeight > esc.clientHeight + 1 && alto > minAlto) {
       alto -= 12; sil.style.height = alto + 'px';
     }
+    // Con el esquema al lado, cede solo el texto: si encogiera todo, el esquema cambiaría de tamaño en cada página.
+    var kin = esc.classList.contains('con-comp') && document.body.classList.contains('ar-16x9') && esc.querySelector('.cs-kin');
+    if (kin) {
+      var em = parseFloat(getComputedStyle(kin).fontSize) / base, suelo = em * 0.7;
+      while ((esc.scrollHeight > esc.clientHeight + 1 || esc.scrollWidth > esc.clientWidth + 1 || kin.scrollWidth > kin.clientWidth + 1) && em > suelo) { em -= 0.1; kin.style.fontSize = em + 'em'; }
+    }
     // También a lo ancho: una palabra muy larga en letra grande puede no caber en la línea.
     do {
       while ((esc.scrollHeight > esc.clientHeight + 1 || esc.scrollWidth > esc.clientWidth + 1) && px > base * MIN_ESCALA) {
@@ -184,6 +190,19 @@
     return { graves: graves, letra: letra, letraEn: letraEn };
   }
 
+  /* Cómo se reparte la escena que lleva el esquema al lado: entre qué alturas está el contenido (0 = arriba del escenario,
+     1 = abajo; las marcas de página no cuentan) y dónde empieza el esquema, que no debe moverse entre páginas. */
+  function repartir() {
+    var esq = stage && stage.classList.contains('con-comp') && stage.querySelector('.cs-comp');
+    if (!esq) return null;
+    var e = stage.getBoundingClientRect(), arriba = e.bottom, abajo = e.top;
+    [].forEach.call(stage.querySelectorAll('.cs-comp, .cs-kin, .cs-dato'), function (el) {
+      var c = el.getBoundingClientRect(); arriba = Math.min(arriba, c.top); abajo = Math.max(abajo, c.bottom);
+    });
+    function parte(y) { return Math.round((y - e.top) / e.height * 1000) / 1000; }
+    return { arriba: parte(arriba), abajo: parte(abajo), esquema: Math.round(esq.getBoundingClientRect().top) };
+  }
+
   function ajustar() {
     if (stage) {
       var r = encajar(stage);
@@ -197,7 +216,7 @@
     if (typeof st.tween !== 'number') {
       var rev = revisar();
       if (root.dataset.desborda === '1') rev.graves.unshift('desbordado: el contenido no cabe en el escenario');
-      root.dataset.revision = JSON.stringify({ graves: rev.graves, letra: rev.letra, letraEn: rev.letraEn, minimo: MIN_LETRA });
+      root.dataset.revision = JSON.stringify({ graves: rev.graves, letra: rev.letra, letraEn: rev.letraEn, reparto: repartir(), minimo: MIN_LETRA });
     }
     root.dataset.listo = '1';
   }

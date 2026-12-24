@@ -20,7 +20,7 @@ duda, no se saca la pieza.
 | 7 | **Un lote, una orden** | órdenes a mano por lote de diez libros, y que se pueda cortar y retomar | una docena, según `docs/prompts` | 1: `python -m tools.video.lote`; con *Drive* entero, cortado y retomado | probada con un lote de diez libros |
 | 8 | **El esquema acompaña a la voz** | tramos con esquema en los que se ilumina alguna pieza, en la cola | 426 de 1.025 | 426 de 1.025 | 60 % sin ningún falso acierto en una muestra revisada a mano |
 | 9 | **Se revisa de un vistazo** | `revision_lote`: página con fotogramas, avisos y motivos de retención | no existía | hecha y vista con los 4 vídeos de *Drive* | Alejandro la usa y le basta para decidir |
-| 10 | **El horizontal aprovecha la pantalla** | fotogramas largos con esquema al lado cuyo contenido no llega a la mitad inferior | no se medía | se ve a simple vista en *Drive*; falta la medida | por definir con la primera medida |
+| 10 | **El horizontal aprovecha la pantalla** | `revisar_visual`: pantallas con el esquema al lado pegadas arriba (el hueco de abajo pasa al de arriba en un 30 % del alto) y saltos del esquema dentro de una escena | 267 de 732 (7 libros) | 0 de 6.563 (65 libros), y 0 saltos | 0 y 0, siempre |
 
 Matices de las cifras:
 
@@ -35,11 +35,9 @@ Matices de las cifras:
 
 1. **Goal 1.** Volver a revisar las 124 piezas retenidas: 116 son de los primeros libros, cuyo informe no guardó el
    texto revisado, y 8 tienen frases que cambiaron después. `revision_hechos --frases` las enumera.
-2. **Goal 10.** En las escenas con esquema, texto y esquema van pegados arriba y queda vacía la mitad de abajo. Primero la
-   medida, luego el diseño, sin que el texto salte al pasar de página.
-3. **Goal 8.** Más iluminación, solo con coincidencias inequívocas.
-4. **Goal 6.** Lo que queda es ffmpeg (50 s) y dibujar transiciones (35 s).
-5. **Goal 7.** Probar un lote de diez libros, cortándolo a mitad.
+2. **Goal 8.** Más iluminación, solo con coincidencias inequívocas.
+3. **Goal 6.** Lo que queda es ffmpeg (50 s) y dibujar transiciones (35 s).
+4. **Goal 7.** Probar un lote de diez libros, cortándolo a mitad.
 
 ## Diario
 
@@ -47,3 +45,6 @@ Matices de las cifras:
   propia página y bloqueo del render; arreglo del horizontal; reparto de páginas sin cortes tras artículo o preposición;
   voz, capturas y transiciones en paralelo; página de revisión; letra mínima de 30 px; lote en una orden. La locución de *Drive*, *Fluir* y *Fooled by Randomness*
   (11 piezas) es idéntica antes y después.
+- **24-dic-2026, ciclo 8.** En horizontal, el esquema y el texto van centrados en el alto y el texto es más grande. Las marcas
+  de página quedan fijas abajo, y si una página no cabe encoge solo su texto, para que el esquema no se mueva. En los
+  mismos 7 libros, el alto vacío medio baja del 30 % al 23 %.

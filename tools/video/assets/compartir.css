@@ -566,3 +566,22 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan { align-items: center; }
 .ar-16x9 .cs-pat.entero.p-contraste.n-2 .cs-pan > div { width: 100%; }
 .ar-16x9 .con-indice > .cs-book { justify-self: stretch; min-width: 0; }
+
+/* ── horizontal con el esquema al lado: ocupar el alto de la pantalla ──
+   Las dos columnas van centradas en vertical y las marcas de página, fijas abajo. Para que el esquema no se mueva al pasar
+   de página, la pieza encendida no cambia de tamaño: se distingue por el color. */
+.ar-16x9 .cs-stage.con-comp { grid-template-rows: 1fr auto auto auto 1fr auto; align-content: stretch; padding-top: 1em; padding-bottom: 0; }
+.ar-16x9 .con-comp .cs-comp, .ar-16x9 .con-comp.con-dato .cs-comp { grid-column: 1; grid-row: 1 / -1; align-self: center; }
+/* …pero mientras se mide si cabe, arriba: centrado, lo que sobra se saldría por encima sin contar. */
+.ar-16x9 .cs-stage.con-comp.top .cs-comp { align-self: start; }
+.ar-16x9 .con-comp > .cs-kicker { grid-column: 2; grid-row: 2; }
+.ar-16x9 .con-comp > .cs-dato { grid-row: 3; }
+.ar-16x9 .con-comp > .cs-kin { grid-row: 4; }
+.ar-16x9 .con-comp > .cs-pages { grid-row: 6; }
+.ar-16x9 .con-comp:not(.con-dato) > .cs-kin, .ar-16x9 .con-comp:not(.con-dato) > .cs-kin.l { font-size: 10.2em; }
+.ar-16x9 .con-comp:not(.con-dato) > .cs-kin.xl { font-size: 9em; }
+.ar-16x9 .cs-comp:not(.cs-hist):not(.cp-nombres) li > b, .ar-16x9 .cs-comp:not(.cs-hist):not(.cp-nombres) li.act > b { font-size: 4.2em; }
+.ar-16x9 .cs-comp:is(.cn-2, .cn-3):not(.cs-hist):not(.cp-nombres) li > b { font-size: 4.8em; }
+.ar-16x9 .cs-comp:is(.cn-2, .cn-3):not(.cs-hist) li { padding-top: 1.6em; padding-bottom: 1.6em; }
+.ar-16x9 .cs-hist li > b, .ar-16x9 .cs-hist li.act > b { font-size: 4em; }
+.ar-16x9 .cs-hist li.falta > b { min-height: 1.2em; }
