@@ -290,6 +290,16 @@ class PiezasTest(unittest.TestCase):
         self.assertIsNone(K.donde_nombra("El plan", "diseñó el plano maestro en forma de avión".split()))
         self.assertIsNone(K.donde_nombra("Lo que funciona", "La función no reside en lo que está presente".split()))
 
+    def test_una_frase_enciende_la_pieza_que_cuenta_con_otras_palabras_solo_si_no_hay_duda(self):
+        piezas = [{"t": "Acumulas capital", "d": "Se gana con tiempo y esfuerzo"}, {"t": "Lo intercambias", "d": "Por autonomía, horario flexible o mejores proyectos"},
+                  {"t": "Un gen de control", "d": "Regula la forma del ojo"}]
+        en = lambda t: K.frases_que_cuentan(piezas, t.split())  # noqa: E731
+        self.assertEqual(en("Primero, nada. Luego puede intercambiarlas por más autonomía, un horario flexible y proyectos propios."), [(4, 1)])
+        self.assertEqual(en("Pide un horario flexible."), [])  # dos palabras de la descripción no bastan
+        self.assertEqual(en("Hace falta autonomía y capital. Un horario ayuda. El esfuerzo cuenta."), [])  # repartidas en varias frases
+        self.assertEqual(en("Con tiempo y esfuerzo se gana autonomía y un horario flexible para proyectos."), [])  # dos piezas se la disputan
+        self.assertEqual(en("Los autores del libro cuentan otra cosa distinta."), [])
+
     def test_si_el_pie_del_esquema_dice_lo_que_el_matiz_no_se_oye_dos_veces(self):
         libro = _libro(**{"l-1": {"autocorreccion": "Son dos modos de responder, pero no toda intuición falla."}})
         p = K.pieza_idea(libro, 0)

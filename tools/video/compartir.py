@@ -594,12 +594,56 @@ def donde_nombra(titulo: str, tokens: list[str]) -> int | None:
     return None
 
 
+# Palabras que no distinguen una pieza de otra aunque solo salgan en una: conectores, verbos comodín y fórmulas de la biblioteca.
+_COMUNES = frozenset("""ningun ninguna menos sobre entre cada todo toda todos todas algo nada otro otra otros otras este esta esto ese esos
+    esas como cuando donde quien ser son estan hay tiene tienen hace hacer puede pueden cual cuales desde hasta tras ante porque solo
+    tambien mismo misma propio propia lleva produce persona gente cosa vida parte forma idea lectura nuestra libro autor autores""".split())
+_CIERRA_FRASE = re.compile(r"[.!?…][»\"”)]*$")
+
+
+def _distintivas(texto: str) -> list[str]:
+    palabras = [T.norm(t).strip(".,;:«»\"'()¿?¡!—–[]%") for t in re.split(r"[\s/—–]+", texto)]
+    return list(dict.fromkeys(w for w in palabras if len(w) >= 4 and w not in _VACIAS and w not in _COMUNES))
+
+
+def frases_que_cuentan(piezas: list[dict[str, Any]], tokens: list[str]) -> list[tuple[int, int]]:
+    """Frases del texto que dicen lo mismo que una pieza sin usar su rótulo tal cual: (palabra donde empieza, pieza).
+
+    «Lo intercambias — por autonomía, horario flexible o mejores proyectos» en «puede intercambiarlas por mejores
+    condiciones: más autonomía, un horario flexible…». No interpreta: cuenta cuántas palabras distintas de la frase están
+    en el rótulo o la descripción de esa pieza **y en ninguna otra** del esquema. Hacen falta tres (dos, del rótulo),
+    cuatro (una, del rótulo) o cinco (solo de la descripción), y que ninguna otra pieza le dispute la frase. Con menos
+    aparecían falsos aciertos al revisarlo a mano: «un gen…», «Taleb…» o el tema de la lección bastaban.
+    """
+    rotulos = [_distintivas(str(p.get("t") or "")) for p in piezas]
+    todo = [_distintivas(" ".join([str(p.get("t") or ""), str(p.get("d") or ""), *map(str, p.get("items") or [])])) for p in piezas]
+    suyas = [[w for w in ws if not any(_afines(w, o) for k, otras in enumerate(todo) if k != j for o in otras)] for j, ws in enumerate(todo)]
+    llanas = [T.norm(t).strip(".,;:«»\"'()¿?¡!—–[]%") for t in tokens]
+    salida: list[tuple[int, int]] = []
+    ini = 0
+    for fin in range(len(tokens)):
+        if fin < len(tokens) - 1 and not _CIERRA_FRASE.search(tokens[fin]):
+            continue
+        cuentas = []
+        for j, palabras in enumerate(suyas):
+            donde = {k: w for w in palabras for k in [next((k for k in range(ini, fin + 1) if _afines(llanas[k], w)), None)] if k is not None}
+            cuentas.append((len(donde), sum(w in rotulos[j] for w in donde.values()), min(donde, default=ini), j))
+        cuentas.sort(key=lambda c: -c[0])
+        n, del_rotulo, desde, j = cuentas[0]
+        rival = cuentas[1][0] if len(cuentas) > 1 else 0
+        if (n >= 3 and del_rotulo >= 2 and rival == 0) or (n >= 4 and del_rotulo >= 1 and rival <= 1) or (n >= 5 and rival <= (2 if del_rotulo else 1)):
+            salida.append((desde, j))
+        ini = fin + 1
+    return salida
+
+
 def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
     """Pone el esquema de la lección junto a la explicación: sus rótulos (literales) a la vista mientras se explica,
     y cada uno se enciende **en el momento en que la voz lo nombra**. Lo que se oye se ve dos veces: escrito y
-    situado en la estructura. No añade ni cambia texto; solo decide cuándo se ilumina un rótulo que ya es del esquema.
+    situado en la estructura. También se enciende la pieza que una frase cuenta con otras palabras, si no hay duda de cuál
+    es (`frases_que_cuentan`). No añade ni cambia texto; solo decide cuándo se ilumina un rótulo que ya es del esquema.
 
-    Devuelve True si la explicación ha nombrado todas las piezas: entonces recorrerlas después, una a una, sería repetir.
+    Devuelve True si la explicación ha nombrado (por su rótulo) todas las piezas: entonces recorrerlas después, una a una, sería repetir.
     """
     if not explicacion or not figura:
         return False
@@ -617,7 +661,9 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
     # pasen de lo que se lee de un vistazo (EN_PANTALLA palabras).
     rotulos = sum(T.n_words(str(x)) for x in [fig.get("title"), fig.get("centro"), *(fig.get("polos") or []), *(p["t"] for p in piezas)] if x)
     pagina = max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos))
+    completas = list(base.get("pieces") or [])
     encendidas: list[int] = []
+    nombradas: set[int] = set()
     for scene in explicacion:
         if pagina < PAGINA:
             corta = escena_frase(scene.section, scene.view["style"], scene.view["kicker"], scene.parts, tema_txt=scene.view.get("tema") or "", pause_after_s=scene.pause_after_s, pagina=pagina)
@@ -627,6 +673,8 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
         # Una pieza ya encendida vuelve a destacarse cuando un párrafo posterior la nombra de nuevo: el esquema
         # sigue a la voz durante toda la explicación, no solo la primera vez.
         hallazgos = sorted((i, j) for j, p in enumerate(piezas) for i in [donde_nombra(str(p["t"]), tokens)] if i is not None)
+        nombradas |= {j for _, j in hallazgos}
+        hallazgos = sorted({*hallazgos, *((i, j) for i, j in frases_que_cuentan(completas, tokens) if (j not in {x for _, x in hallazgos}))})
         for i, j in hallazgos:
             if j not in encendidas:
                 encendidas.append(j)
@@ -634,7 +682,7 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
             # Entra con la ráfaga de texto que contiene la palabra: un solo cambio en pantalla, no dos.
             antes = [b for b in scene.beats if b.at_word is not None and b.at_word <= i]
             (antes[-1].patch if antes else scene.view).update(cambio)
-    return len(encendidas) == len(piezas)
+    return len(nombradas) == len(piezas)  # contarla con otras palabras no basta para ahorrarse el recorrido
 
 
 CONEXION_PALABRAS = (12, 160)  # el campo va entero o no va: su salvedad («es lectura nuestra…») suele estar al final
