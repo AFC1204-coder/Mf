@@ -9,15 +9,19 @@ from __future__ import annotations
 
 import array
 import hashlib
+import os
 import shutil
 import subprocess
+import threading
 import wave
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .frames import HEIGHT, WIDTH, State, episode_pages, render_frames
+from .frames import HEIGHT, WIDTH, State, comprobar_fotogramas, episode_pages, render_frames
 from .scriptwriter import Episode
 from .tts.base import TTSEngine, WordTiming
 
@@ -70,6 +74,7 @@ class RenderInfo:
     voices: list[str]
     frames: int
     thumbnail: Path | None = None
+    letra_min: float | None = None  # el texto más pequeño del escenario, en px (None: ese formato no se mide)
 
 
 # ───────────────────────── audio ─────────────────────────
@@ -421,42 +426,50 @@ def _video_entries(
 ) -> list[tuple[Path, float]]:
     """De una lista de cortes (segundo, imagen, ¿cambia de escena?) a imágenes con duración, con fundidos."""
     entries: list[tuple[Path, float]] = []
-    for i, (t0, png, new_scene) in enumerate(cuts):
-        t1 = cuts[i + 1][0] if i + 1 < len(cuts) else total_s
-        slot = t1 - t0
-        if slot <= 0:
-            continue
-        fade = 0.0
-        if i > 0 and cuts[i - 1][1] != png:
-            fade = fade_scene_s if new_scene in (1, 2, 3) else FADE_PAGE_S if new_scene == 5 else fade_beat_s
-            if slot < fade + 0.2:
-                fade = 0.0
-        mov = (movimientos or {}).get(i)
-        if mov and move_s and slot >= move_s + 0.1:
-            # Movimiento real: los paneles del esquema van de donde estaban a donde van, fotograma a fotograma.
-            for b in mov:
-                entries.append((b, move_s / len(mov)))
-            entries.append((png, slot - move_s))
-            continue
-        distinto = i > 0 and cuts[i - 1][1] != png
-        barrido = (reveal_s if new_scene == 3 else reveal_text_s if new_scene == 4 else 0.0) if distinto else 0.0
-        if barrido and slot >= barrido + 0.08:
-            steps = max(2, int(round(barrido * FPS)))
-            cuadros = _reveal_frames(cuts[i - 1][1], png, steps, blend_dir, "abajo" if new_scene == 3 else "derecha")
-            for b in cuadros:
-                entries.append((b, barrido / steps))
-            entries.append((png, slot - (barrido if cuadros else 0.0)))
-            continue
-        if fade and push_s and new_scene == 2 and slot >= push_s + 0.2:
-            fade = push_s
-            steps = max(4, int(round(fade * FPS)))
-            for b in _push_frames(cuts[i - 1][1], png, steps, blend_dir):
-                entries.append((b, fade / steps))
-        elif fade:
-            steps = max(2, int(round(fade / FADE_STEP_S)))
-            for b in _blend_frames(cuts[i - 1][1], png, steps, blend_dir):
-                entries.append((b, fade / steps))
-        entries.append((png, slot - fade))
+    with ThreadPoolExecutor(max_workers=max(1, min(6, os.cpu_count() or 2))) as pool:
+        encargos: dict[tuple, Future] = {}
+
+        def encargar(fn, *args) -> Future:
+            """Cada transición se dibuja aparte y a la vez que las demás; la que se repite, una sola vez."""
+            clave = (fn, *args)
+            if clave not in encargos:
+                encargos[clave] = pool.submit(fn, *args)
+            return encargos[clave]
+
+        # Por cada corte: (transición que lleva a él, lo que dura, en cuántos pasos, imagen de llegada, su hueco).
+        tramos: list[tuple[Future | list[Path], float, int, Path, float]] = []
+        for i, (t0, png, new_scene) in enumerate(cuts):
+            t1 = cuts[i + 1][0] if i + 1 < len(cuts) else total_s
+            slot = t1 - t0
+            if slot <= 0:
+                continue
+            antes = cuts[i - 1][1] if i > 0 else png
+            distinto = antes != png
+            fade = 0.0
+            if distinto:
+                fade = fade_scene_s if new_scene in (1, 2, 3) else FADE_PAGE_S if new_scene == 5 else fade_beat_s
+                if slot < fade + 0.2:
+                    fade = 0.0
+            mov = (movimientos or {}).get(i)
+            barrido = (reveal_s if new_scene == 3 else reveal_text_s if new_scene == 4 else 0.0) if distinto else 0.0
+            if mov and move_s and slot >= move_s + 0.1:
+                # Movimiento real: los paneles del esquema van de donde estaban a donde van, fotograma a fotograma.
+                tramos.append((mov, move_s, len(mov), png, slot))
+            elif barrido and slot >= barrido + 0.08:
+                steps = max(2, int(round(barrido * FPS)))
+                tramos.append((encargar(_reveal_frames, antes, png, steps, blend_dir, "abajo" if new_scene == 3 else "derecha"), barrido, steps, png, slot))
+            elif fade and push_s and new_scene == 2 and slot >= push_s + 0.2:
+                steps = max(4, int(round(push_s * FPS)))
+                tramos.append((encargar(_push_frames, antes, png, steps, blend_dir), push_s, steps, png, slot))
+            elif fade:
+                steps = max(2, int(round(fade / FADE_STEP_S)))
+                tramos.append((encargar(_blend_frames, antes, png, steps, blend_dir), fade, steps, png, slot))
+            else:
+                tramos.append(([], 0.0, 1, png, slot))
+        for origen, dura, steps, png, slot in tramos:
+            cuadros = origen.result() if isinstance(origen, Future) else origen
+            entries += [(b, dura / steps) for b in cuadros]
+            entries.append((png, slot - (dura if cuadros else 0.0)))
     return entries
 
 
@@ -503,12 +516,36 @@ def render_episode(
     frames_dir = frames_dir or (work_dir / "frames")
     size = (style.width, style.height)
 
+    # 0 · La voz se va pidiendo mientras se dibujan los fotogramas: son esperas de red, no compiten por la máquina.
+    audio_dir = work_dir / "audio"
+
+    sin_voz = threading.Event()
+
+    def pedir_voces() -> list[Any]:
+        voces = []
+        for i, scene in enumerate(episode.scenes):
+            if sin_voz.is_set():  # los fotogramas han fallado: no se pide más
+                break
+            # La segunda voz que pide una escena es una voz de Edge: con otro motor se lee todo con la voz de siempre.
+            otra = scene.view.get("voz") if isinstance(scene.view, dict) and getattr(getattr(tts, "engine", tts), "name", "") == "edge" else None
+            voces.append(tts.synthesize(scene.speech, audio_dir / f"escena_{i + 1:02d}.mp3", voice=otra or voice) if scene.narration else None)
+        return voces
+
+    hilo_voz = ThreadPoolExecutor(max_workers=1)
+    voz_pedida = hilo_voz.submit(pedir_voces)
+    hilo_voz.shutdown(wait=False)
+
     # 1 · Fotogramas.
-    states, docs = pages if pages is not None else episode_pages(episode, photo)
-    # Fotogramas intermedios (movimiento dentro de un esquema): índice del estado de llegada → sus HTML.
-    tweens = tweens or {}
-    docs_mov = [d for n in sorted(tweens) for d in tweens[n]]
-    todos = render_frames(docs + docs_mov + ([thumb_page] if thumb_page else []), frames_dir, size=size, extra_deps=style.extra_deps)
+    try:
+        states, docs = pages if pages is not None else episode_pages(episode, photo)
+        # Fotogramas intermedios (movimiento dentro de un esquema): índice del estado de llegada → sus HTML.
+        tweens = tweens or {}
+        docs_mov = [d for n in sorted(tweens) for d in tweens[n]]
+        todos = render_frames(docs + docs_mov + ([thumb_page] if thumb_page else []), frames_dir, size=size, extra_deps=style.extra_deps)
+        letra_min = comprobar_fotogramas(todos)  # lo que no se lee no se monta
+    except BaseException:
+        sin_voz.set()
+        raise
     pngs = todos[: len(docs)]
     mov_pngs: dict[int, list[Path]] = {}
     k = len(docs)
@@ -516,18 +553,15 @@ def render_episode(
         mov_pngs[n] = todos[k : k + len(tweens[n])]
         k += len(tweens[n])
     log(f"      ✓ {len(set(pngs))} fotogramas")
+    voces = voz_pedida.result()
 
     # 2 · Voz, escena a escena, y línea de tiempo.
     pcm = bytearray(_silence(style.lead_in_s))
     timings: list[SceneTiming] = []
     voices: list[str] = []
     cursor = style.lead_in_s
-    audio_dir = work_dir / "audio"
-    for i, scene in enumerate(episode.scenes):
-        if scene.narration:
-            # La segunda voz que pide una escena es una voz de Edge: con otro motor se lee todo con la voz de siempre.
-            otra = scene.view.get("voz") if isinstance(scene.view, dict) and getattr(getattr(tts, "engine", tts), "name", "") == "edge" else None
-            res = tts.synthesize(scene.speech, audio_dir / f"escena_{i + 1:02d}.mp3", voice=otra or voice)
+    for scene, res in zip(episode.scenes, voces):
+        if res is not None:
             datos = _decode_pcm(res.audio_path)
             if style.trim_tail_s is not None and res.word_timings:
                 # Edge deja ~1 s de silencio tras la última palabra, que se suma a la pausa del guion: en un vídeo
@@ -664,7 +698,7 @@ def render_episode(
     else:
         portada = next((png for st, png in zip(states, pngs) if episode.scenes[st.scene_index].kind in ("portada", "libro")), pngs[0])
     shutil.copyfile(portada, thumb)
-    return RenderInfo(out_mp4, round(total_s, 2), chapters, voices, len(set(pngs)), thumb)
+    return RenderInfo(out_mp4, round(total_s, 2), chapters, voices, len(set(pngs)), thumb, letra_min)
 
 
 def probe_duration(path: Path) -> float:

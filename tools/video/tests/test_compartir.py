@@ -134,6 +134,15 @@ class CineticoTest(unittest.TestCase):
         t = "Las malas decisiones suelen deberse a cuatro villanos: marco estrecho, sesgo de confirmación, emoción pasajera y exceso de confianza.".split()
         self.assertEqual([" ".join(t[a:b]) for a, b in K.paginar(t)][0], "Las malas decisiones suelen deberse a cuatro villanos: marco estrecho,")
 
+    def test_una_pagina_no_acaba_en_articulo_ni_preposicion(self):
+        t = "Cuanto más intensa es el hambre o el deseo en nuestra conducta cuando los estímulos aparecen cerca de la persona".split()
+        for a, b in K.paginar(t)[:-1]:
+            self.assertNotIn(t[b - 1], {"el", "en", "los", "de", "la", "o", "es"})
+        t = "según los datos de aquel estudio amplio y muy citado solo un 16 % de las personas que respondieron".split()
+        self.assertTrue(all(b == len(t) or t[b] != "%" for _, b in K.paginar(t)))
+        r = K.rafagas("La supervisión percibida como control reduce la motivación".split(), 0, 8)
+        self.assertEqual(r[0], (0, 3))  # «como» entra con «control»
+
     def test_las_rafagas_son_cortas_y_respetan_la_frase(self):
         t = "Uno dos tres cuatro cinco seis. Siete, ocho nueve diez once doce trece catorce.".split()
         r = K.rafagas(t, 0, len(t))

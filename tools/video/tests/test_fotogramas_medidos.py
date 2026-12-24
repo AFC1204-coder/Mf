@@ -1,0 +1,70 @@
+"""Lo que se ve se comprueba: la página mide si algo queda tapado o no cabe, y el render lo respeta."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+from tools.video import compartir as K
+from tools.video import compartir_frames as CF
+from tools.video import frames as F
+from tools.video import renderer as R
+from tools.video.cdp import CDPError, capture_pages
+from tools.video.tests import fixtures
+
+
+class MedidasTest(unittest.TestCase):
+    def test_un_defecto_guardado_para_el_montaje(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b, c = (Path(tmp) / f"{n}.png" for n in "abc")
+            a.with_suffix(".json").write_text(json.dumps({"graves": [], "letra": 34.2}), encoding="utf-8")
+            self.assertEqual(F.comprobar_fotogramas([a, c]), 34.2)  # «c» no trae medida: es de otro formato
+            b.with_suffix(".json").write_text(json.dumps({"graves": ["tapado: «x» con «y»"], "letra": 40}), encoding="utf-8")
+            with self.assertRaisesRegex(F.FotogramaDefectuoso, "tapado"):
+                F.comprobar_fotogramas([a, b, b])
+
+    def test_chrome_ve_lo_tapado_y_no_se_queja_de_lo_que_esta_bien(self):
+        try:
+            chrome = F.find_chrome()
+        except Exception:  # noqa: BLE001
+            self.skipTest("sin Chrome")
+        pieza = next(p for p in K.plan_libro(fixtures.libro()).piezas if p.tipo == "idea")
+        bien = CF.pieza_pages(pieza, "16:9")[1]
+        i = next(i for i, d in enumerate(bien) if "cs-kin" in d and "w off" not in d)
+        mal = bien[i].replace("</main>", '<p style="position:absolute;top:0;left:0;right:0;bottom:0;font-size:90px">un texto que pisa al de la lección y sigue y sigue y sigue y sigue hasta cubrirlo todo de lado a lado</p></main>')
+        fuera = bien[i].replace("</main>", '<p style="position:absolute;left:1500px;white-space:nowrap;font-size:90px">se sale por la derecha</p></main>')
+        with tempfile.TemporaryDirectory() as tmp:
+            rutas = []
+            for n, doc in enumerate([*dict.fromkeys(bien), mal, fuera]):
+                rutas.append(Path(tmp) / f"{n}.html")
+                rutas[-1].write_text(doc, encoding="utf-8")
+            try:
+                medidas = capture_pages(chrome, [(r, None) for r in rutas], 1920, 1080)
+            except CDPError as exc:
+                self.skipTest(str(exc))
+        self.assertEqual([medidas[r]["graves"] for r in rutas[:-2] if medidas[r]["graves"]], [])
+        self.assertTrue(any(g.startswith("tapado") for g in medidas[rutas[-2]]["graves"]))
+        self.assertTrue(any(g.startswith(("recortado", "desbordado")) for g in medidas[rutas[-1]]["graves"]))
+
+
+class TransicionesTest(unittest.TestCase):
+    def test_en_paralelo_salen_en_orden_y_suman_la_duracion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pngs = []
+            for n, color in enumerate(("red", "green", "blue", "red")):
+                pngs.append(Path(tmp) / f"{n}.png")
+                Image.new("RGB", (64, 64), color).save(pngs[-1])
+            # escena nueva (fundido) · cambio de sección (empuje) · pieza de esquema (barrido) · imagen repetida
+            cortes = [(0.0, pngs[0], 1), (2.0, pngs[1], 1), (4.0, pngs[2], 2), (6.0, pngs[3], 3), (8.0, pngs[3], 4)]
+            entradas = R._video_entries(cortes, 10.0, Path(tmp) / "f", 0.26, 0.0, 0.36, 0.42, 0.13)
+            self.assertAlmostEqual(sum(d for _, d in entradas), 10.0)
+            self.assertEqual([p.name for p, _ in entradas if p in pngs], ["0.png", "1.png", "2.png", "3.png", "3.png"])
+            self.assertEqual([p.name[0] for p, _ in entradas if p not in pngs], ["b"] * 4 + ["e"] * 11 + ["r"] * 13)
+            for p, _ in entradas:
+                self.assertTrue(p.is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

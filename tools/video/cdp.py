@@ -25,6 +25,8 @@ LISTO_JS = (
     "return document.readyState === 'complete' && document.documentElement.dataset.listo === '1'; })()"
 )
 
+REVISION_JS = "document.documentElement.dataset.revision || ''"  # lo que la página ha medido de sí misma (compartir.js)
+
 
 class CDPError(RuntimeError):
     pass
@@ -87,10 +89,11 @@ class _Tab:
                 return data.get("result", {})
 
 
-async def _capture_all(port: int, jobs: list[tuple[Path, Path]], width: int, height: int, workers: int) -> None:
+async def _capture_all(port: int, jobs: list[tuple[Path, Path | None]], width: int, height: int, workers: int) -> dict[Path, dict]:
     import aiohttp
 
-    cola: asyncio.Queue[tuple[Path, Path]] = asyncio.Queue()
+    revisiones: dict[Path, dict] = {}
+    cola: asyncio.Queue[tuple[Path, Path | None]] = asyncio.Queue()
     for j in jobs:
         cola.put_nowait(j)
 
@@ -119,11 +122,17 @@ async def _capture_all(port: int, jobs: list[tuple[Path, Path]], width: int, hei
                         if time.monotonic() > limite:
                             raise CDPError(f"El fotograma {html_path.name} no terminó de dibujarse.")
                         await asyncio.sleep(0.05)
+                    rev = (await tab.call("Runtime.evaluate", expression=REVISION_JS, returnByValue=True)).get("result", {}).get("value")
+                    if rev:
+                        revisiones[html_path] = json.loads(rev)
+                    if out_png is None:  # solo se quería la revisión
+                        continue
                     shot = await tab.call(
                         "Page.captureScreenshot",
                         format="png",
                         clip={"x": 0, "y": 0, "width": width, "height": height, "scale": 1},
                         captureBeyondViewport=False,
+                        optimizeForSpeed=True,  # misma imagen, PNG menos comprimido: comprimir costaba más que dibujar
                     )
                     out_png.write_bytes(base64.b64decode(shot["data"]))
             try:
@@ -133,12 +142,15 @@ async def _capture_all(port: int, jobs: list[tuple[Path, Path]], width: int, hei
                 pass
 
         await asyncio.gather(*(trabajador() for _ in range(max(1, min(workers, len(jobs))))))
+    return revisiones
 
 
-def capture_pages(chrome: str, jobs: list[tuple[Path, Path]], width: int, height: int, workers: int = 4) -> None:
-    """Captura cada (html, png) con un único Chrome. Lanza CDPError si no se puede."""
+def capture_pages(chrome: str, jobs: list[tuple[Path, Path | None]], width: int, height: int, workers: int = 4) -> dict[Path, dict]:
+    """Captura cada (html, png) con un único Chrome. Lanza CDPError si no se puede.
+
+    Devuelve lo que cada página dice de sí misma ({html: {"graves": […], "letra": px}}). Con `png` a None no hay captura."""
     if not jobs:
-        return
+        return {}
     try:
         import aiohttp  # noqa: F401
     except ImportError as exc:
@@ -147,7 +159,7 @@ def capture_pages(chrome: str, jobs: list[tuple[Path, Path]], width: int, height
     proc = _launch(chrome, profile, width, height)
     try:
         port = _wait_port(profile, proc)
-        asyncio.run(_capture_all(port, jobs, width, height, workers))
+        return asyncio.run(_capture_all(port, jobs, width, height, workers))
     except CDPError:
         raise
     except Exception as exc:  # red local, tiempo agotado, protocolo…

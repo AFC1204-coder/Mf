@@ -540,3 +540,28 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-indice li { display: flex; align-items: center; gap: 0.9em; padding: 0.9em 1.6em 0.9em 1em; border-radius: 99em; background: color-mix(in srgb, var(--accent) 9%, #141416); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
 .cs-indice li i { font-style: normal; font-size: 3.6em; font-weight: 700; width: 1.7em; height: 1.7em; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #121214; background: var(--accent); }
 .cs-indice li b { font-size: 4.8em; font-weight: 600; color: var(--cs-ink); }
+
+/* ── horizontal: nada se pisa ── */
+/* El margen lateral que styles.css da a <main> es para la app: aquí dejaba 240 px sin usar y el texto descuadrado de la cabecera. */
+.ar-16x9 .cs-stage { padding-left: 0; padding-right: 0; max-width: none; }
+/* Dos lados con nombres largos no caben uno junto a otro en la columna del esquema (tapaban el texto): van uno sobre otro. */
+.ar-16x9 .cs-comp.cp-contraste.cn-2 ol { flex-direction: column; gap: 1.8em; }
+.ar-16x9 .cs-comp.cp-contraste.cn-2 li { flex: none; flex-direction: row; align-items: center; gap: 1.6em; padding: 1.3em 1.8em; }
+.ar-16x9 .cs-comp.cp-contraste.cn-2 li { position: relative; }
+.ar-16x9 .cs-comp.cp-contraste.cn-2 li + li::before { left: 50%; top: 0; margin: -2.3em 0 0 -1.2em; }
+.ar-16x9 .cs-comp.cp-nombres li { max-width: 100%; }
+.ar-16x9 .cs-comp.cp-nombres li > b, .ar-16x9 .cs-comp.cp-nombres li.act > b { white-space: normal; font-size: 4em; }
+.ar-16x9 .cs-comp li > b, .ar-16x9 .cs-comp-t > span:last-child { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 14 5 5; }
+/* El crédito con índice: el libro a la izquierda y lo que viene a la derecha (apilado no cabía). */
+.ar-16x9 .cs-stage.con-indice { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 7em; align-content: center; justify-items: start; }
+.ar-16x9 .con-indice > * { grid-column: 1; }
+.ar-16x9 .con-indice > .cs-indice { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0; }
+.ar-16x9 .con-indice .cs-indice ol { flex-direction: column; align-items: flex-start; }
+.ar-16x9 .cs-comp li { max-width: 100%; }
+.ar-16x9 .cs-comp li > b { white-space: normal !important; }
+/* El repaso en lista: en horizontal, cada pieza en una línea (título a la izquierda, explicación a la derecha). */
+.ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); column-gap: 3em; align-items: center; }
+.ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan > div > b:only-child { grid-column: 1 / -1; }
+.ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan span, .ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan ul { margin-top: 0; grid-column: 2; }
+.ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan { align-items: center; }
+.ar-16x9 .cs-pat.entero.p-contraste.n-2 .cs-pan > div { width: 100%; }

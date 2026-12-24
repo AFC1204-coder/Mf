@@ -394,7 +394,7 @@ def _stage_credito(v: dict[str, Any], tag: str) -> tuple[str, str]:
         + autor
         + f'<div class="cs-eje">{_e(v.get("eje"))}</div>'
         + _indice(v),
-        "",
+        "con-indice" if v.get("indice") else "",
     )
 
 

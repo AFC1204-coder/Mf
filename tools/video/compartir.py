@@ -810,45 +810,77 @@ def _cierra(tok: str, signos: tuple[str, ...]) -> bool:
     return tok.rstrip("\"'»”)]").endswith(signos)
 
 
-def paginar(tokens: list[str], max_words: int = PAGINA) -> list[tuple[int, int]]:
-    """Reparte el texto en páginas [a, b) de como mucho `max_words` palabras, parecidas entre sí.
+# Palabras que piden otra detrás: cortar justo después («… el deseo en | nuestra conducta») parte la idea en dos.
+_ENLAZA = frozenset(
+    "el la los las un una unos unas lo al del a ante bajo con contra de desde durante en entre hacia hasta para por según sin sobre tras "
+    "y e o u ni que si como cuando donde quien quienes cuyo cuya cuyos cuyas porque aunque pero sino mientras "
+    "mi tu su mis tus sus nuestro nuestra nuestros nuestras este esta estos estas ese esa esos esas aquel aquella cada todo toda todos todas "
+    "se me te le les nos no más menos muy tan casi solo es son era fue ser está están ha han había puede pueden".split()
+)
+# Las que abren un trozo nuevo: cortar justo antes es natural («… la investigación | que confirmaba»).
+_ABRE = frozenset("a ante bajo con contra de del desde durante en entre hacia hasta para por según sin sobre tras y e o u ni que si como cuando donde quien porque aunque pero sino mientras cuyo cuya".split())
 
-    Cada corte busca, cerca del reparto ideal, un final de frase; si no lo hay, un límite de cláusula;
-    si tampoco, corta donde toca. Así no queda una página con dos palabras sueltas.
+
+def _coste_corte(tokens: list[str], c: int) -> float:
+    """Lo mal que queda cortar antes de la palabra `c`: 0 tras un final de frase, mucho tras un artículo o una preposición."""
+    if _cierra(tokens[c - 1], _FIN_FRASE):
+        return 0.0
+    if _cierra(tokens[c - 1], _FIN_CLAUSULA):
+        return 1.0
+    if tokens[c].startswith(("%", "€", "$")):
+        return 14.0  # la cifra y su signo no se separan
+    if tokens[c - 1].strip("«»\"“”'()¿¡").lower() in _ENLAZA:
+        return 14.0
+    return 3.5 if tokens[c].strip("«»\"“”'()¿¡").lower() in _ABRE else 7.0
+
+
+def paginar(tokens: list[str], max_words: int = PAGINA) -> list[tuple[int, int]]:
+    """Reparte el texto en páginas [a, b) de como mucho `max_words` palabras.
+
+    Mira todos los repartos posibles y se queda con el que menos parte las ideas: mejor cortar en un final de frase que
+    en una coma, en una coma que a media cláusula, y casi nunca tras un artículo o una preposición. A igualdad, páginas
+    parecidas entre sí, las menos posibles y ninguna con dos palabras sueltas.
     """
     n = len(tokens)
     if n <= max_words:
         return [(0, n)] if n else []
+    ideal = n / -(-n // max_words)
+    mejor: list[tuple[float, int]] = [(0.0, 0)] + [(float("inf"), 0)] * n  # hasta cada palabra: (coste, dónde empieza su última página)
+    for b in range(1, n + 1):
+        for a in range(max(0, b - max_words), b):
+            largo = b - a
+            coste = mejor[a][0] + 2.0 + 5.0 * ((largo - ideal) / ideal) ** 2 + (12.0 if largo < 3 else 0.0) + (_coste_corte(tokens, b) if b < n else 0.0)
+            if coste < mejor[b][0]:
+                mejor[b] = (coste, a)
     paginas: list[tuple[int, int]] = []
-    a = 0
-    while n - a > max_words:
-        quedan = -(-(n - a) // max_words)  # páginas que faltan, contando esta
-        ideal = a + round((n - a) / quedan)
-        desde, hasta = max(a + 3, ideal - 4), min(a + max_words, n - 3)
-        corte = 0
-        for signos in (_FIN_FRASE, _FIN_CLAUSULA):
-            candidatos = [i + 1 for i in range(desde - 1, hasta) if _cierra(tokens[i], signos)]
-            if candidatos:
-                corte = min(candidatos, key=lambda c: abs(c - ideal))
-                break
-        corte = corte or min(max(ideal, a + 1), a + max_words)
-        paginas.append((a, corte))
-        a = corte
-    paginas.append((a, n))
-    return paginas
+    b = n
+    while b:
+        a = mejor[b][1]
+        paginas.append((a, b))
+        b = a
+    return paginas[::-1]
 
 
 def rafagas(tokens: list[str], a: int, b: int, max_words: int = RAFAGA) -> list[tuple[int, int]]:
-    """Ráfagas [i, j) dentro de una página: 2-4 palabras que entran juntas, cortadas por la puntuación."""
+    """Ráfagas [i, j) dentro de una página: 2-4 palabras que entran juntas, cortadas por la puntuación.
+    Una ráfaga llena que acaba en artículo o preposición la deja para la siguiente, que es con quien va."""
     out: list[tuple[int, int]] = []
     i = a
-    for k in range(a, b):
+    k = a
+    while k < b:
         largo = k - i + 1
         chars = sum(len(t) + 1 for t in tokens[i : k + 1])
         fin = _cierra(tokens[k], _FIN_FRASE) or (largo >= 2 and _cierra(tokens[k], _FIN_CLAUSULA))
         if fin or largo >= max_words or chars >= 26:
-            out.append((i, k + 1))
-            i = k + 1
+            j = k + 1
+            while not fin and j < b and j - i > 2 and _coste_corte(tokens, j) >= 14.0:
+                j -= 1
+            if not fin and j < b and _coste_corte(tokens, j) >= 14.0:
+                j = k + 1  # todo son palabras de enlace: se corta donde tocaba
+            out.append((i, j))
+            i = k = j
+            continue
+        k += 1
     if i < b:
         out.append((i, b))
     # Una palabra suelta al final se une a la ráfaga anterior.

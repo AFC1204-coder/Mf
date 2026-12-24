@@ -118,6 +118,52 @@
     }
   }
 
+  /* Lo que un espectador vería mal, medido en la propia página una vez encajada:
+       · tapado: un texto pisa a otro texto o queda debajo de un panel que no es el suyo;
+       · recortado: un texto se sale del fotograma, o de la caja que lo recorta;
+       · letra: hay texto del escenario por debajo de MIN_LETRA px.
+     Quien captura lo lee (cdp.py): una pieza con algo tapado, recortado o desbordado no se da por buena. */
+  var MIN_LETRA = 30, HOLGURA = 4;
+  function revisar() {
+    var frame = document.querySelector('.cs-frame');
+    if (!frame) return { graves: [], letra: null };
+    var marco = frame.getBoundingClientRect(), textos = [], graves = [], letra = null;
+    var andar = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
+    while (andar.nextNode()) {
+      var nodo = andar.currentNode, el = nodo.parentElement;
+      if (!nodo.nodeValue.trim() || el.closest('.cs-fantasma, svg, .w.off, script, style')) continue;
+      var cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      var bloque = el.closest('p, li, h1, h2, .cs-foot, .cs-top, .cs-pan, .cs-card, .cs-dato, .cs-hub, .cs-comp-t') || el;
+      var px = parseFloat(cs.fontSize);
+      if (el.closest('.cs-stage') && (letra === null || px < letra)) letra = px;
+      var rango = document.createRange(); rango.selectNodeContents(nodo);
+      var cajas = rango.getClientRects();
+      for (var k = 0; k < cajas.length; k++) {
+        var c = cajas[k], mengua = c.height * 0.2;  // la caja de línea sobra por arriba y por abajo de la letra
+        if (c.width < 2) continue;
+        textos.push({ el: el, bloque: bloque, t: nodo.nodeValue.trim().slice(0, 40), l: c.left, r: c.right, a: c.top + mengua, b: c.bottom - mengua });
+      }
+    }
+    function pisa(x, y) { return Math.min(x.r, y.r) - Math.max(x.l, y.l) > HOLGURA && Math.min(x.b, y.b) - Math.max(x.a, y.a) > HOLGURA; }
+    function anota(tipo, t, otro) { if (graves.length < 6) graves.push(tipo + ': «' + t + '»' + (otro ? ' con «' + otro + '»' : '')); }
+    var paneles = [].map.call(frame.querySelectorAll('.cs-stage:not(.cs-fantasma) .cs-comp:not(.cs-hist) li, .cs-stage:not(.cs-fantasma) .cs-pan, .cs-stage:not(.cs-fantasma) .cs-card'), function (el) {
+      var c = el.getBoundingClientRect();
+      return { el: el, l: c.left, r: c.right, a: c.top, b: c.bottom, ve: getComputedStyle(el).visibility !== 'hidden' };
+    }).filter(function (p) { return p.ve; });
+    textos.forEach(function (x, i) {
+      if (x.l < marco.left - 1 || x.r > marco.right + 1 || x.a < marco.top - 1 || x.b > marco.bottom + 1) anota('recortado', x.t);
+      for (var caja = x.el.parentElement; caja && caja !== frame; caja = caja.parentElement) {
+        if (caja.closest('.cs-foot') || getComputedStyle(caja).overflow === 'visible') continue;
+        var c = caja.getBoundingClientRect();
+        if (x.l < c.left - HOLGURA || x.r > c.right + HOLGURA || x.a < c.top - HOLGURA || x.b > c.bottom + HOLGURA) { anota('recortado', x.t); break; }
+      }
+      for (var j = i + 1; j < textos.length; j++) if (textos[j].bloque !== x.bloque && pisa(x, textos[j])) { anota('tapado', x.t, textos[j].t); break; }
+      paneles.forEach(function (p) { if (!p.el.contains(x.el) && pisa(x, p)) anota('tapado', x.t, 'un panel del esquema'); });
+    });
+    return { graves: graves, letra: letra };
+  }
+
   function ajustar() {
     if (stage) {
       var r = encajar(stage);
@@ -127,6 +173,12 @@
       if (fantasma && typeof st.tween === 'number') { encajar(fantasma); mover(fantasma, st.tween); }
     }
     if (host && host.querySelector('svg')) siluetar(host.querySelector('svg'), st);
+    // En un fotograma intermedio los paneles están de camino: se revisan el estado de salida y el de llegada.
+    if (typeof st.tween !== 'number') {
+      var rev = revisar();
+      if (root.dataset.desborda === '1') rev.graves.unshift('desbordado: el contenido no cabe en el escenario');
+      root.dataset.revision = JSON.stringify({ graves: rev.graves, letra: rev.letra, minimo: MIN_LETRA });
+    }
     root.dataset.listo = '1';
   }
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) {

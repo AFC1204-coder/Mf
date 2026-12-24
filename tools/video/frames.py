@@ -491,8 +491,10 @@ def render_frames(
             html_path.write_text(doc, encoding="utf-8")
             trabajos.append((html_path, png.with_name(png.stem + ".tmp.png")))
         try:
-            capture_pages(chrome, trabajos, ancho, alto, workers=jobs or 4)
-            for (_, tmp), png in zip(trabajos, pendientes):
+            revisiones = capture_pages(chrome, trabajos, ancho, alto, workers=jobs or 4)
+            for (html_path, tmp), png in zip(trabajos, pendientes):
+                if html_path in revisiones:  # junto al fotograma, para que siga ahí cuando se reutilice
+                    png.with_suffix(".json").write_text(json.dumps(revisiones[html_path], ensure_ascii=False), encoding="utf-8")
                 _normalize_png(tmp, size)
                 tmp.replace(png)
             return salidas
@@ -520,6 +522,30 @@ def render_frames(
     finally:
         shutil.rmtree(perfiles, ignore_errors=True)
     return salidas
+
+
+class FotogramaDefectuoso(RuntimeError):
+    """Un fotograma en el que algo no se lee: texto tapado, recortado o que no cabe."""
+
+
+def comprobar_fotogramas(pngs: list[Path]) -> float | None:
+    """Lee lo que cada página midió de sí misma al capturarla (`revisar` en compartir.js) y para si algo no se lee.
+    Devuelve el tamaño de la letra más pequeña. Los formatos cuya página no se mide pasan sin más (None)."""
+    malos: list[str] = []
+    letras: list[float] = []
+    n = 0
+    for png in dict.fromkeys(pngs):
+        try:
+            medida = json.loads(png.with_suffix(".json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        graves = medida.get("graves") or []
+        letras += [medida["letra"]] if medida.get("letra") else []
+        n += bool(graves)
+        malos += [g for g in graves if g not in malos]
+    if n:
+        raise FotogramaDefectuoso(f"{n} fotogramas en los que algo no se lee: {'; '.join(malos[:3])}")
+    return round(min(letras), 1) if letras else None
 
 
 def episode_pages(episode: Episode, photo: Path | None = None) -> tuple[list[State], list[str]]:
