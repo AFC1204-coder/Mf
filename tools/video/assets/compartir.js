@@ -8,7 +8,7 @@
   root.style.setProperty('--accent', acento);
 
   var stage = document.querySelector('.cs-stage:not(.cs-fantasma)');
-  var MIN_ESCALA = 0.68;  // por debajo, la letra más pequeña del escenario bajaría de 30 px
+  var MIN_ESCALA = 0.55;  // hasta dónde puede encoger el conjunto; ningún texto baja de MIN_LETRA (ver `sostener`)
 
   /* La figura de la lección, sin texto: la forma queda como orientación y cada pieza lleva una insignia
      numerada. La pieza activa se ilumina, las ya vistas se atenúan y las que faltan quedan tapadas.
@@ -97,8 +97,9 @@
     var px = base;
     // Un título de una sola palabra muy larga («Supercommunicators») no se puede partir: encoge él, no todo lo demás.
     [].forEach.call(esc.querySelectorAll('h1'), function (h) {
-      var t = parseFloat(getComputedStyle(h).fontSize);
-      while (h.scrollWidth > h.clientWidth + 1 && t > 48) { t -= 2; h.style.fontSize = t + 'px'; }
+      // En em, para que siga encogiendo con el conjunto si además falta altura.
+      var t = parseFloat(getComputedStyle(h).fontSize), padre = parseFloat(getComputedStyle(h.parentNode).fontSize);
+      while (h.scrollWidth > h.clientWidth + 1 && t > 48) { t -= 2; h.style.fontSize = (t / padre) + 'em'; }
     });
     var sil = esc.querySelector('.cs-sil');
     var alto = sil ? sil.clientHeight : 0, minAlto = alto * 0.55;
