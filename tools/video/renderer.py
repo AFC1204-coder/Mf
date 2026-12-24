@@ -657,7 +657,8 @@ def render_episode(
     # Entradas: 0 fotogramas · 1 locución · 2 metadatos · (3 subtítulos, si se queman).
     audio_filter = "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" if con_voz else "[1:a]anull[a]"
     entradas = ["-f", "concat", "-safe", "0", "-i", str(video_txt), "-i", str(wav), "-f", "ffmetadata", "-i", str(meta)]
-    video_filter = f"[0:v]fps={FPS},format=yuv420p[v0]"
+    # Primero el color y luego los 30 por segundo: así cada imagen se convierte una vez y no una por fotograma (sale idéntico).
+    video_filter = f"[0:v]format=yuv420p,fps={FPS}[v0]"
     ultimo = "v0"
     if style.sfx and eventos and not style.burn_subs:
         fx = _pista_sfx(eventos, total_s, work_dir / "efectos.wav")

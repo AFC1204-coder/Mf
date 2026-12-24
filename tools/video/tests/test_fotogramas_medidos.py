@@ -35,15 +35,18 @@ class MedidasTest(unittest.TestCase):
         i = next(i for i, d in enumerate(bien) if "cs-kin" in d and "w off" not in d)
         mal = bien[i].replace("</main>", '<p style="position:absolute;top:0;left:0;right:0;bottom:0;font-size:90px">un texto que pisa al de la lección y sigue y sigue y sigue y sigue hasta cubrirlo todo de lado a lado</p></main>')
         fuera = bien[i].replace("</main>", '<p style="position:absolute;left:1500px;white-space:nowrap;font-size:90px">se sale por la derecha</p></main>')
+        # Un rótulo que nace pequeño se sube al mínimo, y la página sigue sin defectos.
+        chico = bien[i].replace("</main>", '<p style="font-size:12px">rótulo</p></main>')
         with tempfile.TemporaryDirectory() as tmp:
             rutas = []
-            for n, doc in enumerate([*dict.fromkeys(bien), mal, fuera]):
+            for n, doc in enumerate([*dict.fromkeys(bien), chico, mal, fuera]):
                 rutas.append(Path(tmp) / f"{n}.html")
                 rutas[-1].write_text(doc, encoding="utf-8")
             try:
                 medidas = capture_pages(chrome, [(r, None) for r in rutas], 1920, 1080)
             except CDPError as exc:
                 self.skipTest(str(exc))
+        self.assertGreaterEqual(min(medidas[r]["letra"] for r in rutas[:-2]), 30)
         self.assertEqual([medidas[r]["graves"] for r in rutas[:-2] if medidas[r]["graves"]], [])
         self.assertTrue(any(g.startswith("tapado") for g in medidas[rutas[-2]]["graves"]))
         self.assertTrue(any(g.startswith(("recortado", "desbordado")) for g in medidas[rutas[-1]]["graves"]))

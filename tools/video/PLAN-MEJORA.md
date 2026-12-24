@@ -1,5 +1,7 @@
 # Mente Fría · Plan de mejora del vídeo
 
+> Diagnóstico del 16 de diciembre. Lo que ya se ha resuelto y lo que falta está en [GOALS.md](GOALS.md).
+
 16 de diciembre de 2026 · Fase 1 parcial · Base `claude/video-compartible` en `7e37217ed6db1fad70f05fe8af55d50207742927`.
 
 **Primera prioridad.** Vincular cada decisión editorial y cada escucha al material exacto que se va a publicar. El sistema puede aceptar una escucha antigua. La prueba descrita abajo lo reproduce. No hay evidencia de que se haya publicado una pieza incorrecta.

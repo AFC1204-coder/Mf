@@ -565,3 +565,4 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan span, .ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan ul { margin-top: 0; grid-column: 2; }
 .ar-16x9 .cs-pat.entero:not(.p-contraste) .cs-pan { align-items: center; }
 .ar-16x9 .cs-pat.entero.p-contraste.n-2 .cs-pan > div { width: 100%; }
+.ar-16x9 .con-indice > .cs-book { justify-self: stretch; min-width: 0; }

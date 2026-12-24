@@ -1,0 +1,48 @@
+# Goals del sistema de vídeo
+
+Qué significa «extremadamente bueno», cómo se mide y por dónde vamos. Se trabaja por ciclos: en cada uno se mide, se
+ataca lo que más lejos está de su nivel, se vuelve a medir y se anota aquí. Un goal cumplido sube de nivel o se queda
+como **guardia**: una comprobación automática que impide volver atrás.
+
+Mandan siempre las reglas de contenido de `README.md`: texto literal de la biblioteca, el matiz siempre sale y, ante la
+duda, no se saca la pieza.
+
+## Tablero (24 de diciembre de 2026)
+
+| # | Goal | Cómo se mide | Al empezar | Ahora | Nivel exigido |
+|---|---|---|---|---|---|
+| 1 | **No enseñar nada falso** | `revision_hechos`: piezas de la cola cuyo texto actual es, frase a frase, el que se revisó | no se medía; bastaba con que hubiera un informe con el nombre del libro | 158 de 282; las otras 124 no se pueden subir | 100 % de la cola |
+| 2 | **Todo se lee** | `revisar_visual --registrados`: piezas con texto tapado, cortado o que no cabe | 140 de 203 (44 libros) | 0 conocidas de 291 (65 libros); guardia en el render | 0, siempre |
+| 3 | **Se lee en el móvil** | la misma orden: piezas con algún texto por debajo de 30 px | no se medía | 84 de 291 (mínimo, 22,5 px) | 0 |
+| 4 | **El texto se sigue sin esfuerzo** | saltos de página que caen justo tras un artículo, preposición o similar, en la cola | 1.567 de 8.765 | 1 de 8.786 | 0; y menos del 25 % a media cláusula (hoy, 36 %) |
+| 5 | **La voz dice el guion entero** | `verificar --piezas --marcar`: escucha atada al vídeo y al guion exactos | valía si el archivo pesaba lo mismo | atada por huella; guardia en la subida | 100 % de lo que se publica |
+| 6 | **Rápido** | *Drive*, pieza larga 02 (4 min 20 s), en la misma máquina de 4 núcleos | 284 s | 117 s | menos de 95 s (un tercio) |
+| 7 | **Un lote, una orden** | órdenes a mano por lote de diez libros, y que se pueda cortar y retomar | una docena, según `docs/prompts` | igual | 1, retomable |
+| 8 | **El esquema acompaña a la voz** | tramos con esquema en los que se ilumina alguna pieza, en la cola | 426 de 1.025 | igual | 60 % sin ningún falso acierto en una muestra revisada a mano |
+| 9 | **Se revisa de un vistazo** | `revision_lote`: página con fotogramas, avisos y motivos de retención | no existía | hecha | la usa Alejandro y le basta para decidir |
+
+Matices de las cifras:
+
+- **2.** El «antes» son los 44 libros que dio tiempo a medir. En muchas piezas el fallo era un solo fotograma, el del
+  crédito del libro. Las graves tenían el esquema encima del texto durante toda la explicación (*Drive* 02: el panel
+  «Autonomía» tapaba el principio de las líneas).
+- **2.** La última pasada completa dio 5 piezas, todas de *Supercommunicators*; se corrigió y se repitió solo ese libro.
+  Se mide el fotograma con cada página de texto entera, no los intermedios. El render sí mide todos los estados.
+- **4.** La lista de palabras que «piden otra detrás» es la misma que usa el reparto (`_ENLAZA`).
+- **6.** De los 284 s iniciales, unos 14 eran de pedir la voz, que en la segunda medida ya estaba guardada.
+
+## Siguiente ciclo, por orden
+
+1. **Goal 1.** Volver a revisar las 124 piezas retenidas: 116 son de los primeros libros, cuyo informe no guardó el
+   texto revisado, y 8 tienen frases que cambiaron después. `revision_hechos --frases` las enumera.
+2. **Goal 3.** El rótulo pequeño del repaso y del crédito es casi siempre lo que baja de 30 px.
+3. **Goal 7.** `cli lote libros.txt`, con las comprobaciones de arriba como pasos.
+4. **Goal 6.** Lo que queda es ffmpeg (50 s) y dibujar transiciones (35 s).
+5. **Goal 8.** Más iluminación, solo con coincidencias inequívocas.
+
+## Diario
+
+- **24-dic-2026, ciclos 1 a 5.** Revisión de hechos por frases; escucha atada por SHA-256; medida de cada fotograma en la
+  propia página y bloqueo del render; arreglo del horizontal; reparto de páginas sin cortes tras artículo o preposición;
+  voz, capturas y transiciones en paralelo; página de revisión. La locución de *Drive*, *Fluir* y *Fooled by Randomness*
+  (11 piezas) es idéntica antes y después.

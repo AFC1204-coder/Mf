@@ -44,6 +44,7 @@ def resumir(revisiones: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "fotogramas": len(revisiones), "defectuosos": len(malas), "ejemplos": ejemplos[:3],
         "letra_min": round(min(letras), 1) if letras else None,
+        "letra_en": min((r for r in revisiones if r.get("letra")), key=lambda r: r["letra"], default={}).get("letraEn"),
         "letra_pequena": sum(1 for r in revisiones if r.get("letra") and r["letra"] < r.get("minimo", 30) - 0.05),
     }
 

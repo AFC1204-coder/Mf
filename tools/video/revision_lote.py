@@ -48,7 +48,7 @@ def piezas(output: Path, libros: list[str]) -> list[dict[str, Any]]:
     return salida
 
 
-def hoja(video: Path, duracion_s: float, destino: Path) -> Path:
+def hoja(video: Path, duracion_s: float, destino: Path, columnas: int = 6) -> Path:
     """La hoja de fotogramas del vídeo ya montado (no de las capturas: es lo que verá la gente). Se reutiliza si está al día."""
     if destino.is_file() and destino.stat().st_mtime >= video.stat().st_mtime:
         return destino
@@ -58,8 +58,7 @@ def hoja(video: Path, duracion_s: float, destino: Path) -> Path:
     entradas: list[str] = []
     for i in range(FOTOGRAMAS):
         entradas += ["-ss", f"{paso * (i + 0.5):.2f}", "-i", str(video)]
-    filtros = "".join(f"[{i}:v]trim=end_frame=1,scale=-2:320,setsar=1[f{i}];" for i in range(FOTOGRAMAS))
-    columnas = 6
+    filtros = "".join(f"[{i}:v]trim=end_frame=1,scale=-2:360,setsar=1[f{i}];" for i in range(FOTOGRAMAS))
     sitios = "|".join(f"{'+'.join(['w0'] * (i % columnas)) or '0'}_{'+'.join(['h0'] * (i // columnas)) or '0'}" for i in range(FOTOGRAMAS))
     filtros += "".join(f"[f{i}]" for i in range(FOTOGRAMAS)) + f"xstack=inputs={FOTOGRAMAS}:layout={sitios}"
     subprocess.run(["ffmpeg", "-y", "-v", "error", *entradas, "-filter_complex", filtros, "-frames:v", "1", "-q:v", "4", str(destino)], check=True, capture_output=True)
@@ -74,7 +73,7 @@ def problemas(p: dict[str, Any], hechos: tuple[str, list[str]]) -> tuple[list[st
     if p["error"]:
         impide.append(f"el último intento falló y el vídeo es anterior: {p['error']}")
     voz = voz_al_dia(p["video"])
-    mirar = list(p["avisos"])
+    mirar = [a.removeprefix("[aviso] ").removeprefix(f"{p['clave']} · ") for a in p["avisos"]]  # ya se ve de qué pieza son
     if voz is None:
         impide.append("nadie ha escuchado este vídeo (o ha cambiado después)")
     else:
@@ -145,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
 
     def con_hoja(p: dict[str, Any]) -> None:
         if p["video"]:
-            p["hoja"] = hoja(p["video"], p["duracion_s"], OUTPUT / "_revision" / f"{p['slug']}-{p['base'].parent.name}-{p['clave']}.jpg")
+            p["hoja"] = hoja(p["video"], p["duracion_s"], OUTPUT / "_revision" / f"{p['slug']}-{p['base'].parent.name}-{p['clave']}.jpg", columnas=4 if p["aspecto"] == "16:9" else 6)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(con_hoja, filas))

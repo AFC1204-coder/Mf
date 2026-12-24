@@ -2,6 +2,8 @@
 
 Convierte el corpus de la biblioteca en vídeo vertical (`1080×1920`) de forma automática: una lección, la **serie completa de un libro** (presentación + una lección por episodio + repaso) o la biblioteca entera, libro a libro.
 
+Hacia dónde va y cuánto falta, con cifras: **[GOALS.md](GOALS.md)**.
+
 Cuatro reglas lo gobiernan:
 
 1. **La voz solo dice texto del corpus.** No hay modelo que redacte. El guion recorta la lección por frases enteras (idea, cuerpo, matiz, aplicación, pregunta) y la une con unas pocas fórmulas fijas («Lección 3 de 8», «Venimos de…»). Un control de calidad lo comprueba antes de renderizar: si un tramo no está literal en la biblioteca, el episodio no sale.

@@ -18,6 +18,17 @@ tools/video/.venv/bin/pip install -r tools/video/requirements.txt
 
 ## Lanzar el lote
 
+Lo normal: una sola orden, con los títulos o con un fichero que los liste (uno por línea).
+
+```bash
+tools/video/.venv/bin/python -m tools.video.lote "Drive" "Range"
+tools/video/.venv/bin/python -m tools.video.lote --lista libros.txt
+```
+
+Por cada libro genera su vídeo de presentación en vertical y los largos de sus lecciones elegidas en horizontal, escucha cada uno y monta `tools/video/output/revision.html`, la página para decidir. Si algún texto no consta como revisado, deja su guion en `output/_hechos/` listo para el revisor. No publica nada. La escucha necesita una vez `pip install faster-whisper`; con `--sin-escucha` se salta y los vídeos quedan retenidos.
+
+Lo que sigue son los pasos sueltos, por si hace falta uno solo.
+
 Un libro entero, con todas sus piezas y con la voz elegida:
 
 ```bash
@@ -139,6 +150,25 @@ Los subtítulos y las listas piden un permiso más amplio que el de solo subir: 
 
 Un libro no se añade a `cola_youtube.txt` sin la revisión independiente de `REVISION-HECHOS.md` (el guion se vuelca con `python -m tools.video.guion_para_revision`).
 
+Que el libro tenga informe no basta: cada frase que se va a oír tiene que ser la que se revisó. Lo comprueba, sin renderizar, `python -m tools.video.revision_hechos` (con `--frases` enseña cuáles no). Ni la cola ni la subida dejan pasar una pieza que no esté vigente.
+
+### Antes de renderizar, se mide la pantalla
+
+El render se para si un texto queda tapado, cortado o no cabe. Para saberlo antes, sin generar vídeo:
+
+```
+python -m tools.video.revisar_visual "Drive"
+python -m tools.video.revisar_visual --registrados --rapida
+```
+
+### Con el lote hecho, se mira en una página
+
+```
+python -m tools.video.revision_lote
+```
+
+Deja `tools/video/output/revision.html`: por cada vídeo, unos fotogramas, el reproductor y lo que falta para poder publicarlo.
+
 ### Antes de subir, se escucha
 
 Un reconocedor de voz (Whisper, local y gratuito) escucha cada vídeo y comprueba que dice todo su guion y en español. Así se cazaron una voz que el servicio había cambiado por otra con fonética francesa y lecturas como «diez de octubre» por «10/10/10».
@@ -149,7 +179,7 @@ python -m tools.audio.verificar --piezas tools/video/output --marcar --pendiente
 python -m tools.video.subir_youtube --exigir-voz
 ```
 
-`--marcar` deja un `voz.json` junto a cada vídeo y `--exigir-voz` solo sube los que pasaron la escucha de ese mismo archivo. El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla la escucha se aparta en `tools/video/retenidas.csv` (libro, pieza y motivo): no se vuelve a generar ni ocupa el sitio de los que vienen detrás, y solo pone en rojo la ejecución en la que falló. Arreglada la causa, se quita su línea y vuelve a la cola.
+`--marcar` deja un `voz.json` junto a cada vídeo y `--exigir-voz` solo sube los que pasaron la escucha de ese mismo archivo con ese mismo guion (se comparan por SHA-256; las marcas anteriores al 24 de diciembre de 2026 no la llevan y hay que repetirlas). El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla la escucha se aparta en `tools/video/retenidas.csv` (libro, pieza y motivo): no se vuelve a generar ni ocupa el sitio de los que vienen detrás, y solo pone en rojo la ejecución en la que falló. Arreglada la causa, se quita su línea y vuelve a la cola.
 
 El latín y los nombres propios el reconocedor los escribe a su manera («fecistinos adt» por «fecisti nos ad te»). Si un vídeo queda algo por debajo del umbral sin ningún tramo sin oír, se compara letra a letra y sin espacios: si ahí coincide, pasa con un aviso. Así se vio que la voz deletreaba en inglés el «cor» de «inquietum est cor nostrum»; ahora lo dice de corrido.
 

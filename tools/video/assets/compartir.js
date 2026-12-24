@@ -77,22 +77,41 @@
     el.innerHTML = '<svg viewBox="0 0 24 24">' + trazo + '</svg>';
   });
 
+  /* Ningún texto del escenario por debajo de MIN_LETRA: si al encoger el conjunto un rótulo pasa de ahí, se queda
+     en el mínimo y ceden los demás. Devuelve si ha tocado algo. */
+  var MIN_LETRA = 30;
+  function sostener(esc) {
+    var tocados = 0;
+    [].forEach.call(esc.querySelectorAll('*'), function (el) {
+      if (el.closest('svg') || ![].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })) return;
+      if (parseFloat(getComputedStyle(el).fontSize) < MIN_LETRA - 0.05) { el.style.fontSize = MIN_LETRA + 'px'; tocados++; }
+    });
+    return tocados > 0;
+  }
+
   /* Encaja un escenario: la silueta cede altura antes que la letra; después, la letra, hasta el mínimo legible. */
   function encajar(esc) {
     // Con el contenido centrado, lo que sobra por arriba no cuenta en scrollHeight: se mide alineado arriba.
     esc.classList.add('top');
     var base = parseFloat(getComputedStyle(esc).fontSize) || 10;
     var px = base;
+    // Un título de una sola palabra muy larga («Supercommunicators») no se puede partir: encoge él, no todo lo demás.
+    [].forEach.call(esc.querySelectorAll('h1'), function (h) {
+      var t = parseFloat(getComputedStyle(h).fontSize);
+      while (h.scrollWidth > h.clientWidth + 1 && t > 48) { t -= 2; h.style.fontSize = t + 'px'; }
+    });
     var sil = esc.querySelector('.cs-sil');
     var alto = sil ? sil.clientHeight : 0, minAlto = alto * 0.55;
     while (sil && esc.scrollHeight > esc.clientHeight + 1 && alto > minAlto) {
       alto -= 12; sil.style.height = alto + 'px';
     }
     // También a lo ancho: una palabra muy larga en letra grande puede no caber en la línea.
-    while ((esc.scrollHeight > esc.clientHeight + 1 || esc.scrollWidth > esc.clientWidth + 1) && px > base * MIN_ESCALA) {
-      px -= 0.1;
-      esc.style.fontSize = px + 'px';
-    }
+    do {
+      while ((esc.scrollHeight > esc.clientHeight + 1 || esc.scrollWidth > esc.clientWidth + 1) && px > base * MIN_ESCALA) {
+        px -= 0.1;
+        esc.style.fontSize = px + 'px';
+      }
+    } while (sostener(esc));  // cada vuelta deja fijos más rótulos: termina
     var desborda = esc.scrollHeight > esc.clientHeight + 1 || esc.scrollWidth > esc.clientWidth + 1;
     if (!desborda) esc.classList.remove('top');
     return { escala: Math.round((px / base) * 100), desborda: desborda };
@@ -123,11 +142,11 @@
        · recortado: un texto se sale del fotograma, o de la caja que lo recorta;
        · letra: hay texto del escenario por debajo de MIN_LETRA px.
      Quien captura lo lee (cdp.py): una pieza con algo tapado, recortado o desbordado no se da por buena. */
-  var MIN_LETRA = 30, HOLGURA = 4;
+  var HOLGURA = 4;
   function revisar() {
     var frame = document.querySelector('.cs-frame');
     if (!frame) return { graves: [], letra: null };
-    var marco = frame.getBoundingClientRect(), textos = [], graves = [], letra = null;
+    var marco = frame.getBoundingClientRect(), textos = [], graves = [], letra = null, letraEn = '';
     var andar = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
     while (andar.nextNode()) {
       var nodo = andar.currentNode, el = nodo.parentElement;
@@ -136,7 +155,7 @@
       if (cs.visibility === 'hidden' || cs.display === 'none') continue;
       var bloque = el.closest('p, li, h1, h2, .cs-foot, .cs-top, .cs-pan, .cs-card, .cs-dato, .cs-hub, .cs-comp-t') || el;
       var px = parseFloat(cs.fontSize);
-      if (el.closest('.cs-stage') && (letra === null || px < letra)) letra = px;
+      if (el.closest('.cs-stage') && (letra === null || px < letra)) { letra = px; letraEn = nodo.nodeValue.trim().slice(0, 40); }
       var rango = document.createRange(); rango.selectNodeContents(nodo);
       var cajas = rango.getClientRects();
       for (var k = 0; k < cajas.length; k++) {
@@ -161,7 +180,7 @@
       for (var j = i + 1; j < textos.length; j++) if (textos[j].bloque !== x.bloque && pisa(x, textos[j])) { anota('tapado', x.t, textos[j].t); break; }
       paneles.forEach(function (p) { if (!p.el.contains(x.el) && pisa(x, p)) anota('tapado', x.t, 'un panel del esquema'); });
     });
-    return { graves: graves, letra: letra };
+    return { graves: graves, letra: letra, letraEn: letraEn };
   }
 
   function ajustar() {
@@ -177,7 +196,7 @@
     if (typeof st.tween !== 'number') {
       var rev = revisar();
       if (root.dataset.desborda === '1') rev.graves.unshift('desbordado: el contenido no cabe en el escenario');
-      root.dataset.revision = JSON.stringify({ graves: rev.graves, letra: rev.letra, minimo: MIN_LETRA });
+      root.dataset.revision = JSON.stringify({ graves: rev.graves, letra: rev.letra, letraEn: rev.letraEn, minimo: MIN_LETRA });
     }
     root.dataset.listo = '1';
   }

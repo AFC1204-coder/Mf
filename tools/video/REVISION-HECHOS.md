@@ -10,6 +10,11 @@ y las correcciones en `docs/auditoria/2026-12-05-correcciones-biblioteca.md`).
 Lo comprueba `python -m tools.video.cola_youtube --sin-revision` (y un test): cada libro de la cola necesita su
 `<título>.informe.json` en `docs/auditoria/`.
 
+**Y cada frase narrada tiene que ser la revisada.** `python -m tools.video.revision_hechos` compara el guion de hoy con el
+`.md` archivado junto al informe y con las correcciones aprobadas. Si el informe no guardó su guion (los del 4 y 5 de
+diciembre), no se puede demostrar qué se revisó y la pieza queda retenida: hay que volver a revisarla. **Archiva siempre el
+`.md` al lado del informe.**
+
 ## Pasos
 
 1. Renderiza el libro (`LOTE.md`) y vuelca su guion: `python -m tools.video.guion_para_revision --salida CARPETA "Título"`.
