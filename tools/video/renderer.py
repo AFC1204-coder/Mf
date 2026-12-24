@@ -343,24 +343,52 @@ def _write_concat(entries: list[tuple[Path, float]], out_txt: Path) -> Path:
 
 # ───────────────────────── imagen ─────────────────────────
 
-def _blend_frames(a: Path, b: Path, steps: int, blend_dir: Path) -> list[Path]:
+def _formato_montaje(work_dir: Path, cortes: int, size: tuple[int, int]) -> str:
+    """Con qué formato se guardan las imágenes de paso: «.ppm» (sin comprimir) si sobra disco; si no, «.png».
+
+    Comprimir y descomprimir PNG era casi la mitad del montaje. El vídeo sale idéntico, pero cada imagen ocupa unos 6 MB
+    hasta que termina: en una pieza de cuatro minutos, unos 6 GB. Se exige ese hueco con holgura."""
+    hace_falta = cortes * 7 * size[0] * size[1] * 3 + 2 * 10**9  # cada corte trae de media unas cuatro imágenes; se cuentan siete
+    return ".ppm" if shutil.disk_usage(work_dir).free > hace_falta else ".png"
+
+
+def _sin_comprimir(entries: list[tuple[Path, float]], destino: Path) -> list[tuple[Path, float]]:
+    """Las mismas entradas con todas las imágenes en PPM (ffmpeg pide que las de una lista sean del mismo tipo)."""
+    pngs = [p for p in dict.fromkeys(p for p, _ in entries) if p.suffix == ".png"]
+    destino.mkdir(parents=True, exist_ok=True)
+    nuevas = {p: destino / f"{i:05d}_{p.stem}.ppm" for i, p in enumerate(pngs)}
+
+    def pasar(p: Path) -> None:
+        with Image.open(p) as im:
+            im.convert("RGB").save(nuevas[p])
+
+    with ThreadPoolExecutor(max_workers=max(1, min(6, os.cpu_count() or 2))) as pool:
+        list(pool.map(pasar, pngs))
+    return [(nuevas.get(p, p), d) for p, d in entries]
+
+
+def _guardar(im: Image.Image, p: Path) -> None:
+    im.save(p, **({"compress_level": 1} if p.suffix == ".png" else {}))
+
+
+def _blend_frames(a: Path, b: Path, steps: int, blend_dir: Path, ext: str = ".png") -> list[Path]:
     """Fotogramas intermedios de un fundido de `a` a `b` (se guardan y se reutilizan)."""
     clave = hashlib.sha256(f"{a.name}|{b.name}|{steps}".encode()).hexdigest()[:16]
-    outs = [blend_dir / f"b_{clave}_{i}.png" for i in range(steps)]
+    outs = [blend_dir / f"b_{clave}_{i}{ext}" for i in range(steps)]
     if all(p.exists() for p in outs):
         return outs
     blend_dir.mkdir(parents=True, exist_ok=True)
     with Image.open(a) as ia, Image.open(b) as ib:
         ia, ib = ia.convert("RGB"), ib.convert("RGB")
         for i, p in enumerate(outs):
-            Image.blend(ia, ib, (i + 1) / (steps + 1)).save(p, compress_level=1)
+            _guardar(Image.blend(ia, ib, (i + 1) / (steps + 1)), p)
     return outs
 
 
-def _push_frames(a: Path, b: Path, steps: int, blend_dir: Path) -> list[Path]:
+def _push_frames(a: Path, b: Path, steps: int, blend_dir: Path, ext: str = ".png") -> list[Path]:
     """Fotogramas de un empuje lateral de `a` a `b`: el nuevo entra por la derecha y frena al llegar."""
     clave = hashlib.sha256(f"empuje|{a.name}|{b.name}|{steps}".encode()).hexdigest()[:16]
-    outs = [blend_dir / f"e_{clave}_{i}.png" for i in range(steps)]
+    outs = [blend_dir / f"e_{clave}_{i}{ext}" for i in range(steps)]
     if all(p.exists() for p in outs):
         return outs
     blend_dir.mkdir(parents=True, exist_ok=True)
@@ -373,18 +401,18 @@ def _push_frames(a: Path, b: Path, steps: int, blend_dir: Path) -> list[Path]:
             lienzo = Image.new("RGB", ia.size)
             lienzo.paste(ia, (-dx, 0))
             lienzo.paste(ib, (ancho - dx, 0))
-            lienzo.save(p, compress_level=1)
+            _guardar(lienzo, p)
     return outs
 
 
-def _reveal_frames(a: Path, b: Path, steps: int, blend_dir: Path, hacia: str = "abajo") -> list[Path]:
+def _reveal_frames(a: Path, b: Path, steps: int, blend_dir: Path, hacia: str = "abajo", ext: str = ".png") -> list[Path]:
     """Fotogramas en los que lo que cambia de `a` a `b` se va descubriendo con un barrido de borde suave
     (hacia «abajo» o hacia la «derecha»): la pieza nueva de un esquema se dibuja, no aparece de golpe.
     Solo se toca la zona que cambia; el resto del fotograma no se mueve. [] si no cambia nada."""
     from PIL import ImageChops
 
     clave = hashlib.sha256(f"barrido|{hacia}|{a.name}|{b.name}|{steps}".encode()).hexdigest()[:16]
-    outs = [blend_dir / f"r_{clave}_{i}.png" for i in range(steps)]
+    outs = [blend_dir / f"r_{clave}_{i}{ext}" for i in range(steps)]
     if all(p.exists() for p in outs):
         return outs
     blend_dir.mkdir(parents=True, exist_ok=True)
@@ -408,7 +436,7 @@ def _reveal_frames(a: Path, b: Path, steps: int, blend_dir: Path, hacia: str = "
             mascara = Image.frombytes("L", (1, largo) if hacia == "abajo" else (largo, 1), rampa).resize((w, h))
             lienzo = ia.copy()
             lienzo.paste(Image.composite(rb, ra, mascara), (x0, y0))
-            lienzo.save(p, compress_level=1)
+            _guardar(lienzo, p)
     return outs
 
 
@@ -423,6 +451,7 @@ def _video_entries(
     reveal_text_s: float = 0.0,
     movimientos: dict[int, list[Path]] | None = None,
     move_s: float = 0.0,
+    ext: str = ".png",
 ) -> list[tuple[Path, float]]:
     """De una lista de cortes (segundo, imagen, ¿cambia de escena?) a imágenes con duración, con fundidos."""
     entries: list[tuple[Path, float]] = []
@@ -457,13 +486,13 @@ def _video_entries(
                 tramos.append((mov, move_s, len(mov), png, slot))
             elif barrido and slot >= barrido + 0.08:
                 steps = max(2, int(round(barrido * FPS)))
-                tramos.append((encargar(_reveal_frames, antes, png, steps, blend_dir, "abajo" if new_scene == 3 else "derecha"), barrido, steps, png, slot))
+                tramos.append((encargar(_reveal_frames, antes, png, steps, blend_dir, "abajo" if new_scene == 3 else "derecha", ext), barrido, steps, png, slot))
             elif fade and push_s and new_scene == 2 and slot >= push_s + 0.2:
                 steps = max(4, int(round(push_s * FPS)))
-                tramos.append((encargar(_push_frames, antes, png, steps, blend_dir), push_s, steps, png, slot))
+                tramos.append((encargar(_push_frames, antes, png, steps, blend_dir, ext), push_s, steps, png, slot))
             elif fade:
                 steps = max(2, int(round(fade / FADE_STEP_S)))
-                tramos.append((encargar(_blend_frames, antes, png, steps, blend_dir), fade, steps, png, slot))
+                tramos.append((encargar(_blend_frames, antes, png, steps, blend_dir, ext), fade, steps, png, slot))
             else:
                 tramos.append(([], 0.0, 1, png, slot))
         for origen, dura, steps, png, slot in tramos:
@@ -631,7 +660,11 @@ def render_episode(
         cuts.append((t, png, codigo))
 
     blend_dir = work_dir / "fundidos"
-    video_txt = _write_concat(_video_entries(cuts, total_s, blend_dir, style.fade_scene_s, style.fade_beat_s, style.push_s, style.reveal_s, style.reveal_text_s, movimientos, style.move_s), work_dir / "video.txt")
+    ext = _formato_montaje(work_dir, len(cuts), size)
+    entradas_video = _video_entries(cuts, total_s, blend_dir, style.fade_scene_s, style.fade_beat_s, style.push_s, style.reveal_s, style.reveal_text_s, movimientos, style.move_s, ext)
+    if ext == ".ppm":
+        entradas_video = _sin_comprimir(entradas_video, work_dir / "sin_comprimir")
+    video_txt = _write_concat(entradas_video, work_dir / "video.txt")
 
     # 4 · Capítulos: dónde empieza cada sección del índice.
     chapters: list[tuple[str, float]] = []
@@ -690,6 +723,8 @@ def render_episode(
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0 or not out_mp4.exists():
+        for d in (blend_dir, work_dir / "sin_comprimir"):  # son gigas: no se dejan atrás si el montaje falla
+            shutil.rmtree(d, ignore_errors=True)
         raise RuntimeError(f"ffmpeg falló al montar {out_mp4.name}: {res.stderr.strip()[-600:]}")
 
     thumb = out_mp4.with_name("miniatura.png")

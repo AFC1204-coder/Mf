@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -79,6 +80,26 @@ class TransicionesTest(unittest.TestCase):
             self.assertEqual([p.name[0] for p, _ in entradas if p not in pngs], ["b"] * 4 + ["e"] * 11 + ["r"] * 13)
             for p, _ in entradas:
                 self.assertTrue(p.is_file())
+
+    def test_sin_comprimir_cambia_el_formato_y_no_la_imagen_ni_los_tiempos(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.png", Path(tmp) / "b.png"
+            Image.new("RGB", (64, 64), "red").save(a)
+            Image.new("RGB", (64, 64), "blue").save(b)
+            cortes = [(0.0, a, 1), (2.0, b, 1)]
+            png = R._video_entries(cortes, 4.0, Path(tmp) / "f", 0.26)
+            ppm = R._sin_comprimir(R._video_entries(cortes, 4.0, Path(tmp) / "g", 0.26, ext=".ppm"), Path(tmp) / "s")
+            self.assertEqual({p.suffix for p, _ in ppm}, {".ppm"})
+            self.assertEqual([d for _, d in png], [d for _, d in ppm])
+            for (p, _), (q, _) in zip(png, ppm):
+                with Image.open(p) as x, Image.open(q) as y:
+                    self.assertEqual(x.convert("RGB").tobytes(), y.tobytes())
+
+    def test_sin_disco_de_sobra_se_queda_en_png(self):
+        with mock.patch.object(R.shutil, "disk_usage", lambda _: mock.Mock(free=3 * 10**9)):
+            self.assertEqual(R._formato_montaje(Path("."), 200, (1920, 1080)), ".png")
+        with mock.patch.object(R.shutil, "disk_usage", lambda _: mock.Mock(free=50 * 10**9)):
+            self.assertEqual(R._formato_montaje(Path("."), 200, (1920, 1080)), ".ppm")
 
 
 if __name__ == "__main__":
