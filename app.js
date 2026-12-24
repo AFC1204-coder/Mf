@@ -44,10 +44,11 @@ async function sbAll(path, opts={}) {
   if (Invitado.decidir(path, 'GET', modoCarta()) === 'vacio') return [];
   // Primera página con el total (Content-Range) y el resto en paralelo.
   const PAGE=1000;
-  const sep=path.includes('?')?'&':'?';
+  const ruta=Corpus.ordenEstable(path);
+  const sep=ruta.includes('?')?'&':'?';
   const bearer=await authBearer();
   const pedir=async (offset, contar)=>{
-    const r=await fetch(`${SB_URL}/rest/v1/${path}${sep}limit=${PAGE}&offset=${offset}`,{
+    const r=await fetch(`${SB_URL}/rest/v1/${ruta}${sep}limit=${PAGE}&offset=${offset}`,{
       ...opts,
       headers:{'apikey':SB_KEY,'Authorization':`Bearer ${bearer}`,'Content-Type':'application/json',
         'Prefer':contar?'count=exact':'return=representation',...opts.headers}
