@@ -47,4 +47,4 @@ Matices de las cifras:
   (11 piezas) es idéntica antes y después.
 - **24-dic-2026, ciclo 8.** En horizontal, el esquema y el texto van centrados en el alto y el texto es más grande. Las marcas
   de página quedan fijas abajo, y si una página no cabe encoge solo su texto, para que el esquema no se mueva. En los
-  mismos 7 libros, el alto vacío medio baja del 30 % al 23 %.
+  mismos 7 libros, el alto vacío medio baja del 30 % al 25 %.
