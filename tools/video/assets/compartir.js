@@ -101,6 +101,13 @@
       var t = parseFloat(getComputedStyle(h).fontSize), padre = parseFloat(getComputedStyle(h.parentNode).fontSize);
       while (h.scrollWidth > h.clientWidth + 1 && t > 48) { t -= 2; h.style.fontSize = (t / padre) + 'em'; }
     });
+    // Lo mismo en el texto: antes un poco más pequeño que «especializació/n» partido en dos líneas.
+    [].forEach.call(esc.querySelectorAll('.cs-kin'), function (p) {
+      var t = parseFloat(getComputedStyle(p).fontSize), padre = parseFloat(getComputedStyle(p.parentNode).fontSize), min = Math.max(MIN_LETRA, t * 0.5);
+      p.style.overflowWrap = 'normal'; p.style.minWidth = '0';  // en la rejilla crecería con la palabra
+      while (p.scrollWidth > p.clientWidth && t > min) { t -= 1; p.style.fontSize = (t / padre) + 'em'; }
+      p.style.overflowWrap = p.style.minWidth = '';
+    });
     var sil = esc.querySelector('.cs-sil');
     var alto = sil ? sil.clientHeight : 0, minAlto = alto * 0.55;
     while (sil && esc.scrollHeight > esc.clientHeight + 1 && alto > minAlto) {
@@ -147,9 +154,23 @@
   /* Lo que un espectador vería mal, medido en la propia página una vez encajada:
        · tapado: un texto pisa a otro texto o queda debajo de un panel que no es el suyo;
        · recortado: un texto se sale del fotograma, o de la caja que lo recorta;
+       · partida: una palabra larga deja una o dos letras solas en otra línea («Subversió/n»);
        · letra: hay texto del escenario por debajo de MIN_LETRA px.
      Quien captura lo lee (cdp.py): una pieza con algo tapado, recortado o desbordado no se da por buena. */
   var HOLGURA = 4;
+  /* La primera palabra del nodo que deja una o dos letras sueltas en otra línea, o ''. */
+  function palabraPartida(nodo) {
+    var larga = /[\p{L}]{8,}/gu, m, rango = document.createRange();
+    function alto(i) { rango.setStart(nodo, i); rango.setEnd(nodo, i + 1); return rango.getBoundingClientRect(); }
+    while ((m = larga.exec(nodo.nodeValue))) {
+      var fin = m.index + m[0].length - 1, pares = [[m.index, m.index + 2], [fin - 2, fin]];
+      for (var i = 0; i < 2; i++) {
+        var x = alto(pares[i][0]), y = alto(pares[i][1]);
+        if (y.top - x.top > x.height * 0.5) return m[0];
+      }
+    }
+    return '';
+  }
   function revisar() {
     var frame = document.querySelector('.cs-frame');
     if (!frame) return { graves: [], letra: null };
@@ -165,6 +186,8 @@
       if (el.closest('.cs-stage') && (letra === null || px < letra)) { letra = px; letraEn = nodo.nodeValue.trim().slice(0, 40); }
       var rango = document.createRange(); rango.selectNodeContents(nodo);
       var cajas = rango.getClientRects();
+      var rota = cajas.length > 1 && el.closest('.cs-stage') ? palabraPartida(nodo) : '';
+      if (rota) anota('partida', rota);
       for (var k = 0; k < cajas.length; k++) {
         var c = cajas[k], mengua = c.height * 0.2;  // la caja de línea sobra por arriba y por abajo de la letra
         if (c.width < 2) continue;

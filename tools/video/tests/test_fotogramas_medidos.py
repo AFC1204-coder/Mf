@@ -39,19 +39,27 @@ class MedidasTest(unittest.TestCase):
         fuera = bien[i].replace("</main>", '<p style="position:absolute;left:1500px;white-space:nowrap;font-size:90px">se sale por la derecha</p></main>')
         # Un rótulo que nace pequeño se sube al mínimo, y la página sigue sin defectos.
         chico = bien[i].replace("</main>", '<p style="font-size:12px">rótulo</p></main>')
+        partida = bien[i].replace("</main>", '<p style="font:60px monospace;width:9ch;overflow-wrap:anywhere;hyphens:none">Subversión</p></main>')
         with tempfile.TemporaryDirectory() as tmp:
+            sola = Path(tmp) / "partida.html"
+            sola.write_text(partida, encoding="utf-8")
             rutas = []
             for n, doc in enumerate([*dict.fromkeys(bien), chico, mal, fuera]):
                 rutas.append(Path(tmp) / f"{n}.html")
                 rutas[-1].write_text(doc, encoding="utf-8")
             try:
-                medidas = capture_pages(chrome, [(r, None) for r in rutas], 1920, 1080)
+                medidas = capture_pages(chrome, [(r, None) for r in [*rutas, sola]], 1920, 1080)
             except CDPError as exc:
                 self.skipTest(str(exc))
         self.assertGreaterEqual(min(medidas[r]["letra"] for r in rutas[:-2]), 30)
         self.assertEqual([medidas[r]["graves"] for r in rutas[:-2] if medidas[r]["graves"]], [])
         self.assertTrue(any(g.startswith("tapado") for g in medidas[rutas[-2]]["graves"]))
         self.assertTrue(any(g.startswith(("recortado", "desbordado")) for g in medidas[rutas[-1]]["graves"]))
+        self.assertTrue(any(g.startswith("partida") for g in medidas[sola]["graves"]), medidas[sola]["graves"])
+
+    def test_un_rotulo_con_barra_se_parte_por_la_barra(self):
+        self.assertEqual(CF._rotulo("Autoridad/Subversión"), "Autoridad/<wbr>Subversión")
+        self.assertEqual(CF._rotulo("37 y/o <b>"), "37 y/o &lt;b&gt;")
 
 
 class RepartoTest(unittest.TestCase):

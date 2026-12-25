@@ -50,6 +50,11 @@ def _e(v: Any) -> str:
     return html.escape(str(v if v is not None else ""), quote=True)
 
 
+def _rotulo(v: Any) -> str:
+    """Un rótulo escapado que puede partirse tras una barra («Autoridad/Subversión»): si no cabe entero, salta ahí y no a media palabra."""
+    return re.sub(r"(?<=\w{3}/)(?=\w{3})", "<wbr>", _e(v))
+
+
 def _largo(texto: str, long_at: int, xlong_at: int) -> str:
     n = len(texto or "")
     return " xlong" if n > xlong_at else " long" if n > long_at else ""
@@ -143,7 +148,7 @@ def _companero(v: dict[str, Any]) -> str:
     act = int(v.get("fig_act") if v.get("fig_act") is not None else -1)
     def chip(j: int, p: dict[str, Any]) -> str:
         estado = "act" if j == act else "on" if j in on else ""
-        return f'<li class="{estado} tn-{_e(p.get("tone") or "a")}">{_insignia(p, j)}<b>{_e(p.get("t"))}</b></li>'
+        return f'<li class="{estado} tn-{_e(p.get("tone") or "a")}">{_insignia(p, j)}<b>{_rotulo(p.get("t"))}</b></li>'
 
     patron = str(fig.get("patron") or "")
     chips = "".join(chip(j, p) for j, p in enumerate(piezas))
@@ -154,7 +159,7 @@ def _companero(v: dict[str, Any]) -> str:
         antes = f'<div class="cs-comp-polos"><span>{_e(fig["polos"][0])}</span><span>{_e(fig["polos"][1])}</span></div>'
     marca = f'<span class="cs-kic" data-icon="{_e(K.ICONOS.get(patron, ""))}"></span>' if K.ICONOS.get(patron) else ""
     cabecera = fig.get("title") or fig.get("kicker")  # el título del esquema o, en una lista sin esquema, su rótulo fijo
-    titulo = f'<div class="cs-comp-t{" con-ic" if marca else ""}">{marca}<span>{_e(cabecera)}</span></div>' if cabecera else ""
+    titulo = f'<div class="cs-comp-t{" con-ic" if marca else ""}">{marca}<span>{_rotulo(cabecera)}</span></div>' if cabecera else ""
     return f'<div class="cs-comp cp-{_e(patron)} cn-{len(piezas)}">{titulo}{antes}<ol>{chips}</ol></div>'
 
 
@@ -177,7 +182,7 @@ def _tarjeta(v: dict[str, Any]) -> str:
     items = "".join(f"<li>{_e(x)}</li>" for x in p.get("items") or [])
     return (
         f'<div class="cs-card tn-{_e(p.get("tone") or "a")}"><small>{j + 1} / {len(pz)}</small>'
-        f'<b>{_e(p.get("t"))}</b>{desc}{f"<ul>{items}</ul>" if items else ""}</div>'
+        f'<b>{_rotulo(p.get("t"))}</b>{desc}{f"<ul>{items}</ul>" if items else ""}</div>'
     )
 
 
@@ -189,7 +194,7 @@ def _panel(p: dict[str, Any], j: int, estado: str, ancho: float = 0.0) -> str:
         items = "".join(f"<li>{_e(x)}</li>" for x in p.get("items") or [])
         cuerpo = desc + (f"<ul>{items}</ul>" if items else "")
     estilo = f' style="width:{ancho:.0f}%"' if ancho else ""
-    return f'<div class="cs-pan {estado} tn-{_e(p.get("tone") or "a")}"{estilo}>{_insignia(p, j)}<div><b>{_e(p.get("t"))}</b>{cuerpo}</div></div>'
+    return f'<div class="cs-pan {estado} tn-{_e(p.get("tone") or "a")}"{estilo}>{_insignia(p, j)}<div><b>{_rotulo(p.get("t"))}</b>{cuerpo}</div></div>'
 
 
 def _insignia(p: dict[str, Any], j: int) -> str:
@@ -276,7 +281,7 @@ def _matriz(v: dict[str, Any]) -> str:
         if modo == "titulo" and v.get("shown") is not None and j >= int(v.get("shown")):
             estado += " aun-no"
         # Los títulos de los cuadrantes se ven todos juntos al principio; después la cuadrícula solo sitúa (el texto va en la tarjeta).
-        rotulo = f'<b>{_e(p.get("t"))}</b>' if modo == "titulo" else ""
+        rotulo = f'<b>{_rotulo(p.get("t"))}</b>' if modo == "titulo" else ""
         celdas_html.append(f'<div class="cs-cel {estado} tn-{_e(p.get("tone") or "a")}"><i>{j + 1}</i>{rotulo}</div>')
     x, y = (ejes.get("x") or ["", ""]), (ejes.get("y") or ["", ""])
     if modo == "pie":
@@ -328,7 +333,7 @@ def _cifras(v: dict[str, Any]) -> str:
     activa = int(v.get("active") if v.get("active") is not None else -1)
     if modo == "pieza" and 0 <= activa < len(pz):
         p = pz[activa]
-        return f'<div class="cs-cifra tn-{_e(p.get("tone") or "a")}"><b>{_e(p.get("t"))}</b><span>{_e(p.get("d"))}</span></div>'
+        return f'<div class="cs-cifra tn-{_e(p.get("tone") or "a")}"><b>{_rotulo(p.get("t"))}</b><span>{_e(p.get("d"))}</span></div>'
     visibles = int(v.get("shown")) if (modo == "titulo" and v.get("shown") is not None) else len(pz)
     return '<div class="cs-cifras">' + "".join(f'<b class="tn-{_e(p.get("tone") or "a")}{" aun-no" if j >= visibles else ""}">{_e(p.get("t"))}</b>' for j, p in enumerate(pz)) + "</div>"
 

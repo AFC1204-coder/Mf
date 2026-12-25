@@ -42,8 +42,9 @@ Matices de las cifras:
 1. **Goal 1.** Volver a revisar las 124 piezas retenidas: 116 son de los primeros libros, cuyo informe no guardó el
    texto revisado, y 8 tienen frases que cambiaron después. `revision_hechos --frases` las enumera.
 2. **Goal 7.** Probar un lote de diez libros, cortándolo a mitad.
-3. **Goal 8.** Quedan 12 vídeos sin luz. En casi todos, el esquema habla de otra cosa que la explicación: arreglarlo es
-   cambiar `datos/diagramas.json`, y eso necesita el visto bueno del dueño.
+3. **Goal 8.** Quedan 12 vídeos sin luz. En casi todos, el esquema habla de otra cosa que la explicación. Hay un esquema
+   propuesto para cada uno (`sistema-videos/esquemas-propuestos.json`, en los archivos del proyecto), sin aplicar: cambiar
+   `datos/diagramas.json` necesita el visto bueno del dueño, y después volver a revisar los hechos de esas 12 piezas.
 4. **Goal 4.** Bajar del 20 % sin que las páginas crezcan.
 
 ## Diario
@@ -62,3 +63,7 @@ Matices de las cifras:
 - **24-dic-2026, ciclo 11.** Una página puede llevar dos palabras más si así acaba en un signo de puntuación.
 - **24-dic-2026, ciclo 12.** Las imágenes de paso ya no se comprimen: el vídeo sale
   idéntico byte a byte y tarda entre un 20 % y un 30 % menos (177 y 183 s frente a 142 y 127 s, por turnos).
+- **24-dic-2026, ciclo 13.** Doce esquemas propuestos para los vídeos sin luz, con texto literal de cada lección; probados sin
+  tocar la biblioteca, se encienden todos sus rótulos. Al dibujarlos apareció un defecto que la revisión no veía: palabras largas
+  que dejan una o dos letras en otra línea («especializació/n»). Ahora se mide y bloquea («partida»), el texto encoge hasta que
+  la palabra cabe y un rótulo con barra se parte por la barra.
