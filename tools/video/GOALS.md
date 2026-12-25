@@ -18,7 +18,7 @@ duda, no se saca la pieza.
 | 5 | **La voz dice el guion entero** | `verificar --piezas --marcar`: escucha atada al vídeo y al guion exactos | valía si el archivo pesaba lo mismo | atada por huella; guardia en la subida | 100 % de lo que se publica |
 | 6 | **Rápido** | *Drive*, pieza larga 02 (4 min 20 s), sistema original y actual medidos uno detrás de otro | 460 s | 131 s (3,5 veces más rápido) | cumplido (3 veces); que no baje de 3 |
 | 7 | **Un lote, una orden** | órdenes a mano por lote de diez libros, y que se pueda cortar y retomar | una docena, según `docs/prompts` | 1: `python -m tools.video.lote`; con *Drive* entero, cortado y retomado | probada con un lote de diez libros |
-| 8 | **El esquema acompaña a la voz** | en la cola: piezas del esquema que se iluminan alguna vez mientras se explica, y vídeos en los que no se ilumina ninguna | 281 de 560 (50 %); 40 de 192 vídeos sin luz | 410 de 560 (73 %); 12 de 192 | 75 %, sin ningún falso acierto en una muestra de 50 revisada a mano |
+| 8 | **El esquema acompaña a la voz** | en la cola: piezas del esquema que se iluminan alguna vez mientras se explica, y vídeos en los que no se ilumina ninguna | 281 de 560 (50 %); 40 de 192 vídeos sin luz | 447 de 564 (79 %); 0 de 192 | 75 %, sin ningún falso acierto en una muestra de 50 revisada a mano |
 | 9 | **Se revisa de un vistazo** | `revision_lote`: página con fotogramas, avisos y motivos de retención | no existía | hecha y vista con los 4 vídeos de *Drive* | Alejandro la usa y le basta para decidir |
 | 10 | **El horizontal aprovecha la pantalla** | `revisar_visual`: pantallas con el esquema al lado pegadas arriba (el hueco de abajo pasa al de arriba en un 30 % del alto) y saltos del esquema dentro de una escena | 267 de 732 (7 libros) | 0 de 6.563 (65 libros), y 0 saltos | 0 y 0, siempre |
 
@@ -39,12 +39,12 @@ Matices de las cifras:
 
 ## Siguiente ciclo, por orden
 
-1. **Goal 1.** Volver a revisar las 124 piezas retenidas: 116 son de los primeros libros, cuyo informe no guardó el
-   texto revisado, y 8 tienen frases que cambiaron después. `revision_hechos --frases` las enumera.
+1. **Goal 1.** Volver a revisar las 124 piezas retenidas (125 desde el ciclo 14): 116 son de los primeros libros, cuyo informe no guardó el
+   texto revisado, y 9 tienen frases que cambiaron después. `revision_hechos --frases` las enumera.
 2. **Goal 7.** Probar un lote de diez libros, cortándolo a mitad.
-3. **Goal 8.** Quedan 12 vídeos sin luz. En casi todos, el esquema habla de otra cosa que la explicación. Hay un esquema
-   propuesto para cada uno (`sistema-videos/esquemas-propuestos.json`, en los archivos del proyecto), sin aplicar: cambiar
-   `datos/diagramas.json` necesita el visto bueno del dueño, y después volver a revisar los hechos de esas 12 piezas.
+3. **Hechos de los esquemas nuevos.** De las 12 piezas que estrenan esquema, 9 conservan la revisión vigente (sus textos son
+   frases ya revisadas), 1 tiene una frase por revisar (The Righteous Mind, fondo-02) y 2 ya estaban retenidas por falta de
+   guion archivado (Hábitos Atómicos fondo-01 y A Short History fondo-02). Van con el goal 1.
 4. **Goal 4.** Bajar del 20 % sin que las páginas crezcan.
 
 ## Diario
@@ -67,3 +67,6 @@ Matices de las cifras:
   tocar la biblioteca, se encienden todos sus rótulos. Al dibujarlos apareció un defecto que la revisión no veía: palabras largas
   que dejan una o dos letras en otra línea («especializació/n»). Ahora se mide y bloquea («partida»), el texto encoge hasta que
   la palabra cabe y un rótulo con barra se parte por la barra.
+- **25-dic-2026, ciclo 14.** Aplicados los 12 esquemas, con el visto bueno del dueño. Ya no queda ningún vídeo sin luz. Tres se
+  ajustaron al límite de la app (`agregar.mjs`): un título más corto en Start With Why y un elemento literal más en The Righteous
+  Mind (religión) y Made to Stick.
