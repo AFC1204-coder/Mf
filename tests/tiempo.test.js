@@ -47,4 +47,12 @@ describe('Tiempo · acumulación y guardado', () => {
     expect(T.texto(0)).toBe('0 min'); expect(T.texto(45)).toBe('45 s'); expect(T.texto(600)).toBe('10 min');
     expect(T.texto(3900)).toBe('1 h 05 min'); expect(T.texto(7200)).toBe('2 h');
   });
+  it('suma varios segundos de golpe y guarda la escucha en su columna', () => {
+    const m = new Map();
+    expect(T.sumar(m, 'x', '2026-12-26', 4.4)).toBe(true);
+    T.sumar(m, 'x', '2026-12-26', T.MAX_DIA * 2);
+    expect(m.get('x|2026-12-26')).toBe(T.MAX_DIA);
+    expect(T.filas(new Map([['x|2026-12-26', 5]]), new Set(['x|2026-12-26']), 'default', 'escucha')).toEqual([{ usuario_id: 'default', leccion_id: 'x', dia: '2026-12-26', escucha: 5 }]);
+    expect(T.deFilas([{ leccion_id: 'x', dia: '2026-12-26', segundos: 9, escucha: 3 }], 'escucha').get('x|2026-12-26')).toBe(3);
+  });
 });
