@@ -119,7 +119,7 @@
       alto -= 12; sil.style.height = alto + 'px';
     }
     // Con el esquema al lado, cede solo el texto: si encogiera todo, el esquema cambiaría de tamaño en cada página.
-    var kin = (esc.classList.contains('con-esc') || (esc.classList.contains('con-comp') && document.body.classList.contains('ar-16x9'))) && esc.querySelector('.cs-kin');
+    var kin = (esc.classList.contains('con-esc') || esc.classList.contains('con-ruta') || esc.classList.contains('con-emb') || (esc.classList.contains('con-comp') && document.body.classList.contains('ar-16x9'))) && esc.querySelector('.cs-kin');
     if (kin) {
       var em = parseFloat(getComputedStyle(kin).fontSize) / base, suelo = em * 0.7;
       while ((esc.scrollHeight > esc.clientHeight + 1 || esc.scrollWidth > esc.clientWidth + 1 || kin.scrollWidth > kin.clientWidth + 1) && em > suelo) { em -= 0.1; kin.style.fontSize = em + 'em'; }

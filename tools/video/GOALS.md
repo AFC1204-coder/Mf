@@ -43,8 +43,9 @@ Matices de las cifras:
 - **1.** El 26-dic la biblioteca estrenó `idea_clave` en 211 lecciones de estos libros. Los vídeos ya dicen esas frases y nadie las ha
   revisado dentro del guion: por eso 91 piezas pasan a «cambiada». No es un fallo del sistema, es la guardia haciendo su trabajo.
 - **11.** El 32 % que falta es sobre todo el matiz, que lleva emblema y texto: solo recupera el esquema si nombra dos de sus piezas.
-- **12.** Entre un cambio y otro se filman 15 fotogramas por segundo, y 30 junto a cada cambio. Filmar suma unos dos minutos por
-  vídeo largo: el goal 6 (rapidez) hay que volver a medirlo.
+- **12.** Entre un cambio y otro se filman 15 fotogramas por segundo, y 30 junto a cada cambio. Filmar alarga el
+  proceso: *Drive* 02 tardó 220 s en esta sesión, frente a los 131 s del goal 6, que **deja de estar cumplido** hasta volver a medirlo
+  bien (seguido del sistema original, sin otra carga).
 
 ## Siguiente ciclo, por orden
 
@@ -95,3 +96,9 @@ Matices de las cifras:
   Una lista cuyos puntos solo se podían llamar «Primero» y «Segundo» ya no se dibuja.
 - **26-dic-2026, ciclo 18.** El arranque: la idea se dice con el esquema dibujándose desde el segundo cero, y la miniatura lleva el tema
   en grande y el dibujo en lugar de la frase entera. Si la idea recorre el esquema, el dibujo sustituye a la foto de ambiente.
+- **26-dic-2026, ciclo 19.** Mirando los tres vídeos de muestra salieron tres fallos que la auditoría no veía, porque mide fotogramas
+  sueltos y no la película: el emblema duplicado en vertical (el texto lo movía de sitio y se filma en un recorte fijo), una pieza
+  destacada mientras la voz ya hablaba de otra, y dos frases superpuestas unas décimas en cada fundido. Corregidos los tres. La
+  auditoría cuenta ahora cuántas veces cambia de sitio cualquier dibujo filmado, en todos los formatos. Lo destacado dura la frase que
+  nombra la pieza y la siguiente. Quedan 4 arranques del tipo «Para la emoción, …» que encienden su pieza, revisados uno a uno. Con ese control: 291 vídeos,
+  0 defectos; 6 cambios de un dibujo a otro, que son correctos, y 1 desplazamiento real de 16 px en una ruta, corregido.
