@@ -97,6 +97,13 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-kin.m { font-size: 10.8em; }
 .cs-kin.l { font-size: 9.6em; }
 .cs-kin.xl { font-size: 8.4em; }
+.cs-kin.xxl { font-size: 7.6em; }
+.cs-kin .ln { display: block; }
+.cs-kin .ln + .ln { margin-top: 0.3em; }
+.cs-kin .ln + .ln.fr { margin-top: 0.75em; }
+/* Lo que suena ahora manda; lo ya dicho queda detrás, legible pero apagado. */
+.cs-kin .w:not(.hot):not(.off):not(.afi):not(.num) { color: color-mix(in srgb, var(--cs-ink) 66%, #0c0c0e); }
+.cs-dato.aun-no { visibility: hidden; }
 .cs-kin .w.hot { color: var(--tone); }
 .cs-kin .w.off { opacity: 0; }
 .cs-pages { display: flex; gap: 1.2em; margin-top: 3.4em; }
@@ -107,6 +114,8 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .st-matiz .cs-kin, .st-respuesta .cs-kin, .st-practica .cs-kin, .st-caso .cs-kin, .st-conexion .cs-kin, .st-explica .cs-kin { font-family: 'VF Serif', serif; font-weight: 600; font-size: 10.6em; line-height: 1.2; }
 .st-matiz .cs-kin.m, .st-respuesta .cs-kin.m, .st-practica .cs-kin.m, .st-caso .cs-kin.m, .st-conexion .cs-kin.m, .st-explica .cs-kin.m { font-size: 9.4em; }
 .st-matiz .cs-kin.l, .st-respuesta .cs-kin.l, .st-practica .cs-kin.l, .st-caso .cs-kin.l, .st-conexion .cs-kin.l, .st-explica .cs-kin.l { font-size: 8.4em; }
+:is(.st-matiz, .st-respuesta, .st-practica, .st-caso, .st-conexion, .st-explica) .cs-kin.xl { font-size: 7.8em; }
+:is(.st-matiz, .st-respuesta, .st-practica, .st-caso, .st-conexion, .st-explica) .cs-kin.xxl { font-size: 7.2em; }
 .st-matiz .cs-kin { padding-left: 0.5em; border-left: 0.12em solid var(--cs-mal); }
 .st-matiz .cs-stage.solo .cs-kin { border-left-color: transparent; }
 
@@ -377,6 +386,7 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-comp.cn-6 li > b, .cs-comp.cn-7 li > b { font-size: 4em; }
 .con-comp .cs-kin, .con-comp .cs-kin.l { font-size: 8.8em; }
 .con-comp .cs-kin.xl { font-size: 7.8em; }
+.con-comp .cs-kin.xxl { font-size: 7em; }
 .con-comp .cs-pages { margin-top: 2.6em; }
 /* en horizontal y en cuadrado, el esquema a la izquierda y el texto a la derecha */
 .ar-16x9 .cs-stage.con-comp { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.4fr); column-gap: 6em; align-content: start; align-items: start; padding-top: 3em; }
@@ -580,6 +590,7 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .ar-16x9 .con-comp > .cs-pages { grid-row: 6; }
 .ar-16x9 .con-comp:not(.con-dato) > .cs-kin, .ar-16x9 .con-comp:not(.con-dato) > .cs-kin.l { font-size: 10.2em; }
 .ar-16x9 .con-comp:not(.con-dato) > .cs-kin.xl { font-size: 9em; }
+.ar-16x9 .con-comp:not(.con-dato) > .cs-kin.xxl { font-size: 8em; }
 .ar-16x9 .cs-comp:not(.cs-hist):not(.cp-nombres) li > b, .ar-16x9 .cs-comp:not(.cs-hist):not(.cp-nombres) li.act > b { font-size: 4.2em; }
 .ar-16x9 .cs-comp:is(.cn-2, .cn-3):not(.cs-hist):not(.cp-nombres) li > b { font-size: 4.8em; }
 .ar-16x9 .cs-comp:is(.cn-2, .cn-3):not(.cs-hist) li { padding-top: 1.6em; padding-bottom: 1.6em; }

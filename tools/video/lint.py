@@ -339,8 +339,9 @@ def lint_pieza(pieza, book: Book) -> list[Issue]:
             n = CF.palabras_en_pantalla(scene.kind, vista)
             if scene.kind == "c-figura" and vista.get("mode") == "pie" and K.figura_entera(vista):
                 continue  # el esquema entero, como en la web: es el repaso de lo que la voz ya ha recorrido pieza a pieza
-            if n > MAX_PALABRAS_EN_PANTALLA:
-                issues.append(Issue("aviso", donde, f"{n} palabras en pantalla a la vez (máximo orientativo {MAX_PALABRAS_EN_PANTALLA})"))
+            tope = K.EN_PANTALLA if scene.kind == "c-frase" else MAX_PALABRAS_EN_PANTALLA  # una frase entera, que entra poco a poco
+            if n > tope:
+                issues.append(Issue("aviso", donde, f"{n} palabras en pantalla a la vez (máximo orientativo {tope})"))
                 break
         if scene.kind == "c-figura" and scene.view.get("patron") == "silueta":
             specs.append(scene.view.get("spec") or {})

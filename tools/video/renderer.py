@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import array
 import hashlib
+import itertools
 import os
 import shutil
 import subprocess
@@ -23,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .frames import HEIGHT, WIDTH, State, comprobar_fotogramas, episode_pages, render_frames
 from .scriptwriter import Episode
+from .text import split_sentences
 from .tts.base import TTSEngine, WordTiming
 
 FPS = 30
@@ -32,7 +34,7 @@ FONTS_DIR = Path(__file__).resolve().parent / "assets" / "fonts"
 LEAD_IN_S = 0.35  # silencio antes de la primera palabra
 FADE_SCENE_S = 0.40  # fundido entre escenas
 FADE_BEAT_S = 0.24  # fundido cuando aparece un elemento dentro de la escena
-FADE_PAGE_S = 0.18  # fundido al pasar de una página de texto a la siguiente (donde el texto entra con barrido)
+FADE_PAGE_S = 0.12  # fundido con el que se retira una frase antes de que entre la siguiente
 FADE_STEP_S = 1 / 15  # resolución de los fundidos
 SUB_Y = 1390  # franja de subtítulos (debajo del escenario)
 SUB_H = 260
@@ -54,6 +56,7 @@ class RenderStyle:
     reveal_s: float = 0.0  # si > 0: lo que cambia en un esquema no aparece de golpe, se dibuja de arriba abajo en este tiempo
     move_s: float = 0.0  # si > 0: duración del movimiento de los paneles de un esquema al cambiar de pieza (con `tweens`)
     reveal_text_s: float = 0.0  # si > 0: cada ráfaga de texto entra con un barrido breve de izquierda a derecha
+    aire_frase_s: float = 0.0  # si > 0: entre el final de una frase y la siguiente hay al menos este silencio
     sfx: bool = False  # efectos de sonido sintetizados (ver `_pista_sfx`): cambio de sección, pieza de esquema, cuenta atrás
     extra_deps: list[Path] = field(default_factory=list)  # estilos propios, para la huella de los fotogramas
 
@@ -113,6 +116,46 @@ def align_words(tokens: list[str], timings: list[WordTiming], duration_s: float)
         b = timings[min(m - 1, max(int(i * m / n), int((i + 1) * m / n) - 1))]
         out.append((t, a.start_s, max(b.end_s, a.start_s + 0.04)))
     return out
+
+
+def respirar(pcm: bytes, words: list[tuple[str, float, float]], aire_s: float) -> tuple[bytes, list[tuple[str, float, float]]]:
+    """Alarga el silencio que sigue a cada frase hasta `aire_s`, para que se distinga de una coma. No toca la voz.
+
+    El silencio se añade en el punto más callado entre la última palabra de una frase y la primera de la siguiente; si
+    ahí el motor no calla (enlaza las dos), se deja como está. Devuelve el audio y las palabras con sus tiempos nuevos.
+    """
+    tokens = [w for w, _, _ in words]
+    largos = [len(f.split()) for f in split_sentences(" ".join(tokens), unir_restos=False)]
+    trozos = [len(t.split()) for t in tokens]  # una raya suelta viaja pegada a su palabra
+    if sum(largos) != sum(trozos):
+        return pcm, words
+    finales = set(itertools.accumulate(largos))
+    muestras = array.array("h", pcm)
+    paso = int(0.01 * SAMPLE_RATE)
+    salida: list[bytes] = []
+    nuevas: list[tuple[str, float, float]] = []
+    corrido, desde, vistos = 0.0, 0, 0
+    for i, (w, a, b) in enumerate(words):
+        nuevas.append((w, round(a + corrido, 3), round(b + corrido, 3)))
+        vistos += trozos[i]
+        if vistos not in finales or i + 1 == len(words):
+            continue
+        sig = words[i + 1][1]
+        falta = aire_s - (sig - b)
+        x, y = int(max(a, b - 0.12) * SAMPLE_RATE), int((sig + 0.05) * SAMPLE_RATE)
+        ventanas = [(sum(map(abs, muestras[k : k + paso])) / paso, k) for k in range(x, min(y, len(muestras)) - paso, paso)]
+        if falta <= 0.02 or not ventanas:
+            continue
+        minimo = min(ventanas)[0]
+        if minimo > 120:  # ≈ −49 dBFS: no hay silencio donde cortar
+            continue
+        callados = [k for v, k in ventanas if v <= max(minimo * 1.5, 12)]
+        k = callados[len(callados) // 2] + paso // 2
+        salida += [muestras[desde:k].tobytes(), _silence(falta)]
+        desde = k
+        corrido += len(salida[-1]) / 2 / SAMPLE_RATE
+    salida.append(muestras[desde:].tobytes())
+    return b"".join(salida), nuevas
 
 
 def _spoken_tokens(narration: str) -> tuple[list[str], list[int]]:
@@ -477,7 +520,7 @@ def _video_entries(
             fade = 0.0
             if distinto:
                 fade = fade_scene_s if new_scene in (1, 2, 3) else FADE_PAGE_S if new_scene == 5 else fade_beat_s
-                if slot < fade + 0.2:
+                if slot < fade + (0.05 if new_scene == 5 else 0.2):
                     fade = 0.0
             mov = (movimientos or {}).get(i)
             barrido = (reveal_s if new_scene == 3 else reveal_text_s if new_scene == 4 else 0.0) if distinto else 0.0
@@ -603,6 +646,9 @@ def render_episode(
                 voices.append(etiqueta)
             hablados, _ = _spoken_tokens(scene.narration)
             palabras = align_words(hablados, res.word_timings, speech_s)
+            if style.aire_frase_s and res.word_timings:
+                datos, palabras = respirar(datos, palabras, style.aire_frase_s)
+                speech_s = len(datos) / 2 / SAMPLE_RATE
             total = speech_s + scene.pause_after_s
             pcm += datos + _silence(scene.pause_after_s)
             timings.append(SceneTiming(cursor, speech_s, total, palabras))
@@ -631,7 +677,7 @@ def render_episode(
         else:
             _, mapa = _spoken_tokens(scene.narration)
             pos = mapa[min(len(mapa) - 1, max(0, st.at_word or 0))] if mapa else 0
-            t = tm.start_s + (tm.words[min(pos, len(tm.words) - 1)][1] if tm.words else 0.0)
+            t = tm.start_s + (tm.words[min(pos, len(tm.words) - 1)][1] if tm.words else 0.0) - st.antes_s
         t = min(max(t, cuts[-1][0] if cuts else 0.0), max(0.0, tm.start_s + tm.total_s - 0.12))
         # 0: cambio dentro de la escena · 1: escena nueva · 2: escena nueva que además cambia de sección
         cambia = st.scene_index > 0 and (scene.section, scene.kind) != (episode.scenes[st.scene_index - 1].section, episode.scenes[st.scene_index - 1].kind)
@@ -644,8 +690,9 @@ def render_episode(
         elif scene.kind == "c-figura" and style.reveal_s:
             codigo = 3
         elif scene.kind == "c-frase" and style.reveal_text_s:
+            limpia = st.view.get("shown") == ((st.view.get("pages") or [[0]])[int(st.view.get("page") or 0)][0])  # se retira la frase anterior
             misma_pagina = bool(states_prev) and states_prev[-1].scene_index == st.scene_index and states_prev[-1].view.get("page") == st.view.get("page")
-            codigo = 4 if misma_pagina else 5
+            codigo = 4 if misma_pagina and not limpia else 5
         else:
             codigo = 0
         if es_inicio and cambia and st.scene_index > 0:

@@ -25,6 +25,7 @@ from __future__ import annotations
 import hashlib
 import os
 import json
+import itertools
 import re
 from pathlib import Path
 from dataclasses import dataclass, field
@@ -177,11 +178,13 @@ def iconos_de_piezas(recargar: bool = False) -> dict[tuple[str, str], str]:
 # Prefijos fijos de los textos de publicación (título y descripción). Como las fórmulas: declarados y comprobados.
 PREFIJOS_PUB = ("El matiz: ", "La respuesta: ", "La idea detrás: ", "Pruébalo: ", "Un caso: ", "A fondo: ", "Idea a idea: ")
 
-# Presupuestos (palabras). El texto en pantalla va por páginas: nunca más de PAGINA a la vez.
-PAGINA = 14
-EN_PANTALLA = 32  # texto más rótulos del esquema que lo acompaña (el mismo máximo orientativo que avisa el lint)
-PAGINA_MIN = 8
-RAFAGA = 4
+# Presupuestos (palabras). El texto en pantalla va por páginas, y una página es una frase: entera si no pasa de PAGINA.
+PAGINA = 22
+EN_PANTALLA = 42  # texto más rótulos del esquema que lo acompaña; el texto entra poco a poco, así que nunca se lee todo de golpe
+PAGINA_MIN = 18
+GRUPO_FRASES = 16  # frases cortas y seguidas que caben juntas en una página, cada una en su línea
+RAFAGA = 7
+LIMPIA_S = 0.2  # cuánto antes de la frase nueva se retira la anterior: nunca se ven dos mezcladas
 RECUERDA_PALABRAS = 40  # el mensaje de cierre: la idea entera en el 99 % de los casos
 PORTADA_PALABRAS = 30  # la miniatura: la frase entera casi siempre
 GIRO_PAGINA = 24
@@ -691,7 +694,7 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
     if base.get("patron") == "espectro" and len(marco.get("polos") or []) == 2:
         fig["polos"] = list(marco.get("polos"))
     # Con los rótulos del esquema delante, la página de texto se acorta lo que haga falta para que entre los dos no
-    # pasen de lo que se lee de un vistazo (EN_PANTALLA palabras).
+    # pasen de EN_PANTALLA palabras.
     rotulos = sum(T.n_words(str(x)) for x in [fig.get("title"), fig.get("centro"), *(fig.get("polos") or []), *(p["t"] for p in piezas)] if x)
     pagina = max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos))
     completas = list(base.get("pieces") or [])
@@ -921,8 +924,64 @@ def _coste_corte(tokens: list[str], c: int) -> float:
 PAGINA_HOLGURA = 2  # palabras de más que se admiten en una página si así acaba en un signo de puntuación
 
 
+def frases_de(tokens: list[str]) -> list[tuple[int, int]]:
+    """Las frases del texto, como tramos [a, b) de palabras. Con el mismo criterio que el resto del sistema (abreviaturas,
+    iniciales y comillas no cortan); si no cuadrara palabra a palabra, por los signos de cierre."""
+    largos: list[int] = []
+    suelto = 0  # «1.» no es una frase: va con la que numera
+    for f in T.split_sentences(" ".join(tokens), unir_restos=False):
+        if re.search(r"[^\W\d_]{2}", f):
+            largos.append(suelto + len(f.split()))
+            suelto = 0
+        else:
+            suelto += len(f.split())
+    if suelto:
+        largos.append(suelto)
+    if sum(largos) != len(tokens):
+        cortes = [i + 1 for i, t in enumerate(tokens) if _cierra(t, _FIN_FRASE)]
+        largos = [b - a for a, b in zip([0, *cortes], [*cortes, len(tokens)]) if b > a]
+    fines = list(itertools.accumulate(largos))
+    return list(zip([0, *fines], fines))
+
+
 def paginar(tokens: list[str], max_words: int = PAGINA) -> list[tuple[int, int]]:
-    """Reparte el texto en páginas [a, b) de como mucho `max_words` palabras (y `PAGINA_HOLGURA` más si cierra con puntuación).
+    """Reparte el texto en páginas [a, b): **cada frase en la suya**.
+
+    Una página nunca lleva el final de una frase y el principio de otra. Las frases cortas y seguidas comparten página,
+    enteras, mientras no pasen de `GRUPO_FRASES` palabras; la que no cabe en `max_words` se reparte por sus comas (`_partir`).
+    """
+    paginas: list[tuple[int, int]] = []
+    abierta = False  # la última página lleva frases enteras y admite otra corta
+    for a, b in frases_de(tokens):
+        if abierta and b - paginas[-1][0] <= min(GRUPO_FRASES, max_words):
+            paginas[-1] = (paginas[-1][0], b)
+        elif b - a <= max_words:
+            paginas.append((a, b))
+            abierta = True
+        else:
+            paginas += [(a + i, a + j) for i, j in _partir(tokens[a:b], max_words)]
+            abierta = False
+    return paginas
+
+
+def clausulas(tokens: list[str], a: int, b: int, minimo: int = 4) -> list[int]:
+    """Dónde empieza cada línea de la página [a, b): una por cláusula, si las dos partes tienen al menos `minimo` palabras.
+    Una enumeración de palabras sueltas («fútbol, baloncesto, bádminton») sigue en su línea."""
+    out = [a]
+    fines = {f for _, f in frases_de(tokens[a:b])}
+    for i in range(a + 1, b):
+        if i - a in fines:
+            out.append(i)
+            continue
+        fin = next((a + f for f in sorted(fines) if a + f > i), b)
+        pide = minimo - 1 if _cierra(tokens[i - 1], (";", ":")) else minimo  # «El contenido era correcto; el registro, no.»
+        if _cierra(tokens[i - 1], _FIN_CLAUSULA) and i - out[-1] >= pide and fin - i >= pide:
+            out.append(i)
+    return out
+
+
+def _partir(tokens: list[str], max_words: int) -> list[tuple[int, int]]:
+    """Reparte una frase en trozos [a, b) de como mucho `max_words` palabras (y `PAGINA_HOLGURA` más si cierra con puntuación).
 
     Mira todos los repartos posibles y se queda con el que menos parte las ideas: mejor cortar en un final de frase que
     en una coma, en una coma que a media cláusula, y casi nunca tras un artículo o una preposición. A igualdad, páginas
@@ -951,29 +1010,17 @@ def paginar(tokens: list[str], max_words: int = PAGINA) -> list[tuple[int, int]]
 
 
 def rafagas(tokens: list[str], a: int, b: int, max_words: int = RAFAGA) -> list[tuple[int, int]]:
-    """Ráfagas [i, j) dentro de una página: 2-4 palabras que entran juntas, cortadas por la puntuación.
-    Una ráfaga llena que acaba en artículo o preposición la deja para la siguiente, que es con quien va."""
+    """Ráfagas [i, j) dentro de una página: el trozo de frase que entra de una vez, de puntuación a puntuación, como lo dice
+    la voz. Si es largo se reparte donde menos se nota, nunca tras un artículo o una preposición."""
     out: list[tuple[int, int]] = []
     i = a
-    k = a
-    while k < b:
-        largo = k - i + 1
-        chars = sum(len(t) + 1 for t in tokens[i : k + 1])
-        fin = _cierra(tokens[k], _FIN_FRASE) or (largo >= 2 and _cierra(tokens[k], _FIN_CLAUSULA))
-        if fin or largo >= max_words or chars >= 26:
-            j = k + 1
-            while not fin and j < b and j - i > 2 and _coste_corte(tokens, j) >= 14.0:
-                j -= 1
-            if not fin and j < b and _coste_corte(tokens, j) >= 14.0:
-                j = k + 1  # todo son palabras de enlace: se corta donde tocaba
-            out.append((i, j))
-            i = k = j
-            continue
-        k += 1
-    if i < b:
-        out.append((i, b))
+    for k in range(a, b):
+        fin = _cierra(tokens[k], _FIN_FRASE)
+        if fin or k == b - 1 or (k - i >= 1 and _cierra(tokens[k], _FIN_CLAUSULA)):
+            out += [(i + x, i + y) for x, y in _partir(tokens[i : k + 1], max_words)]
+            i = k + 1
     # Una palabra suelta al final se une a la ráfaga anterior.
-    if len(out) >= 2 and out[-1][1] - out[-1][0] == 1 and out[-2][1] - out[-2][0] <= max_words:
+    if len(out) >= 2 and out[-1][1] - out[-1][0] == 1 and out[-2][1] - out[-2][0] <= max_words and not _cierra(tokens[out[-1][0] - 1], _FIN_FRASE):
         out[-2:] = [(out[-2][0], out[-1][1])]
     return out
 
@@ -1035,12 +1082,15 @@ def escena_frase(
     cortes: list[tuple[int, int, int]] = []  # (página, inicio, fin) de cada ráfaga, sobre `visibles`
     for pi, (a, b) in enumerate(paginas):
         cortes += [(pi, i, j) for i, j in rafagas(visibles, a, b)]
+    inicios = [a for a, _ in frases_de(visibles)]
     view: dict[str, Any] = {
         "style": estilo,
         "kicker": rotulo,
         "tema": tema_txt,
         "words": visibles,
         "pages": [list(p) for p in paginas],
+        "frases": inicios,
+        "lineas": [i for a, b in paginas for i in clausulas(visibles, a, b)],
         "page": 0,
         "shown": 0,
         "hot": [0, 0],
@@ -1053,6 +1103,8 @@ def escena_frase(
         if n == 0 and salto == 0:
             view.update(patch)  # la primera ráfaga está desde el primer fotograma
         else:
+            if i == paginas[pi][0] and pi:  # página nueva: antes se retira la anterior
+                beats.append(Beat({"page": pi, "shown": i, "hot": [i, i]}, at_word=salto + i, antes_s=LIMPIA_S if i in inicios else 0.08))
             beats.append(Beat(patch, at_word=salto + i))
     return Scene("c-frase", section, view, list(parts), beats, pause_after_s=pause_after_s)
 

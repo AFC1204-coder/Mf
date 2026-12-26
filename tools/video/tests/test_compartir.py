@@ -120,7 +120,7 @@ class SeleccionTest(unittest.TestCase):
 class CineticoTest(unittest.TestCase):
     def test_las_paginas_cubren_el_texto_sin_pasarse_ni_dejar_coletillas(self):
         for n in range(1, 90):
-            tokens = [f"p{i}" + ("." if i % 11 == 10 else "," if i % 5 == 4 else "") for i in range(n)]
+            tokens = [("P" if i % 11 == 0 else "p") + f"ala{i}" + ("." if i % 11 == 10 else "," if i % 5 == 4 else "") for i in range(n)]
             paginas = K.paginar(tokens)
             self.assertEqual(paginas[0][0], 0)
             self.assertEqual(paginas[-1][1], n)
@@ -129,22 +129,51 @@ class CineticoTest(unittest.TestCase):
             # Solo se pasa del máximo, y poco, la página que así acaba en puntuación o con el texto.
             for a, b in paginas:
                 tope = K.PAGINA + (K.PAGINA_HOLGURA if b == n or tokens[b - 1][-1] in ".," else 0)
+                # Un punto dentro de una página solo separa frases enteras: nunca la cola de una y el arranque de otra.
+                if any(t.endswith(".") for t in tokens[a : b - 1]):
+                    self.assertTrue(a == 0 or tokens[a - 1].endswith("."), (n, paginas))
+                    self.assertTrue(b == n or tokens[b - 1].endswith("."), (n, paginas))
                 self.assertTrue(0 < b - a <= tope, (n, paginas))
-            if n > K.PAGINA:
-                self.assertTrue(all(b - a >= 3 for a, b in paginas), (n, paginas))
+
+    def test_cada_frase_en_su_pagina_y_las_cortas_seguidas_juntas(self):
+        t = "Todo cambió. Nadie lo vio venir. Los que habían leído los informes del año anterior sabían de sobra que la cifra no cuadraba. Y callaron.".split()
+        self.assertEqual([" ".join(t[a:b]) for a, b in K.paginar(t)], [
+            "Todo cambió. Nadie lo vio venir.",
+            "Los que habían leído los informes del año anterior sabían de sobra que la cifra no cuadraba.",
+            "Y callaron.",
+        ])
+        s = K.escena_frase("x", "explica", "x", [K.Part(" ".join(t), "leccion.cuerpo")])
+        limpias = [b for b in s.beats if b.antes_s]
+        self.assertEqual([(b.at_word, b.patch["shown"]) for b in limpias], [(6, 6), (23, 23)])  # la pantalla se vacía antes de cada página
+        html = CF._stage_frase({**s.view, "shown": 6}, "")[0]
+        self.assertEqual(html.count('class="ln fr"'), 1)
+
+    def test_cada_clausula_en_su_linea_y_las_enumeraciones_seguidas(self):
+        t = "El contenido era correcto; el registro, no.".split()
+        self.assertEqual(K.clausulas(t, 0, len(t)), [0, 4])
+        t = "Practicó fútbol, baloncesto, bádminton y tenis, y se especializó relativamente tarde.".split()
+        self.assertEqual(K.clausulas(t, 0, len(t)), [0, 6])
+        self.assertIn("\u00a0", CF._unir(['<span class="w">mismos</span>', '<span class="w">—</span>']))  # la raya no salta sola
+
+    def test_una_frase_larga_se_reparte_y_comparte_marca(self):
+        t = ("Una empresa que ha invertido años y millones en un proyecto fallido sigue invirtiendo, no por un análisis racional de lo que cuesta, "
+             "sino por consistencia con las decisiones que tomó en el pasado y que ya no puede deshacer. Es humano.").split()
+        self.assertGreater(len(K.paginar(t)), 2)
+        s = K.escena_frase("x", "explica", "x", [K.Part(" ".join(t), "leccion.cuerpo")])
+        self.assertEqual(CF._stage_frase({**s.view, "shown": 4}, "")[0].split("cs-pages")[1].count("<i "), 2)
 
     def test_las_paginas_cortan_en_la_puntuacion(self):
         t = "Las malas decisiones suelen deberse a cuatro villanos: marco estrecho, sesgo de confirmación, emoción pasajera y exceso de confianza.".split()
-        self.assertEqual([" ".join(t[a:b]) for a, b in K.paginar(t)][0], "Las malas decisiones suelen deberse a cuatro villanos: marco estrecho,")
+        self.assertEqual([" ".join(t[a:b]) for a, b in K.paginar(t, 14)][0], "Las malas decisiones suelen deberse a cuatro villanos: marco estrecho,")
 
     def test_una_pagina_no_acaba_en_articulo_ni_preposicion(self):
         t = "Cuanto más intensa es el hambre o el deseo en nuestra conducta cuando los estímulos aparecen cerca de la persona".split()
-        for a, b in K.paginar(t)[:-1]:
+        for a, b in K.paginar(t, 14)[:-1]:
             self.assertNotIn(t[b - 1], {"el", "en", "los", "de", "la", "o", "es"})
         t = "según los datos de aquel estudio amplio y muy citado solo un 16 % de las personas que respondieron".split()
-        self.assertTrue(all(b == len(t) or t[b] != "%" for _, b in K.paginar(t)))
-        r = K.rafagas("La supervisión percibida como control reduce la motivación".split(), 0, 8)
-        self.assertEqual(r[0], (0, 3))  # «como» entra con «control»
+        self.assertTrue(all(b == len(t) or t[b] != "%" for _, b in K.paginar(t, 14)))
+        r = K.rafagas("La supervisión percibida como control reduce la motivación".split(), 0, 8, 4)
+        self.assertIn(3, [j for _, j in r])  # «como» entra con «control»
 
     def test_las_rafagas_son_cortas_y_respetan_la_frase(self):
         t = "Uno dos tres cuatro cinco seis. Siete, ocho nueve diez once doce trece catorce.".split()
@@ -815,10 +844,10 @@ class FotogramasTest(unittest.TestCase):
             self.assertEqual(len(estados), sum(1 + len(s.beats) for s in p.scenes))
             for s in p.scenes:
                 for v in CF.estados(s):
-                    self.assertLessEqual(CF.palabras_en_pantalla(s.kind, v), L.MAX_PALABRAS_EN_PANTALLA, (p.key, s.kind))
+                    self.assertLessEqual(CF.palabras_en_pantalla(s.kind, v), K.EN_PANTALLA if s.kind == "c-frase" else L.MAX_PALABRAS_EN_PANTALLA, (p.key, s.kind))
                     if s.kind == "c-frase":
                         rotulos = sum(len(str(x["t"]).split()) for x in (v.get("fig") or {}).get("pieces", [])) + len(str((v.get("fig") or {}).get("title") or "").split())
-                        self.assertLessEqual(CF.palabras_en_pantalla(s.kind, v) - rotulos, K.PAGINA)
+                        self.assertLessEqual(CF.palabras_en_pantalla(s.kind, v) - rotulos, K.PAGINA + K.PAGINA_HOLGURA)
 
     def test_el_fotograma_no_lleva_cromo_de_la_web_y_si_el_credito(self):
         p = self.plan.piezas[1]

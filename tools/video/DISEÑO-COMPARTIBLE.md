@@ -83,7 +83,7 @@ Principios de la investigación sobre aprendizaje con multimedia y sobre atenci�
 |---|---|---|---|
 | Coherencia (carga cognitiva) | Lo accesorio resta | Una cosa en pantalla; sin índice, contador, foto ni música | Efecto sólido en laboratorio; lo «interesante pero irrelevante» distrae más a novatos |
 | Señalización | Dirigir la mirada ayuda | La ráfaga que suena y la pieza activa van en color; lo demás se atenúa | Efecto pequeño-moderado; mayor con material complejo |
-| Segmentación | Mejor en trozos con respiro | Páginas de 14 palabras, una escena por pieza del esquema, pausa antes del matiz y de la respuesta | Estudiado con ritmo que controla el alumno; aquí el ritmo lo pone el vídeo |
+| Segmentación | Mejor en trozos con respiro | Una página por frase (22 palabras como mucho), una escena por pieza del esquema, pausa antes del matiz y de la respuesta | Estudiado con ritmo que controla el alumno; aquí el ritmo lo pone el vídeo |
 | Contigüidad espacial y temporal | Palabra e imagen, juntas y a la vez | El texto de cada pieza va dentro de su panel y entra cuando la voz lo nombra (comprobado al fotograma) | — |
 | Organizador previo / preentrenamiento | Ver la estructura antes de los detalles | Los títulos de todas las piezas antes de recorrerlas | Ayuda sobre todo a quien no conoce el tema |
 | Codificación dual y **redundancia** | Voz + imagen se suman; voz + el mismo texto + imagen puede estorbar | El patrón visual lleva la estructura y la voz el contenido. **Aquí se decide en contra del principio de redundancia a propósito:** el texto dicho también se escribe, porque en redes se ve mucho sin sonido. Se mitiga con texto breve, sincronizado y sin otra imagen compitiendo en las escenas de frase | Es la decisión más discutible del formato. Con sonido, una versión con menos texto podría entenderse mejor; habría que medirlo |
@@ -195,7 +195,7 @@ Lo que **no** hay: «lección N de M», «la anterior», «la siguiente», «en 
 
 Se descarta el aspecto de página (cabecera con libro, índice de secciones, contador, tarjetas apiladas) y la barra de subtítulos.
 
-- **Texto cinético en vez de subtítulos.** Lo que dice la voz entra en pantalla por ráfagas de 2-4 palabras, en páginas de 14 palabras como mucho; la ráfaga que suena va en el color del eje y las ya dichas quedan en blanco. Es a la vez el contenido y el subtítulo: nada se lee dos veces y la pieza funciona sin sonido. Un corte cada ~1,3 s.
+- **Texto cinético en vez de subtítulos.** Lo que dice la voz entra en pantalla cláusula a cláusula, con una página por frase (22 palabras como mucho); la ráfaga que suena va en el color del eje y las ya dichas quedan en blanco. Es a la vez el contenido y el subtítulo: nada se lee dos veces y la pieza funciona sin sonido. Un corte cada ~1,3 s.
 - **Una sola cosa en pantalla.** Arriba, la marca (§ MENTE FRÍA) y el tipo de pieza; abajo, el libro y el autor; en el centro, una frase, una tarjeta o un número. Nada más.
 - **Letra para móvil.** Texto cinético de 84-124 px, tarjetas de 50-78 px, crédito de 38 px; lo más pequeño que hay que leer mide 30 px o más (37 px los rótulos). Si un fotograma no cabe, primero cede la silueta y luego la letra, con un suelo del 68 %.
 - **Zona segura.** En 9:16 el contenido vive entre los 236 px de arriba y los 474 de abajo: lo que queda fuera es lo que tapan las interfaces de TikTok, Reels y Shorts.

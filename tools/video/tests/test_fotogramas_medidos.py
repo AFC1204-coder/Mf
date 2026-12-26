@@ -62,6 +62,21 @@ class MedidasTest(unittest.TestCase):
         self.assertEqual(CF._rotulo("37 y/o <b>"), "37 y/o &lt;b&gt;")
 
 
+class RespirarTest(unittest.TestCase):
+    def test_alarga_solo_el_silencio_tras_la_frase(self):
+        voz = lambda s: b"\x00\x20" * int(s * R.SAMPLE_RATE)  # noqa: E731
+        pcm = voz(1.0) + R._silence(0.3) + voz(1.0) + R._silence(0.2) + voz(0.5)
+        palabras = [("Uno.", 0.0, 1.0), ("Dos,", 1.3, 2.3), ("tres.", 2.5, 3.0)]
+        salida, nuevas = R.respirar(pcm, palabras, 0.7)
+        self.assertAlmostEqual((len(salida) - len(pcm)) / 2 / R.SAMPLE_RATE, 0.4, places=3)
+        self.assertEqual(nuevas, [("Uno.", 0.0, 1.0), ("Dos,", 1.7, 2.7), ("tres.", 2.9, 3.4)])
+        self.assertEqual(salida.replace(b"\x00\x00", b""), pcm.replace(b"\x00\x00", b""))  # la voz, intacta
+
+    def test_si_el_motor_no_calla_no_corta(self):
+        pcm = b"\x00\x20" * R.SAMPLE_RATE
+        self.assertEqual(R.respirar(pcm, [("Uno.", 0.0, 0.5), ("Dos.", 0.5, 1.0)], 0.7)[0], pcm)
+
+
 class RepartoTest(unittest.TestCase):
     def test_el_esquema_que_se_mueve_dentro_de_una_escena_cuenta_como_salto(self):
         en = lambda y: {"reparto": {"arriba": 0.1, "abajo": 0.9, "esquema": y}}  # noqa: E731

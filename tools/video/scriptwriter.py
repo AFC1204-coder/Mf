@@ -92,6 +92,7 @@ class Beat:
     patch: dict[str, Any]
     at_word: int | None = None
     at_s: float | None = None
+    antes_s: float = 0.0  # cuánto se adelanta a su palabra (limpiar la pantalla justo antes de una frase nueva)
 
 
 @dataclass

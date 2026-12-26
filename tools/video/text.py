@@ -43,8 +43,9 @@ def paragraphs(raw: str | None) -> list[str]:
     return [p for p in out if p]
 
 
-def split_sentences(text: str | None) -> list[str]:
-    """Parte un texto en frases completas. No corta en abreviaturas, iniciales, decimales ni dentro de comillas."""
+def split_sentences(text: str | None, unir_restos: bool = True) -> list[str]:
+    """Parte un texto en frases completas. No corta en abreviaturas, iniciales, decimales ni dentro de comillas.
+    Con `unir_restos`, las diminutas («Sí.») van con la anterior."""
     t = clean(text)
     if not t:
         return []
@@ -108,6 +109,8 @@ def split_sentences(text: str | None) -> list[str]:
     cola = t[start:].strip()
     if cola:
         out.append(cola)
+    if not unir_restos:
+        return out
     # Une restos diminutos («Sí.», «1.») a la frase anterior para no dejar frases sin contenido.
     unidas: list[str] = []
     for f in out:

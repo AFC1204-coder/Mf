@@ -336,7 +336,7 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
     ancho, alto = K.ASPECTOS[args.aspecto]
     estilo = RenderStyle(
         width=ancho, height=alto, burn_subs=False, lead_in_s=0.15, fade_scene_s=0.26, fade_beat_s=0.0,
-        progress_color=CF.acento_eje(book.eje), extra_deps=CF.dependencias(), trim_tail_s=0.12, push_s=0.36, reveal_s=0.42, reveal_text_s=0.13, move_s=0.45, sfx=bool(getattr(args, "sonidos", True)),
+        progress_color=CF.acento_eje(book.eje), extra_deps=CF.dependencias(), trim_tail_s=0.12, aire_frase_s=0.7, push_s=0.36, reveal_s=0.42, reveal_text_s=0.13, move_s=0.45, sfx=bool(getattr(args, "sonidos", True)),
     )
     work = p_dir / "_work"
     info = render_episode(

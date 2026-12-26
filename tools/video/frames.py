@@ -86,6 +86,7 @@ class State:
     view: dict[str, Any]
     at_word: int | None = None
     at_s: float | None = None
+    antes_s: float = 0.0
 
 
 def scene_states(scene: Scene, scene_index: int) -> list[State]:
@@ -94,7 +95,7 @@ def scene_states(scene: Scene, scene_index: int) -> list[State]:
     states = [State(scene_index, dict(view), at_word=0, at_s=0.0)]
     for beat in scene.beats:
         view.update(beat.patch)
-        states.append(State(scene_index, dict(view), beat.at_word, beat.at_s))
+        states.append(State(scene_index, dict(view), beat.at_word, beat.at_s, beat.antes_s))
     return states
 
 

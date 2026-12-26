@@ -92,6 +92,11 @@ def _foto(v: dict[str, Any], clase: str = "") -> str:
     return f'<figure class="cs-foto {clase}"><img src="{ruta.as_uri()}" alt=""><figcaption>{_e(f.get("credito"))}</figcaption></figure>'
 
 
+def _unir(palabras: list[str]) -> str:
+    """Las palabras de una línea; una raya suelta no salta sola a la siguiente."""
+    return re.sub(r" (<span[^>]*>[—–]</span>)", "\u00a0\\1", " ".join(palabras))
+
+
 def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
     palabras = v.get("words") or []
     paginas = v.get("pages") or [[0, len(palabras)]]
@@ -100,41 +105,51 @@ def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
     visto = int(v.get("shown") or 0)
     h0, h1 = (v.get("hot") or [0, 0])[:2]
     afi = v.get("afi") or [-1, -1]
-    trozos = []
+    # Cada frase en su bloque y cada cláusula en su línea: se ve de un golpe qué va con qué.
+    nuevas = {i for i in v.get("frases") or [] if a < i < b}
+    lineas = {i for i in v.get("lineas") or [] if a < i < b} | nuevas
+    partes: list[tuple[str, list[str]]] = [("", [])]
     for i in range(a, b):
+        if i in lineas:
+            partes.append((" fr" if i in nuevas else "", []))
         cls = "w off" if i >= visto else ("w hot" if h0 <= i < h1 else "w")
         # «no X, sino Y»: lo afirmado se queda en color una vez dicho. Lo negado no se toca (ver `compartir.no_sino`).
         if i < visto and afi[0] <= i < afi[1]:
             cls += " afi"
         if _CIFRA.search(palabras[i]):
             cls += " num"  # una cifra que el texto da se ve como dato: es literal, solo cambia su peso
-        trozos.append(f'<span class="{cls}">{_e(palabras[i])}</span>')
+        partes[-1][1].append(f'<span class="{cls}">{_e(palabras[i])}</span>')
+    trozos = " ".join(f'<span class="ln{c}">{_unir(ws)}</span>' for c, ws in partes) if len(partes) > 1 else _unir(partes[0][1])
     n = b - a
-    talla = " xl" if n > 16 else " l" if n > 11 else " m" if n > 7 else ""
+    talla = " xxl" if n > 21 else " xl" if n > 16 else " l" if n > 11 else " m" if n > 7 else ""
     # El rótulo de la escena: el tema (título de la lección) si lo hay; si no, el suyo cuando no repite el de arriba.
     rotulo = v.get("tema") or (v.get("kicker") if v.get("kicker") != tag else "")
     puntos = ""
-    if len(paginas) > 1:
-        puntos = '<div class="cs-pages">' + "".join(f'<i class="{"on" if i == pi else "done" if i < pi else ""}"></i>' for i in range(len(paginas))) + "</div>"
+    # Una marca por frase (o grupo de frases): las páginas de una misma frase larga comparten la suya.
+    marcas = [k for k, (x, _) in enumerate(paginas) if x == 0 or "frases" not in v or x in v["frases"]]
+    if len(marcas) > 1:
+        esta = max(j for j, k in enumerate(marcas) if k <= pi)
+        puntos = '<div class="cs-pages">' + "".join(f'<i class="{"on" if j == esta else "done" if j < esta else ""}"></i>' for j in range(len(marcas))) + "</div>"
     # El dato puntual: la cifra que la frase acaba de dar, en grande sobre el texto (aparece cuando la voz la dice).
     dato = dato_de_pagina(palabras, a, b) if v.get("style") != "pregunta" else None
-    grande = f'<div class="cs-dato">{_e(dato[1])}</div>' if dato and dato[0] < visto else ""
+    # Su hueco está desde el principio de la página: si no, al aparecer movería el texto que se está leyendo.
+    grande = f'<div class="cs-dato{"" if dato[0] < visto else " aun-no"}">{_e(dato[1])}</div>' if dato else ""
     hist = v.get("historia") or []
     if hist:
         # El hilo de la historia: los momentos ya contados, con sus primeras palabras; el que suena, encendido; los que faltan, solo su punto.
         actual = max((j for j, h in enumerate(hist) if int(h.get("i") or 0) < max(visto, 1)), default=0)
         hitos = "".join(f'<li class="{"act" if j == actual else "hecho" if j < actual else "falta"}"><i></i><b>{_e(h.get("t")) if j <= actual else ""}</b></li>' for j, h in enumerate(hist))
         hilo = f'<div class="cs-comp cs-hist">{_kicker(rotulo, icono=str(v.get("style") or ""))}<ol>{hitos}</ol></div>'
-        return hilo + grande + f'<p class="cs-kin xl">{" ".join(trozos)}</p>' + puntos, "con-comp con-hist" + (" con-dato" if grande else "")
+        return hilo + grande + f'<p class="cs-kin {"xxl" if n > 21 else "xl"}">{trozos}</p>' + puntos, "con-comp con-hist" + (" con-dato" if grande else "")
     comp = _companero(v)
     if comp:
         # Con el esquema delante, el texto baja un cuerpo y el rótulo del tema sobra: el esquema ya dice de qué va.
-        talla = " xl" if n > 11 else " l"
+        talla = " xxl" if n > 21 else " xl" if n > 11 else " l"
         if not (v.get("fig") or {}).get("title"):  # unos nombres sueltos no dicen qué momento es: lo dice el rótulo
             comp = _kicker(rotulo, icono=str(v.get("style") or "")) + comp
-        return comp + grande + f'<p class="cs-kin{talla}">{" ".join(trozos)}</p>' + puntos, "con-comp" + (" con-dato" if grande else "")
+        return comp + grande + f'<p class="cs-kin{talla}">{trozos}</p>' + puntos, "con-comp" + (" con-dato" if grande else "")
     foto = _foto(v)
-    cuerpo = foto + _kicker(rotulo, tema=bool(v.get("tema")), icono=str(v.get("style") or "")) + grande + f'<p class="cs-kin{talla}">{" ".join(trozos)}</p>' + puntos
+    cuerpo = foto + _kicker(rotulo, tema=bool(v.get("tema")), icono=str(v.get("style") or "")) + grande + f'<p class="cs-kin{talla}">{trozos}</p>' + puntos
     return cuerpo, ("con-foto" if foto else "solo" if visto == 0 else "") + (" con-dato" if grande else "")
 
 

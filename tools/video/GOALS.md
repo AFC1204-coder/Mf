@@ -14,7 +14,7 @@ duda, no se saca la pieza.
 | 1 | **No enseñar nada falso** | `revision_hechos`: piezas de la cola cuyo texto actual es, frase a frase, el que se revisó | no se medía; bastaba con que hubiera un informe con el nombre del libro | 158 de 282; las otras 124 no se pueden subir | 100 % de la cola |
 | 2 | **Todo se lee** | `revisar_visual --registrados`: piezas con texto tapado, cortado o que no cabe | 140 de 203 (44 libros) | 0 de 291 (65 libros); guardia en el render | 0, siempre |
 | 3 | **Se lee en el móvil** | la misma orden: piezas con algún texto por debajo de 30 px | 84 de 291 (mínimo, 22,5 px) | 0 de 291 (15.835 fotogramas); ningún rótulo puede encoger por debajo | 0, siempre |
-| 4 | **El texto se sigue sin esfuerzo** | cortes de página a media cláusula, y tras un artículo, preposición o similar, en la cola | 36 % (tras el ciclo 3); 1.567 | 24,6 %; 1 | menos del 20 % sin alargar las páginas; 0 |
+| 4 | **Cada frase tiene su momento** | páginas que mezclan el final de una frase con el principio de otra, y cortes de página a media cláusula, en la cola | 577 de 10.498; 1.940 | 0 de 7.919; 359 (4,5 %) | 0; menos del 5 % |
 | 5 | **La voz dice el guion entero** | `verificar --piezas --marcar`: escucha atada al vídeo y al guion exactos | valía si el archivo pesaba lo mismo | atada por huella; guardia en la subida | 100 % de lo que se publica |
 | 6 | **Rápido** | *Drive*, pieza larga 02 (4 min 20 s), sistema original y actual medidos uno detrás de otro | 460 s | 131 s (3,5 veces más rápido) | cumplido (3 veces); que no baje de 3 |
 | 7 | **Un lote, una orden** | órdenes a mano por lote de diez libros, y que se pueda cortar y retomar | una docena, según `docs/prompts` | 1: `python -m tools.video.lote`; con *Drive* entero, cortado y retomado | probada con un lote de diez libros |
@@ -45,7 +45,7 @@ Matices de las cifras:
 3. **Hechos de los esquemas nuevos.** De las 12 piezas que estrenan esquema, 9 conservan la revisión vigente (sus textos son
    frases ya revisadas), 1 tiene una frase por revisar (The Righteous Mind, fondo-02) y 2 ya estaban retenidas por falta de
    guion archivado (Hábitos Atómicos fondo-01 y A Short History fondo-02). Van con el goal 1.
-4. **Goal 4.** Bajar del 20 % sin que las páginas crezcan.
+4. **Frases larguísimas.** Las de más de 60 palabras siguen ocupando varias páginas; solo se arreglan partiéndolas en la biblioteca.
 
 ## Diario
 
@@ -70,3 +70,7 @@ Matices de las cifras:
 - **25-dic-2026, ciclo 14.** Aplicados los 12 esquemas, con el visto bueno del dueño. Ya no queda ningún vídeo sin luz. Tres se
   ajustaron al límite de la app (`agregar.mjs`): un título más corto en Start With Why y un elemento literal más en The Righteous
   Mind (religión) y Made to Stick.
+- **26-dic-2026, ciclo 15.** A petición del dueño, el texto va por frases. Cada una tiene su página (las cortas y seguidas la comparten,
+  en bloques aparte), cada cláusula su línea, y una marca abajo por frase. Entra por cláusulas; lo que suena va en color y lo dicho,
+  apagado. La pantalla se vacía antes de la frase siguiente y la voz calla al menos 0,7 s entre frases (antes, 0,36 s de mediana).
+  La narración no cambia: los hechos revisados siguen valiendo, pero todos los vídeos anteriores hay que rehacerlos.
