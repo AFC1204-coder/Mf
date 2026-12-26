@@ -135,3 +135,20 @@ describe('Estudio · retos y observaciones', () => {
     expect(txt).toMatch(/por la noche/); expect(txt).toMatch(/«Mente»/); expect(txt).toMatch(/se te olvida/);
   });
 });
+
+describe('Estudio · olvido, escucha y libros dejados', () => {
+  const it2 = (d, ev) => ({ dias_desde_ultima: d, evaluacion: ev });
+  it('la curva no sale con pocos datos y agrupa por días transcurridos', () => {
+    expect(E.olvido([it2(1, 'correcto')])).toBe(null);
+    const v = Array.from({ length: 8 }, (_, i) => it2(1, i < 6 ? 'correcto' : 'fallo')).concat(it2(30, 'fallo'), it2(40, 'correcto'), it2(null, 'fallo'));
+    expect(E.olvido(v)).toEqual([{ tramo: '1 día', n: 8, acierto: 75 }, { tramo: 'más de 25', n: 2, acierto: 50 }]);
+  });
+  it('lo escuchado: total, semana y lecciones distintas', () => {
+    expect(E.escucha([{ leccion_id: 'a', dia: HOY, segundos: 60 }, { leccion_id: 'a', dia: '2026-10-01', segundos: 30 }, { leccion_id: 'b', dia: HOY, segundos: 0 }], HOY)).toEqual({ segundos: 90, semana: 60, lecciones: 1 });
+  });
+  it('un libro dejado no cuenta como empezado sin terminar', () => {
+    const o = { prog: [lee('l1', '2026-11-03T10:00:00'), lee('l3', '2026-11-03T10:00:00')], libros, lecs, diaDe, hoy: HOY };
+    expect(E.variedad(o).empezadosSinTerminar).toBe(2);
+    expect(E.variedad(Object.assign({ dejados: ['b1'] }, o)).empezadosSinTerminar).toBe(1);
+  });
+});

@@ -211,6 +211,7 @@ function renderTu() {
       ${fila('Tu ruta', p ? (ruta ? esc(ruta.titulo) + ` · ${ruta.pct}%` : 'Sin ruta fija') + ` · ${p.minutos} min · ${p.dias === 7 ? 'cada día' : p.dias + ' días'}` : 'Elige objetivo, tiempo y días', 'perfilEmpezar()')}
       ${fila('Tu estudio', 'Constancia, variedad, retención y retos', 'tuEstudio()')}
       ${fila('Listas', `${typeof ListasUI !== 'undefined' ? ListasUI.cargar().length : 0} listas · para ordenar o compartir`, "showView('listas')")}
+      ${modoCarta() ? '' : fila('Estantería en papel', 'Lo que tienes, lo que quieres y lo que regalarías', "showView('papel')") + fila('Escuchar', 'Cola de lecciones, temporizador y lo ya escuchado', "showView('escucha')")}
       ${fila('Guardados', `${favLecs().length} lecciones · ${favLibros().length} libros`, "showView('favoritos')")}
       ${typeof Cuenta !== 'undefined' ? fila('Cuenta', Cuenta.activa() ? esc(Cuenta.email()) + ' · Cerrar sesión' : 'Inicia sesión para tener lo mismo en todos tus dispositivos', 'Cuenta.abrir()') : ''}
       ${typeof RespaldoUI !== 'undefined' && !(typeof modoCarta === 'function' && modoCarta()) ? fila('Copia de seguridad', 'Exporta o importa tu progreso en un archivo', "document.getElementById('respaldo-panel').hidden=!document.getElementById('respaldo-panel').hidden") + `<div id="respaldo-panel" class="respaldo-panel" hidden>
@@ -285,13 +286,14 @@ const DIAS_CORTO = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 async function tuEstudio() {
   const root = document.getElementById('tu-cont'); if (!root) return;
   root.innerHTML = '<button class="back-btn" onclick="renderTu()">← Tú</button><p class="tu-nota">Calculando…</p>';
-  let repaso = [], revReto = [];
+  let repaso = [], revReto = [], intentos = [];
   try { repaso = await sbAll(`repaso?select=leccion_id,pregunta_id,nivel,estado,veces_correcta,veces_incorrecta&estado=eq.activa&usuario_id=eq.${SRS_USER}`); } catch (e) {}
   try { revReto = await sbAll(`revisiones_reto?select=veredicto&usuario_id=eq.${USUARIO_ID}`); } catch (e) {}
+  try { intentos = await sbAll(`repaso_intentos?select=evaluacion,dias_desde_ultima&usuario_id=eq.${SRS_USER}`); } catch (e) {}
   const rd = typeof RetosUI !== 'undefined' ? RetosUI.datos() : { respuestas: [], activos: 0 };
   const e = Estudio.analizar({
     prog, revisiones, repaso, libros, lecs, preg, respuestas: rd.respuestas, revisionesReto: revReto,
-    retosActivos: rd.activos, tiempo: typeof TiempoUI !== 'undefined' ? TiempoUI.datos() : [], minutos: Didactica.minutosLectura, diaDe: f => Dia.logico(f), hoy: Dia.hoy()
+    retosActivos: rd.activos, tiempo: typeof TiempoUI !== 'undefined' ? TiempoUI.datos() : [], escuchado: typeof TiempoUI !== 'undefined' ? TiempoUI.escuchado() : [], intentos, dejados: librosDejados(), minutos: Didactica.minutosLectura, diaDe: f => Dia.logico(f), hoy: Dia.hoy()
   });
   root.innerHTML = '<button class="back-btn" onclick="renderTu()">← Tú</button>' + estudioHtml(e);
 }
@@ -325,6 +327,7 @@ function estudioHtml(e) {
     ${v.tiempoReal.libros.map(x => estBarra(x.titulo, x.segundos, v.tiempoReal.libros[0].segundos, Tiempo.texto(x.segundos))).join('')}
     <p class="tu-nota">Total medido: ${Tiempo.texto(v.tiempoReal.segundos)} en ${v.tiempoReal.dias} día${v.tiempoReal.dias === 1 ? '' : 's'} (desde el ${esc(v.tiempoReal.desde)}), unos ${Tiempo.texto(v.tiempoReal.mediaPorDia)} por día de uso. «${esc(v.tiempoReal.libroMas.titulo)}» es el libro con más tiempo (${v.tiempoReal.libroMas.pct} %). Solo cuenta con la lección en pantalla, la pestaña visible y toques o desplazamientos en los últimos 90 segundos.</p>`
       : '<p class="tu-nota">El tiempo real se empieza a medir desde hoy: aparecerá aquí cuando lo hayas acumulado.</p>'}
+    ${e.escucha.segundos ? `<p class="tu-nota">Escuchado: ${Tiempo.texto(e.escucha.segundos)} de audio en ${e.escucha.lecciones} ${e.escucha.lecciones === 1 ? 'lección' : 'lecciones'}, ${Tiempo.texto(e.escucha.semana)} en los últimos 7 días. Se cuenta aparte del tiempo en pantalla.</p>` : ''}
     ${v.libroMasTiempo ? `<p class="est-sub">Libros a los que más tiempo has dedicado (estimado, contando relecturas)</p>
     ${v.tiempoLibros.map(x => estBarra(x.titulo, x.minutos, v.tiempoLibros[0].minutos, estMin(x.minutos) + (x.relecturas ? ` · ${x.relecturas} rel.` : ''))).join('')}
     <p class="tu-nota">«${esc(v.libroMasTiempo.titulo)}»: ${estMin(v.libroMasTiempo.minutos)} (${v.libroMasTiempo.pct} % de ${estMin(v.minutosTotal)}). Es una estimación: minutos de lectura de cada lección × las veces que la has leído, no el tiempo real en pantalla.
@@ -336,6 +339,7 @@ function estudioHtml(e) {
     <p class="sec-label est-sec">Retención</p>
     <div class="srs-stats-grid">${estCifra(r.acierto == null ? null : r.acierto + ' %', 'Aciertos en repaso')}${estCifra(r.leccionesEnRepaso, 'Lecciones en repaso')}${estCifra(r.asentadas, 'Asentadas')}</div>
     <p class="tu-nota">${r.intentos} respuestas en el repaso espaciado${r.intentos < Estudio.MIN.retencion ? ' (aún pocas: no lo tomes como una medida firme)' : ''}.</p>
+    ${e.olvido ? `<p class="est-sub">Aciertos según los días desde la última vez</p>${e.olvido.map(x => estBarra(x.tramo, x.acierto, 100, `${x.acierto} % · ${x.n}`)).join('')}` : ''}
     ${r.porEje.filter(x => x.intentos).map(x => estBarra(x.eje, x.acierto || 0, 100, `${x.acierto} % · ${x.intentos}`)).join('')}
     ${r.fragiles.length ? `<p class="est-sub">Lo que más se te escapa</p>${r.fragiles.map(g => `<div class="est-frag"><b>${esc(g.titulo)}</b> <span>${esc(g.libro)} · ${g.acierto} % en ${g.intentos}</span></div>`).join('')}` : ''}
 
