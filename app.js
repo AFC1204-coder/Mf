@@ -83,6 +83,7 @@ const msgTimer = setInterval(() => {
 ═══════════════════════════════════════════ */
 let libros=[], lecs=[], preg=[], prog=[], revisiones=[];
 let audiosIdx=null;   // datos/audios.json: qué lecciones tienen el audio grabado (lib/audio.js)
+let titulosEs={};      // datos/titulos-es.json: título publicado en español de los libros guardados en inglés (lib/buscador.js)
 let videosIdx=null;   // datos/videos.json: qué lección y qué libro tienen vídeo (lib/video.js)
 let libroActual=null, lecActual=null;
 let ejeActivo=null, subEjeActivo=null, searchQ='', lecFilter='all';
@@ -663,6 +664,7 @@ function quitarLoader(){
 }
 function arrancarUI(){
   quitarLoader();
+  leerJSON('datos/titulos-es.json').then(t=>{ if(t&&typeof t==='object') titulosEs=t; }).catch(()=>{});
   pintarTodo(); initAdminTrigger();
   // Restaurar estado desde URL hash (para enlaces compartidos y marcadores)
   restoreFromURL();
@@ -1684,9 +1686,10 @@ function filtrarEje(eje,btn){filtrarEjePrincipal(eje,btn);}
    SEARCH
 ═══════════════════════════════════════════ */
 function onSearch(v){
-  searchQ=v.trim().toLowerCase();
+  searchQ=v.trim();
   paginaActual=1;
   document.getElementById('search-clear').classList.toggle('vis',!!v);
+  document.getElementById('view-biblioteca').classList.toggle('buscando',!!searchQ);   // los ejes y filtros dejan sitio a los resultados
   renderLibros();
   buscarEnLecciones(searchQ);
 }
@@ -1698,21 +1701,13 @@ function clearSearch(){
 function buscarEnLecciones(q){
   const cont=document.getElementById('search-results-lecs');
   if(!q||q.length<2){cont.style.display='none';return;}
-  const ql=q.toLowerCase();
-  const resultados=lecs.filter(l=>
-    l.titulo?.toLowerCase().includes(ql)||
-    l.cuerpo?.toLowerCase().includes(ql)||
-    l.aplicacion_practica?.toLowerCase().includes(ql)
-  ).slice(0,8);
+  const resultados=Buscador.lecciones(lecs,q).slice(0,8);
   if(!resultados.length){cont.style.display='none';return;}
   const libroMap={};
   libros.forEach(l=>libroMap[l.id]=l);
-  cont.innerHTML=resultados.map(l=>{
+  cont.innerHTML=`<p class="sec-label">Lecciones</p>`+resultados.map(l=>{
     const libro=libroMap[l.libro_id];
-    const textoBase=l.cuerpo||l.aplicacion_practica||'';
-    const idx=textoBase.toLowerCase().indexOf(ql);
-    const raw=idx>=0?textoBase.slice(Math.max(0,idx-40),idx+80):'';
-    const snippet=raw?'...'+esc(raw).replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark class="hl">$1</mark>')+'...':'';
+    const snippet=hl(Buscador.fragmento(l.cuerpo,q,40,80)||Buscador.fragmento(l.aplicacion_practica,q,40,80),q);
     return `<div class="search-lec-item" onclick="verLeccion('${l.id}')">
       <div class="search-lec-title">${hl(l.titulo,q)}</div>
       <div class="search-lec-book">${libro?esc(libro.titulo):''} ${libro?'· '+esc(libro.autor):''}</div>
@@ -1722,9 +1717,7 @@ function buscarEnLecciones(q){
   cont.style.display='block';
 }
 function hl(text,q){
-  if(!q||!text)return text||'';
-  const safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  return safe.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark class="hl">$1</mark>');
+  return q&&text?Buscador.resaltar(text,q):esc(text||'');
 }
 
 /* ═══════════════════════════════════════════
@@ -1755,7 +1748,7 @@ function filtrarLibrosActivos(){
     esNuevo:l=>Novedad.esNuevo(l.fecha_creacion),
     fecha:l=>Date.parse(l.fecha_creacion),
   });
-  if(searchQ)f=f.filter(l=>l.titulo?.toLowerCase().includes(searchQ)||l.autor?.toLowerCase().includes(searchQ)||getEjePrincipal(l)?.toLowerCase().includes(searchQ));
+  if(searchQ)f=Buscador.libros(f,searchQ,titulosEs);
   return f;
 }
 function renderPaginacion(total,pag,totalPags){
@@ -1813,6 +1806,7 @@ function renderLibros(){
       ${libro.descripcion_breve?`<button class="libro-info-btn" type="button" aria-label="Ver descripción del libro" aria-expanded="false" onclick="toggleDescLibro(event,this)">i</button><div class="libro-desc" onclick="event.stopPropagation();cerrarDescLibro(this.closest('.libro-card'))">${esc(libro.descripcion_breve)}</div>`:''}
       <div class="libro-body">
         <div class="libro-title">${tHL}</div>
+        ${titulosEs[libro.id]?`<div class="libro-titulo-es">${hl(titulosEs[libro.id],searchQ)}</div>`:''}
         <div class="libro-autor">${aHL}</div>
         ${Novedad.fechaCorta(libro.fecha_creacion)?`<div class="libro-fecha">Añadido el ${Novedad.fechaCorta(libro.fecha_creacion)}</div>`:''}
         <div class="libro-footer">
@@ -2135,9 +2129,9 @@ function renderLibroHero(){
 }
 
 function onSearchLecs(v){
-  const q=v.trim().toLowerCase();
+  const q=v.trim();
   const pool=lecs.filter(l=>l.libro_id===libroActual?.id);
-  const f=q?pool.filter(l=>l.titulo?.toLowerCase().includes(q)||l.cuerpo?.toLowerCase().includes(q)):pool;
+  const f=q?Buscador.lecciones(pool,q):pool;
   renderLecs(f,q);
 }
 
@@ -3729,7 +3723,7 @@ function showView(name, skipPush=false, replace=false){
 }
 
 /* ═══════════════════════════════════════════
-   BÚSQUEDA FULL-TEXT (RPC buscar_corpus)
+   PANTALLA BUSCAR (lib/buscador.js, sin red)
 ═══════════════════════════════════════════ */
 let corpusSearchTimer = null;
 
@@ -3738,7 +3732,7 @@ function onCorpusSearch(val) {
   if (clr) clr.classList.toggle('vis', val.length > 0);
   clearTimeout(corpusSearchTimer);
   if (!val.trim()) {
-    document.getElementById('corpus-search-estado').textContent = 'Escribe un término para buscar en el corpus';
+    document.getElementById('corpus-search-estado').textContent = 'Da igual si faltan tildes o si el libro está en inglés';
     document.getElementById('corpus-search-results').innerHTML = '';
     return;
   }
@@ -3749,36 +3743,32 @@ function onCorpusSearch(val) {
 async function ejecutarCorpusSearch(termino) {
   const estado = document.getElementById('corpus-search-estado');
   const cont = document.getElementById('corpus-search-results');
-  try {
-    const r = await fetch(`${SB_URL}/rest/v1/rpc/buscar_corpus`, {
-      method: 'POST',
-      headers: await authHdr({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({ termino, limite: 15 })
-    });
-    const data = await r.json();
-    if (!data || !data.length) {
-      estado.textContent = `Sin resultados para "${termino}"`;
-      cont.innerHTML = '<div class="empty">No se encontraron lecciones con ese término.</div>';
-      return;
-    }
-    estado.textContent = `${data.length} resultado${data.length !== 1 ? 's' : ''} para "${termino}"`;
-    cont.innerHTML = data.map(item => {
-      const fragmento = esc(item.fragmento||'').replace(/\*\*([^*]+)\*\*/g, '<mark class="hl">$1</mark>');
-      return `
-        <div class="corpus-result-item" onclick="irALeccionDesdeCorpus('${item.leccion_id}')">
-          <div class="corpus-result-header">
-            <span class="corpus-result-titulo">${esc(item.leccion_titulo)}</span>
-          </div>
-          <div class="corpus-result-libro">${esc(item.libro_titulo)} — <em>${esc(item.libro_autor)}</em></div>
-          <div class="corpus-result-fragmento">${fragmento}</div>
-        </div>
-      `;
-    }).join('');
-  } catch(e) {
-    estado.textContent = 'Error en la búsqueda';
-    cont.innerHTML = '';
-    console.error(e);
+  if (corpusCompleto) await corpusCompleto;                       // el texto de las lecciones puede estar aún llegando
+  const i = document.getElementById('corpus-search-input');
+  if (i && i.value.trim() !== termino) return;                    // mientras tanto se escribió otra cosa
+  const relLibros = Buscador.libros(libros, termino, titulosEs).slice(0, 5);
+  const relLecs = Buscador.lecciones(lecs, termino);
+  if (!relLibros.length && !relLecs.length) {
+    estado.textContent = `Sin resultados para «${termino}»`;
+    cont.innerHTML = '<div class="empty">Prueba con menos palabras o con otra forma de decirlo.</div>';
+    return;
   }
+  const MAX = 25;
+  estado.textContent = `${relLibros.length} ${relLibros.length === 1 ? 'libro' : 'libros'} y ${relLecs.length} ${relLecs.length === 1 ? 'lección' : 'lecciones'} para «${termino}»${relLecs.length > MAX ? ` (se ven las ${MAX} mejores)` : ''}`;
+  const porId = new Map(libros.map(l => [l.id, l]));
+  cont.innerHTML = relLibros.map(l => `
+        <div class="corpus-result-item" onclick="verLibro('${l.id}')">
+          <div class="corpus-result-header"><span class="corpus-result-titulo">${hl(l.titulo, termino)}</span></div>
+          <div class="corpus-result-libro">Libro · ${titulosEs[l.id] ? hl(titulosEs[l.id], termino) + ' · ' : ''}<em>${hl(l.autor, termino)}</em></div>
+        </div>`).join('') + relLecs.slice(0, MAX).map(l => {
+    const b = porId.get(l.libro_id) || {};
+    return `
+        <div class="corpus-result-item" onclick="irALeccionDesdeCorpus('${l.id}')">
+          <div class="corpus-result-header"><span class="corpus-result-titulo">${hl(l.titulo, termino)}</span></div>
+          <div class="corpus-result-libro">${esc(b.titulo || '')} — <em>${esc(b.autor || '')}</em></div>
+          <div class="corpus-result-fragmento">${hl(Buscador.fragmento(l.cuerpo, termino, 80, 220) || l.idea_clave || '', termino)}</div>
+        </div>`;
+  }).join('');
 }
 
 function clearCorpusSearch() {
@@ -4444,7 +4434,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function onSpotlightSearch(v) {
   const state = document.getElementById('spotlight-state');
   const resCont = document.getElementById('spotlight-results');
-  const q = v.trim().toLowerCase();
+  const q = v.trim();
   
   if (!q || q.length < 2) {
     state.style.display = 'block';
@@ -4455,8 +4445,8 @@ function onSpotlightSearch(v) {
   state.style.display = 'none';
   
   // Buscar en libros y lecciones simultáneamente
-  const relLibros = libros.filter(l => l.titulo.toLowerCase().includes(q) || l.autor.toLowerCase().includes(q)).slice(0,3);
-  const relLecs = lecs.filter(l => l.titulo?.toLowerCase().includes(q) || l.cuerpo?.toLowerCase().includes(q)).slice(0, 6);
+  const relLibros = Buscador.libros(libros, q, titulosEs).slice(0, 4);
+  const relLecs = Buscador.lecciones(lecs, q).slice(0, 6);
 
   let html = '';
   if(!relLibros.length && !relLecs.length) {
@@ -4471,7 +4461,7 @@ function onSpotlightSearch(v) {
     html += relLibros.map(l => {
       return `<div class="sp-result-item" onclick="toggleSpotlight(); verLibro('${l.id}')">
         <div class="sp-result-title">${hl(l.titulo, q)}</div>
-        <div class="sp-result-meta">${hl(l.autor, q)} · ${esc(l.eje || 'Sin eje')}</div>
+        <div class="sp-result-meta">${titulosEs[l.id] ? hl(titulosEs[l.id], q) + ' · ' : ''}${hl(l.autor, q)}</div>
       </div>`;
     }).join('');
   }
@@ -4481,10 +4471,7 @@ function onSpotlightSearch(v) {
     const libroMap = {}; libros.forEach(lx=>libroMap[lx.id]=lx);
     html += relLecs.map(l => {
       const libro = libroMap[l.libro_id];
-      const textoBase = l.cuerpo || '';
-      const idx = textoBase.toLowerCase().indexOf(q);
-      const raw = idx >= 0 ? textoBase.slice(Math.max(0, idx - 100), idx + 250) : '';
-      const snippet = raw ? '...' + esc(raw).replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'), '<mark class="hl">$1</mark>') + '...' : '';
+      const snippet = hl(Buscador.fragmento(l.cuerpo, q, 100, 250), q);
 
       return `<div class="sp-result-item" onclick="toggleSpotlight(); verLeccion('${l.id}')">
         <div class="sp-result-title">${hl(l.titulo, q)}</div>

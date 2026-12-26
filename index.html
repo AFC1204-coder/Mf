@@ -144,17 +144,16 @@
       <button class="q-btn" onclick="leccionAleatoria()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M8 8h.01"/><path d="M12 12h.01"/><path d="M16 16h.01"/></svg> Sorpréndeme</button>
     </div>
     <div class="biblio-side">
+    <div class="search-wrap">
+      <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+      <input class="search-input" id="search-input" type="text" placeholder="Busca un libro, un autor o una idea…" oninput="onSearch(this.value)">
+      <button class="sc" id="search-clear" onclick="clearSearch()">✕</button>
+    </div>
     <p class="sec-label">Por eje</p>
     <div class="eje-filters" id="eje-filters"></div>
     <div class="eje-filters-sub" id="eje-filters-sub"></div>
     <div class="biblio-filtros" id="biblio-filtros" role="group" aria-label="Filtrar y ordenar los tomos"></div>
-    <div class="search-wrap">
-      <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-      <input class="search-input" id="search-input" type="text" placeholder="Buscar libros, lecciones, conceptos..." oninput="onSearch(this.value)">
-      <button class="sc" id="search-clear" onclick="clearSearch()">✕</button>
     </div>
-    </div>
-    <div id="search-results-lecs" class="search-results-lecs" style="display:none"></div>
     <p class="sec-label" id="libros-count-label">Los tomos</p>
     <div class="libros-grid" id="libros-container">
       <div class="skeleton sk-card"></div>
@@ -162,6 +161,7 @@
       <div class="skeleton sk-card"></div>
       <div class="skeleton sk-card"></div>
     </div>
+    <div id="search-results-lecs" class="search-results-lecs" style="display:none"></div>
     </section>
   </div>
 
@@ -324,16 +324,16 @@
 
   <!-- BÚSQUEDA FULL-TEXT -->
   <div class="view" id="view-busqueda">
-    <h1 class="page-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Búsqueda en el Corpus</h1>
-    <p class="page-sub" style="margin-bottom:1.4rem">Búsqueda semántica en todas las lecciones</p>
+    <h1 class="page-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Buscar</h1>
+    <p class="page-sub" style="margin-bottom:1.4rem">En los títulos, los autores y el texto de todas las lecciones</p>
     <div class="search-wrap" style="margin-bottom:0.5rem">
       <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
       <input class="search-input" id="corpus-search-input" type="text"
-        placeholder="Busca un concepto, idea o término en las lecciones del corpus..."
+        placeholder="Busca un libro, un autor o una idea…"
         oninput="onCorpusSearch(this.value)">
       <button class="sc" id="corpus-search-clear" onclick="clearCorpusSearch()">✕</button>
     </div>
-    <div id="corpus-search-estado" style="font-size:0.7rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:1rem;min-height:1.2em">Escribe un término para buscar en el corpus</div>
+    <div id="corpus-search-estado" style="font-size:0.7rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:1rem;min-height:1.2em">Da igual si faltan tildes o si el libro está en inglés</div>
     <div id="corpus-search-results"></div>
   </div>
 
@@ -452,6 +452,7 @@
 <script src="reporte-ui.js" defer></script>
 <script src="consulta-ui.js" defer></script>
 <script src="lib/filtros-biblio.js" defer></script>
+<script src="lib/buscador.js" defer></script>
 <script src="lib/pagina-leccion.js" defer></script>
 <script src="app.js" defer></script>
 <script src="lib/srs-estad.js" defer></script>
