@@ -401,8 +401,6 @@ function sendPushNotif(title, body) {
 
 /* ── SERVICE WORKER REGISTRATION ── */
 if ('serviceWorker' in navigator) {
-  // Force nuke all old caches on load
-  caches.keys().then(names => names.forEach(n => caches.delete(n)));
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
     console.log('SCS Service Worker registered:', reg.scope);
     reg.update(); // Force immediate check for new SW
@@ -586,7 +584,9 @@ function vapidBytes(b64) {
   const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
   return Uint8Array.from(raw, c => c.charCodeAt(0));
 }
-const pushHeaders = extra => Object.assign({ 'apikey': SB_KEY, 'Authorization': 'Bearer ' + ((typeof Cuenta !== 'undefined' && Cuenta.tokenSync()) || SB_KEY), 'Content-Type': 'application/json' }, extra || {});
+// Con espera: el token de sesión dura una hora, así que al abrir la app desde un aviso casi siempre ha caducado y hay que
+// renovarlo. Sin eso salía la clave pública, la base de datos no dejaba escribir y el aviso nunca constaba como abierto.
+const pushHeaders = extra => authHdr({ 'Content-Type': 'application/json', ...(extra || {}) });
 
 /** Lección que toca hoy (la calcula la app); el aviso lleva su idea y título. */
 function proximaLeccionPush() {
@@ -596,7 +596,7 @@ function proximaLeccionPush() {
   } catch (e) { return {}; }
 }
 
-async function pushActivar() {
+async function pushActivar(silencioso) {
   try {
     if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { pushError('Este navegador no admite notificaciones push'); return false; }
     const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
@@ -611,11 +611,11 @@ async function pushActivar() {
       user_agent: (navigator.userAgent || '').slice(0, 200), actualizada: new Date().toISOString()
     }, proximaLeccionPush());
     const r = await fetch(SB_URL + '/rest/v1/push_suscripciones?on_conflict=endpoint', {
-      method: 'POST', headers: pushHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify(fila)
+      method: 'POST', headers: await pushHeaders({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }), body: JSON.stringify(fila)
     });
     if (!r.ok) throw new Error('registro en el servidor: ' + r.status);
     localStorage.setItem(PUSH_FLAG, '1'); localStorage.removeItem(PUSH_ERR);
-    toast('Recordatorio activado: un aviso al día, a las ' + notifConfig.reminderTime);
+    if (!silencioso) toast('Recordatorio activado: un aviso al día, a las ' + notifConfig.reminderTime);
     return true;
   } catch (e) {
     console.error('Push:', e); pushError((e && e.name ? e.name + ': ' : '') + ((e && e.message) || 'error desconocido')); return false;
@@ -658,7 +658,7 @@ async function pushDesactivar() {
     const sub = await reg.pushManager.getSubscription();
     if (sub) {
       await fetch(SB_URL + '/rest/v1/push_suscripciones?endpoint=eq.' + encodeURIComponent(sub.endpoint), {
-        method: 'PATCH', headers: pushHeaders({ 'Prefer': 'return=minimal' }), body: JSON.stringify({ activo: false, actualizada: new Date().toISOString() })
+        method: 'PATCH', headers: await pushHeaders({ 'Prefer': 'return=minimal' }), body: JSON.stringify({ activo: false, actualizada: new Date().toISOString() })
       });
       await sub.unsubscribe();
     }
@@ -672,23 +672,30 @@ async function pushSincronizar() {
     if (!localStorage.getItem(PUSH_FLAG) || !('serviceWorker' in navigator)) return;
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
-    if (!sub) { localStorage.removeItem(PUSH_FLAG); return; }
+    if (!sub) {
+      // El navegador retira la suscripción por su cuenta cada cierto tiempo. Se renueva en el acto (antes se perdía el aviso
+      // de ese día) y se anota, para saber con qué frecuencia pasa.
+      localStorage.removeItem(PUSH_FLAG);
+      if (typeof track === 'function') track('push_perdida', { permiso: Notification.permission });
+      if (notifConfig.reminderOn && Notification.permission === 'granted') { await pushActivar(true); pushPintarEstado(); }
+      return;
+    }
     await fetch(SB_URL + '/rest/v1/push_suscripciones?endpoint=eq.' + encodeURIComponent(sub.endpoint), {
-      method: 'PATCH', headers: pushHeaders({ 'Prefer': 'return=minimal' }),
+      method: 'PATCH', headers: await pushHeaders({ 'Prefer': 'return=minimal' }),
       body: JSON.stringify(Object.assign({ hora: notifConfig.reminderTime, actualizada: new Date().toISOString() }, proximaLeccionPush()))
     });
   } catch (e) { /* silent */ }
 }
 
 /** Si la app se abre desde un aviso (?aviso=<id>), lo deja anotado para medir cuántos avisos sirven. */
-function pushMarcarAbierto() {
+async function pushMarcarAbierto() {
   try {
     const u = new URL(location.href), id = u.searchParams.get('aviso');
     if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return;
-    fetch(SB_URL + '/rest/v1/push_avisos?id=eq.' + id + '&abierto=is.null', {
-      method: 'PATCH', headers: pushHeaders({ 'Prefer': 'return=minimal' }), body: JSON.stringify({ abierto: new Date().toISOString() })
-    }).catch(() => {});
-    u.searchParams.delete('aviso'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+    u.searchParams.delete('aviso'); history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    await fetch(SB_URL + '/rest/v1/push_avisos?id=eq.' + id + '&abierto=is.null', {
+      method: 'PATCH', headers: await pushHeaders({ 'Prefer': 'return=minimal' }), body: JSON.stringify({ abierto: new Date().toISOString() })
+    });
   } catch (e) { /* silent */ }
 }
 
@@ -697,7 +704,7 @@ loadNotifConfig();
 scheduleReminder();
 setTimeout(actualizarInsigniaApp, 3000);
 setTimeout(() => {
-  if (notifConfig.reminderOn && !localStorage.getItem(PUSH_FLAG) && 'Notification' in window && Notification.permission === 'granted') pushActivar().then(pushPintarEstado);
+  if (notifConfig.reminderOn && !localStorage.getItem(PUSH_FLAG) && 'Notification' in window && Notification.permission === 'granted') pushActivar(true).then(pushPintarEstado);
   else pushSincronizar();
 }, 3500);
 pushMarcarAbierto();

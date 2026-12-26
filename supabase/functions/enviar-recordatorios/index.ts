@@ -4,7 +4,7 @@
 // se leen con la función SQL push_secreto(), que solo puede ejecutar service_role. Respaldo: variables de entorno.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
-import { debeAvisar, diaLogico, evaluarAviso, actualizarContadores, textoAviso, MAX_IGNORADOS } from './logica.js';
+import { debeAvisar, diaLogico, evaluarAviso, actualizarContadores, textoAviso, urlAviso, EVENTOS_USO, EVENTOS_HECHO, MAX_IGNORADOS } from './logica.js';
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
@@ -36,8 +36,8 @@ Deno.serve(async (req) => {
     let cont = { ignorados: s.avisos_ignorados as number, frecuencia: s.frecuencia as string };
     for (const a of pend ?? []) {
       const { data: ev } = await db.from('eventos').select('ts')
-        .eq('usuario_id', s.usuario_id).eq('dia', a.dia).eq('tipo', 'sesion_cerrada');
-      const r = evaluarAviso({ enviado: a.enviado, sesiones: (ev ?? []).map((e) => e.ts) });
+        .eq('usuario_id', s.usuario_id).eq('dia', a.dia).in('tipo', EVENTOS_USO);
+      const r = evaluarAviso({ enviado: a.enviado, abierto: a.abierto, usos: (ev ?? []).map((e) => e.ts) });
       const nuevo = actualizarContadores(cont, r.respondido);
       cont = nuevo;
       if (!dryRun) await db.from('push_avisos').update({ evaluado: true, respondido: r.respondido, sesion_en_2h: r.en2h }).eq('id', a.id);
@@ -46,11 +46,13 @@ Deno.serve(async (req) => {
       await db.from('push_suscripciones').update({ avisos_ignorados: cont.ignorados, frecuencia: cont.frecuencia, actualizada: ahora.toISOString() }).eq('id', s.id);
     }
 
-    // 2) ¿Toca avisar hoy?
-    const { data: ult } = await db.from('push_avisos').select('dia,enviado').eq('suscripcion_id', s.id)
+    // 2) ¿Toca avisar hoy? El último aviso se mira en todas las suscripciones de la persona: el navegador la renueva cada
+    // pocos días y, si solo se mirase la nueva, volvería a empezar de cero.
+    const { data: suyas } = await db.from('push_suscripciones').select('id').eq('usuario_id', s.usuario_id).eq('user_agent', s.user_agent ?? '');
+    const { data: ult } = await db.from('push_avisos').select('dia,enviado').in('suscripcion_id', [s.id, ...(suyas ?? []).map((x) => x.id)])
       .order('enviado', { ascending: false }).limit(1);
     const { data: hecha } = await db.from('eventos').select('id').eq('usuario_id', s.usuario_id)
-      .eq('dia', hoy).eq('tipo', 'sesion_cerrada').limit(1);
+      .eq('dia', hoy).in('tipo', EVENTOS_HECHO).limit(1);
     const dec = debeAvisar({
       ahora, hora: s.hora, frecuencia: cont.frecuencia,
       ultimoAvisoDia: ult?.[0]?.dia ?? null, ultimoAvisoEn: ult?.[0]?.enviado ?? null,
@@ -60,6 +62,8 @@ Deno.serve(async (req) => {
     if (dryRun) { informe.push({ id: s.id, enviado: false, motivo: 'tocaria' }); continue; }
 
     // 3) Enviar
+    const { data: leccion } = s.proxima_leccion_id
+      ? await db.from('lecciones').select('id,libro_id').eq('id', s.proxima_leccion_id).maybeSingle() : { data: null };
     const { data: aviso } = await db.from('push_avisos')
       .insert({ suscripcion_id: s.id, dia: hoy, leccion_id: s.proxima_leccion_id }).select('id').single();
     // El primer aviso semanal (3 ignorados, aún sin evaluar) explica el cambio una sola vez.
@@ -68,7 +72,7 @@ Deno.serve(async (req) => {
     try {
       await webpush.sendNotification(
         { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-        JSON.stringify({ title, body, tag: 'scs-diario', url: `/Mf/?aviso=${aviso!.id}` }),
+        JSON.stringify({ title, body, tag: 'scs-diario', url: urlAviso(aviso!.id, leccion) }),
         { TTL: 6 * 3600, urgency: 'low' },
       );
       informe.push({ id: s.id, enviado: true });

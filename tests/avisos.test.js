@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { diaLogico, debeAvisar, evaluarAviso, actualizarContadores, textoAviso, aMinutos } from '../supabase/functions/enviar-recordatorios/logica.js';
+import { diaLogico, debeAvisar, evaluarAviso, urlAviso, EVENTOS_USO, EVENTOS_HECHO, actualizarContadores, textoAviso, aMinutos } from '../supabase/functions/enviar-recordatorios/logica.js';
 
 // 2026-10-14 es horario de verano en Madrid (UTC+2)
 const madrid = (iso) => new Date(iso + ':00+02:00');
@@ -47,11 +47,22 @@ describe('debeAvisar', () => {
 });
 
 describe('evaluación y frecuencia', () => {
-  it('sesión en menos de 2 h', () => {
-    const enviado = madrid('2026-10-14T21:30').toISOString();
-    expect(evaluarAviso({ enviado, sesiones: [madrid('2026-10-14T22:10').toISOString()] })).toEqual({ respondido: true, en2h: true });
-    expect(evaluarAviso({ enviado, sesiones: [madrid('2026-10-15T00:10').toISOString()] })).toEqual({ respondido: true, en2h: false });
-    expect(evaluarAviso({ enviado, sesiones: [] })).toEqual({ respondido: false, en2h: false });
+  it('cuenta usar la app después del aviso o tocarlo, no lo de antes', () => {
+    const enviado = madrid('2026-10-14T21:30').toISOString(), en = h => madrid(h).toISOString();
+    expect(evaluarAviso({ enviado, usos: [en('2026-10-14T22:10')] })).toEqual({ respondido: true, en2h: true });
+    expect(evaluarAviso({ enviado, usos: [en('2026-10-15T00:10')] })).toEqual({ respondido: true, en2h: false });
+    expect(evaluarAviso({ enviado, usos: [en('2026-10-14T12:00')] })).toEqual({ respondido: false, en2h: false });
+    expect(evaluarAviso({ enviado, abierto: en('2026-10-14T21:40') })).toEqual({ respondido: true, en2h: true });
+    expect(evaluarAviso({ enviado })).toEqual({ respondido: false, en2h: false });
+  });
+  it('abrir la app cuenta como respuesta, pero no como tener hecho lo de hoy', () => {
+    expect(EVENTOS_USO).toContain('app_abierta');
+    expect(EVENTOS_HECHO).not.toContain('app_abierta');
+    expect(EVENTOS_HECHO).toContain('leccion_leida');
+  });
+  it('el toque lleva a la lección anunciada', () => {
+    expect(urlAviso('a1', { id: 'L', libro_id: 'B' })).toBe('/Mf/?aviso=a1#leccion/B/L');
+    expect(urlAviso('a1', null)).toBe('/Mf/?aviso=a1');
   });
   it('tres ignorados pasan a semanal y responder vuelve a diaria', () => {
     let c = { ignorados: 0, frecuencia: 'diaria' };
