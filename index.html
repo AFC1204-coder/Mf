@@ -106,11 +106,14 @@
   <div class="view active" id="view-home">
     <p class="inicio-pulso" id="inicio-pulso" aria-live="polite"></p>
     <section id="mazo" class="mazo" aria-label="Para un hueco"></section>
+    <section id="minuto" class="min" aria-label="Repaso de un minuto" hidden></section>
     <section id="hilo" class="hilo" aria-label="El hilo de hoy" hidden></section>
     <section id="duelo" class="hilo" aria-label="Cara a cara" hidden></section>
     <!-- Inicio: el mazo de fichas (visual) y debajo, de arriba abajo: la sesión de hoy, buscar/temas, esquemas para mirar y rutas. -->
+    <section id="inicio-casi" class="ir" aria-label="A punto de terminar" hidden></section>
     <section id="inicio-libros" class="ir" aria-label="Libros para ti"></section>
     <section id="inicio-hoy" class="ih" aria-label="Tu sesión de hoy"></section>
+    <section id="inicio-escucha" class="ih" aria-label="Escuchar" hidden></section>
     <section id="inicio-explorar" class="ie" aria-label="Buscar en la biblioteca"></section>
     <section id="inicio-esquemas" class="ie-esq-sec" aria-label="Esquemas para mirar"></section>
     <section id="rutas-section" class="rutas-section" aria-label="Rutas de aprendizaje" hidden>
@@ -150,6 +153,7 @@
       <button class="sc" id="search-clear" onclick="clearSearch()">✕</button>
     </div>
     <p class="sec-label">Por eje</p>
+    <button type="button" class="tu-row bib-temas" onclick="showView('temas')"><span class="tu-row-t">Explorar por tema</span><span class="tu-row-s">Decidir, pareja, sueño, dinero… con por dónde empezar</span></button>
     <div class="eje-filters" id="eje-filters"></div>
     <div class="eje-filters-sub" id="eje-filters-sub"></div>
     <div class="biblio-filtros" id="biblio-filtros" role="group" aria-label="Filtrar y ordenar los tomos"></div>
@@ -196,6 +200,37 @@
     <div id="fav-libros-cont"></div>
     <p class="sec-label" style="margin-top:2rem" id="fav-lecs-lbl">Lecciones</p>
     <div id="fav-lecs-cont"></div>
+  </div>
+
+  <!-- ESTANTERÍA EN PAPEL -->
+  <div class="view" id="view-papel">
+    <button class="back-btn" onclick="showView('tu')">← Tú</button>
+    <h1 class="page-title">Estantería en papel</h1>
+    <p class="page-sub" style="margin-bottom:1.4rem">Lo que tienes, lo que quieres comprar y lo que regalarías.</p>
+    <div id="papel-cont"></div>
+  </div>
+
+  <!-- CIERRE DE UN LIBRO -->
+  <div class="view" id="view-cierre"><div id="cierre-cont"></div></div>
+
+  <!-- MODO ESCUCHA -->
+  <div class="view" id="view-escucha">
+    <button class="back-btn" onclick="showView('home')">← Hoy</button>
+    <h1 class="page-title">Escuchar</h1>
+    <p class="page-sub" style="margin-bottom:1.4rem">Una cola de lecciones, de cualquier libro, para seguir sin mirar la pantalla.</p>
+    <div id="escucha-cont"></div>
+  </div>
+
+  <!-- TEMAS -->
+  <div class="view" id="view-temas">
+    <button class="back-btn" onclick="showView('biblioteca')">← Biblioteca</button>
+    <h1 class="page-title">Temas</h1>
+    <p class="page-sub" style="margin-bottom:1.4rem">Todas las lecciones, por lo que tratan y no por el libro del que salen.</p>
+    <div id="temas-cont"></div>
+  </div>
+  <div class="view" id="view-tema">
+    <button class="back-btn" onclick="showView('temas')">← Temas</button>
+    <div id="tema-cont"></div>
   </div>
 
   <!-- LISTAS -->
@@ -454,6 +489,15 @@
 <script src="lib/filtros-biblio.js" defer></script>
 <script src="lib/buscador.js" defer></script>
 <script src="lib/pagina-leccion.js" defer></script>
+<script src="lib/terminar.js" defer></script>
+<script src="lib/estanteria.js" defer></script>
+<script src="lib/escucha.js" defer></script>
+<script src="lib/temas.js" defer></script>
+<script src="estanteria-ui.js" defer></script>
+<script src="terminar-ui.js" defer></script>
+<script src="escucha-ui.js" defer></script>
+<script src="minuto-ui.js" defer></script>
+<script src="temas-ui.js" defer></script>
 <script src="app.js" defer></script>
 <script src="lib/srs-estad.js" defer></script>
 <script src="srs-estad-ui.js" defer></script>

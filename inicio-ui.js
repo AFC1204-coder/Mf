@@ -40,7 +40,7 @@ function inicioLibrosHtml() {
   const leidas = prog.filter(p => p.tipo === 'leccion' && p.resultado === 'correcta')
     .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || ''))).map(p => p.item_id);
   const rec = Recomendar.recomendar({
-    libros, lecs, leidas, n: 8,
+    libros: libros.filter(b => !librosDejados().includes(b.id)), lecs, leidas, n: 8,
     relacionados: (b, n) => Didactica.relacionados(b, libros, lecs, n),
     esNuevo: b => Novedad.esNuevo(b.fecha_creacion),
     azar: Mazo.azar(Mazo.semillaDe('lib' + hoy))
@@ -67,7 +67,7 @@ function inicioExplorarHtml() {
   return `<button type="button" class="ie-buscar" onclick="toggleSpotlight()">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <span>Busca un tema, un libro o una idea</span></button>
-    <div class="ie-chips" role="list">${chips}</div>`;
+    <div class="ie-chips" role="list"><button type="button" class="ie-chip ie-temas" onclick="showView('temas')"><span>Todos los temas</span></button>${chips}</div>`;
 }
 function inicioEje(eje) {
   if (typeof showView === 'function') showView('biblioteca');
@@ -115,6 +115,8 @@ function renderInicio() {
   const poner = (id, html) => { const el = document.getElementById(id); if (el) { el.innerHTML = html; el.hidden = !html; } };
   try { poner('inicio-hoy', inicioHoyHtml()); } catch (e) { poner('inicio-hoy', ''); }
   try { poner('inicio-libros', lecs && lecs.length ? inicioLibrosHtml() : ''); } catch (e) { poner('inicio-libros', ''); }
+  try { poner('inicio-casi', TerminarUI.casiHtml()); } catch (e) { poner('inicio-casi', ''); }
+  try { poner('inicio-escucha', EscuchaUI.hoyHtml()); } catch (e) { poner('inicio-escucha', ''); }
   try { poner('inicio-explorar', inicioExplorarHtml()); } catch (e) { poner('inicio-explorar', ''); }
   try { poner('inicio-esquemas', lecs && lecs.length ? inicioEsquemasHtml() : ''); } catch (e) { poner('inicio-esquemas', ''); }
 }
