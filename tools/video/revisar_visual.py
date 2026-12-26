@@ -66,10 +66,12 @@ def paginas_de(p: K.Pieza, aspecto: str, motivo: int, rapida: bool = False) -> d
 
 
 def saltos(escenas: list[int], revisiones: list[dict[str, Any]], minimo: int = 12) -> int:
-    """Cuántas veces el esquema de al lado se mueve de sitio entre dos fotogramas seguidos de la misma escena."""
+    """Cuántas veces el dibujo se mueve de sitio entre dos fotogramas seguidos de la misma escena.
+
+    Los que se filman (`dibujo`) se graban una vez por escena, siempre en el mismo recorte: un salto ahí se vería doble."""
+    donde = lambda r: r["dibujo"] if r.get("dibujo") is not None else (r.get("reparto") or {}).get("esquema")  # noqa: E731
     pares = zip(zip(escenas, revisiones), zip(escenas[1:], revisiones[1:]))
-    return sum(1 for (e1, a), (e2, b) in pares if e1 == e2 and a.get("reparto") and b.get("reparto")
-               and abs(a["reparto"]["esquema"] - b["reparto"]["esquema"]) > minimo)
+    return sum(1 for (e1, a), (e2, b) in pares if e1 == e2 and donde(a) is not None and donde(b) is not None and abs(donde(a) - donde(b)) > minimo)
 
 
 def revisar_libro(book: Book, chrome: str, workers: int = 4, rapida: bool = False) -> list[dict[str, Any]]:
@@ -127,7 +129,8 @@ def main(argv: list[str] | None = None) -> int:
     n = sum(f["fotogramas"] for f in todo)
     print(f"\n{len(todo)} piezas, {con} con algún defecto grave · {n} fotogramas, {sum(f['defectuosos'] for f in todo)} defectuosos, {sum(f['letra_pequena'] for f in todo)} con letra por debajo de 30 px")
     largos = [f for f in todo if f["aspecto"] == "16:9"]
-    print(f"Horizontal con esquema al lado: {sum(f['con_esquema'] for f in largos)} fotogramas, {sum(f['descompensados'] for f in largos)} descompensados (el hueco de abajo pasa al de arriba en un 30 % del alto), {sum(f['saltos'] for f in largos)} saltos del esquema")
+    print(f"Horizontal con esquema al lado: {sum(f['con_esquema'] for f in largos)} fotogramas, {sum(f['descompensados'] for f in largos)} descompensados (el hueco de abajo pasa al de arriba en un 30 % del alto)")
+    print(f"El dibujo cambia de sitio dentro de una escena {sum(f['saltos'] for f in todo)} veces" + "".join(f"\n      {f['libro'][:40]} · {f['pieza'][:40]} ({f['aspecto']}): {f['saltos']}" for f in todo if f["saltos"]))
     return 1 if con else 0
 
 

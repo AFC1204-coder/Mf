@@ -255,7 +255,7 @@
     if (typeof st.tween !== 'number') {
       var rev = revisar();
       if (root.dataset.desborda === '1') rev.graves.unshift('desbordado: el contenido no cabe en el escenario');
-      root.dataset.revision = JSON.stringify({ graves: rev.graves, letra: rev.letra, letraEn: rev.letraEn, reparto: repartir(), minimo: MIN_LETRA });
+      root.dataset.revision = JSON.stringify({ graves: rev.graves, letra: rev.letra, letraEn: rev.letraEn, reparto: repartir(), dibujo: hueco && st.escena ? Math.round(hueco.getBoundingClientRect().top) : null, minimo: MIN_LETRA });
     }
     if (window.__pinta && st.escena.ahora >= 0) window.__pinta(st.escena.ahora);
     root.dataset.listo = '1';

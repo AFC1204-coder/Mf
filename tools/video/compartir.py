@@ -732,6 +732,48 @@ def _repaginar(scene: Scene, pagina: int) -> int:
     return salto
 
 
+# Una frase que se abre cambiando de asunto: «Para la emoción, …», «Y en los experimentos de calibración, …».
+_CAMBIA = re.compile(r"^(?:y |e |pero )?(?:para|en|contra|frente a|respecto a|sobre|con) (?:el|la|los|las|un|una|cada|otro|otra|otros|otras)\b", re.I)
+
+
+def _abre_con(completas: list[dict[str, Any]], frase: list[str]) -> int | None:
+    """La pieza que anuncia el arranque de una frase: «Para la emoción, …» es la única que habla de emoción. Solo si el
+    arranque acaba en coma, es corto y todas sus palabras de contenido están en su rótulo **y en
+    ningún otro**: con una bastaba para que «En los sistemas de consentimiento explícito, …» encendiera «Consentimiento presunto»."""
+    if not _CAMBIA.match(" ".join(frase[:4])):
+        return None
+    fin = next((k for k, w in enumerate(frase[:7]) if w.endswith(",")), None)
+    if fin is None:
+        return None
+    dichas = _distintivas(" ".join(frase[: fin + 1]))
+    casan = [{j for j, p in enumerate(completas) if any(_afines(w, x) for x in _distintivas(str(p.get("t") or "")))} for w in dichas]
+    return next(iter(casan[0])) if casan and len(casan[0]) == 1 and all(c == casan[0] for c in casan) else None
+
+
+def _se_apaga(completas: list[dict[str, Any]], tokens: list[str], hallazgos: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Los hallazgos, más las palabras en que la pieza destacada deja de estarlo (pieza -1).
+
+    Lo destacado vale para la frase que nombra la pieza y para la siguiente, que suele seguir con ella («Consiste en…»). Más
+    allá, o si la siguiente cambia de asunto, seguir señalándola sería decir con el dibujo algo que la voz ya no dice."""
+    inicios = [0] + [k + 1 for k, w in enumerate(tokens[:-1]) if _CIERRA_FRASE.search(w)]
+    salida = list(hallazgos)
+    desde = None  # frases que lleva encendida la última pieza
+    for a, b in zip(inicios, [*inicios[1:], len(tokens)]):
+        if any(a <= i < b for i, _ in hallazgos):
+            desde = 0
+            continue
+        abre = _abre_con(completas, tokens[a:b])
+        if abre is not None:
+            salida.append((a, abre))
+            desde = 0
+        elif desde is not None:
+            desde += 1
+            if desde > 1 or _CAMBIA.match(" ".join(tokens[a : a + 4])):
+                salida.append((a, -1))
+                desde = None
+    return sorted(salida)
+
+
 def _seguir_figura(scene: Scene, fig: dict[str, Any], completas: list[dict[str, Any]], encendidas: list[int], pagina: int) -> set[int]:
     """Pone el esquema en una escena de texto y enciende cada pieza cuando la voz la nombra. `encendidas` (las ya dichas
     antes) se va completando. Devuelve las que se nombran por su rótulo.
@@ -740,9 +782,10 @@ def _seguir_figura(scene: Scene, fig: dict[str, Any], completas: list[dict[str, 
     durante toda la explicación, no solo la primera vez."""
     salto = _repaginar(scene, pagina) if pagina < PAGINA else len(scene.narration.split()) - len(scene.view.get("words") or [])
     hallazgos, por_rotulo = _que_nombra(completas, scene.view.get("words") or [])
+    hallazgos = _se_apaga(completas, scene.view.get("words") or [], hallazgos)
     scene.view.update({"fig": fig, "fig_on": list(encendidas), "fig_act": -1})
     for i, j in hallazgos:
-        if j not in encendidas:
+        if j >= 0 and j not in encendidas:
             encendidas.append(j)
         cambio = {"fig_on": list(encendidas), "fig_act": j}
         # Entra con la ráfaga de texto que contiene la palabra: un solo cambio en pantalla, no dos.

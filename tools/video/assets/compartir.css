@@ -624,6 +624,8 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-esc .cs-kicker { margin: 0 0 14px; }
 /* ── el emblema del momento: dibujo a un lado (o arriba, en vertical) y el texto al otro ── */
 .cs-stage.con-emb { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 30px; }
+/* En vertical el emblema va a una altura fija: se filma una sola vez por escena, y si el texto lo moviera saldría dos veces. */
+.ar-9x16 .cs-stage.con-emb { justify-content: flex-start; padding-top: 110px; } .ar-1x1 .cs-stage.con-emb { justify-content: flex-start; }
 .cs-emb { flex: none; } .cs-emb .esc { position: relative; width: 300px; height: 300px; margin-left: -20px; }
 .cs-emb .esc svg { position: absolute; inset: 0; overflow: visible; }
 .cs-lado { min-width: 0; }

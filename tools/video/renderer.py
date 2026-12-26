@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from .frames import HEIGHT, WIDTH, State, comprobar_fotogramas, episode_pages, find_chrome, render_frames
 from .scriptwriter import Episode
@@ -415,7 +415,10 @@ def _guardar(im: Image.Image, p: Path) -> None:
 
 
 def _blend_frames(a: Path, b: Path, steps: int, blend_dir: Path, ext: str = ".png") -> list[Path]:
-    """Fotogramas intermedios de un fundido de `a` a `b` (se guardan y se reutilizan)."""
+    """Fotogramas intermedios de un fundido de `a` a `b` (se guardan y se reutilizan).
+
+    Pasa por lo que los dos tienen en común (lo más oscuro de cada punto): una frase se va antes de que llegue la
+    siguiente y nunca se leen las dos una encima de otra. Lo que no cambia no parpadea."""
     clave = hashlib.sha256(f"{a.name}|{b.name}|{steps}".encode()).hexdigest()[:16]
     outs = [blend_dir / f"b_{clave}_{i}{ext}" for i in range(steps)]
     if all(p.exists() for p in outs):
@@ -423,8 +426,10 @@ def _blend_frames(a: Path, b: Path, steps: int, blend_dir: Path, ext: str = ".pn
     blend_dir.mkdir(parents=True, exist_ok=True)
     with Image.open(a) as ia, Image.open(b) as ib:
         ia, ib = ia.convert("RGB"), ib.convert("RGB")
+        medio = ImageChops.darker(ia, ib)
         for i, p in enumerate(outs):
-            _guardar(Image.blend(ia, ib, (i + 1) / (steps + 1)), p)
+            t = 2 * (i + 1) / (steps + 1)
+            _guardar(Image.blend(ia, medio, t) if t <= 1 else Image.blend(medio, ib, t - 1), p)
     return outs
 
 

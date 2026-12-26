@@ -81,6 +81,19 @@ class RepartoTest(unittest.TestCase):
     def test_el_esquema_que_se_mueve_dentro_de_una_escena_cuenta_como_salto(self):
         en = lambda y: {"reparto": {"arriba": 0.1, "abajo": 0.9, "esquema": y}}  # noqa: E731
         self.assertEqual(V.saltos([1, 1, 1, 2, 2], [en(200), en(204), en(260), en(400), {"graves": []}]), 1)
+        self.assertEqual(V.saltos([1, 1, 1], [{"dibujo": 300}, {"dibujo": 300}, {"dibujo": 340}]), 1)  # el emblema, que se filma aparte
+
+    def test_en_un_fundido_no_se_leen_dos_frases_a_la_vez(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Image.new("RGB", (30, 10), (10, 10, 10)), Image.new("RGB", (30, 10), (10, 10, 10))
+            a.paste((250, 250, 250), (0, 0, 10, 10)); b.paste((250, 250, 250), (10, 0, 20, 10))  # noqa: E702
+            for im in (a, b):
+                im.paste((200, 90, 90), (20, 0, 30, 10))  # lo que no cambia
+            a.save(Path(tmp) / "a.png"); b.save(Path(tmp) / "b.png")  # noqa: E702
+            for p in R._blend_frames(Path(tmp) / "a.png", Path(tmp) / "b.png", 5, Path(tmp) / "f"):
+                im = Image.open(p)
+                self.assertTrue(min(im.getpixel((5, 5))[0], im.getpixel((15, 5))[0]) <= 11)
+                self.assertEqual(im.getpixel((25, 5)), (200, 90, 90))
 
     def test_pegado_arriba_es_descompensado_y_centrado_no(self):
         filas = [{"reparto": {"arriba": 0.02, "abajo": 0.45, "esquema": 9}}, {"reparto": {"arriba": 0.25, "abajo": 0.75, "esquema": 9}}]

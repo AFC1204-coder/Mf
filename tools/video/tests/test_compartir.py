@@ -467,6 +467,17 @@ class PiezasTest(unittest.TestCase):
         nada = K.escena_frase("Explicación", "explica", "", [Part("Creció un 300 % en un año.", "leccion.cuerpo")])
         self.assertFalse(K.dibujar_porcentajes(nada))  # de cien puntos no se pueden encender trescientos
 
+    def test_lo_destacado_se_apaga_cuando_la_voz_pasa_a_otra_cosa(self):
+        piezas = [{"t": "Sesgo de confirmación"}, {"t": "Emoción a corto plazo"}, {"t": "Exceso de confianza"}]
+        def sigue(texto):
+            tokens = texto.split()
+            return [(tokens[i], j) for i, j in K._se_apaga(piezas, tokens, K._que_nombra(piezas, tokens)[0])]
+        self.assertEqual(sigue("El sesgo de confirmación es viejo. Consiste en buscar apoyo. Luego vino otra cosa."), [("sesgo", 0), ("Luego", -1)])
+        self.assertEqual(sigue("El sesgo de confirmación es viejo. Y en los experimentos de calibración, fallan."), [("sesgo", 0), ("Y", -1)])
+        self.assertEqual(sigue("El sesgo de confirmación es viejo. Para la emoción, la brecha de empatía."), [("sesgo", 0), ("Para", 1)])
+        donar = [{"t": "Consentimiento presunto"}, {"t": "Más donantes"}]
+        self.assertIsNone(K._abre_con(donar, "En los sistemas de consentimiento explícito, hay que inscribirse.".split()))
+
     def test_se_filma_mas_seguido_junto_a_cada_cambio(self):
         from tools.video import renderer as R
 
