@@ -596,3 +596,42 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .ar-16x9 .cs-comp:is(.cn-2, .cn-3):not(.cs-hist) li { padding-top: 1.6em; padding-bottom: 1.6em; }
 .ar-16x9 .cs-hist li > b, .ar-16x9 .cs-hist li.act > b { font-size: 4em; }
 .ar-16x9 .cs-hist li.falta > b { min-height: 1.2em; }
+
+/* ── la figura en grande: el esquema ocupa el escenario y la frase va debajo, de apoyo (lo dibuja escena.js) ──
+   Medidas en px: la escena no cambia de tamaño ni de sitio aunque el texto encoja, porque en el vídeo se mueve aparte. */
+.cs-stage.con-esc, .ar-16x9 .cs-stage.con-esc { --esc-alto: 480px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding-top: 0; }
+.ar-9x16 .cs-stage.con-esc { --esc-alto: 690px; }
+.ar-1x1 .cs-stage.con-esc { --esc-alto: 430px; }
+.con-esc .cs-esc { flex: none; width: 100%; max-width: none; margin: 0; }
+.con-esc .cs-kicker, .cs-esc .cs-comp-t { flex: none; height: 56px; margin: 0 0 14px; font-size: 32px; overflow: visible; }
+.con-esc .cs-kicker + .cs-esc .cs-comp-t { display: none; }
+.cs-esc .esc { position: relative; height: var(--esc-alto); }
+.cs-esc .esc svg { position: absolute; inset: 0; overflow: visible; }
+.esc-t { position: absolute; left: 0; top: 0; margin: 0; font-family: 'VF Playfair', serif; font-weight: 700; line-height: 1.12; color: var(--cs-ink); text-wrap: balance; }
+.esc-t.c { text-align: center; } .esc-t.d { text-align: right; }
+.esc-t.hub { font-family: 'VF Outfit', sans-serif; line-height: 1.14; }
+.esc-t.polo { font-family: 'VF Outfit', sans-serif; color: var(--cs-ink2); }
+.esc-n { font-family: 'VF Outfit', sans-serif; font-weight: 700; }
+.cs-voz { flex: 1 0 auto; display: flex; align-items: center; gap: 48px; padding-top: 26px; }
+.cs-voz .cs-kin { flex: 1; min-width: 0; margin: 0; text-align: center; text-wrap: balance; }
+.con-esc.con-dato .cs-voz .cs-kin { text-align: left; }
+.ar-16x9 .con-esc .cs-voz .cs-kin { font-size: 54px; line-height: 1.24; }
+.ar-9x16 .con-esc .cs-voz .cs-kin { font-size: 60px; } .ar-1x1 .con-esc .cs-voz .cs-kin { font-size: 48px; }
+.ar-16x9 .con-esc .cs-voz .cs-kin.xxl { font-size: 48px; } .ar-9x16 .con-esc .cs-voz .cs-kin.xxl { font-size: 54px; }
+.con-esc .cs-dato { flex: none; margin: 0; font-size: 130px; }
+.con-esc .cs-pages { flex: none; justify-content: center; margin: 14px 0 0; }
+.st-matiz .con-esc .cs-voz .cs-kin { padding-left: 0; border-left: 0; }  /* centrada, la raya del matiz quedaría suelta; lo dicen el rótulo y el color */
+.con-esc .cs-kin.tit { font-family: 'VF Playfair', serif; font-weight: 700; } .ar-16x9 .con-esc .cs-voz .cs-kin.tit { font-size: 70px; line-height: 1.12; }
+.cs-esc .cs-kicker { margin: 0 0 14px; }
+/* ── el emblema del momento: dibujo a un lado (o arriba, en vertical) y el texto al otro ── */
+.cs-stage.con-emb { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 30px; }
+.cs-emb { flex: none; } .cs-emb .esc { position: relative; width: 300px; height: 300px; margin-left: -20px; }
+.cs-emb .esc svg { position: absolute; inset: 0; overflow: visible; }
+.cs-lado { min-width: 0; }
+.ar-16x9 .cs-stage.con-emb { flex-direction: row; align-items: center; justify-content: flex-start; gap: 80px; }
+.ar-16x9 .cs-emb .esc { width: 440px; height: 440px; margin-left: -40px; } .ar-16x9 .cs-lado { flex: 1; }
+.ar-1x1 .cs-emb .esc { width: 220px; height: 220px; }
+.con-emb .cs-lado > :last-child { margin-bottom: 0; }
+.ar-16x9 .con-emb .cs-kin { font-size: 8.4em; } .ar-16x9 .con-emb .cs-kin.xl { font-size: 7.4em; } .ar-16x9 .con-emb .cs-kin.xxl { font-size: 6.8em; }
+.st-matiz .con-emb .cs-kin { padding-left: 0; border-left: 0; }
+.esc-t.hub small { display: block; margin-top: 0.2em; font-size: max(30px, 0.72em); font-weight: 400; color: var(--cs-ink2); }

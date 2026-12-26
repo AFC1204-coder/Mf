@@ -22,7 +22,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .frames import HEIGHT, WIDTH, State, comprobar_fotogramas, episode_pages, render_frames
+from .frames import HEIGHT, WIDTH, State, comprobar_fotogramas, episode_pages, find_chrome, render_frames
 from .scriptwriter import Episode
 from .text import split_sentences
 from .tts.base import TTSEngine, WordTiming
@@ -545,6 +545,87 @@ def _video_entries(
     return entries
 
 
+# ───────────────────────── escenas en movimiento ─────────────────────────
+
+@dataclass
+class Capa:
+    """Un dibujo ya filmado: su vídeo, dónde va, de cuándo a cuándo, y el fotograma entero con el que se despide."""
+
+    video: Path
+    x: int
+    y: int
+    inicio: float
+    fin: float
+    ultimo_corte: int
+    salida: Path
+
+
+FPS_CALMA = 15  # entre un cambio y el siguiente el dibujo solo respira: la mitad de fotogramas bastan
+CAMBIO_S = 0.75  # tras cada cambio, y al entrar, todos los fotogramas
+
+
+def _instantes(dura: float, sucesos: list[float]) -> list[tuple[float, int]]:
+    """Qué instantes se filman: (segundo, cuántos fotogramas del vídeo dura). Todos junto a un cambio; en calma, uno sí y uno no."""
+    n, k, out = max(1, round(dura * FPS)), 0, []
+    paso = FPS // FPS_CALMA
+    while k < n:
+        t = k / FPS
+        vivo = t < 1.4 or any(s - 0.04 <= t <= s + CAMBIO_S for s in sucesos)
+        d = 1 if vivo else min(paso, n - k)
+        out.append((t, d))
+        k += d
+    return out
+
+
+def _filmar_vivas(
+    vivas: list[Any], entradas: list[tuple[float, int]], total_s: float, style: RenderStyle, carpeta: Path, size: tuple[int, int], frames_dir: Path,
+) -> list[Capa]:
+    """Filma los dibujos (`compartir_frames.EscenaViva`) con los segundos reales de la locución.
+
+    Cada capa empieza cuando su sección ya ha entrado y acaba cuando empieza la siguiente: las transiciones mueven el fotograma entero."""
+    if not vivas:
+        return []
+    from .cdp import Viva, capture_vivas
+
+    carpeta.mkdir(parents=True, exist_ok=True)
+    pedidos: list[tuple[Any, float, float, Viva, list[int]]] = []
+    salidas: list[str] = []
+    for v in vivas:
+        a, b = v.estados[0], v.estados[-1]
+        entra, codigo = entradas[a]
+        inicio = entra + (0.0 if a == 0 else style.push_s if codigo == 2 else style.fade_scene_s)
+        inicio = round(inicio * FPS) / FPS
+        fin = entradas[b + 1][0] if b + 1 < len(entradas) else total_s
+        if fin - inicio < 0.3:
+            continue
+        segundos = [entradas[e][0] - inicio for e in v.estados]
+        n = len(pedidos)
+        html = carpeta / f"v{n:02d}.html"
+        html.write_text(v.pagina(segundos), encoding="utf-8")
+        marcas = _instantes(fin - inicio, segundos)
+        cuadros = carpeta / f"v{n:02d}"
+        cuadros.mkdir(exist_ok=True)
+        pedidos.append((v, inicio, fin, Viva(html, [t for t, _ in marcas], cuadros), [d for _, d in marcas]))
+        salidas.append(v.pagina(segundos, ahora=fin - inicio, estado=len(v.estados) - 1))
+    capture_vivas(find_chrome(), [p[3] for p in pedidos], *size, workers=max(1, min(4, os.cpu_count() or 2)))
+    pngs = render_frames(salidas, frames_dir, size=size, extra_deps=style.extra_deps)
+    capas = []
+    for (v, inicio, fin, filmada, duras), png in zip(pedidos, pngs):
+        fotos = [(filmada.carpeta / f"{k:05d}.jpg", d / FPS) for k, d in enumerate(duras)]
+        video = filmada.carpeta.with_suffix(".mp4")
+        res = subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(_write_concat(fotos, filmada.carpeta.with_suffix(".txt"))),
+             "-vf", f"scale=out_range=tv:out_color_matrix=bt601,format=yuv420p,fps={FPS}", "-t", f"{sum(duras) / FPS:.4f}",
+             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "8", str(video)],
+            capture_output=True, text=True,
+        )
+        if res.returncode != 0:
+            raise RuntimeError(f"ffmpeg falló al montar una escena en movimiento: {res.stderr.strip()[-400:]}")
+        shutil.rmtree(filmada.carpeta, ignore_errors=True)
+        capas.append(Capa(video, filmada.rect[0], filmada.rect[1], inicio, fin, v.estados[-1], png))
+    return capas
+
+
 # ───────────────────────── episodio ─────────────────────────
 
 def _chapters_file(chapters: list[tuple[str, float]], total_s: float, episode: Episode, out: Path) -> Path:
@@ -576,6 +657,7 @@ def render_episode(
     pages: tuple[list[State], list[str]] | None = None,
     thumb_page: str | None = None,
     tweens: dict[int, list[str]] | None = None,
+    vivas: list[Any] | None = None,
 ) -> RenderInfo:
     """Renderiza un episodio completo. Devuelve duración, capítulos (para la descripción) y voces usadas.
 
@@ -612,6 +694,9 @@ def render_episode(
         states, docs = pages if pages is not None else episode_pages(episode, photo)
         # Fotogramas intermedios (movimiento dentro de un esquema): índice del estado de llegada → sus HTML.
         tweens = tweens or {}
+        docs = list(docs)
+        for viva in vivas or []:
+            docs[viva.estados[0]] = viva.vacia
         docs_mov = [d for n in sorted(tweens) for d in tweens[n]]
         todos = render_frames(docs + docs_mov + ([thumb_page] if thumb_page else []), frames_dir, size=size, extra_deps=style.extra_deps)
         letra_min = comprobar_fotogramas(todos)  # lo que no se lee no se monta
@@ -666,6 +751,7 @@ def render_episode(
     states_prev: list[State] = []
     eventos: list[tuple[float, str]] = []  # (momento, tipo) de los efectos de sonido, si el estilo los pide
     movimientos: dict[int, list[Path]] = {}  # índice del corte → fotogramas intermedios que llevan a él
+    entradas_estado: list[tuple[float, int]] = []  # de cada estado: cuándo entra y con qué transición
     for n_estado, (st, png) in enumerate(zip(states, pngs)):
         scene = episode.scenes[st.scene_index]
         tm = timings[st.scene_index]
@@ -705,6 +791,17 @@ def render_episode(
         if n_estado in mov_pngs:
             movimientos[len(cuts)] = mov_pngs[n_estado]
         cuts.append((t, png, codigo))
+        entradas_estado.append((t, codigo))
+
+    # 3b · Lo que se mueve entre corte y corte: cada dibujo se filma aparte y va encima de sus fotogramas.
+    capas = _filmar_vivas(vivas or [], entradas_estado, total_s, style, work_dir / "vivas", size, frames_dir)
+    for capa in capas:
+        # Al irse, la transición parte del dibujo tal como estaba en ese instante, no de la imagen quieta.
+        k = capa.ultimo_corte + 1 + sum(1 for c in capas if c.ultimo_corte < capa.ultimo_corte)
+        cuts.insert(k, (max(cuts[k - 1][0], capa.fin - 0.02), capa.salida, 0))
+        movimientos = {(n + 1 if n >= k else n): v for n, v in movimientos.items()}
+    if capas:
+        log(f"      ✓ {len(capas)} escenas en movimiento ({sum(c.fin - c.inicio for c in capas):.0f} s)")
 
     blend_dir = work_dir / "fundidos"
     ext = _formato_montaje(work_dir, len(cuts), size)
@@ -744,6 +841,11 @@ def render_episode(
         fx = _pista_sfx(eventos, total_s, work_dir / "efectos.wav")
         entradas += ["-i", str(fx)]  # entrada 3: va antes que los subtítulos, que aquí no se queman
         audio_filter = audio_filter.replace("[a]", "[voz]") + ";[3:a]aresample=48000[fx];[voz][fx]amix=inputs=2:duration=first:normalize=0[a]"
+    for capa in capas:
+        n = entradas.count("-i")
+        entradas += ["-i", str(capa.video)]
+        video_filter += f";[{n}:v]setpts=PTS-STARTPTS+{capa.inicio:.4f}/TB[c{n}];[{ultimo}][c{n}]overlay={capa.x}:{capa.y}:eof_action=pass[w{n}]"
+        ultimo = f"w{n}"
     if style.burn_subs:
         subs_txt = _subtitle_track(chunks, total_s, work_dir / "subs")
         entradas += ["-f", "concat", "-safe", "0", "-i", str(subs_txt)]

@@ -69,12 +69,17 @@
     else { var caja = host.closest('.cs-sil'); if (caja) caja.remove(); root.dataset.diagrama = 'falta'; }
   }
 
-  document.querySelectorAll('[data-icon]').forEach(function (el) {
+  /* El trazo de un icono. «lu-…»: Lucide (iconos-lucide.js). Los demás, los 18 de la biblioteca de la app (lib/mapa.js). */
+  window.csIcono = function (nombre) {
     var iconos = (window.Mapa && window.Mapa.ICONOS) || {};
-    var nombre = el.getAttribute('data-icon') || '';
-    // «lu-…»: iconos de Lucide (iconos-lucide.js). Los demás, los 18 de la biblioteca de la app (lib/mapa.js).
-    var trazo = (nombre.indexOf('lu-') === 0 && (window.CS_LUCIDE || {})[nombre.slice(3)]) || iconos[nombre] || iconos.bombilla || '';
-    el.innerHTML = '<svg viewBox="0 0 24 24">' + trazo + '</svg>';
+    return (nombre.indexOf('lu-') === 0 && (window.CS_LUCIDE || {})[nombre.slice(3)]) || iconos[nombre] || iconos.bombilla || '';
+  };
+  /* Un rótulo escapado que puede saltar de línea tras una barra (como `_rotulo` en compartir_frames.py). */
+  window.csRotulo = function (t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/([\p{L}]{3}\/)(?=[\p{L}]{3})/gu, '$1<wbr>');
+  };
+  document.querySelectorAll('[data-icon]').forEach(function (el) {
+    el.innerHTML = '<svg viewBox="0 0 24 24">' + window.csIcono(el.getAttribute('data-icon') || '') + '</svg>';
   });
 
   /* Ningún texto del escenario por debajo de MIN_LETRA: si al encoger el conjunto un rótulo pasa de ahí, se queda
@@ -114,7 +119,7 @@
       alto -= 12; sil.style.height = alto + 'px';
     }
     // Con el esquema al lado, cede solo el texto: si encogiera todo, el esquema cambiaría de tamaño en cada página.
-    var kin = esc.classList.contains('con-comp') && document.body.classList.contains('ar-16x9') && esc.querySelector('.cs-kin');
+    var kin = (esc.classList.contains('con-esc') || (esc.classList.contains('con-comp') && document.body.classList.contains('ar-16x9'))) && esc.querySelector('.cs-kin');
     if (kin) {
       var em = parseFloat(getComputedStyle(kin).fontSize) / base, suelo = em * 0.7;
       while ((esc.scrollHeight > esc.clientHeight + 1 || esc.scrollWidth > esc.clientWidth + 1 || kin.scrollWidth > kin.clientWidth + 1) && em > suelo) { em -= 0.1; kin.style.fontSize = em + 'em'; }
@@ -227,6 +232,17 @@
   }
 
   function ajustar() {
+    var hueco = stage && stage.querySelector('.esc');
+    if (hueco && st.escena) {
+      window.__pinta = window.Escena.monta(hueco, st.escena);
+      window.__pinta(typeof st.escena.entra === 'number' ? 1e4 : 0);  // se encaja y se mide con el dibujo ya asentado
+      if (st.escena.ahora < 0) hueco.style.visibility = 'hidden';
+      // Lo que se filma: el dibujo y un margen para halos y entradas, sin tocar ni el rótulo de arriba ni el texto de debajo.
+      window.__recorte = function () {
+        var c = hueco.getBoundingClientRect(), m = stage.classList.contains('con-emb') ? 20 : 12, lado = m === 20 ? 20 : 70, x = Math.max(0, Math.floor(c.left - lado)), y = Math.floor(c.top - m);
+        return [x, y, 2 * Math.ceil((Math.min(document.body.clientWidth, c.right + lado) - x) / 2), 2 * Math.floor((c.height + 2 * m) / 2)];
+      };
+    }
     if (stage) {
       var r = encajar(stage);
       root.dataset.escala = String(r.escala);
@@ -241,6 +257,7 @@
       if (root.dataset.desborda === '1') rev.graves.unshift('desbordado: el contenido no cabe en el escenario');
       root.dataset.revision = JSON.stringify({ graves: rev.graves, letra: rev.letra, letraEn: rev.letraEn, reparto: repartir(), minimo: MIN_LETRA });
     }
+    if (window.__pinta && st.escena.ahora >= 0) window.__pinta(st.escena.ahora);
     root.dataset.listo = '1';
   }
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) {

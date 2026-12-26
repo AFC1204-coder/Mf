@@ -260,7 +260,12 @@ def _lint_lo_que_solo_se_ve(pieza, book: Book, src: dict[str, str]) -> list[Issu
     vistas = [(f"{pieza.key} · escena {i} ({s.kind})", s.view) for i, s in enumerate(pieza.scenes, start=1)]
     vistas.append((f"{pieza.key} · miniatura", pieza.portada))
     for donde, view in vistas:
+        # Los términos de una serie («…: tarea, tiempo, técnica y equipo.») son trozos de frase: valen solo si son, tal cual,
+        # los que el texto de esa misma escena enumera, y ese texto sí está comprobado palabra a palabra.
+        de_serie = {r for _, r in K.enumeracion(list(view.get("words") or []))} if (view.get("fig") or {}).get("patron") == "enumera" else set()
         for clave, texto in _textos_de_vista(view):
+            if clave == "t" and texto in de_serie:
+                continue
             if clave in _CLAVES_ROTULO or clave == "said":
                 if texto not in rotulos:
                     issues.append(Issue("error", donde, f"rótulo no declarado en compartir.ROTULOS ({clave}): {texto[:60]!r}"))

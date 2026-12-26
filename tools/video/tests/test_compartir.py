@@ -300,8 +300,11 @@ class PiezasTest(unittest.TestCase):
         self.assertEqual(estados[-1]["fig_on"], [0])  # «La respuesta rápida suele ser…»
         self.assertEqual(estados[-1]["fig_act"], 0)
         html, clase = CF._stage_frase(estados[-1], "")
-        self.assertEqual(clase, "con-comp")
-        self.assertIn('class="act', html)
+        self.assertEqual(clase, "con-comp con-esc")  # el dibujo, en grande; la frase, debajo
+        self.assertIn('<div class="esc"></div>', html)
+        dibujo = CF.datos_escena("c-frase", estados[-1])
+        self.assertEqual([x["t"] for x in dibujo["pieces"]], ["Respuesta rápida", "Pensar despacio"])
+        self.assertEqual(dibujo["ev"], [{"t": 0, "on": [0], "act": 0}])
         self.assertEqual(segunda.view["fig_on"], [0, 1])  # lo encendido se conserva, y «Pensar despacio…» abre el párrafo: se enciende con él
         self.assertEqual([i for i in L.lint_pieza(p, self.libro) if i.level == "error"], [])
 
@@ -345,18 +348,16 @@ class PiezasTest(unittest.TestCase):
         self.assertEqual(primera.view["shown"], 0)  # empieza con solo el título…
         self.assertEqual([b.patch for b in primera.beats], [{"shown": 1}, {"shown": 2}])  # …y entra una pieza cada vez
         self.assertTrue(all(b.at_s is not None for b in primera.beats))
-        vacio, _ = CF._stage_figura(CF.estados(primera)[0], "")
-        medio, _ = CF._stage_figura(CF.estados(primera)[1], "")
-        self.assertEqual(vacio.count("aun-no"), 2)
-        self.assertEqual(medio.count("aun-no"), 1)  # la que falta guarda su sitio: nada salta cuando entre
+        encendidas = [CF.datos_escena("c-figura", v)["ev"][0]["on"] for v in CF.estados(primera)]
+        self.assertEqual(encendidas, [[], [0], [0, 1]])
         # Un ciclo se cierra al final: lo último que se dibuja es la flecha que vuelve al principio.
         ciclo = {"l-1": [{"tipo": "diagrama", "plantilla": "ciclo", "titulo": "Un ciclo", "datos": {"nodos": [{"t": "Uno"}, {"t": "Dos"}, {"t": "Tres"}]}}]}
         libro = _libro(diagramas=ciclo)
         fig = [s for s in K.pieza_idea(libro, 0, breve=True).scenes if s.kind == "c-figura"]
         self.assertEqual(fig[0].view["patron"], "ciclo")
         self.assertEqual(fig[0].beats[-1].patch, {"vuelta": 1})
-        self.assertIn("abierto", CF._stage_figura(CF.estados(fig[0])[0], "")[0])
-        self.assertNotIn("abierto", CF._stage_figura(CF.estados(fig[0])[-1], "")[0])
+        # En el dibujo, el anillo se cierra (escena.js) cuando están todas.
+        self.assertEqual(CF.datos_escena("c-figura", CF.estados(fig[0])[-1])["ev"][0]["on"], [0, 1, 2])
 
     def test_los_iconos_dicen_el_tipo_de_momento_no_el_contenido(self):
         iconos_biblioteca = {"bombilla", "diana", "ojo", "balanza", "dado", "ciclo", "red", "reloj", "escudo", "brujula", "libro", "grupo", "grafico", "pregunta", "bandera", "lupa", "llave", "camino"}
@@ -365,7 +366,7 @@ class PiezasTest(unittest.TestCase):
         self.assertLessEqual(set(K.ICONOS), {"idea", "pregunta", "explica", "matiz", "practica", "caso", "respuesta", "credito", "pensar", "conexion", "nombres", "enumera", "ambitos", *K.PATRONES.values(), "silueta", "matriz", "espectro", "cifra", "iceberg", "ciclo", "radial", "cadena", "contraste"})
         p = self.plan.piezas[1]
         matiz = next(s for s in p.scenes if s.section == "Matiz")
-        self.assertIn('data-icon="escudo"', CF._stage_frase(CF.estados(matiz)[-1], "")[0])
+        self.assertEqual(CF.datos_escena("c-frase", CF.estados(matiz)[-1])["icono"], "escudo")
         self.assertEqual([i for i in L.lint_pieza(p, self.libro) if i.level == "error"], [])
 
     def test_la_idea_anade_el_parrafo_del_caso_si_la_leccion_lo_marca(self):
@@ -399,9 +400,8 @@ class PiezasTest(unittest.TestCase):
                 p = K.pieza_idea(self.libro, 0, breve=True)
                 piezas = next(s for s in p.scenes if s.kind == "c-figura").view["pieces"]
                 self.assertEqual([x.get("icon") for x in piezas], ["reloj", None])
-                html, _ = CF._stage_figura(next(s for s in p.scenes if s.kind == "c-figura" and s.view["mode"] == "pieza").view, "")
-                self.assertIn('data-icon="reloj"', html)
-                self.assertNotIn('data-icon="lupa"', html)
+                dibujo = CF.datos_escena("c-figura", next(s for s in p.scenes if s.kind == "c-figura" and s.view["mode"] == "pieza").view)
+                self.assertEqual([x.get("icon") for x in dibujo["pieces"]], ["reloj", None])
                 self.assertEqual([i for i in L.lint_pieza(p, self.libro) if i.level == "error"], [])
                 with mock.patch.dict("os.environ", {"ICONOS_PROPUESTOS": "1"}):  # la previsualización sí los enseña
                     self.assertEqual(K.iconos_de_piezas(recargar=True)[("l-1", "Pensar despacio")], "lupa")
@@ -409,10 +409,13 @@ class PiezasTest(unittest.TestCase):
                 K._iconos_cache = None
 
     def test_al_cambiar_de_pieza_los_paneles_se_mueven_no_saltan(self):
-        p = K.pieza_idea(self.libro, 0, breve=True)
+        # Los esquemas que siguen en paneles (una pirámide: sus niveles no los dibuja la escena).
+        piramide = {"l-1": [{"tipo": "diagrama", "plantilla": "piramide", "titulo": "Una pirámide", "datos": {"niveles": [{"t": "Cima", "d": "Lo escaso"}, {"t": "Base", "d": "Lo común"}]}}]}
+        p = K.pieza_idea(_libro(diagramas=piramide), 0, breve=True)
         estados, paginas = CF.pieza_pages(p)
         mov = CF.pieza_movimientos(p)
         llegadas = [n for n, st in enumerate(estados) if p.scenes[st.scene_index].kind == "c-figura" and st.view.get("mode") == "pieza"]
+        self.assertTrue(llegadas)
         self.assertEqual(sorted(mov), llegadas)  # un movimiento por cada pieza que se abre, y por nada más
         for n, docs in mov.items():
             self.assertEqual(len(docs), CF.PASOS_MOVIMIENTO)
@@ -421,6 +424,33 @@ class PiezasTest(unittest.TestCase):
             visible = docs[0].split('<main class="cs-stage cs-fantasma')[1].split("</main>", 1)[1]
             self.assertIn(paginas[n].split('<main class="cs-stage')[1].split("</main>")[0], visible)
         self.assertNotIn("cs-fantasma", paginas[0])  # los fotogramas normales no cambian
+
+    def test_cada_dibujo_se_filma_con_los_segundos_de_la_voz(self):
+        p = self.plan.piezas[1]
+        estados, _ = CF.pieza_pages(p, "16:9")
+        vivas = CF.pieza_vivas(p, "16:9")
+        self.assertTrue(vivas)
+        de = [e for v in vivas for e in v.estados]
+        self.assertEqual(de, sorted(set(de)))  # cada estado, en una escena como mucho, y en su orden
+        for v in vivas:
+            self.assertEqual(v.estados, list(range(v.estados[0], v.estados[-1] + 1)))
+            self.assertIn('"ahora": -1.0', v.vacia)  # con la transición entra el escenario sin el dibujo: se dibuja después
+        con_fig = next(v for v in vivas if v.datos["patron"] == "contraste")
+        doc = con_fig.pagina([0.5 * k for k in range(len(con_fig.estados))], ahora=2.0, estado=1)
+        self.assertIn('"entra": 0.0', doc)
+        self.assertIn('"ahora": 2.0', doc)
+        # Los dos párrafos que comparten esquema son una sola escena: el dibujo no vuelve a empezar.
+        explica = [n for n, st in enumerate(estados) if p.scenes[st.scene_index].section == "Explicación"]
+        self.assertTrue(any(set(explica) <= set(v.estados) for v in vivas))
+
+    def test_una_serie_del_texto_se_dibuja_con_sus_palabras(self):
+        serie = lambda t: [r for _, r in K.enumeracion(t.split())]  # noqa: E731
+        self.assertEqual(serie("Son cuatro: tarea (qué haces), tiempo (cuándo, y cuánto), técnica (cómo) y equipo (con quién)."), ["tarea", "tiempo", "técnica", "equipo"])
+        self.assertEqual(K.enumeracion("Hay tres fases: construir, medir y aprender.".split())[1], (4, "medir"))
+        self.assertEqual(serie("Hay dos: uno y otro."), [])  # con dos no hay serie
+        self.assertEqual(serie("Dijo esto: que la vida entera es una espera, que cansa y que acaba."), [])  # no son términos cortos
+        self.assertEqual(serie("Tarea, tiempo y equipo cambian."), [])  # sin dos puntos no se da por serie
+        self.assertEqual(serie("Primero, " + "muchas palabras " * 9 + "aquí. Segundo, otra cosa."), [])  # «Primero» y «Segundo» solos no dicen nada
 
     def test_el_cierre_retoma_el_gancho(self):
         for p in self.plan.piezas:
@@ -630,8 +660,9 @@ class PatronesTest(unittest.TestCase):
         self.assertEqual(figura[0].view["marco"]["polos"], ["Poco margen", "Mucho margen"])
         self.assertEqual(figura[0].view["marco"]["pos"], [0.1, 0.5, 0.9])
         cuerpo, _ = CF._stage_figura(figura[1].view, "")
-        self.assertIn("Poco margen", cuerpo)
-        self.assertIn("left:13.2%", cuerpo)
+        self.assertIn("Decide con prisa", cuerpo)
+        dibujo = CF.datos_escena("c-figura", figura[1].view)
+        self.assertEqual((dibujo["polos"], dibujo["pos"]), (["Poco margen", "Mucho margen"], [0.1, 0.5, 0.9]))
         self.assertEqual(figura[1].narration, "Apurado. Decide con prisa.")
 
     def test_la_fecha_y_la_cifra_son_literales(self):
@@ -646,8 +677,8 @@ class PatronesTest(unittest.TestCase):
         _, figura = self._figura("mapa")
         self.assertEqual(figura[0].view["patron"], "radial")
         for escena in figura:
-            cuerpo, _ = CF._stage_figura(escena.view, "")
-            self.assertIn("<b>Pensar despacio</b><span>lectura nuestra</span>", cuerpo)  # antes la silueta no lo enseñaba
+            dibujo = CF.datos_escena("c-figura", escena.view)
+            self.assertEqual((dibujo["centro"], dibujo["centro_sub"]), ("Pensar despacio", "lectura nuestra"))  # la apostilla dice de quién es la lectura
 
     def test_la_matriz_ensena_los_cuatro_cuadrantes_y_luego_situa_cada_uno(self):
         _, figura = self._figura("matriz")
@@ -871,13 +902,12 @@ class FotogramasTest(unittest.TestCase):
     def test_contraste_y_cadena_ensenan_la_estructura_y_abren_solo_la_pieza_activa(self):
         figura = [s for s in K.pieza_idea(self.libro, 0, breve=True).scenes if s.kind == "c-figura"]
         inicio, _ = CF._stage_figura(figura[0].view, "")
-        self.assertIn("p-contraste", inicio)
-        self.assertEqual(inicio.count('class="cs-pan visto'), 2)  # antes de explicar: los dos lados, solo con su título
-        self.assertNotIn("<li>", inicio)
+        self.assertEqual(len(CF.datos_escena("c-figura", figura[0].view)["pieces"]), 2)  # antes de explicar: los dos lados, solo con su título
+        self.assertNotIn("Cuesta", inicio)
         segunda, _ = CF._stage_figura(figura[2].view, "")
-        self.assertEqual(segunda.count('class="cs-pan on'), 1)
-        self.assertIn("<li>Cuesta</li>", segunda)  # el lado activo, entero y literal
-        self.assertNotIn("<li>Inmediata</li>", segunda)  # el ya visto queda en su título
+        self.assertEqual(CF.datos_escena("c-figura", figura[2].view)["ev"][0]["act"], 1)
+        self.assertIn("Cuesta", segunda)  # el lado activo, entero y literal
+        self.assertNotIn("Inmediata", segunda)  # el ya visto queda en su título
         self.assertNotIn("cs-dg", segunda)  # este patrón no necesita la silueta
 
     def test_aspectos(self):

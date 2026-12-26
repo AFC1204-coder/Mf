@@ -701,27 +701,72 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
     encendidas: list[int] = []
     nombradas: set[int] = set()
     for scene in explicacion:
-        if pagina < PAGINA:
-            corta = escena_frase(scene.section, scene.view["style"], scene.view["kicker"], scene.parts, tema_txt=scene.view.get("tema") or "", pause_after_s=scene.pause_after_s, pagina=pagina)
-            scene.view, scene.beats = corta.view, corta.beats
-        tokens = scene.view.get("words") or []
-        scene.view.update({"fig": fig, "fig_on": list(encendidas), "fig_act": -1})
-        # Una pieza ya encendida vuelve a destacarse cuando un párrafo posterior la nombra de nuevo: el esquema
-        # sigue a la voz durante toda la explicación, no solo la primera vez.
-        hallazgos = sorted((i, j) for j, p in enumerate(piezas) for i in [donde_nombra(str(p["t"]), tokens)] if i is not None)
-        nombradas |= {j for _, j in hallazgos}
-        for otros in (dicho_literal(completas, tokens), frases_que_cuentan(completas, tokens)):
-            ya = {j for _, j in hallazgos}
-            hallazgos += [(i, j) for i, j in otros if j not in ya]
-        hallazgos.sort()
-        for i, j in hallazgos:
-            if j not in encendidas:
-                encendidas.append(j)
-            cambio = {"fig_on": list(encendidas), "fig_act": j}
-            # Entra con la ráfaga de texto que contiene la palabra: un solo cambio en pantalla, no dos.
-            antes = [b for b in scene.beats if b.at_word is not None and b.at_word <= i]
-            (antes[-1].patch if antes else scene.view).update(cambio)
+        nombradas |= _seguir_figura(scene, fig, completas, encendidas, pagina)
     return len(nombradas) == len(piezas)  # contarla con otras palabras no basta para ahorrarse el recorrido
+
+
+def _que_nombra(completas: list[dict[str, Any]], tokens: list[str]) -> tuple[list[tuple[int, int]], set[int]]:
+    """Qué piezas del esquema cuenta el texto y en qué palabra, en orden; y cuáles de ellas, por su rótulo."""
+    hallazgos = sorted((i, j) for j, p in enumerate(completas) for i in [donde_nombra(str(p["t"]), tokens)] if i is not None)
+    por_rotulo = {j for _, j in hallazgos}
+    for otros in (dicho_literal(completas, tokens), frases_que_cuentan(completas, tokens)):
+        ya = {j for _, j in hallazgos}
+        hallazgos += [(i, j) for i, j in otros if j not in ya]
+    return sorted(hallazgos), por_rotulo
+
+
+def _repaginar(scene: Scene, pagina: int) -> int:
+    """Vuelve a partir el texto de la escena en páginas de `pagina` palabras, sin perder nada de su vista. Devuelve cuántas
+    palabras de la locución no salen en pantalla (la fórmula que ya dice el rótulo): las que van por delante del texto."""
+    salto = len(scene.narration.split()) - len(scene.view.get("words") or [])
+    saltadas = 0
+    while saltadas < len(scene.parts) and sum(T.n_words(p.text) for p in scene.parts[:saltadas]) < salto:
+        saltadas += 1
+    corta = escena_frase(scene.section, scene.view["style"], scene.view["kicker"], scene.parts, skip_parts=saltadas, tema_txt=scene.view.get("tema") or "", pause_after_s=scene.pause_after_s, pagina=pagina)
+    foto = scene.view.get("foto")
+    scene.view, scene.beats = corta.view, corta.beats
+    if foto:
+        scene.view["foto"] = foto
+    return salto
+
+
+def _seguir_figura(scene: Scene, fig: dict[str, Any], completas: list[dict[str, Any]], encendidas: list[int], pagina: int) -> set[int]:
+    """Pone el esquema en una escena de texto y enciende cada pieza cuando la voz la nombra. `encendidas` (las ya dichas
+    antes) se va completando. Devuelve las que se nombran por su rótulo.
+
+    Una pieza ya encendida vuelve a destacarse cuando un párrafo posterior la nombra de nuevo: el esquema sigue a la voz
+    durante toda la explicación, no solo la primera vez."""
+    salto = _repaginar(scene, pagina) if pagina < PAGINA else len(scene.narration.split()) - len(scene.view.get("words") or [])
+    hallazgos, por_rotulo = _que_nombra(completas, scene.view.get("words") or [])
+    scene.view.update({"fig": fig, "fig_on": list(encendidas), "fig_act": -1})
+    for i, j in hallazgos:
+        if j not in encendidas:
+            encendidas.append(j)
+        cambio = {"fig_on": list(encendidas), "fig_act": j}
+        # Entra con la ráfaga de texto que contiene la palabra: un solo cambio en pantalla, no dos.
+        antes = [b for b in scene.beats if b.at_word is not None and b.at_word <= salto + i]
+        (antes[-1].patch if antes else scene.view).update(cambio)
+    return por_rotulo
+
+
+def volver_a_la_figura(scenes: list[Scene], explicacion: list[Scene], figura: list[Scene]) -> None:
+    """El esquema vuelve en lo que viene después de explicarlo (la respuesta, el matiz, la práctica…) **si ese texto habla
+    de sus piezas** (de una, en la respuesta; de dos, en el resto): con todas ya dichas, se enciende la que se nombra.
+    Si no, no se fuerza: repetir el mismo dibujo sin que diga nada nuevo cansa."""
+    fig = next(({k: v for k, v in s.view["fig"].items() if k != "title"} for s in explicacion if (s.view.get("fig") or {}).get("title")), None)  # sin su título: arriba va el del momento («El matiz»)
+    if not fig or not figura:
+        return
+    completas = list(figura[0].view.get("pieces") or [])
+    rotulos = sum(T.n_words(str(x)) for x in [fig.get("title"), fig.get("centro"), *(fig.get("polos") or []), *(p["t"] for p in fig["pieces"])] if x)
+    for scene in scenes:
+        if scene.kind != "c-frase" or scene.view.get("fig") or scene.view.get("foto") or scene.section not in VUELVE_EN:
+            continue
+        nombra = {j for _, j in _que_nombra(completas, scene.view.get("words") or [])[0]}
+        if len(nombra) >= (1 if scene.section in ("Ampliación", "Respuesta") else 2):
+            _seguir_figura(scene, fig, completas, list(range(len(completas))), max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos)))
+
+
+VUELVE_EN = ("Ampliación", "Respuesta", "Conexiones", "Matiz", "Práctica")  # ni la pregunta (sería una pista) ni lo que va antes de explicar
 
 
 CONEXION_PALABRAS = (12, 160)  # el campo va entero o no va: su salvedad («es lectura nuestra…») suele estar al final
@@ -1794,9 +1839,8 @@ def enumeracion(tokens: list[str]) -> list[tuple[int, str]]:
     if 2 <= len(puntos) <= 6:
         fines = puntos[1:] + [len(tokens)]
         rotulos = [_rotulo_punto(tokens, i, fin) if not tokens[i].endswith(":") else "" for i, fin in zip(puntos, fines)]
-        if sum(T.n_words(r) for r in rotulos) > ENUMERA_TOTAL or not all(rotulos):
-            rotulos = [tokens[i].rstrip(",:") for i in puntos]  # con algún arranque largo, todos por su ordinal: «Primero», «Segundo»…
-        return list(zip(puntos, rotulos))
+        if all(rotulos) and sum(T.n_words(r) for r in rotulos) <= ENUMERA_TOTAL:
+            return list(zip(puntos, rotulos))  # con algún arranque largo solo quedaría «Primero», «Segundo»…: un dibujo que no dice nada
     puntos = []
     for i, tok in enumerate(tokens):
         m = _NUMERAL.match(tok)
@@ -1808,6 +1852,53 @@ def enumeracion(tokens: list[str]) -> list[tuple[int, str]]:
         rotulos = [re.sub(r"\s+[yo]$", "", r) for r in rotulos]  # «…, y (5) …»: la conjunción es del enlace, no del punto
         if all(rotulos) and sum(T.n_words(r) for r in rotulos) <= ENUMERA_TOTAL:
             return list(zip(puntos, rotulos))
+    return _lista_tras_dos_puntos(tokens)
+
+
+SERIE_ROTULO = 4  # palabras, como mucho, de cada término de una serie
+
+
+def _lista_tras_dos_puntos(tokens: list[str]) -> list[tuple[int, str]]:
+    """Una serie corta escrita como tal: «…: tarea (qué haces), tiempo (cuándo), técnica (cómo) y equipo (con quién).»
+    → sus términos, literales y sin la aclaración entre paréntesis. Exige dos puntos delante, de tres a seis términos de
+    pocas palabras, comas entre ellos, conjunción antes del último y que la frase acabe ahí."""
+    for i, tok in enumerate(tokens[:-3]):
+        if not tok.endswith(":"):
+            continue
+        puntos: list[int] = []
+        rotulos: list[str] = []
+        actual: list[str] = []
+        ini, hondo, conj, bien = i + 1, 0, False, False
+        for j in range(i + 1, len(tokens)):
+            t = tokens[j]
+            if not hondo and t in ("y", "e", "o", "u") and (actual or puntos):
+                if conj:
+                    break  # dos conjunciones: no se sabe dónde acaba cada término
+                conj = True
+                if actual:
+                    puntos.append(ini)
+                    rotulos.append(" ".join(actual))
+                actual, ini = [], j + 1
+                continue
+            abre = hondo == 0 and t.startswith("(")
+            if hondo == 0 and not abre:
+                actual.append(t.rstrip(",.;"))
+            hondo = max(0, hondo + t.count("(") - t.count(")"))
+            if hondo:
+                continue
+            if t[-1:] in ".;":
+                puntos.append(ini)
+                rotulos.append(" ".join(actual))
+                bien = True
+                break
+            if t[-1:] in ":?!…—" or (conj and t.endswith(",")):
+                break
+            if t.endswith(","):
+                puntos.append(ini)
+                rotulos.append(" ".join(actual))
+                actual, ini = [], j + 1
+        if bien and conj and 3 <= len(puntos) <= 6 and all(1 <= T.n_words(r) <= SERIE_ROTULO and not re.search(r"[(){}«»\"—]", r) for r in rotulos):
+            return list(zip(puntos, rotulos))
     return []
 
 
@@ -1816,15 +1907,7 @@ def _con_lista(scene: Scene, puntos: list[tuple[int, str]], patron: str, todas: 
     (o están todos encendidos desde el principio, con `todas`). La página de texto se acorta para que quepan."""
     rotulos = sum(T.n_words(r) for _, r in puntos)
     pagina = max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos))
-    salto = len(scene.narration.split()) - len(scene.view.get("words") or [])
-    saltadas = 0
-    while saltadas < len(scene.parts) and sum(T.n_words(p.text) for p in scene.parts[:saltadas]) < salto:
-        saltadas += 1
-    corta = escena_frase(scene.section, scene.view["style"], scene.view["kicker"], scene.parts, skip_parts=saltadas, tema_txt=scene.view.get("tema") or "", pause_after_s=scene.pause_after_s, pagina=pagina)
-    foto = scene.view.get("foto")
-    scene.view, scene.beats = corta.view, corta.beats
-    if foto:
-        scene.view["foto"] = foto
+    salto = _repaginar(scene, pagina)
     fig = {"pieces": [{"t": r, "tone": "info"} for _, r in puntos], "patron": patron}
     scene.view.update({"fig": fig, "fig_on": list(range(len(puntos))) if todas else [], "fig_act": -1})
     if todas:
@@ -1976,6 +2059,7 @@ def pieza_fondo(book: Book, index: int, breve: bool = False) -> Pieza | None:
         enumerar(escena)
         scenes.append(con_ambitos(escena, lesson))
     scenes += escenas_comprueba_otra(lesson, q0)  # antes de irse, otra vez: ¿qué queda?
+    volver_a_la_figura(scenes, explicacion, figura)
     if FONDO_V2:
         repaso = escena_repaso(figura)
         if repaso:

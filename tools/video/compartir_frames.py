@@ -10,8 +10,9 @@ from __future__ import annotations
 import html
 import json
 import re
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from . import compartir as K
 from . import text as T
@@ -43,7 +44,7 @@ def dato_de_pagina(palabras: list[str], a: int, b: int) -> tuple[int, str] | Non
             hay.append((i, m.group(1) + (f" {unidad}" if unidad in ("%", "€", "$") else "")))  # «40 %»: el signo va con su número
     return hay[0] if len(hay) == 1 else None
 
-DEPENDENCIAS = [ASSETS / "compartir.css", ASSETS / "compartir.js", ASSETS / "iconos-lucide.js"]
+DEPENDENCIAS = [ASSETS / "compartir.css", ASSETS / "compartir.js", ASSETS / "iconos-lucide.js", ASSETS / "escena.js"]
 
 
 def _e(v: Any) -> str:
@@ -147,35 +148,82 @@ def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
         talla = " xxl" if n > 21 else " xl" if n > 11 else " l"
         if not (v.get("fig") or {}).get("title"):  # unos nombres sueltos no dicen qué momento es: lo dice el rótulo
             comp = _kicker(rotulo, icono=str(v.get("style") or "")) + comp
-        return comp + grande + f'<p class="cs-kin{talla}">{trozos}</p>' + puntos, "con-comp" + (" con-dato" if grande else "")
+        return comp + f'<div class="cs-voz">{grande}<p class="cs-kin{talla}">{trozos}</p></div>' + puntos, "con-comp con-esc" + (" con-dato" if grande else "")
     foto = _foto(v)
+    if not foto and K.ICONOS.get(str(v.get("style") or "")):
+        texto = f'<div class="cs-lado">{_kicker(rotulo, tema=bool(v.get("tema")))}{grande}<p class="cs-kin{talla}">{trozos}</p>{puntos}</div>'
+        return f'<div class="cs-emb"><div class="esc"></div></div>{texto}', "con-emb" + (" con-dato" if grande else "")
     cuerpo = foto + _kicker(rotulo, tema=bool(v.get("tema")), icono=str(v.get("style") or "")) + grande + f'<p class="cs-kin{talla}">{trozos}</p>' + puntos
     return cuerpo, ("con-foto" if foto else "solo" if visto == 0 else "") + (" con-dato" if grande else "")
 
 
 def _companero(v: dict[str, Any]) -> str:
-    """El esquema de la lección junto a la explicación: sus rótulos, y encendidos los que la voz ya ha nombrado."""
+    """El esquema de la lección en grande, sobre la explicación: ocupa el escenario y la frase va debajo. Aquí solo va su
+    título y su hueco; el dibujo lo hace `assets/escena.js` con lo que da `datos_escena`."""
     fig = v.get("fig") or {}
-    piezas = fig.get("pieces") or []
-    if not piezas:
+    if not fig.get("pieces"):
         return ""
-    on = set(v.get("fig_on") or [])
-    act = int(v.get("fig_act") if v.get("fig_act") is not None else -1)
-    def chip(j: int, p: dict[str, Any]) -> str:
-        estado = "act" if j == act else "on" if j in on else ""
-        return f'<li class="{estado} tn-{_e(p.get("tone") or "a")}">{_insignia(p, j)}<b>{_rotulo(p.get("t"))}</b></li>'
-
     patron = str(fig.get("patron") or "")
-    chips = "".join(chip(j, p) for j, p in enumerate(piezas))
-    antes = ""
-    if fig.get("centro"):
-        antes = f'<div class="cs-comp-hub">{_e(fig.get("centro"))}</div>'
-    if fig.get("polos"):
-        antes = f'<div class="cs-comp-polos"><span>{_e(fig["polos"][0])}</span><span>{_e(fig["polos"][1])}</span></div>'
     marca = f'<span class="cs-kic" data-icon="{_e(K.ICONOS.get(patron, ""))}"></span>' if K.ICONOS.get(patron) else ""
     cabecera = fig.get("title") or fig.get("kicker")  # el título del esquema o, en una lista sin esquema, su rótulo fijo
     titulo = f'<div class="cs-comp-t{" con-ic" if marca else ""}">{marca}<span>{_rotulo(cabecera)}</span></div>' if cabecera else ""
-    return f'<div class="cs-comp cp-{_e(patron)} cn-{len(piezas)}">{titulo}{antes}<ol>{chips}</ol></div>'
+    return f'<div class="cs-comp cs-esc cp-{_e(patron)}">{titulo}<div class="esc"></div></div>'
+
+
+def _suceso(kind: str, v: dict[str, Any]) -> dict[str, Any]:
+    """Qué está encendido en el dibujo en un estado: las piezas ya dichas (`on`) y la que se está diciendo (`act`)."""
+    if kind == "c-figura":
+        n = len(v.get("pieces") or [])
+        if v.get("mode") == "pieza":
+            j = int(v.get("active") if v.get("active") is not None else -1)
+            return {"on": list(range(j + 1)), "act": j}
+        visto = n if v.get("mode") == "pie" or v.get("shown") is None else int(v["shown"])
+        return {"on": list(range(visto)), "act": visto - 1 if visto < n else -1}
+    if v.get("fig"):
+        act = v.get("fig_act")
+        return {"on": sorted(v.get("fig_on") or []), "act": int(act) if act is not None else -1}
+    # El emblema marca el paso: su anillo se completa frase a frase.
+    paginas = v.get("pages") or [[0, 0]]
+    pi = min(int(v.get("page") or 0), len(paginas) - 1)
+    return {"on": list(range(pi + 1)), "act": pi}
+
+
+def datos_escena(kind: str, v: dict[str, Any]) -> dict[str, Any] | None:
+    """Lo que `escena.js` necesita para dibujar la escena: sus rótulos literales y qué pieza está encendida. None si no lleva dibujo.
+
+    Tal cual es una imagen quieta: el estado de `v`, ya asentado. `pieza_vivas` le pone los sucesos con su segundo y se filma."""
+    if kind == "c-figura":
+        if not en_escena(v):
+            return None
+        marco = v.get("marco") or {}
+        fig = {"pieces": v.get("pieces"), "patron": v.get("patron"), **{k: marco.get(k) for k in ("centro", "centro_sub", "polos", "pos")}}
+    elif kind == "c-frase" and not v.get("historia"):
+        fig = v.get("fig") or {}
+        icono = K.ICONOS.get(str(v.get("style") or ""))
+        if not fig.get("pieces") and icono and not _foto(v):
+            return {"patron": "emblema", "pieces": [], "icono": icono, "pasos": len(v.get("pages") or [0]), "ev": [{"t": 0, **_suceso(kind, v)}]}
+    else:
+        return None
+    if not fig.get("pieces"):
+        return None
+    patron = str(fig.get("patron") or "")
+    piezas = []
+    for p in fig["pieces"]:
+        q = {k: p[k] for k in ("t", "tone", "icon") if p.get(k)}
+        if patron == "nombres":
+            q.pop("icon", None)
+            q["ini"] = "".join(iniciales(str(p.get("t")))[:1])
+        piezas.append(q)
+    return {"patron": patron, "pieces": piezas, "ev": [{"t": 0, **_suceso(kind, v)}], **{k: fig[k] for k in ("centro", "centro_sub", "polos", "pos") if fig.get(k)}}
+
+
+SIN_ESCENA = ("piramide", "embudo", "iceberg", "matriz")  # su forma (niveles, línea de flotación, ejes) dice algo que la escena no dibuja
+
+
+def en_escena(v: dict[str, Any]) -> bool:
+    """¿El recorrido de este esquema se dibuja como escena? Si no, sigue en sus paneles."""
+    plantilla = str((v.get("spec") or {}).get("plantilla") or "")
+    return v.get("patron") in ("contraste", "cadena", "ciclo", "radial", "espectro", "cifra") and plantilla not in SIN_ESCENA and 2 <= len(v.get("pieces") or []) <= 7
 
 
 def _stage_pausa(v: dict[str, Any], tag: str) -> tuple[str, str]:
@@ -359,6 +407,21 @@ def _stage_figura(v: dict[str, Any], tag: str) -> tuple[str, str]:
     patron = v.get("patron")
     titulo = f'<h2 class="cs-fig-title">{_e(v.get("title"))}</h2>' if v.get("title") else ""
     pie = f'<p class="cs-pie">{_e(v.get("pie"))}</p>' if modo == "pie" else ""
+    if en_escena(v):
+        # El dibujo, en grande, y debajo lo que la voz está diciendo de la pieza encendida.
+        pz = v.get("pieces") or []
+        j = int(v.get("active") if v.get("active") is not None else -1)
+        if modo == "pieza" and 0 <= j < len(pz):
+            lineas = [str(x) for x in [pz[j].get("d"), *(pz[j].get("items") or [])] if x]
+        else:
+            lineas = [str(v.get("pie") or "")] if modo == "pie" else [str(v.get("title") or "")]
+        n = sum(T.n_words(x) for x in lineas)
+        texto = "".join(f'<span class="ln">{_e(x)}</span>' for x in lineas if x)
+        clase = "tit" if modo == "titulo" else "xxl" if n > 21 else "xl"
+        return (
+            f'<div class="cs-comp cs-esc">{_kicker(v.get("kicker"), icono=str(patron or ""))}<div class="esc"></div></div><div class="cs-voz"><p class="cs-kin {clase}">{texto}</p></div>',
+            f"m-{modo} con-comp con-esc",
+        )
     if patron in LISTAS:
         # Mientras se recorre, el título de la figura ya se ha visto: el sitio es para la pieza.
         entero = " con-entero" if modo == "pie" and K.figura_entera(v) else ""
@@ -570,11 +633,13 @@ def _carril(pieza: K.Pieza, escena: int) -> str:
 def frame_html(
     pieza: K.Pieza, kind: str, view: dict[str, Any], aspecto: str = "9:16", motivo: int = 0,
     desde: dict[str, Any] | None = None, tween: float | None = None, escena: int | None = None,
+    dibujo: dict[str, Any] | None = None,
 ) -> str:
     """HTML completo de un fotograma. Sin red: todo se carga del repositorio.
 
     Con `desde` y `tween` es un fotograma **intermedio**: el estado `view`, con sus paneles a medio camino entre
-    donde estaban en `desde` y donde van (ver `mover` en compartir.js). El texto es siempre el de `view`."""
+    donde estaban en `desde` y donde van (ver `mover` en compartir.js). El texto es siempre el de `view`.
+    `dibujo` sustituye los datos de la escena dibujada (ver `pieza_vivas`)."""
     stage_fn = STAGES.get(kind)
     if stage_fn is None:
         raise ValueError(f"Plantilla de escena desconocida: {kind!r}")
@@ -592,6 +657,7 @@ def frame_html(
         "n": view.get("n"),
         "active": view.get("active"),
         "shown": view.get("shown"),
+        "escena": dibujo or datos_escena(kind, view),
     }
     libro = K.titulo_corto(pieza.book_title)
     pie = ""
@@ -616,6 +682,7 @@ def frame_html(
 <script src="{(REPO_ROOT / 'lib' / 'diagram.js').as_uri()}"></script>
 <script src="{(REPO_ROOT / 'lib' / 'mapa.js').as_uri()}"></script>
 <script src="{(ASSETS / 'iconos-lucide.js').as_uri()}"></script>
+<script src="{(ASSETS / 'escena.js').as_uri()}"></script>
 <script src="{(ASSETS / 'compartir.js').as_uri()}"></script>
 </body></html>
 """
@@ -647,7 +714,7 @@ def pieza_movimientos(pieza: K.Pieza, aspecto: str = "9:16", motivo: int = 0) ->
     for n in range(1, len(estados)):
         a, b = estados[n - 1], estados[n]
         ka, kb = pieza.scenes[a.scene_index].kind, pieza.scenes[b.scene_index].kind
-        if ka != "c-figura" or kb != "c-figura" or b.view.get("patron") not in LISTAS:
+        if en_escena(b.view) or ka != "c-figura" or kb != "c-figura" or b.view.get("patron") not in LISTAS:
             continue
         if b.view.get("mode") != "pieza" or a.view.get("title") != b.view.get("title"):
             continue
@@ -655,6 +722,58 @@ def pieza_movimientos(pieza: K.Pieza, aspecto: str = "9:16", motivo: int = 0) ->
             continue  # la estructura aún se está construyendo
         out[n] = [frame_html(pieza, kb, b.view, aspecto, motivo, desde=a.view, tween=(k + 1) / (PASOS_MOVIMIENTO + 1), escena=b.scene_index) for k in range(PASOS_MOVIMIENTO)]
     return out
+
+
+@dataclass
+class EscenaViva:
+    """Un dibujo que se mueve mientras dura: estados seguidos que enseñan la misma escena y solo cambian lo encendido.
+
+    `renderer` sabe en qué segundo entra cada estado; con eso pide la página que se filma (`pagina`)."""
+
+    estados: list[int]  # índices de los estados, en orden
+    vacia: str  # el primer estado sin el dibujo: es lo que entra con la transición, y sobre ello se dibuja
+    datos: dict[str, Any]
+    sucesos: list[dict[str, Any]]  # uno por estado
+    _html: Callable[[dict[str, Any], int], str]
+
+    def pagina(self, segundos: list[float], ahora: float = 0.0, estado: int = 0) -> str:
+        """La página con cada suceso en su segundo (desde que empieza a filmarse), pintada en `ahora`."""
+        ev = [{"t": -9.0, "on": [], "act": -1}]
+        for t, s in zip(segundos, self.sucesos):
+            if {k: ev[-1][k] for k in s} != s:
+                ev.append({"t": round(max(t, 0.35), 3), **s})
+        return self._html({**self.datos, "ev": ev, "entra": 0.0, "ahora": round(ahora, 3)}, estado)
+
+
+def pieza_vivas(pieza: K.Pieza, aspecto: str = "9:16", motivo: int = 0) -> list[EscenaViva]:
+    """Las escenas dibujadas de la pieza, agrupando los estados seguidos que comparten dibujo (varios párrafos con el mismo esquema)."""
+    estados: list[State] = []
+    for i, scene in enumerate(pieza.scenes):
+        estados += scene_states(scene, i)
+    vivas: list[EscenaViva] = []
+    clave_antes = None
+    for n, st in enumerate(estados):
+        scene = pieza.scenes[st.scene_index]
+        datos = datos_escena(scene.kind, st.view)
+        if not datos:
+            clave_antes = None
+            continue
+        suceso = _suceso(scene.kind, st.view)
+        fijo = {k: v for k, v in datos.items() if k != "ev"}
+        # Con otro rótulo o en otra sección el fotograma entero entra empujando: es otra escena.
+        clave = json.dumps([scene.section, scene.kind, st.view.get("kicker"), st.view.get("tema"), fijo], ensure_ascii=False, sort_keys=True)
+        if clave == clave_antes and fijo["patron"] != "emblema" or (clave == clave_antes and vivas and estados[vivas[-1].estados[-1]].scene_index == st.scene_index):
+            vivas[-1].estados.append(n)
+            vivas[-1].sucesos.append(suceso)
+            continue
+        clave_antes = clave
+
+        def pagina(d: dict[str, Any], k: int, _n: int = n) -> str:
+            e = estados[_n + k]
+            return frame_html(pieza, pieza.scenes[e.scene_index].kind, e.view, aspecto, motivo, escena=e.scene_index, dibujo=d)
+
+        vivas.append(EscenaViva([n], pagina({**datos, "entra": 0.0, "ahora": -1.0}, 0), fijo, [suceso], pagina))
+    return vivas
 
 
 def portada_html(pieza: K.Pieza, aspecto: str = "9:16", motivo: int = 0) -> str:

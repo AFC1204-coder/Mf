@@ -318,7 +318,7 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
         "ajustes_voz": [os.getenv("EDGE_RATE", ""), os.getenv("EDGE_PITCH", "")],
         "fotogramas": _assets_stamp(CF.dependencias()),
         "aspecto": args.aspecto,
-        "montaje": 9,  # 7: las frases de una a tres palabras se dicen tras una frase de apoyo en español · 4: el esquema se dibuja y el texto entra con barrido · sube cuando cambia cómo se monta (2: se recorta el silencio final de cada locución · 3: empuje entre secciones)
+        "montaje": 10,  # 10: los dibujos se filman y van encima de los fotogramas · 7: las frases de una a tres palabras se dicen tras una frase de apoyo en español · 4: el esquema se dibuja y el texto entra con barrido · sube cuando cambia cómo se monta (2: se recorta el silencio final de cada locución · 3: empuje entre secciones)
         "motivo": motivo,
     }
     if getattr(args, "sonidos", True):
@@ -342,6 +342,7 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
     info = render_episode(
         p, tts, work, video, voice=args.voice, log=print, style=estilo,
         pages=CF.pieza_pages(p, args.aspecto, motivo), thumb_page=CF.portada_html(p, args.aspecto, motivo), tweens=CF.pieza_movimientos(p, args.aspecto, motivo),
+        vivas=CF.pieza_vivas(p, args.aspecto, motivo),
     )
     (p_dir / "publicacion.txt").write_text(K.texto_publicacion(p, info.duration_s), encoding="utf-8")
     estado_path.write_text(
