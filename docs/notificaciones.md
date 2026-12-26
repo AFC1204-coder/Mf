@@ -18,7 +18,8 @@ Un aviso al día, a la hora que elijas, **solo si la sesión de hoy no está hec
 
 - Un aviso al día como máximo; a la hora elegida (hasta 6 h tarde si falla el cron, después no).
 - El día acaba a las 04:00 (como en toda la app): un aviso a la 01:00 pertenece al día anterior.
-- No se envía si hay un `sesion_cerrada` hoy en `eventos`.
+- No se envía si hoy ya hay una lección leída o una sesión cerrada en `eventos` (EVENTOS_HECHO en `logica.js`).
+- Un aviso cuenta como respondido si se toca o si la app se usa después (EVENTOS_USO). El toque abre la lección anunciada.
 - Tras 3 avisos sin sesión ese día pasa a semanal y **lo dice una vez** en el propio aviso; vuelve a diario cuando haces una sesión.
 - El texto es la idea de la lección que toca (la calcula la app) y su título. Sin racha, pérdidas ni urgencia.
 - Si el móvil ya no acepta el push (404/410), la suscripción se desactiva sola.

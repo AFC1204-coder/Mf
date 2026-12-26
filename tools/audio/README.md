@@ -19,3 +19,17 @@ Salida en `tools/audio/output/<libro>/`:
 - `01_<uuid>.mp3`, `02_<uuid>.mp3`, …
 - `audiolibro.m3u` (lista de reproducción ordenada)
 - `manifest.json` (duración, tamaño en bytes, motor y voz por lección)
+
+## Audios de la app: qué falta y cómo renovarlo
+
+La app usa los MP3 que figuran en `datos/audios.json`. Si el texto de una lección cambia, su audio deja de sonar y se lee con la voz del dispositivo hasta grabarlo de nuevo.
+
+```bash
+node tools/audio/estado.js                              # cuántas lecciones no tienen audio o lo tienen antiguo
+node tools/audio/estado.js --exportar pendientes.json   # sus textos
+python tools/audio/grabar.py pendientes.json carpeta    # los graba (necesita edge-tts); si se corta, repetirlo sigue donde iba
+# subir los MP3 de la carpeta al almacenamiento público (R2), a la raíz y sin cambiar los nombres
+node tools/audio/estado.js --indice carpeta             # anota en datos/audios.json solo los que ya están subidos
+```
+
+Después, subir el número de `CACHE_NAME` en `sw.js` y publicar.

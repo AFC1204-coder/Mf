@@ -59,15 +59,25 @@ export function debeAvisar({ ahora, hora, frecuencia = 'diaria', ultimoAvisoDia 
   return { ok: true, motivo: 'toca' };
 }
 
+/** Qué cuenta como haber usado la app: abrirla, leer o cerrar una sesión. Antes solo contaba cerrar una sesión, algo que
+ *  casi nunca se hace, y todos los avisos salían como ignorados aunque la app se abriera después. */
+export const EVENTOS_USO = ['app_abierta', 'leccion_leida', 'sesion_cerrada'];
+/** Qué cuenta como tener hecho lo de hoy (y entonces no se avisa). */
+export const EVENTOS_HECHO = ['leccion_leida', 'sesion_cerrada'];
+
 /**
- * Evalúa un aviso ya pasado. `sesiones` son los instantes (ISO) de los `sesion_cerrada`
- * del día lógico del aviso. respondido = hubo sesión ese día; en2h = la hubo en < 2 h.
+ * Evalúa un aviso ya pasado. `usos` son los instantes (ISO) de los EVENTOS_USO del día lógico del aviso y `abierto`, si se
+ * tocó. respondido = se tocó o se usó la app después; en2h = eso ocurrió en menos de 2 h.
  */
-export function evaluarAviso({ enviado, sesiones = [] }) {
+export function evaluarAviso({ enviado, usos = [], abierto = null }) {
   const t0 = new Date(enviado).getTime();
-  const respondido = sesiones.length > 0;
-  const en2h = sesiones.some(s => { const d = new Date(s).getTime() - t0; return d >= 0 && d <= 2 * 3600 * 1000; });
-  return { respondido, en2h };
+  const despues = [...usos, ...(abierto ? [abierto] : [])].map(s => new Date(s).getTime() - t0).filter(d => d >= 0);
+  return { respondido: despues.length > 0, en2h: despues.some(d => d <= 2 * 3600 * 1000) };
+}
+
+/** A dónde lleva el toque: a la lección anunciada si se conoce. */
+export function urlAviso(avisoId, leccion) {
+  return `/Mf/?aviso=${avisoId}` + (leccion && leccion.id && leccion.libro_id ? `#leccion/${leccion.libro_id}/${leccion.id}` : '');
 }
 
 /** Contador de avisos sin respuesta y frecuencia tras evaluar un aviso. */

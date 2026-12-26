@@ -83,6 +83,7 @@ const msgTimer = setInterval(() => {
 ═══════════════════════════════════════════ */
 let libros=[], lecs=[], preg=[], prog=[], revisiones=[];
 let audiosIdx=null;   // datos/audios.json: qué lecciones tienen el audio grabado (lib/audio.js)
+let titulosEs={};      // datos/titulos-es.json: título publicado en español de los libros guardados en inglés (lib/buscador.js)
 let videosIdx=null;   // datos/videos.json: qué lección y qué libro tienen vídeo (lib/video.js)
 let libroActual=null, lecActual=null;
 let ejeActivo=null, subEjeActivo=null, searchQ='', lecFilter='all';
@@ -294,12 +295,18 @@ const getUltima  = () => LS.get(ULTIMA_K,null);
    Cada campo lleva su marca de tiempo; al sincronizar gana el más reciente.
 ═══════════════════════════════════════════ */
 const ESTADO_META_K = 'scs2_estado_ts';
+const MARCAS_K = 'scs2_marcas', COLA_K = 'scs2_cola';
+let estadoCampos = Estado.CAMPOS;       // sin las columnas nuevas en la base, se queda en los de siempre y lo demás vive en el dispositivo
+const ESTADO_BASE = ['ultima', 'ultimos', 'hilo'];
 let estadoPend = new Set(), estadoTimer = null, estadoUltimaSync = 0;
 const estadoMeta = () => LS.get(ESTADO_META_K, {});
 function estadoMarcar(campo){ const m = estadoMeta(); m[campo] = Date.now(); LS.set(ESTADO_META_K, m); }
 function estadoLocal(){
   const m = estadoMeta(), ul = LS.get(ULTIMOS_K, []), h = LS.get(HILO_K, null);
+  const mk = LS.get(MARCAS_K, {}), co = LS.get(COLA_K, []);
   return {
+    marcas: { libros: mk, ts: m.marcas || Estado.marcaInicial(Object.keys(mk).length > 0) },
+    cola: { ids: co, ts: m.cola || Estado.marcaInicial(co.length > 0) },
     ultima: getUltima(),
     ultimos: { ids: ul, ts: m.ultimos || Estado.marcaInicial(ul.length > 0) },
     hilo: { datos: h, ts: m.hilo || Estado.marcaInicial(!!h) },
@@ -310,9 +317,12 @@ function estadoAplicar(campo, v){
   if (campo === 'ultima') LS.set(ULTIMA_K, v);
   else if (campo === 'ultimos') { LS.set(ULTIMOS_K, Estado.normalizarUltimos(v.ids)); m.ultimos = v.ts; }
   else if (campo === 'hilo') { if (v.datos) LS.set(HILO_K, v.datos); else localStorage.removeItem(HILO_K); m.hilo = v.ts; }
+  else if (campo === 'marcas') { LS.set(MARCAS_K, Estanteria.normalizar(v.libros)); m.marcas = v.ts; }
+  else if (campo === 'cola') { LS.set(COLA_K, Escucha.normalizar(v.ids)); m.cola = v.ts; }
   LS.set(ESTADO_META_K, m);
 }
 async function estadoSubir(campos){
+  campos = campos.filter(c => estadoCampos.includes(c));
   if (modoCarta() || !campos.length) return;
   const loc = estadoLocal();
   const body = { usuario_id: USUARIO_ID, actualizado_at: new Date().toISOString() };
@@ -334,7 +344,10 @@ function estadoSubirPronto(campo){
 async function estadoSync(){
   if (modoCarta()) return false;
   try {
-    const filas = await sb(`estado_lectura?select=ultima,ultimos,hilo&usuario_id=eq.${USUARIO_ID}&limit=1`);
+    const leer = () => sb(`estado_lectura?select=${estadoCampos.join(',')}&usuario_id=eq.${USUARIO_ID}&limit=1`);
+    let filas;
+    try { filas = await leer(); }
+    catch(e) { if (estadoCampos === ESTADO_BASE || !/42703|does not exist|400/.test(String(e.message || e))) throw e; estadoCampos = ESTADO_BASE; filas = await leer(); }
     const rem = (filas && filas[0]) || {};
     const { bajar, subir } = Estado.comparar(estadoLocal(), rem);
     bajar.forEach(c => estadoAplicar(c, rem[c]));
@@ -654,6 +667,7 @@ function pintarTodo(){
   if (typeof renderMazo==='function') renderMazo();
   if (typeof renderHilo==='function') renderHilo();
   if (typeof renderDuelo==='function') renderDuelo();
+  MinutoUI.renderHoy();
 }
 function quitarLoader(){
   clearInterval(msgTimer);
@@ -663,6 +677,8 @@ function quitarLoader(){
 }
 function arrancarUI(){
   quitarLoader();
+  EstanteriaUI.cargarNotas();
+  leerJSON('datos/titulos-es.json').then(t=>{ if(t&&typeof t==='object') titulosEs=t; }).catch(()=>{});
   pintarTodo(); initAdminTrigger();
   // Restaurar estado desde URL hash (para enlaces compartidos y marcadores)
   restoreFromURL();
@@ -1171,7 +1187,9 @@ function setNocheCerrada(lecId){
 }
 function pickNocheLeccion(){
   const comp = completadasSet();
-  const ultima = getUltima();
+  const dejados = new Set(librosDejados());
+  let ultima = getUltima();
+  if (ultima && dejados.has((lecs.find(l=>l.id===ultima.lecId)||{}).libro_id)) ultima = null;
   // Con ruta activa: si lo último que abriste no es de la ruta, la sesión sigue la ruta
   if (typeof rutaActivaItems === 'function' && rutaActivaItems()) {
     const ul = ultima && lecs.find(l=>l.id===ultima.lecId);
@@ -1186,7 +1204,7 @@ function pickNocheLeccion(){
     }
   }
   const ordered = [...lecs].sort((a,b)=>(a.orden||0)-(b.orden||0));
-  return ordered.find(l=>!comp.has(l.id)) || null;
+  return ordered.find(l=>!comp.has(l.id) && !dejados.has(l.libro_id)) || null;
 }
 function excerptNoche(cuerpo){
   const t = (cuerpo||'').replace(/<[^>]+>/g,' ').replace(/[#>*_`]/g,'').replace(/\s+/g,' ').trim();
@@ -1684,9 +1702,10 @@ function filtrarEje(eje,btn){filtrarEjePrincipal(eje,btn);}
    SEARCH
 ═══════════════════════════════════════════ */
 function onSearch(v){
-  searchQ=v.trim().toLowerCase();
+  searchQ=v.trim();
   paginaActual=1;
   document.getElementById('search-clear').classList.toggle('vis',!!v);
+  document.getElementById('view-biblioteca').classList.toggle('buscando',!!searchQ);   // los ejes y filtros dejan sitio a los resultados
   renderLibros();
   buscarEnLecciones(searchQ);
 }
@@ -1698,21 +1717,13 @@ function clearSearch(){
 function buscarEnLecciones(q){
   const cont=document.getElementById('search-results-lecs');
   if(!q||q.length<2){cont.style.display='none';return;}
-  const ql=q.toLowerCase();
-  const resultados=lecs.filter(l=>
-    l.titulo?.toLowerCase().includes(ql)||
-    l.cuerpo?.toLowerCase().includes(ql)||
-    l.aplicacion_practica?.toLowerCase().includes(ql)
-  ).slice(0,8);
+  const resultados=Buscador.lecciones(lecs,q).slice(0,8);
   if(!resultados.length){cont.style.display='none';return;}
   const libroMap={};
   libros.forEach(l=>libroMap[l.id]=l);
-  cont.innerHTML=resultados.map(l=>{
+  cont.innerHTML=`<p class="sec-label">Lecciones</p>`+resultados.map(l=>{
     const libro=libroMap[l.libro_id];
-    const textoBase=l.cuerpo||l.aplicacion_practica||'';
-    const idx=textoBase.toLowerCase().indexOf(ql);
-    const raw=idx>=0?textoBase.slice(Math.max(0,idx-40),idx+80):'';
-    const snippet=raw?'...'+esc(raw).replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark class="hl">$1</mark>')+'...':'';
+    const snippet=hl(Buscador.fragmento(l.cuerpo,q,40,80)||Buscador.fragmento(l.aplicacion_practica,q,40,80),q);
     return `<div class="search-lec-item" onclick="verLeccion('${l.id}')">
       <div class="search-lec-title">${hl(l.titulo,q)}</div>
       <div class="search-lec-book">${libro?esc(libro.titulo):''} ${libro?'· '+esc(libro.autor):''}</div>
@@ -1722,9 +1733,7 @@ function buscarEnLecciones(q){
   cont.style.display='block';
 }
 function hl(text,q){
-  if(!q||!text)return text||'';
-  const safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  return safe.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark class="hl">$1</mark>');
+  return q&&text?Buscador.resaltar(text,q):esc(text||'');
 }
 
 /* ═══════════════════════════════════════════
@@ -1755,7 +1764,7 @@ function filtrarLibrosActivos(){
     esNuevo:l=>Novedad.esNuevo(l.fecha_creacion),
     fecha:l=>Date.parse(l.fecha_creacion),
   });
-  if(searchQ)f=f.filter(l=>l.titulo?.toLowerCase().includes(searchQ)||l.autor?.toLowerCase().includes(searchQ)||getEjePrincipal(l)?.toLowerCase().includes(searchQ));
+  if(searchQ)f=Buscador.libros(f,searchQ,titulosEs);
   return f;
 }
 function renderPaginacion(total,pag,totalPags){
@@ -1813,6 +1822,7 @@ function renderLibros(){
       ${libro.descripcion_breve?`<button class="libro-info-btn" type="button" aria-label="Ver descripción del libro" aria-expanded="false" onclick="toggleDescLibro(event,this)">i</button><div class="libro-desc" onclick="event.stopPropagation();cerrarDescLibro(this.closest('.libro-card'))">${esc(libro.descripcion_breve)}</div>`:''}
       <div class="libro-body">
         <div class="libro-title">${tHL}</div>
+        ${titulosEs[libro.id]?`<div class="libro-titulo-es">${hl(titulosEs[libro.id],searchQ)}</div>`:''}
         <div class="libro-autor">${aHL}</div>
         ${Novedad.fechaCorta(libro.fecha_creacion)?`<div class="libro-fecha">Añadido el ${Novedad.fechaCorta(libro.fecha_creacion)}</div>`:''}
         <div class="libro-footer">
@@ -2118,6 +2128,8 @@ function renderLibroHero(){
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="abrirPdfModal()">⬇ PDF</button>
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="ListasUI.abrirAnadir('libro','${l.id}')">＋ Lista</button>
           <button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="compartirLibro()">🔗 Compartir</button>
+          ${modoCarta()?'':`<button class="act-btn secondary" style="padding:0.3rem 0.75rem;font-size:0.7rem" onclick="EstanteriaUI.abrir('${l.id}')">${EstanteriaUI.botonTexto(l.id)}</button>`}
+          ${TerminarUI.botonLibro(l,done,lecsL.length)}
         </div>
       </div>
     </div>
@@ -2135,9 +2147,9 @@ function renderLibroHero(){
 }
 
 function onSearchLecs(v){
-  const q=v.trim().toLowerCase();
+  const q=v.trim();
   const pool=lecs.filter(l=>l.libro_id===libroActual?.id);
-  const f=q?pool.filter(l=>l.titulo?.toLowerCase().includes(q)||l.cuerpo?.toLowerCase().includes(q)):pool;
+  const f=q?Buscador.lecciones(pool,q):pool;
   renderLecs(f,q);
 }
 
@@ -2362,6 +2374,7 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
     <button class="tts-btn${ttsAudiolibro?' active':''}" id="tts-book-btn" onclick="ttsToggleAudiolibro()" title="Seguir con la siguiente lección al acabar (activado) o parar al final de cada una">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     </button>
+    ${modoCarta()?'':EscuchaUI.botonesHtml(id)}
     <button class="tts-btn" id="tts-download-btn" onclick="ttsDownload()" title="Descargar MP3" style="display:none">
       <svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V4h4v6h4l-6 6z"/><rect x="4" y="18" width="16" height="2" rx="1"/></svg>
     </button>
@@ -2447,6 +2460,8 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
     <button class="notas-save" onclick="guardarNota('${id}')">Guardar nota</button>
   </div></article>`;
 
+  if(!modoCarta()) html+='<div class="ie-chips lec-temas" id="lec-temas" aria-label="Temas de esta lección"></div>';
+  html+=TerminarUI.avisoHtml(lecActual);
   html+=`<div class="lec-actions">
     ${!done
       ?`<button class="act-btn" id="btn-marcar-leida" onclick="marcarCompletada('${id}')">Marcar leída</button>`
@@ -2470,6 +2485,8 @@ function verLeccion(id, from=null, skipPush=false, replace=false){
     SCSSubrayados.init(lecActual.id);
   }
   iniciarLecturaAuto(lecActual.id);
+  TemasUI.enLeccion(lecActual.id);
+  MinutoUI.enLeccion(lecActual);
 }
 
 /* Primer párrafo → figura → resto, para que el diagrama ilustre la idea ya enunciada. */
@@ -2497,7 +2514,10 @@ function comprobacionHtml(lec){
   if(typeof RetosUI!=='undefined' && RetosUI.tiene(lec.id)) return RetosUI.html(lec);
   const qs=Didactica.preguntasParaLeccion(lec,preg,1);
   if(!qs.length) return '';
-  const p=qs[0];
+  return preguntaHtml(qs[0]);
+}
+/** Una pregunta con sus opciones: se corrige en el sitio (comprobar) y no guarda progreso. */
+function preguntaHtml(p){
   return `<section class="check" data-p="${p.id}">
     <div class="check-label">Compruébalo</div>
     <div class="check-q">${esc(p.texto)}</div>
@@ -2641,8 +2661,12 @@ function ttsToggleAudiolibro(){
 
 function ttsRotuloLeccion(){ return ttsAudiolibro?'Escuchar el libro seguido':'Escuchar lección'; }
 
+/** ¿Al acabar esta lección empieza otra sola? Con la cola de escucha en marcha, siempre. */
+const ttsSeguir=()=>ttsAudiolibro||EscuchaUI.activa();
+
 function ttsLeccionVecina(delta){
   if(!lecActual||!Array.isArray(lecs)) return null;
+  if(delta>0&&EscuchaUI.activa()) return EscuchaUI.siguiente(lecActual.id);
   const delLibro=lecs.filter(l=>l.libro_id===lecActual.libro_id).sort((a,b)=>(a.orden||0)-(b.orden||0));
   const idx=delLibro.findIndex(l=>l.id===lecActual.id);
   if(idx<0) return null;
@@ -2661,7 +2685,7 @@ async function ttsBlobGrabado(lec){
 let ttsSiguiente=null;   // {id, blob}: el audio de la lección que viene, ya descargado para que el cambio no se note
 /** Mientras suena una lección, deja descargada la siguiente: así el cambio ocurre en el mismo instante en que acaba. */
 function ttsPrecargarSiguiente(){
-  if(!ttsAudiolibro) return;
+  if(!ttsSeguir()) return;
   const sig=ttsLeccionVecina(1);
   if(!sig||(ttsSiguiente&&ttsSiguiente.id===sig.id)) return;
   const marca={id:sig.id,blob:null};
@@ -2673,11 +2697,12 @@ function ttsPrecargarSiguiente(){
  *  (uno nuevo, creado sin tocar la pantalla, lo bloquearía) y no suelta la sesión multimedia de la pantalla de bloqueo. */
 async function ttsAvanzarAudiolibro(){
   const sig=ttsLeccionVecina(1);
-  if(!sig){ toast('Fin del libro'); ttsMediaLimpiar(); return; }
+  if(!sig){ toast(EscuchaUI.activa()?'Fin de la cola':'Fin del libro'); EscuchaUI.parar(); ttsMediaLimpiar(); return; }
   const a=ttsAudio;
   const listo=ttsSiguiente&&ttsSiguiente.id===sig.id?ttsSiguiente.blob:null;
   ttsSiguiente=null;
   ttsLeccionId=null;                       // verLeccion no debe parar el audio que va a seguir
+  libroActual=libros.find(l=>l.id===sig.libro_id)||libroActual;
   verLeccion(sig.id);
   if(!lecActual||lecActual.id!==sig.id) return;
   try{ window.scrollTo(0,0); }catch(e){}
@@ -2938,7 +2963,7 @@ function ttsMediaSession(){
     set('play',()=>{ if(ttsAudio&&ttsAudio.paused) ttsAudio.play().catch(()=>{}); });
     set('pause',()=>{ if(ttsAudio&&!ttsAudio.paused) ttsAudio.pause(); });
     set('stop',()=>ttsStop());
-    set('nexttrack',ttsAudiolibro?()=>ttsAvanzarAudiolibro():null);
+    set('nexttrack',ttsSeguir()?()=>ttsAvanzarAudiolibro():null);
     set('seekbackward',d=>{ if(ttsAudio) ttsAudio.currentTime=AudioLeccion.saltar(ttsAudio.currentTime,ttsAudio.duration,-((d&&d.seekOffset)||AudioLeccion.SALTO_S)); });
     set('seekforward',d=>{ if(ttsAudio) ttsAudio.currentTime=AudioLeccion.saltar(ttsAudio.currentTime,ttsAudio.duration,(d&&d.seekOffset)||AudioLeccion.SALTO_S); });
     set('seekto',d=>{ if(ttsAudio&&d&&isFinite(d.seekTime)) ttsAudio.currentTime=AudioLeccion.saltar(0,ttsAudio.duration,d.seekTime); });
@@ -2969,11 +2994,12 @@ function ttsPlayCloud(blob){
   a.src=url;
   ttsAudio=a;
   let ultimaPos=0;
+  const idAudio=ttsLeccionId;
   a.onplay=()=>{ if(Ambiente.bed) Ambiente.bed(0.2); ttsUpdateUI('playing'); ttsMediaEstado('playing'); };
-  a.onpause=()=>{ if(!a.ended){ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('paused'); ttsMediaEstado('paused'); } };
-  a.onended=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); if(ttsAudiolibro) ttsAvanzarAudiolibro(); else ttsMediaLimpiar(); };
-  a.onloadedmetadata=()=>ttsMediaEstado(a.paused?'paused':'playing');
-  a.ontimeupdate=()=>{ const t=Date.now(); if(t-ultimaPos>5000){ ultimaPos=t; ttsMediaEstado(a.paused?'paused':'playing'); } };
+  a.onpause=()=>{ EscuchaUI.guardar(); if(!a.ended){ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('paused'); ttsMediaEstado('paused'); } };
+  a.onended=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); if(EscuchaUI.fin(idAudio,a.duration)&&ttsSeguir()) ttsAvanzarAudiolibro(); else ttsMediaLimpiar(); };
+  a.onloadedmetadata=()=>{ EscuchaUI.reanudar(idAudio,a); ttsMediaEstado(a.paused?'paused':'playing'); };
+  a.ontimeupdate=()=>{ EscuchaUI.tiempo(idAudio,a); const t=Date.now(); if(t-ultimaPos>5000){ ultimaPos=t; ttsMediaEstado(a.paused?'paused':'playing'); } };
   a.onerror=()=>{
     toast('Error de audio, usando voz del navegador');
     ttsPlayWebSpeech(ttsGetText());
@@ -3009,7 +3035,7 @@ function ttsPlayWebSpeech(text){
   if(esVoice) ttsUtterance.voice=esVoice;
 
   ttsUtterance.onstart=()=>{ if(Ambiente.bed) Ambiente.bed(0.2); ttsUpdateUI('playing'); };
-  ttsUtterance.onend=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); if(ttsAudiolibro) ttsAvanzarAudiolibro(); };
+  ttsUtterance.onend=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); if(EscuchaUI.fin(null)&&ttsSeguir()) ttsAvanzarAudiolibro(); };
   ttsUtterance.onerror=()=>ttsUpdateUI('idle');
   ttsUtterance.onpause=()=>ttsUpdateUI('paused');
   ttsUtterance.onresume=()=>ttsUpdateUI('playing');
@@ -3103,6 +3129,7 @@ async function marcarCompletada(id, opts={}){
     if (opts.auto) avisoLeidaAuto(id);
     else if (!opts.sinNavegar) toast('✓ Lección completada');
     renderStats(); renderAtril();
+    if (TerminarUI.alMarcar(id, opts)) return;
     if (!opts.sinNavegar && !opts.auto && !document.body.classList.contains('noche')) verLeccion(id);
   }catch(e){
     // En automático un fallo (sin red) no molesta: el botón sigue disponible.
@@ -3685,7 +3712,7 @@ function showView(name, skipPush=false, replace=false){
   document.body.classList.toggle('noche', name==='cuaderno');
   document.body.classList.toggle('en-sesion', name==='sesion'||name==='onboarding');
   Lectura.apply(name);
-  if (modoCarta() && (name==='home' || name==='favoritos' || name==='esquemas' || name==='ensayos' || name==='repaso-srs' || name==='test' || name==='busqueda' || name==='consulta' || name==='ruta' || name==='listas')) {
+  if (modoCarta() && (name==='home' || name==='favoritos' || name==='esquemas' || name==='ensayos' || name==='repaso-srs' || name==='test' || name==='busqueda' || name==='consulta' || name==='ruta' || name==='listas' || name==='papel' || name==='cierre' || name==='escucha' || name==='temas' || name==='tema')) {
     if (lecActual) { verLeccion(lecActual.id); return; }
     if (libroActual) { verLibro(libroActual.id); return; }
   }
@@ -3695,7 +3722,7 @@ function showView(name, skipPush=false, replace=false){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   // Cinco secciones: Hoy · Biblioteca · Repaso · Tú · Buscar
   const secMap={home:'home',sesion:'home',onboarding:'home',ruta:'home',biblioteca:'biblioteca',lecciones:'biblioteca',quotes:'biblioteca',esquemas:'biblioteca','esquema-viewer':'biblioteca',ensayos:'biblioteca','ensayo-detalle':'biblioteca',autor:'biblioteca',
-    'repaso-srs':'repaso-srs',test:'repaso-srs',resultados:'repaso-srs',repaso:'repaso-srs',tu:'tu',favoritos:'tu',listas:'biblioteca',busqueda:'busqueda',consulta:'consulta'};
+    'repaso-srs':'repaso-srs',test:'repaso-srs',resultados:'repaso-srs',repaso:'repaso-srs',tu:'tu',favoritos:'tu',listas:'biblioteca',papel:'tu',cierre:'biblioteca',escucha:'home',temas:'biblioteca',tema:'biblioteca',busqueda:'busqueda',consulta:'consulta'};
   const sec=secMap[name];
   document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
   if(sec){ document.getElementById(`nav-${sec}`)?.classList.add('active'); document.getElementById(`bnav-${sec}`)?.classList.add('active'); }
@@ -3707,6 +3734,8 @@ function showView(name, skipPush=false, replace=false){
     if(name==='cuaderno'&&lecActual) hash=`#cuaderno/${lecActual.libro_id}/${lecActual.id}`;
     if(name==='lecciones'&&libroActual) hash=`#lecciones/${libroActual.id}`;
     if(name==='ruta'&&rutaActual) hash=`#ruta/${rutaActual}`;
+    if(name==='cierre'&&libroActual) hash=`#cierre/${libroActual.id}`;
+    if(name==='tema') hash=`#tema/${TemasUI.actual()}`;
     if(name==='home') hash=`#home`;
     if(name==='biblioteca') hash=`#biblioteca`;
     if(replace) history.replaceState(state,'',hash);
@@ -3719,6 +3748,11 @@ function showView(name, skipPush=false, replace=false){
     renderStats();renderEjes();renderLibros();renderUltimosLibros();
   }
   if(name==='tu')renderTu();
+  if(name==='papel')EstanteriaUI.render();
+  if(name==='escucha')EscuchaUI.render();
+  if(name==='temas')TemasUI.renderIndice();
+  if(name==='tema')TemasUI.renderTema();
+  if(name==='cierre'&&libroActual)TerminarUI.render(libroActual);
   if(name==='consulta')renderConsulta();
   if(name==='favoritos')renderFavoritos();
   if(name==='listas'&&typeof renderListas==='function')renderListas();
@@ -3729,7 +3763,7 @@ function showView(name, skipPush=false, replace=false){
 }
 
 /* ═══════════════════════════════════════════
-   BÚSQUEDA FULL-TEXT (RPC buscar_corpus)
+   PANTALLA BUSCAR (lib/buscador.js, sin red)
 ═══════════════════════════════════════════ */
 let corpusSearchTimer = null;
 
@@ -3738,7 +3772,7 @@ function onCorpusSearch(val) {
   if (clr) clr.classList.toggle('vis', val.length > 0);
   clearTimeout(corpusSearchTimer);
   if (!val.trim()) {
-    document.getElementById('corpus-search-estado').textContent = 'Escribe un término para buscar en el corpus';
+    document.getElementById('corpus-search-estado').textContent = 'Da igual si faltan tildes o si el libro está en inglés';
     document.getElementById('corpus-search-results').innerHTML = '';
     return;
   }
@@ -3749,36 +3783,32 @@ function onCorpusSearch(val) {
 async function ejecutarCorpusSearch(termino) {
   const estado = document.getElementById('corpus-search-estado');
   const cont = document.getElementById('corpus-search-results');
-  try {
-    const r = await fetch(`${SB_URL}/rest/v1/rpc/buscar_corpus`, {
-      method: 'POST',
-      headers: await authHdr({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({ termino, limite: 15 })
-    });
-    const data = await r.json();
-    if (!data || !data.length) {
-      estado.textContent = `Sin resultados para "${termino}"`;
-      cont.innerHTML = '<div class="empty">No se encontraron lecciones con ese término.</div>';
-      return;
-    }
-    estado.textContent = `${data.length} resultado${data.length !== 1 ? 's' : ''} para "${termino}"`;
-    cont.innerHTML = data.map(item => {
-      const fragmento = esc(item.fragmento||'').replace(/\*\*([^*]+)\*\*/g, '<mark class="hl">$1</mark>');
-      return `
-        <div class="corpus-result-item" onclick="irALeccionDesdeCorpus('${item.leccion_id}')">
-          <div class="corpus-result-header">
-            <span class="corpus-result-titulo">${esc(item.leccion_titulo)}</span>
-          </div>
-          <div class="corpus-result-libro">${esc(item.libro_titulo)} — <em>${esc(item.libro_autor)}</em></div>
-          <div class="corpus-result-fragmento">${fragmento}</div>
-        </div>
-      `;
-    }).join('');
-  } catch(e) {
-    estado.textContent = 'Error en la búsqueda';
-    cont.innerHTML = '';
-    console.error(e);
+  if (corpusCompleto) await corpusCompleto;                       // el texto de las lecciones puede estar aún llegando
+  const i = document.getElementById('corpus-search-input');
+  if (i && i.value.trim() !== termino) return;                    // mientras tanto se escribió otra cosa
+  const relLibros = Buscador.libros(libros, termino, titulosEs).slice(0, 5);
+  const relLecs = Buscador.lecciones(lecs, termino);
+  if (!relLibros.length && !relLecs.length) {
+    estado.textContent = `Sin resultados para «${termino}»`;
+    cont.innerHTML = '<div class="empty">Prueba con menos palabras o con otra forma de decirlo.</div>';
+    return;
   }
+  const MAX = 25;
+  estado.textContent = `${relLibros.length} ${relLibros.length === 1 ? 'libro' : 'libros'} y ${relLecs.length} ${relLecs.length === 1 ? 'lección' : 'lecciones'} para «${termino}»${relLecs.length > MAX ? ` (se ven las ${MAX} mejores)` : ''}`;
+  const porId = new Map(libros.map(l => [l.id, l]));
+  cont.innerHTML = relLibros.map(l => `
+        <div class="corpus-result-item" onclick="verLibro('${l.id}')">
+          <div class="corpus-result-header"><span class="corpus-result-titulo">${hl(l.titulo, termino)}</span></div>
+          <div class="corpus-result-libro">Libro · ${titulosEs[l.id] ? hl(titulosEs[l.id], termino) + ' · ' : ''}<em>${hl(l.autor, termino)}</em></div>
+        </div>`).join('') + relLecs.slice(0, MAX).map(l => {
+    const b = porId.get(l.libro_id) || {};
+    return `
+        <div class="corpus-result-item" onclick="irALeccionDesdeCorpus('${l.id}')">
+          <div class="corpus-result-header"><span class="corpus-result-titulo">${hl(l.titulo, termino)}</span></div>
+          <div class="corpus-result-libro">${esc(b.titulo || '')} — <em>${esc(b.autor || '')}</em></div>
+          <div class="corpus-result-fragmento">${hl(Buscador.fragmento(l.cuerpo, termino, 80, 220) || l.idea_clave || '', termino)}</div>
+        </div>`;
+  }).join('');
 }
 
 function clearCorpusSearch() {
@@ -4281,6 +4311,9 @@ function restoreFromURL(){
     return;
   }
 
+  if(hash.startsWith('cierre/')){ TerminarUI.cierre(hash.split('/')[1]); return; }
+  if(hash.startsWith('tema/')){ TemasUI.abrir(hash.split('/')[1]); return; }
+
   // Formato: #lecciones/LIBRO_ID
   if(hash.startsWith('lecciones/')){
     const libroId=hash.split('/')[1];
@@ -4293,7 +4326,7 @@ function restoreFromURL(){
 
   // Formato simple: #quotes, #favoritos, #esquemas
   const viewName=hash.split('/')[0];
-  const validViews=['home','biblioteca','tu','favoritos','quotes','esquemas','repaso','test','ensayos','repaso-srs','busqueda'];
+  const validViews=['home','biblioteca','tu','favoritos','quotes','esquemas','repaso','test','ensayos','repaso-srs','busqueda','papel','escucha','temas'];
   if(validViews.includes(viewName)) showView(viewName,true);
 }
 
@@ -4444,7 +4477,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function onSpotlightSearch(v) {
   const state = document.getElementById('spotlight-state');
   const resCont = document.getElementById('spotlight-results');
-  const q = v.trim().toLowerCase();
+  const q = v.trim();
   
   if (!q || q.length < 2) {
     state.style.display = 'block';
@@ -4455,8 +4488,8 @@ function onSpotlightSearch(v) {
   state.style.display = 'none';
   
   // Buscar en libros y lecciones simultáneamente
-  const relLibros = libros.filter(l => l.titulo.toLowerCase().includes(q) || l.autor.toLowerCase().includes(q)).slice(0,3);
-  const relLecs = lecs.filter(l => l.titulo?.toLowerCase().includes(q) || l.cuerpo?.toLowerCase().includes(q)).slice(0, 6);
+  const relLibros = Buscador.libros(libros, q, titulosEs).slice(0, 4);
+  const relLecs = Buscador.lecciones(lecs, q).slice(0, 6);
 
   let html = '';
   if(!relLibros.length && !relLecs.length) {
@@ -4471,7 +4504,7 @@ function onSpotlightSearch(v) {
     html += relLibros.map(l => {
       return `<div class="sp-result-item" onclick="toggleSpotlight(); verLibro('${l.id}')">
         <div class="sp-result-title">${hl(l.titulo, q)}</div>
-        <div class="sp-result-meta">${hl(l.autor, q)} · ${esc(l.eje || 'Sin eje')}</div>
+        <div class="sp-result-meta">${titulosEs[l.id] ? hl(titulosEs[l.id], q) + ' · ' : ''}${hl(l.autor, q)}</div>
       </div>`;
     }).join('');
   }
@@ -4481,10 +4514,7 @@ function onSpotlightSearch(v) {
     const libroMap = {}; libros.forEach(lx=>libroMap[lx.id]=lx);
     html += relLecs.map(l => {
       const libro = libroMap[l.libro_id];
-      const textoBase = l.cuerpo || '';
-      const idx = textoBase.toLowerCase().indexOf(q);
-      const raw = idx >= 0 ? textoBase.slice(Math.max(0, idx - 100), idx + 250) : '';
-      const snippet = raw ? '...' + esc(raw).replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'), '<mark class="hl">$1</mark>') + '...' : '';
+      const snippet = hl(Buscador.fragmento(l.cuerpo, q, 100, 250), q);
 
       return `<div class="sp-result-item" onclick="toggleSpotlight(); verLeccion('${l.id}')">
         <div class="sp-result-title">${hl(l.titulo, q)}</div>
