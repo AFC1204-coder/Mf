@@ -677,8 +677,12 @@ class PatronesTest(unittest.TestCase):
         _, figura = self._figura("mapa")
         self.assertEqual(figura[0].view["patron"], "radial")
         for escena in figura:
+            # La apostilla dice de quién es la lectura: va con el centro, en el dibujo y en los paneles del repaso.
             dibujo = CF.datos_escena("c-figura", escena.view)
-            self.assertEqual((dibujo["centro"], dibujo["centro_sub"]), ("Pensar despacio", "lectura nuestra"))  # la apostilla dice de quién es la lectura
+            if dibujo:
+                self.assertEqual((dibujo["centro"], dibujo["centro_sub"]), ("Pensar despacio", "lectura nuestra"))
+            else:
+                self.assertIn("<b>Pensar despacio</b><span>lectura nuestra</span>", CF._stage_figura(escena.view, "")[0])
 
     def test_la_matriz_ensena_los_cuatro_cuadrantes_y_luego_situa_cada_uno(self):
         _, figura = self._figura("matriz")

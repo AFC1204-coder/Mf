@@ -25,6 +25,7 @@ _DATO = re.compile(r"^[¿¡«\"“(]*(\d[\d.,]*\d\s?[%€$]?|\d\s?%)[.,;:!?»\"�
 
 # Un número que señala (una década, un año, un capítulo) no es un dato que destacar.
 _NO_MIDE = {"años", "año", "capítulo", "capítulos", "cap", "lección", "lecciones", "libro", "libros", "siglo", "página", "páginas", "volumen", "vol", "parte", "número", "nº", "hábito", "ley", "regla", "paso"}
+_SOLO_ANIO = re.compile(r"^[(¿¡«\"“]*((?:1\d|20)\d\d)[.,;:!?»\"”)…]*$")
 _ANIO = re.compile(r"^(1\d|20)\d\d$")
 
 
@@ -40,6 +41,8 @@ def dato_de_pagina(palabras: list[str], a: int, b: int) -> tuple[int, str] | Non
             antes = palabras[i - 1].lower().strip("¿¡«\"“(.,;:") if i > a else ""
             if antes in _NO_MIDE or _ANIO.match(m.group(1)):
                 continue  # «los años 90», «capítulo 25», «en 1988»: una referencia, no una medida
+            if antes and palabras[i - 1][:1].isupper() and re.search(r"[.,]0$", m.group(1)):
+                continue  # «Motivación 3.0»: un nombre, no una medida
             unidad = palabras[i + 1].rstrip(".,;:)»") if i + 1 < b else ""
             hay.append((i, m.group(1) + (f" {unidad}" if unidad in ("%", "€", "$") else "")))  # «40 %»: el signo va con su número
     return hay[0] if len(hay) == 1 else None
@@ -94,8 +97,8 @@ def _foto(v: dict[str, Any], clase: str = "") -> str:
 
 
 def _unir(palabras: list[str]) -> str:
-    """Las palabras de una línea; una raya suelta no salta sola a la siguiente."""
-    return re.sub(r" (<span[^>]*>[—–]</span>)", "\u00a0\\1", " ".join(palabras))
+    """Las palabras de una línea; una raya o un «%» sueltos no saltan solos a la siguiente."""
+    return re.sub(r" (<span[^>]*>(?:[—–]|%[.,;:)»]*)</span>)", "\u00a0\\1", " ".join(palabras))
 
 
 def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
@@ -132,16 +135,15 @@ def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
         esta = max(j for j, k in enumerate(marcas) if k <= pi)
         puntos = '<div class="cs-pages">' + "".join(f'<i class="{"on" if j == esta else "done" if j < esta else ""}"></i>' for j in range(len(marcas))) + "</div>"
     # El dato puntual: la cifra que la frase acaba de dar, en grande sobre el texto (aparece cuando la voz la dice).
-    dato = dato_de_pagina(palabras, a, b) if v.get("style") != "pregunta" else None
+    dibujado = (v.get("fig") or {}).get("patron") == "porciento"  # ya está en el dibujo, más grande
+    dato = dato_de_pagina(palabras, a, b) if v.get("style") != "pregunta" and not dibujado else None
     # Su hueco está desde el principio de la página: si no, al aparecer movería el texto que se está leyendo.
     grande = f'<div class="cs-dato{"" if dato[0] < visto else " aun-no"}">{_e(dato[1])}</div>' if dato else ""
     hist = v.get("historia") or []
     if hist:
-        # El hilo de la historia: los momentos ya contados, con sus primeras palabras; el que suena, encendido; los que faltan, solo su punto.
-        actual = max((j for j, h in enumerate(hist) if int(h.get("i") or 0) < max(visto, 1)), default=0)
-        hitos = "".join(f'<li class="{"act" if j == actual else "hecho" if j < actual else "falta"}"><i></i><b>{_e(h.get("t")) if j <= actual else ""}</b></li>' for j, h in enumerate(hist))
-        hilo = f'<div class="cs-comp cs-hist">{_kicker(rotulo, icono=str(v.get("style") or ""))}<ol>{hitos}</ol></div>'
-        return hilo + grande + f'<p class="cs-kin {"xxl" if n > 21 else "xl"}">{trozos}</p>' + puntos, "con-comp con-hist" + (" con-dato" if grande else "")
+        # El hilo de la historia: una ruta con una parada por momento (el año, si ese momento lo dice). La voz lleva la cámara.
+        hilo = f'<div class="cs-ruta">{_kicker(rotulo, icono=str(v.get("style") or ""))}<div class="esc"></div></div>'
+        return hilo + grande + f'<p class="cs-kin {"xxl" if n > 21 else "xl"}">{trozos}</p>' + puntos, "con-ruta con-hist" + (" con-dato" if grande else "")
     comp = _companero(v)
     if comp:
         # Con el esquema delante, el texto baja un cuerpo y el rótulo del tema sobra: el esquema ya dice de qué va.
@@ -182,6 +184,12 @@ def _suceso(kind: str, v: dict[str, Any]) -> dict[str, Any]:
     if v.get("fig"):
         act = v.get("fig_act")
         return {"on": sorted(v.get("fig_on") or []), "act": int(act) if act is not None else -1}
+    if kind == "c-nodo":
+        i = int(v.get("index") or 0)
+        return {"on": list(range(i + 1)), "act": i}
+    if v.get("historia"):
+        i = max((j for j, h in enumerate(v["historia"]) if int(h.get("i") or 0) < max(int(v.get("shown") or 0), 1)), default=0)
+        return {"on": list(range(i + 1)), "act": i}
     # El emblema marca el paso: su anillo se completa frase a frase.
     paginas = v.get("pages") or [[0, 0]]
     pi = min(int(v.get("page") or 0), len(paginas) - 1)
@@ -192,12 +200,22 @@ def datos_escena(kind: str, v: dict[str, Any]) -> dict[str, Any] | None:
     """Lo que `escena.js` necesita para dibujar la escena: sus rótulos literales y qué pieza está encendida. None si no lleva dibujo.
 
     Tal cual es una imagen quieta: el estado de `v`, ya asentado. `pieza_vivas` le pone los sucesos con su segundo y se filma."""
+    ruta = None
+    if kind == "c-nodo":
+        ruta = [{"t": "", "tone": "x", "icon": x} if x else {"t": "", "tone": "x"} for x in v.get("ruta") or [None] * int(v.get("n") or 1)]
+    elif kind == "c-frase" and v.get("historia"):
+        inicios = [int(h.get("i") or 0) for h in v["historia"]] + [len(v.get("words") or [])]
+        # En cada parada, el año que ese momento dice; si no dice ninguno (o dice varios), su número.
+        anios = [{m.group(1) for w in (v.get("words") or [])[a:b] for m in [_SOLO_ANIO.match(w)] if m} for a, b in zip(inicios, inicios[1:])]
+        ruta = [{"t": "", "tone": "x", **({"ini": next(iter(x))} if len(x) == 1 else {})} for x in anios]
+    if ruta:
+        return {"patron": "ruta", "pieces": ruta, "ev": [{"t": 0, **_suceso(kind, v)}]}
     if kind == "c-figura":
         if not en_escena(v):
             return None
         marco = v.get("marco") or {}
         fig = {"pieces": v.get("pieces"), "patron": v.get("patron"), **{k: marco.get(k) for k in ("centro", "centro_sub", "polos", "pos")}}
-    elif kind == "c-frase" and not v.get("historia"):
+    elif kind in ("c-frase", "c-portada"):
         fig = v.get("fig") or {}
         icono = K.ICONOS.get(str(v.get("style") or ""))
         if not fig.get("pieces") and icono and not _foto(v):
@@ -221,7 +239,10 @@ SIN_ESCENA = ("piramide", "embudo", "iceberg", "matriz")  # su forma (niveles, l
 
 
 def en_escena(v: dict[str, Any]) -> bool:
-    """¿El recorrido de este esquema se dibuja como escena? Si no, sigue en sus paneles."""
+    """¿El recorrido de este esquema se dibuja como escena? Si no, va en sus paneles: los que la escena no sabe dibujar y el
+    repaso final, que enseña el esquema entero con todos sus textos, como en la web."""
+    if v.get("mode") == "pie" and K.figura_entera(v):
+        return False
     plantilla = str((v.get("spec") or {}).get("plantilla") or "")
     return v.get("patron") in ("contraste", "cadena", "ciclo", "radial", "espectro", "cifra") and plantilla not in SIN_ESCENA and 2 <= len(v.get("pieces") or []) <= 7
 
@@ -483,15 +504,14 @@ def _stage_credito(v: dict[str, Any], tag: str) -> tuple[str, str]:
 
 def _stage_nodo(v: dict[str, Any], tag: str) -> tuple[str, str]:
     i, n = int(v.get("index") or 0), int(v.get("n") or 0)
-    puntos = "".join(f'<i class="{"on" if j == i else "done" if j < i else ""}"></i>' for j in range(n))
     # «espera»: el texto ocupa ya su sitio pero aún no se ve (entra cuando la voz acaba de decir el título).
     texto = f'<p class="cs-node-d{" espera" if v.get("espera") else ""}">{_e(v.get("text"))}</p>' if v.get("text") else ""
     return (
-        f'<div class="cs-dots">{puntos}</div>'
-        + f'<div class="cs-node-hd"><div class="cs-node-n">{i + 1}</div><div class="cs-ic" data-icon="{_e(v.get("icon"))}"></div></div>'
+        '<div class="cs-ruta"><div class="esc"></div></div>'
+        + f'<div class="cs-parada">{i + 1} / {n}</div>'
         + f'<h2 class="cs-node-t">{_e(v.get("label"))}</h2>'
         + texto,
-        "",
+        "con-ruta",
     )
 
 
@@ -516,6 +536,13 @@ def _stage_cierre(v: dict[str, Any], tag: str) -> tuple[str, str]:
 
 
 def _stage_portada(v: dict[str, Any], tag: str) -> tuple[str, str]:
+    if v.get("fig"):
+        # El tema, enorme, y el dibujo de la lección: en pequeño se reconoce la forma; una frase entera, no.
+        return (
+            f'<div class="cs-chip">{_e(v.get("tag"))}</div><h1 class="cs-cover{_largo(v.get("tema", ""), 18, 40)}">{_e(v.get("tema"))}</h1>'
+            '<div class="cs-esc"><div class="esc"></div></div>',
+            "con-port",
+        )
     tema = f'<div class="cs-cover-tema">{_e(v.get("tema"))}</div>' if v.get("tema") else ""
     return (
         f'<div class="cs-chip">{_e(v.get("tag"))}</div>'
@@ -547,9 +574,8 @@ def palabras_en_pantalla(kind: str, view: dict[str, Any]) -> int:
         a, b = paginas[min(int(v.get("page") or 0), len(paginas) - 1)]
         fig = v.get("fig") or {}
         rotulos = T.n_words(str(fig.get("title") or "")) + sum(T.n_words(str(p.get("t") or "")) for p in fig.get("pieces") or [])
-        rotulos += T.n_words(str(fig.get("centro") or "")) + sum(T.n_words(str(x)) for x in fig.get("polos") or [])
+        rotulos += T.n_words(str(fig.get("centro") or "")) + T.n_words(str(fig.get("centro_sub") or "")) + sum(T.n_words(str(x)) for x in fig.get("polos") or [])
         visto = int(v.get("shown") or 0)
-        rotulos += sum(T.n_words(str(h.get("t") or "")) for h in v.get("historia") or [] if int(h.get("i") or 0) < a)  # los momentos ya contados (el actual está en el texto)
         return max(0, min(b, visto) - a) + rotulos
     if kind == "c-pausa":
         return T.n_words(str(v.get("question") or ""))
@@ -734,15 +760,17 @@ class EscenaViva:
     vacia: str  # el primer estado sin el dibujo: es lo que entra con la transición, y sobre ello se dibuja
     datos: dict[str, Any]
     sucesos: list[dict[str, Any]]  # uno por estado
+    marcas: list[Any]  # de cada estado, su página: al cambiar, el dibujo lo acusa
     _html: Callable[[dict[str, Any], int], str]
 
     def pagina(self, segundos: list[float], ahora: float = 0.0, estado: int = 0) -> str:
         """La página con cada suceso en su segundo (desde que empieza a filmarse), pintada en `ahora`."""
+        pasos = [round(t, 3) for a, b, t in zip(self.marcas, self.marcas[1:], segundos[1:]) if a != b]  # cada frase nueva
         ev = [{"t": -9.0, "on": [], "act": -1}]
         for t, s in zip(segundos, self.sucesos):
             if {k: ev[-1][k] for k in s} != s:
                 ev.append({"t": round(max(t, 0.35), 3), **s})
-        return self._html({**self.datos, "ev": ev, "entra": 0.0, "ahora": round(ahora, 3)}, estado)
+        return self._html({**self.datos, "ev": ev, "pasos_t": pasos, "entra": 0.0, "ahora": round(ahora, 3)}, estado)
 
 
 def pieza_vivas(pieza: K.Pieza, aspecto: str = "9:16", motivo: int = 0) -> list[EscenaViva]:
@@ -760,11 +788,13 @@ def pieza_vivas(pieza: K.Pieza, aspecto: str = "9:16", motivo: int = 0) -> list[
             continue
         suceso = _suceso(scene.kind, st.view)
         fijo = {k: v for k, v in datos.items() if k != "ev"}
+        marca = (st.scene_index, st.view.get("page"))
         # Con otro rótulo o en otra sección el fotograma entero entra empujando: es otra escena.
         clave = json.dumps([scene.section, scene.kind, st.view.get("kicker"), st.view.get("tema"), fijo], ensure_ascii=False, sort_keys=True)
         if clave == clave_antes and fijo["patron"] != "emblema" or (clave == clave_antes and vivas and estados[vivas[-1].estados[-1]].scene_index == st.scene_index):
             vivas[-1].estados.append(n)
             vivas[-1].sucesos.append(suceso)
+            vivas[-1].marcas.append(marca)
             continue
         clave_antes = clave
 
@@ -772,7 +802,7 @@ def pieza_vivas(pieza: K.Pieza, aspecto: str = "9:16", motivo: int = 0) -> list[
             e = estados[_n + k]
             return frame_html(pieza, pieza.scenes[e.scene_index].kind, e.view, aspecto, motivo, escena=e.scene_index, dibujo=d)
 
-        vivas.append(EscenaViva([n], pagina({**datos, "entra": 0.0, "ahora": -1.0}, 0), fijo, [suceso], pagina))
+        vivas.append(EscenaViva([n], pagina({**datos, "entra": 0.0, "ahora": -1.0}, 0), fijo, [suceso], [marca], pagina))
     return vivas
 
 

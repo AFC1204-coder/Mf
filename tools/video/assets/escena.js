@@ -41,8 +41,9 @@
   }
   /* Coloca un rótulo por su ancla (ax, ay en 0..1 de su caja). */
   function coloca(p, x, y, ax, ay, escala, op) {
-    p.style.transform = 'translate(' + (x - ax * p.dataset.w).toFixed(2) + 'px,' + (y - ay * p.dataset.h).toFixed(2) + 'px) scale(' + escala.toFixed(4) + ')';
-    p.style.transformOrigin = (ax * 100) + '% ' + (ay * 100) + '%';
+    var w = +p.dataset.w, h = +p.dataset.h;
+    p.dataset.t = 'translate(' + (x - ax * w * escala).toFixed(2) + 'px,' + (y - ay * h * escala).toFixed(2) + 'px) scale(' + escala.toFixed(4) + ')';
+    p.style.transform = p.dataset.t;  // con el origen arriba a la izquierda (CSS)
     p.style.opacity = op.toFixed(3);
   }
 
@@ -80,7 +81,7 @@
         q.sig.innerHTML = '<g transform="scale(' + (r * 1.12 / 24) + ') translate(-12 -12)">' + trazo + '</g>';
       } else {
         var s = q.p.ini || String(q.j + 1);
-        q.sig = nodo(g, 'text', { 'text-anchor': 'middle', y: r * 0.33, 'class': 'esc-n', 'font-size': r * (s.length > 1 ? 0.8 : 0.95) });
+        q.sig = nodo(g, 'text', { 'text-anchor': 'middle', y: r * 0.33, 'class': 'esc-n', 'font-size': r * (s.length > 3 ? 0.68 : s.length > 1 ? 0.8 : 0.95) });
         q.sig.textContent = s;
       }
       q.g = g; q.r = r;
@@ -275,7 +276,7 @@
     /* ── burbujas: cosas sueltas, sin orden entre sí, que flotan; las que se nombran crecen ── */
     function burbujas(dentro) {
       var fil = alto && n > 2 ? Math.ceil(n / 2) : 1, col = Math.ceil(n / fil), px = W / col, py = H / fil;
-      var r = dentro ? Math.min(px * 0.43, py * 0.42, 215) : Math.min(px * 0.27, py * 0.24, 105);
+      var r = dentro ? Math.min(px * 0.43, py * 0.42, 215) : Math.min(px * 0.3, py * 0.27, 130);
       if (!dentro && n > 1) piezas.forEach(function (q, j) { if (j) q.lazo = nodo(svg, 'path', {}, 'fill:none;stroke:var(--tn2);stroke-width:5;stroke-dasharray:3 15;stroke-linecap:round'); });
       piezas.forEach(function (q, j) {
         var f = Math.floor(j / col), enFila = f === fil - 1 ? n - f * col : col;
@@ -387,7 +388,67 @@
       };
     }
 
+    /* ── ruta: las paradas de un recorrido (las ideas de un libro, los momentos de un relato). La cámara va de una a otra ── */
+    function ruta() {
+      var raiz = svg, paso = Math.min(W * 0.62, 620), r = H * 0.27, cy = H * 0.5;
+      svg = nodo(raiz, 'g');
+      var mundo = svg;
+      mundo.style.setProperty('--accent', 'var(--tone)');
+      piezas.forEach(function (q, j) { q.x = j * paso; q.y = cy + (j % 2 ? 1 : -1) * H * 0.13; });
+      var linea = trazado(piezas, false, function (a, b) { var m = (a.x + b.x) / 2; return ' C' + m + ' ' + a.y + ' ' + m + ' ' + b.y + ' ' + b.x + ' ' + b.y; });
+      piezas.forEach(function (q) { disco(q, r); });
+      svg = raiz;
+      pinta = function (t) {
+        var c = valor(t, function (e) { return Math.max(0, e.act); });
+        linea(t);
+        pon(mundo, { transform: 'translate(' + (W * (alto || W < 1000 ? 0.42 : 0.5) - c * paso).toFixed(2) + ' 0)' });
+        piezas.forEach(function (q) { pintaDisco(q, q.x, q.y + 6 * Math.sin(t * 1.1 + q.j), t); });
+      };
+    }
+
+    /* ── un porcentaje: cien puntos y, encendidos, los que dice la cifra. Se llenan cuando la voz la dice ── */
+    function porciento() {
+      var q = piezas[0], N = parseFloat(String(q.p.t).replace(/\./g, '').replace(',', '.')), col = alto ? 10 : 20, fil = 100 / col;
+      var x0 = alto ? 0 : W * 0.34, y0 = alto ? 210 : 0, paso = Math.min((W - x0) / col, (H - y0) / fil), dx = x0 + (W - x0 - paso * col) / 2, dy = y0 + (H - y0 - paso * fil) / 2;
+      q.lab = rotulo(host, window.csRotulo(q.p.t).replace(/ /g, '&nbsp;'), alto ? W : W * 0.31, alto ? 200 : H, 210, 'c cifra ' + q.tn);
+      var g = nodo(svg, 'g', { 'class': q.tn }), puntos = [];
+      for (var i = 0; i < 100; i++) {
+        var x = dx + paso * (i % col + 0.5), y = dy + paso * (Math.floor(i / col) + 0.5);
+        nodo(g, 'circle', { cx: x, cy: y, r: paso * 0.34 }, 'fill:color-mix(in srgb, var(--cs-ink3) 30%, #121214)');
+        puntos.push(nodo(g, 'circle', { cx: x, cy: y }, 'fill:var(--tn2)'));
+      }
+      pinta = function (t) {
+        var desde = null; ev.forEach(function (s) { if (desde === null && s.on.length) desde = s.t; });
+        var k = desde === null ? 0 : typeof d.entra === 'number' ? suave((t - desde) / 1.3) : 1;
+        puntos.forEach(function (p, i) {
+          var lleno = acota(N * k - i), ola = 0.03 * Math.sin(t * 2.2 - (i % col) * 0.5 - Math.floor(i / col) * 0.4);
+          pon(p, { r: Math.max(0, paso * (0.36 + ola) * lleno) });
+        });
+        g.style.opacity = acota(entra(0, t));
+        coloca(q.lab, alto ? W / 2 : W * 0.155, alto ? 100 : H / 2, 0.5, 0.5, mezcla(0.9, 1, dicho(0, t)), k > 0 ? 1 : 0);
+      };
+    }
+
+    /* Aunque nadie nombre una pieza, el dibujo no se queda clavado: la cámara respira y acusa cada frase nueva. */
+    function camara(base) {
+      var mundo = [svg].concat([].slice.call(host.querySelectorAll('.esc-t'))), marcas = d.pasos_t || [];
+      if (typeof d.entra !== 'number') return base;
+      return function (t) {
+        base(t);
+        var golpe = 0;
+        marcas.forEach(function (m) { if (t >= m) golpe = Math.max(golpe, Math.sin(Math.PI * acota((t - m) / 0.9))); });
+        var s = 1 - 0.012 + 0.012 * Math.sin(t * 0.42) - 0.014 * golpe, x = 7 * Math.sin(t * 0.31), y = 4 * Math.sin(t * 0.53);
+        mundo.forEach(function (e) {
+          if (e === svg) { e.style.transformOrigin = '50% 50%'; e.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')'; return; }
+          // El rótulo va con su dibujo: misma cámara, alrededor del centro de la escena.
+          e.style.transform = 'translate(' + (W / 2 * (1 - s) + x).toFixed(2) + 'px,' + (H / 2 * (1 - s) + y).toFixed(2) + 'px) scale(' + s.toFixed(5) + ') ' + e.dataset.t;
+        });
+      };
+    }
+
     var pt = d.patron;
+    if (pt === 'ruta') { ruta(); return camara(pinta); }
+    if (pt === 'porciento') { porciento(); return camara(pinta); }
     if (pt === 'emblema') { emblema(); return pinta; }
     if (pt === 'contraste') campos();
     else if (pt === 'cadena') { if (alto) filas(true); else camino(); }
@@ -400,7 +461,7 @@
     else if (alto && n > 4) filas(false);
     else burbujas(pt === 'ambitos' || pt === 'cifra');
     iguala();
-    return pinta;
+    return camara(pinta);
   }
 
   window.Escena = { monta: monta, CAMBIO: CAMBIO };

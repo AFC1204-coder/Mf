@@ -217,7 +217,7 @@ def _formulas_permitidas(pieza, book: Book) -> set[str]:
 
 
 # Claves de las vistas que no llevan contenido (estructura, estilos, rótulos fijos que se comprueban aparte).
-_CLAVES_SIN_TEXTO = {"voz", "spec", "style", "mode", "patron", "icon", "tone", "words", "pos", "order", "foto"}  # «foto» se comprueba aparte
+_CLAVES_SIN_TEXTO = {"voz", "spec", "style", "mode", "patron", "icon", "tone", "words", "pos", "order", "foto", "ruta"}  # «foto» se comprueba aparte
 _CLAVES_ROTULO = {"kicker", "brand", "lema", "cta", "recuerda_rotulo", "tag", "indice", "indice_rotulo"}
 
 
@@ -258,11 +258,15 @@ def _lint_lo_que_solo_se_ve(pieza, book: Book, src: dict[str, str]) -> list[Issu
     rotulos = {r.format(n=k) for r in K.ROTULOS.values() for k in range(1, nodos + 1)} | {r.format(n=nodos) for r in K.ROTULOS.values()} | set(K.FORMULAS.values())
     fuentes = [f for f in src.values() if f] + [book.titulo, book.autor, book.eje, K.titulo_corto(book.titulo)]
     vistas = [(f"{pieza.key} · escena {i} ({s.kind})", s.view) for i, s in enumerate(pieza.scenes, start=1)]
+    # Y lo que entra a mitad de escena (una lista dibujada cuando el texto la presenta).
+    vistas += [(donde, {**s.view, **b.patch}) for (donde, _), s in zip(list(vistas), pieza.scenes) for b in s.beats if "fig" in b.patch]
     vistas.append((f"{pieza.key} · miniatura", pieza.portada))
     for donde, view in vistas:
         # Los términos de una serie («…: tarea, tiempo, técnica y equipo.») son trozos de frase: valen solo si son, tal cual,
         # los que el texto de esa misma escena enumera, y ese texto sí está comprobado palabra a palabra.
         de_serie = {r for _, r in K.enumeracion(list(view.get("words") or []))} if (view.get("fig") or {}).get("patron") == "enumera" else set()
+        if (view.get("fig") or {}).get("patron") == "porciento":  # la cifra, tal cual está en el texto de la escena
+            de_serie = {c for c in [str(view["fig"]["pieces"][0]["t"])] if K._PORCIENTO.match(c) and any(c == w.strip("¿¡«\"“(.,;:!?»”)…") for par in zip(view["words"], [*view["words"][1:], ""]) for w in (par[0], " ".join(par)))}
         for clave, texto in _textos_de_vista(view):
             if clave == "t" and texto in de_serie:
                 continue

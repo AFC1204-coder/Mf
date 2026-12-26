@@ -593,7 +593,7 @@ def _filmar_vivas(
     for v in vivas:
         a, b = v.estados[0], v.estados[-1]
         entra, codigo = entradas[a]
-        inicio = entra + (0.0 if a == 0 else style.push_s if codigo == 2 else style.fade_scene_s)
+        inicio = entra + (0.0 if a == 0 else style.push_s if codigo == 2 else style.fade_scene_s if codigo in (1, 3) else FADE_PAGE_S if codigo == 5 else style.reveal_text_s)
         inicio = round(inicio * FPS) / FPS
         fin = entradas[b + 1][0] if b + 1 < len(entradas) else total_s
         if fin - inicio < 0.3:

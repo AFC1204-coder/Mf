@@ -21,9 +21,9 @@ class EnumeracionTest(unittest.TestCase):
         self.assertEqual([r for _, r in puntos], ["Primero, impide aprender", "Segundo, impide colaborar", "Tercero, impide adaptarse"])
         self.assertEqual([t.split()[i] for i, _ in puntos], ["Primero,", "Segundo,", "Tercero,"])
 
-    def test_si_un_arranque_es_largo_todos_van_por_su_ordinal(self):
+    def test_si_un_arranque_es_largo_no_hay_lista(self):  # solo quedarían «Primero» y «Segundo»: un dibujo que no dice nada
         t = "Primero, es completa. Segundo, está pensada para trabajar con esa psicología y no contra ella en ningún caso."
-        self.assertEqual([r for _, r in K.enumeracion(t.split())], ["Primero", "Segundo"])
+        self.assertEqual([r for _, r in K.enumeracion(t.split())], [])
 
     def test_numerales_entre_parentesis(self):
         t = "Aplica las leyes: (1) ¿cuál será la señal? —defínela; (2) ¿cómo lo harás atractivo? —combínalo con algo."

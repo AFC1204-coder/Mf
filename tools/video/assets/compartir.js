@@ -239,7 +239,7 @@
       if (st.escena.ahora < 0) hueco.style.visibility = 'hidden';
       // Lo que se filma: el dibujo y un margen para halos y entradas, sin tocar ni el rótulo de arriba ni el texto de debajo.
       window.__recorte = function () {
-        var c = hueco.getBoundingClientRect(), m = stage.classList.contains('con-emb') ? 20 : 12, lado = m === 20 ? 20 : 70, x = Math.max(0, Math.floor(c.left - lado)), y = Math.floor(c.top - m);
+        var c = hueco.getBoundingClientRect(), m = stage.classList.contains('con-emb') ? 20 : 12, lado = st.escena.patron === 'ruta' ? 400 : m === 20 ? 20 : 70, x = Math.max(0, Math.floor(c.left - lado)), y = Math.floor(c.top - m);
         return [x, y, 2 * Math.ceil((Math.min(document.body.clientWidth, c.right + lado) - x) / 2), 2 * Math.floor((c.height + 2 * m) / 2)];
       };
     }

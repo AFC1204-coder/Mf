@@ -691,11 +691,13 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
     fig = {"title": base.get("title"), "pieces": piezas, "patron": base.get("patron")}
     if base.get("patron") in ("radial", "ciclo") and marco.get("centro") and T.n_words(str(marco.get("centro"))) <= 6 and len(piezas) <= 4:
         fig["centro"] = marco.get("centro")  # de dónde cuelgan las piezas (o alrededor de qué giran)
+        if marco.get("centro_sub"):
+            fig["centro_sub"] = marco.get("centro_sub")  # su apostilla puede decir de quién es la lectura: va con él
     if base.get("patron") == "espectro" and len(marco.get("polos") or []) == 2:
         fig["polos"] = list(marco.get("polos"))
     # Con los rótulos del esquema delante, la página de texto se acorta lo que haga falta para que entre los dos no
     # pasen de EN_PANTALLA palabras.
-    rotulos = sum(T.n_words(str(x)) for x in [fig.get("title"), fig.get("centro"), *(fig.get("polos") or []), *(p["t"] for p in piezas)] if x)
+    rotulos = sum(T.n_words(str(x)) for x in [fig.get("title"), fig.get("centro"), fig.get("centro_sub"), *(fig.get("polos") or []), *(p["t"] for p in piezas)] if x)
     pagina = max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos))
     completas = list(base.get("pieces") or [])
     encendidas: list[int] = []
@@ -757,13 +759,32 @@ def volver_a_la_figura(scenes: list[Scene], explicacion: list[Scene], figura: li
     if not fig or not figura:
         return
     completas = list(figura[0].view.get("pieces") or [])
-    rotulos = sum(T.n_words(str(x)) for x in [fig.get("title"), fig.get("centro"), *(fig.get("polos") or []), *(p["t"] for p in fig["pieces"])] if x)
+    rotulos = sum(T.n_words(str(x)) for x in [fig.get("title"), fig.get("centro"), fig.get("centro_sub"), *(fig.get("polos") or []), *(p["t"] for p in fig["pieces"])] if x)
     for scene in scenes:
         if scene.kind != "c-frase" or scene.view.get("fig") or scene.view.get("foto") or scene.section not in VUELVE_EN:
             continue
         nombra = {j for _, j in _que_nombra(completas, scene.view.get("words") or [])[0]}
         if len(nombra) >= (1 if scene.section in ("Ampliación", "Respuesta") else 2):
             _seguir_figura(scene, fig, completas, list(range(len(completas))), max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos)))
+
+
+def abrir_con_la_figura(scenes: list[Scene], explicacion: list[Scene], figura: list[Scene]) -> None:
+    """La idea se dice con el esquema de la lección dibujándose desde el primer segundo: imagen antes que párrafo.
+
+    Si la idea nombra sus piezas, se encienden al nombrarlas; si no, el esquema está entero, sin señalar ninguna."""
+    fig = next(({k: v for k, v in s.view["fig"].items() if k != "title"} for s in explicacion if (s.view.get("fig") or {}).get("title")), None)
+    if not fig:
+        return
+    completas = list(figura[0].view.get("pieces") or [])
+    rotulos = sum(T.n_words(str(x)) for x in [fig.get("centro"), fig.get("centro_sub"), *(fig.get("polos") or []), *(p["t"] for p in fig["pieces"])] if x)
+    for scene in scenes:
+        if scene.section == "Idea" and scene.kind == "c-frase":
+            nombra = _que_nombra(completas, scene.view.get("words") or [])[0]
+            if scene.view.get("foto"):
+                if len({j for _, j in nombra}) < 2:
+                    continue
+                scene.view.pop("foto")  # si la frase recorre el esquema, el dibujo cuenta más que una foto de ambiente
+            _seguir_figura(scene, fig, completas, [] if nombra else list(range(len(completas))), max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos)))
 
 
 VUELVE_EN = ("Ampliación", "Respuesta", "Conexiones", "Matiz", "Práctica")  # ni la pregunta (sería una pista) ni lo que va antes de explicar
@@ -798,7 +819,7 @@ def escena_conexion(lesson: Lesson) -> Scene | None:
             nombrados.append((i, nombre))
     if 2 <= len(nombrados) <= 6:
         nombrados.sort()
-        fig = {"pieces": [{"t": n, "tone": "info", "icon": ICONOS["nombres"]} for _, n in nombrados], "patron": "nombres"}
+        fig = {"pieces": [{"t": n, "tone": "x", "icon": ICONOS["nombres"]} for _, n in nombrados], "patron": "nombres"}
         encendidas: list[int] = []
         scene.view.update({"fig": fig, "fig_on": [], "fig_act": -1})
         for j, (i, _) in enumerate(nombrados):
@@ -1459,6 +1480,7 @@ def _sin_pie_repetido(figura: list[Scene], lesson: Lesson) -> list[Scene]:
 
 def _base(book: Book, **kw: Any) -> Pieza:
     pieza = Pieza(book_id=book.id, book_title=book.titulo, book_author=book.autor, eje=book.eje, total=len(book.lessons), kind="pieza", number=0, **kw)
+    _con_ruta(pieza.scenes)
     # Las imágenes que salen en la pieza se atribuyen también en la descripción, junto al crédito del libro.
     usadas = {str(s.view["foto"]["src"]) for s in pieza.scenes if isinstance(s.view.get("foto"), dict)}
     fichas = [e for e in IM.catalogo().values() if str(e.get("archivo")) in usadas]
@@ -1729,8 +1751,8 @@ def anecdota_partes(lesson: Lesson) -> list[Part]:
 
 
 def con_historia(scene: Scene) -> Scene:
-    """El hilo de la historia: cada frase del relato es un momento, y los ya contados quedan a la vista con sus primeras
-    palabras (un prefijo literal). No pone nombre a los momentos: eso sería interpretar el relato."""
+    """El hilo de la historia: cada frase del relato es un momento, una parada de la ruta que se dibuja mientras se cuenta
+    (cada una guarda además sus primeras palabras, un prefijo literal). No pone nombre a los momentos: eso sería interpretar el relato."""
     palabras = scene.view.get("words") or []
     inicios, nuevo = [], True
     for i, w in enumerate(palabras):
@@ -1908,7 +1930,7 @@ def _con_lista(scene: Scene, puntos: list[tuple[int, str]], patron: str, todas: 
     rotulos = sum(T.n_words(r) for _, r in puntos)
     pagina = max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos))
     salto = _repaginar(scene, pagina)
-    fig = {"pieces": [{"t": r, "tone": "info"} for _, r in puntos], "patron": patron}
+    fig = {"pieces": [{"t": r, "tone": "x"} for _, r in puntos], "patron": patron}
     scene.view.update({"fig": fig, "fig_on": list(range(len(puntos))) if todas else [], "fig_act": -1})
     if todas:
         return scene
@@ -1922,14 +1944,66 @@ def _con_lista(scene: Scene, puntos: list[tuple[int, str]], patron: str, todas: 
 
 
 def enumerar(scene: Scene) -> bool:
-    """Si el texto de la escena enumera, le pone su lista numerada al lado (en lugar del esquema acompañante, que
-    vuelve en el párrafo siguiente). Devuelve si lo ha hecho."""
+    """Si el texto de la escena enumera, dibuja su lista: entra con la frase que la presenta. Hasta entonces sigue el
+    esquema que hubiera (o el emblema), que vuelve en el párrafo siguiente. Devuelve si lo ha hecho."""
     if scene.kind != "c-frase":
         return False
     puntos = enumeracion(list(scene.view.get("words") or []))
     if not puntos:
         return False
+    antes = [(-1, scene.view)] + [(b.at_word or 0, b.patch) for b in scene.beats]
+    fig, cambios = scene.view.get("fig"), [(i, {k: v[k] for k in ("fig_on", "fig_act")}) for i, v in antes if "fig_act" in v]
     _con_lista(scene, puntos, "enumera")
+    salto = len(scene.narration.split()) - len(scene.view["words"])
+    presenta = max(0, puntos[0][0] - 1)  # la palabra de los dos puntos, o la que haya justo antes
+    pagina = next(n for n, (a, b) in enumerate(scene.view["pages"]) if a <= presenta < b)
+    entrada = next((k for k, b in enumerate(scene.beats) if b.patch.get("page") == pagina and b.at_word is not None and b.at_word >= salto), None) if pagina else None
+    if entrada is None:
+        return True  # la presenta la primera frase: la lista está desde el principio
+    scene.beats[entrada].patch = {"fig": scene.view["fig"], "fig_on": [], "fig_act": -1, **scene.beats[entrada].patch}
+    for k in ("fig", "fig_on", "fig_act"):
+        scene.view.pop(k)
+    if fig:
+        scene.view.update({"fig": fig, **cambios[0][1]})
+        for i, cambio in cambios[1:]:
+            previos = [b for b in scene.beats[:entrada] if (b.at_word or 0) <= i]
+            if i < (scene.beats[entrada].at_word or 0):
+                (previos[-1].patch if previos else scene.view).update(cambio)
+    return True
+
+
+_PORCIENTO = re.compile(r"^\d{1,3}([.,]\d+)?\s?%$")
+
+
+def dibujar_porcentajes(scene: Scene) -> bool:
+    """La página que da un porcentaje lo dibuja: cien puntos y encendidos los que dice la cifra, que es la del texto.
+    Al pasar de página vuelve lo que hubiera (el esquema, la lista o el emblema)."""
+    from .compartir_frames import dato_de_pagina
+
+    if scene.kind != "c-frase" or scene.view.get("foto") or scene.view.get("style") == "pregunta":
+        return False
+    palabras, paginas = scene.view.get("words") or [], scene.view.get("pages") or []
+    datos = {}
+    for n, (a, b) in enumerate(paginas):
+        dato = dato_de_pagina(palabras, a, b)
+        if dato and _PORCIENTO.match(dato[1]) and 0 < float(dato[1].rstrip(" %").replace(",", ".")) <= 100:
+            datos[n] = dato
+    if not datos:
+        return False
+    CLAVES = ("fig", "fig_on", "fig_act")
+    lo_de_antes = {"fig": scene.view.get("fig"), "fig_on": scene.view.get("fig_on") or [], "fig_act": scene.view.get("fig_act", -1)}
+    puesto = False
+    for paso in [scene.view, *(b.patch for b in scene.beats)]:
+        lo_de_antes.update({k: paso[k] for k in CLAVES if k in paso})
+        n = paso.get("page", 0)
+        if n in datos:
+            i, cifra = datos[n]
+            dicho = i < int(paso.get("shown") or 0)
+            paso.update({"fig": {"pieces": [{"t": cifra, "tone": "x"}], "patron": "porciento"}, "fig_on": [0] if dicho else [], "fig_act": 0 if dicho else -1})
+            puesto = True
+        elif puesto:
+            paso.update(lo_de_antes)
+            puesto = False
     return True
 
 
@@ -2060,6 +2134,9 @@ def pieza_fondo(book: Book, index: int, breve: bool = False) -> Pieza | None:
         scenes.append(con_ambitos(escena, lesson))
     scenes += escenas_comprueba_otra(lesson, q0)  # antes de irse, otra vez: ¿qué queda?
     volver_a_la_figura(scenes, explicacion, figura)
+    abrir_con_la_figura(scenes, explicacion, figura)
+    for escena in scenes:
+        dibujar_porcentajes(escena)
     if FONDO_V2:
         repaso = escena_repaso(figura)
         if repaso:
@@ -2085,8 +2162,20 @@ def pieza_fondo(book: Book, index: int, breve: bool = False) -> Pieza | None:
         titulo_pub=arranque_literal(f"A fondo: {titulo_corto(lesson.titulo)}", 16),
         descripcion_pub=_descripcion(book, [idea, _matiz_pub(lesson)]),
         etiquetas_pub=_etiquetas(book, lesson),
-        portada={"tag": ROTULOS["fondo"], "text": arranque_literal(idea, PORTADA_PALABRAS), "tema": tema(lesson)},
+        portada={"tag": ROTULOS["fondo"], "text": arranque_literal(idea, PORTADA_PALABRAS), "tema": tema(lesson), **_portada_dibujada(lesson, explicacion)},
     )
+
+
+PORTADA_DIBUJO = 14  # palabras, como mucho, entre los rótulos del esquema que va en la miniatura
+
+
+def _portada_dibujada(lesson: Lesson, explicacion: list[Scene]) -> dict[str, Any]:
+    """La miniatura con el dibujo de la lección en lugar de la frase entera: el tema en grande y el esquema. {} si no hay
+    esquema a la vista o tiene demasiado texto para leerse pequeño."""
+    fig = next((s.view["fig"] for s in explicacion if (s.view.get("fig") or {}).get("title")), None)
+    if not fig or T.n_words(tema(lesson)) > 7 or sum(T.n_words(str(p["t"])) for p in fig["pieces"]) > PORTADA_DIBUJO:
+        return {}
+    return {"fig": {k: v for k, v in fig.items() if k != "title"}, "fig_on": list(range(len(fig["pieces"]))), "fig_act": -1}
 
 
 def pieza_libro(book: Book) -> Pieza | None:
@@ -2170,6 +2259,15 @@ def _escenas_paradas(paradas: list[tuple[int, Lesson, str, str]], rotulo: str) -
                 pause_after_s=0.45,
             )
         )
+    return scenes
+
+
+def _con_ruta(scenes: list[Scene]) -> list[Scene]:
+    """Las paradas de cada tramo de ideas comparten su recorrido: cada una conoce los iconos de las demás."""
+    for seccion in dict.fromkeys(s.section for s in scenes if s.kind == "c-nodo"):
+        tramo = [s for s in scenes if s.kind == "c-nodo" and s.section == seccion]
+        for s in tramo:
+            s.view["ruta"] = [x.view.get("icon") for x in tramo]
     return scenes
 
 
