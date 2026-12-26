@@ -228,7 +228,7 @@
       var c = el.getBoundingClientRect(); arriba = Math.min(arriba, c.top); abajo = Math.max(abajo, c.bottom);
     });
     function parte(y) { return Math.round((y - e.top) / e.height * 1000) / 1000; }
-    return { arriba: parte(arriba), abajo: parte(abajo), esquema: Math.round(esq.getBoundingClientRect().top) };
+    return { arriba: parte(arriba), abajo: parte(abajo), esquema: Math.round((esq.querySelector('.esc') || esq).getBoundingClientRect().top) };
   }
 
   function ajustar() {

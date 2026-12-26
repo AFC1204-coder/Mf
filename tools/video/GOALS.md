@@ -7,11 +7,11 @@ como **guardia**: una comprobación automática que impide volver atrás.
 Mandan siempre las reglas de contenido de `README.md`: texto literal de la biblioteca, el matiz siempre sale y, ante la
 duda, no se saca la pieza.
 
-## Tablero (24 de diciembre de 2026)
+## Tablero (26 de diciembre de 2026)
 
 | # | Goal | Cómo se mide | Al empezar | Ahora | Nivel exigido |
 |---|---|---|---|---|---|
-| 1 | **No enseñar nada falso** | `revision_hechos`: piezas de la cola cuyo texto actual es, frase a frase, el que se revisó | no se medía; bastaba con que hubiera un informe con el nombre del libro | 158 de 282; las otras 124 no se pueden subir | 100 % de la cola |
+| 1 | **No enseñar nada falso** | `revision_hechos`: piezas de la cola cuyo texto actual es, frase a frase, el que se revisó | no se medía; bastaba con que hubiera un informe con el nombre del libro | 75 de 282 desde que la biblioteca ganó 211 ideas clave el 26-dic (antes, 157); las otras 207 no se pueden subir | 100 % de la cola |
 | 2 | **Todo se lee** | `revisar_visual --registrados`: piezas con texto tapado, cortado o que no cabe | 140 de 203 (44 libros) | 0 de 291 (65 libros); guardia en el render | 0, siempre |
 | 3 | **Se lee en el móvil** | la misma orden: piezas con algún texto por debajo de 30 px | 84 de 291 (mínimo, 22,5 px) | 0 de 291 (15.835 fotogramas); ningún rótulo puede encoger por debajo | 0, siempre |
 | 4 | **Cada frase tiene su momento** | páginas que mezclan el final de una frase con el principio de otra, y cortes de página a media cláusula, en la cola | 577 de 10.498; 1.940 | 0 de 7.919; 359 (4,5 %) | 0; menos del 5 % |
@@ -21,6 +21,9 @@ duda, no se saca la pieza.
 | 8 | **El esquema acompaña a la voz** | en la cola: piezas del esquema que se iluminan alguna vez mientras se explica, y vídeos en los que no se ilumina ninguna | 281 de 560 (50 %); 40 de 192 vídeos sin luz | 447 de 564 (79 %); 0 de 192 | 75 %, sin ningún falso acierto en una muestra de 50 revisada a mano |
 | 9 | **Se revisa de un vistazo** | `revision_lote`: página con fotogramas, avisos y motivos de retención | no existía | hecha y vista con los 4 vídeos de *Drive* | Alejandro la usa y le basta para decidir |
 | 10 | **El horizontal aprovecha la pantalla** | `revisar_visual`: pantallas con el esquema al lado pegadas arriba (el hueco de abajo pasa al de arriba en un 30 % del alto) y saltos del esquema dentro de una escena | 267 de 732 (7 libros) | 0 de 6.563 (65 libros), y 0 saltos | 0 y 0, siempre |
+| 11 | **La imagen cuenta, el texto apoya** | `medir_dibujo`: en los vídeos largos, palabras que se dicen con un esquema, una lista o una cifra dibujados a lo grande | 0 % (el 53 % iba con el esquema pequeño, a un lado) | 68 %; otro 28 % con el emblema del momento | 75 % |
+| 12 | **Nada se queda quieto** | segundos del vídeo con un dibujo en movimiento, según el propio render (*Drive* 02) | solo al cambiar de pieza, en el recorrido del esquema (8 % de las palabras) | 246 de 264 s (93 %) | 95 % |
+| 13 | **Engancha desde el primer segundo** | `medir_dibujo`: vídeos largos que abren con su esquema dibujándose mientras se dice la idea, y miniaturas con dibujo | 0 y 0 de 200 | 165 y 138 de 200 | 180 y 160 |
 
 Matices de las cifras:
 
@@ -37,10 +40,18 @@ Matices de las cifras:
   párrafos no hablan de ninguna pieza y no deben iluminar nada. Solo con esquemas de verdad, por tramos se pasa de 275 a
   372 de 744 (ciclo 10). Muestra del ciclo 9 revisada por Claude: 50 aciertos nuevos, ninguno claramente falso.
 
+- **1.** El 26-dic la biblioteca estrenó `idea_clave` en 211 lecciones de estos libros. Los vídeos ya dicen esas frases y nadie las ha
+  revisado dentro del guion: por eso 91 piezas pasan a «cambiada». No es un fallo del sistema, es la guardia haciendo su trabajo.
+- **11.** El 32 % que falta es sobre todo el matiz, que lleva emblema y texto: solo recupera el esquema si nombra dos de sus piezas.
+- **12.** Entre un cambio y otro se filman 15 fotogramas por segundo, y 30 junto a cada cambio. Filmar suma unos dos minutos por
+  vídeo largo: el goal 6 (rapidez) hay que volver a medirlo.
+
 ## Siguiente ciclo, por orden
 
-1. **Goal 1.** Volver a revisar las 124 piezas retenidas (125 desde el ciclo 14): 116 son de los primeros libros, cuyo informe no guardó el
-   texto revisado, y 9 tienen frases que cambiaron después. `revision_hechos --frases` las enumera.
+0. **Goal 11, iconos.** De 3.034 piezas de esquema que salen, 805 tienen icono aprobado; las demás llevan número. Con el dibujo en
+   grande, un icono por pieza es lo que más sumaría. Proponerlos por lotes y que el dueño los apruebe de un vistazo.
+1. **Goal 1.** Volver a revisar las 207 piezas retenidas, si el dueño da el sí a lanzar revisores: 116 son de los primeros libros, cuyo informe no guardó el
+   texto revisado, y 91 tienen frases que cambiaron después, casi todas ideas clave nuevas. `revision_hechos --frases` las enumera.
 2. **Goal 7.** Probar un lote de diez libros, cortándolo a mitad.
 3. **Hechos de los esquemas nuevos.** De las 12 piezas que estrenan esquema, 9 conservan la revisión vigente (sus textos son
    frases ya revisadas), 1 tiene una frase por revisar (The Righteous Mind, fondo-02) y 2 ya estaban retenidas por falta de
@@ -74,3 +85,13 @@ Matices de las cifras:
   en bloques aparte), cada cláusula su línea, y una marca abajo por frase. Entra por cláusulas; lo que suena va en color y lo dicho,
   apagado. La pantalla se vacía antes de la frase siguiente y la voz calla al menos 0,7 s entre frases (antes, 0,36 s de mediana).
   La narración no cambia: los hechos revisados siguen valiendo, pero todos los vídeos anteriores hay que rehacerlos.
+- **26-dic-2026, ciclo 16.** A petición del dueño, más movimiento y más a menudo, y menos peso del texto. El esquema pasa de un lado a
+  ocupar el escenario, con un dibujo por tipo (`assets/escena.js`): campos que se ganan terreno, camino con luz que avanza, anillo,
+  ramas, burbujas, línea entre polos. Es función del tiempo: se filma con los segundos reales de la voz (`renderer._filmar_vivas`) y se
+  monta sobre los fotogramas de texto, así que el ritmo de las frases no cambia. También se recorre así el propio esquema.
+- **26-dic-2026, ciclo 17.** Más cosas dibujadas, siempre con palabras del texto: las series («…: tarea, tiempo, técnica y equipo»), que
+  entran con la frase que las presenta; los porcentajes, con cien puntos; el relato de un caso, como ruta con sus años; las ideas de un
+  libro, como paradas. Lo que no tiene dibujo propio lleva el emblema de su momento, con un anillo que se completa frase a frase.
+  Una lista cuyos puntos solo se podían llamar «Primero» y «Segundo» ya no se dibuja.
+- **26-dic-2026, ciclo 18.** El arranque: la idea se dice con el esquema dibujándose desde el segundo cero, y la miniatura lleva el tema
+  en grande y el dibujo en lugar de la frase entera. Si la idea recorre el esquema, el dibujo sustituye a la foto de ambiente.

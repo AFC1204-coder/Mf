@@ -452,6 +452,29 @@ class PiezasTest(unittest.TestCase):
         self.assertEqual(serie("Tarea, tiempo y equipo cambian."), [])  # sin dos puntos no se da por serie
         self.assertEqual(serie("Primero, " + "muchas palabras " * 9 + "aquí. Segundo, otra cosa."), [])  # «Primero» y «Segundo» solos no dicen nada
 
+    def test_un_porcentaje_se_dibuja_en_su_pagina_y_luego_vuelve_lo_que_habia(self):
+        texto = "Esto abre la escena con una frase entera y bastante larga. Aquí falla el 37 % de las respuestas rápidas que damos cada día. Y esto otro la cierra con una frase igual de larga."
+        s = K.escena_frase("Explicación", "explica", "", [Part(texto, "leccion.cuerpo")], pagina=K.PAGINA_MIN)
+        s.view.update({"fig": {"title": "Un esquema", "pieces": [{"t": "A"}, {"t": "B"}], "patron": "contraste"}, "fig_on": [0], "fig_act": 0})
+        self.assertTrue(K.dibujar_porcentajes(s))
+        por_pagina = {}
+        for v in CF.estados(s):
+            por_pagina.setdefault(v["page"], []).append((v["fig"]["patron"], v["fig_on"]))
+        patrones = [{p for p, _ in x} for _, x in sorted(por_pagina.items())]
+        self.assertEqual(patrones, [{"contraste"}, {"porciento"}, {"contraste"}])
+        self.assertEqual((por_pagina[1][0][1], por_pagina[1][-1][1]), ([], [0]))  # se llena cuando la voz lo dice, no antes
+        self.assertEqual(por_pagina[2][-1][1], [0])  # el esquema vuelve como estaba
+        nada = K.escena_frase("Explicación", "explica", "", [Part("Creció un 300 % en un año.", "leccion.cuerpo")])
+        self.assertFalse(K.dibujar_porcentajes(nada))  # de cien puntos no se pueden encender trescientos
+
+    def test_se_filma_mas_seguido_junto_a_cada_cambio(self):
+        from tools.video import renderer as R
+
+        marcas = R._instantes(10.0, [5.0])
+        self.assertEqual(sum(d for _, d in marcas), 10 * R.FPS)  # ni un fotograma de más ni de menos
+        self.assertTrue(all(d == 1 for t, d in marcas if t < 1.3 or 5.0 <= t <= 5.7))
+        self.assertTrue(all(d == R.FPS // R.FPS_CALMA for t, d in marcas if 6.0 < t < 9.8))
+
     def test_el_cierre_retoma_el_gancho(self):
         for p in self.plan.piezas:
             cierre = p.scenes[-1]
