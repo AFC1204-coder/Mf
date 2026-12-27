@@ -2698,22 +2698,30 @@ function ttsPrecargarSiguiente(){
 async function ttsAvanzarAudiolibro(){
   const sig=ttsLeccionVecina(1);
   if(!sig){ toast(EscuchaUI.activa()?'Fin de la cola':'Fin del libro'); EscuchaUI.parar(); ttsMediaLimpiar(); return; }
-  const a=ttsAudio;
+  const a=ttsAudio, g=ttsGrabado(sig);
   const listo=ttsSiguiente&&ttsSiguiente.id===sig.id?ttsSiguiente.blob:null;
   ttsSiguiente=null;
-  ttsLeccionId=null;                       // verLeccion no debe parar el audio que va a seguir
   libroActual=libros.find(l=>l.id===sig.libro_id)||libroActual;
+  if(a&&(listo||g)){
+    // Primero suena y luego se pinta: con la pantalla apagada, el móvil congela la página si hay un hueco sin sonido.
+    lecActual=sig;
+    ttsLeccionId=sig.id; ttsMode='cloud'; ttsGrabada=true; ttsAudioBlob=listo; ttsAudio=a;
+    ttsPlayCloud(listo||g.url);
+    verLeccion(sig.id);
+    try{ window.scrollTo(0,0); }catch(e){}
+    if(!listo) ttsGuardarBlob(sig);
+    return;
+  }
+  ttsLeccionId=null;                       // verLeccion no debe parar el audio que va a seguir
   verLeccion(sig.id);
   if(!lecActual||lecActual.id!==sig.id) return;
   try{ window.scrollTo(0,0); }catch(e){}
-  const blob=listo||await ttsBlobGrabado(sig);
-  if(lecActual.id!==sig.id||ttsLeccionId) return;      // mientras llegaba, cambiaste de lección o pulsaste play
-  if(blob&&a){
-    ttsLeccionId=sig.id; ttsMode='cloud'; ttsGrabada=true; ttsAudioBlob=blob; ttsAudio=a;
-    ttsPlayCloud(blob);
-  }else{
-    setTimeout(()=>{ if(lecActual&&lecActual.id===sig.id) ttsTogglePlay(); },120);   // sin audio grabado: voz generada al momento
-  }
+  setTimeout(()=>{ if(lecActual&&lecActual.id===sig.id) ttsTogglePlay(); },120);   // sin audio grabado: voz generada al momento
+}
+
+/** Suena directamente de la red: mientras, se guarda entero en el dispositivo (sin conexión, descargar, volver a oírlo). */
+function ttsGuardarBlob(lec){
+  ttsBlobGrabado(lec).then(b=>{ if(b&&ttsLeccionId===lec.id&&ttsMode==='cloud'){ ttsAudioBlob=b; ttsSincronizarUI(); } }).catch(()=>{});
 }
 
 function ttsGetText(){
@@ -2919,8 +2927,14 @@ async function ttsTogglePlay(){
     ttsGrabada=false;
     if(grabado){
       blob=await ttsCacheGet(grabado.clave);
-      if(!blob){ blob=await ttsFetchGrabado(grabado); if(blob) await ttsCachePut(grabado.clave,blob); }
-      ttsGrabada=!!blob;
+      ttsGrabada=true;
+      if(!blob){                             // no espera a bajarlo entero: suena enseguida, aunque se bloquee el móvil nada más tocar
+        if(ttsLeccionId!==idInicio) return;
+        ttsAudioBlob=null; ttsMode='cloud';
+        ttsPlayCloud(grabado.url);
+        ttsGuardarBlob(lecActual);
+        return;
+      }
     }
     const cacheId=lecActual.id+'-v5';
     if(!blob) blob=await ttsCacheGet(cacheId);
@@ -2988,8 +3002,12 @@ function ttsMediaLimpiar(){
   }catch(e){}
 }
 
-function ttsPlayCloud(blob){
-  const url=URL.createObjectURL(blob);
+let ttsUrlBlob=null;
+/** `fuente`: el audio ya descargado (Blob) o su dirección, para que suene mientras se descarga. */
+function ttsPlayCloud(fuente){
+  const deRed=typeof fuente==='string';
+  if(ttsUrlBlob){ URL.revokeObjectURL(ttsUrlBlob); ttsUrlBlob=null; }
+  const url=deRed?fuente:(ttsUrlBlob=URL.createObjectURL(fuente));
   const a=ttsAudio||new Audio();
   a.src=url;
   ttsAudio=a;
@@ -3000,12 +3018,22 @@ function ttsPlayCloud(blob){
   a.onended=()=>{ if(Ambiente.bed) Ambiente.bed(1); ttsUpdateUI('idle'); if(EscuchaUI.fin(idAudio,a.duration)&&ttsSeguir()) ttsAvanzarAudiolibro(); else ttsMediaLimpiar(); };
   a.onloadedmetadata=()=>{ EscuchaUI.reanudar(idAudio,a); ttsMediaEstado(a.paused?'paused':'playing'); };
   a.ontimeupdate=()=>{ EscuchaUI.tiempo(idAudio,a); const t=Date.now(); if(t-ultimaPos>5000){ ultimaPos=t; ttsMediaEstado(a.paused?'paused':'playing'); } };
-  a.onerror=()=>{
+  a.onerror=async()=>{
+    if(deRed){                               // falló la red: quizá está guardado en el dispositivo
+      const lec=lecs.find(l=>l.id===idAudio), b=lec?await ttsBlobGrabado(lec).catch(()=>null):null;
+      if(ttsLeccionId!==idAudio||ttsAudio!==a) return;
+      if(b){ ttsAudioBlob=b; ttsPlayCloud(b); return; }
+      ttsGrabada=false;
+    }
     toast('Error de audio, usando voz del navegador');
     ttsPlayWebSpeech(ttsGetText());
   };
   ttsMediaSession();
-  a.play().catch(()=>ttsPlayWebSpeech(ttsGetText()));
+  a.play().catch(e=>{
+    if(ttsAudio!==a||ttsLeccionId!==idAudio||!e||e.name!=='NotAllowedError') return;   // cambio de audio, o error que ya atiende onerror
+    if(document.hidden){ ttsUpdateUI('paused'); ttsMediaEstado('paused'); }           // bloqueado: queda en pausa, con el botón de la pantalla de bloqueo
+    else ttsPlayWebSpeech(ttsGetText());
+  });
   ttsPrecargarSiguiente();
 }
 
