@@ -742,3 +742,8 @@ Publicados tras verificación independiente, corrección y comprobación de la c
 - *This Is Your Brain on Sex* (Kayt Sukel, 2012; media): la oxitocina intranasal, la confianza/desconfianza (De Dreu), la distinción querer/disfrutar (Berridge y Robinson) y los topillos sin receptor de oxitocina se rotulan como literatura general, no del libro.
 - Caché v179. Páginas de compartir: +16.
 
+
+## Lote 25 (21 libros publicados: clásicos y divulgación que estaban verificados y ocultos)
+Ya tenían verificación independiente, huellas con 0 diferencias y puerta en «publicar». Antes de publicarlos, seis lectores contestaron a ciegas sus 343 preguntas solo con el texto de cada lección: las 343 coinciden con la clave guardada. Con esquema por lección y mapa por libro (112 lecciones, 21 mapas), revisados dibujados con la hoja de estilos de la app.
+- *Predictably Irrational*, *The Power of Habit*, *Essentialism*, *Blink*, *Outliers*, *The Tipping Point*, *The Crowd*, *Capital in the Twenty-First Century*, *Sapiens*, *Public Opinion*, *History of the Peloponnesian War*, *The Cheese and the Worms*, *The Human Condition*, *Essays* (Montaigne, selección), *What Is Life?* (Margulis y Sagan), *Kinds of Minds*, *Affective Neuroscience*, *Grooming, Gossip, and the Evolution of Language*, *Mindstorms*, *How Children Fail*, *Man, Play and Games*.
+- Las lecciones nuevas están asignadas a temas (`datos/temas.json`). Caché v186. Páginas de compartir: +112 (y 900 actualizadas con las ideas ya corregidas).
