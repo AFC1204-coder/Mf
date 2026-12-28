@@ -1,0 +1,88 @@
+{
+ "libro": "The Evolution of Cooperation",
+ "libro_id": "0a9d51af-4b8b-40a0-af91-dbb1520f5ce1",
+ "base": "reconstruido",
+ "piezas": {
+  "presentacion": {
+   "leccion_id": "",
+   "frases": [
+    "En el dilema del prisionero iterado, la cooperación condicional emerge y se estabiliza sin autoridad central.",
+    "Del libro The Evolution of Cooperation, de Robert Axelrod.",
+    "Torneos de Dilema del Prisionero iterado: Tit-for-Tat demuestra que la cooperación condicional emerge y estabiliza sin autoridad central.",
+    "Y la idea que las une.",
+    "Cada idea, con su matiz, en Mente Fría."
+   ]
+  },
+  "fondo-01-el-dilema-del-prisionero-iterado-el-problema": {
+   "leccion_id": "8d0f223d-e4d7-4cd5-9db9-17e72469d6d6",
+   "frases": [
+    "Del libro The Evolution of Cooperation, de Robert Axelrod.",
+    "En una imagen: El dilema del prisionero.",
+    "Pena moderada para los dos.",
+    "Tú cooperas, él deserta.",
+    "Tú recibes la pena mayor.",
+    "Tú desertas, él coopera.",
+    "Sales libre.",
+    "Los dos reciben castigo.",
+    "Cooperar es callar; desertar es denunciar.",
+    "La respuesta: La racionalidad individual produce resultado colectivamente subóptimo.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "caso-02-el-torneo-de-axelrod-tit-for-tat-vence": {
+   "leccion_id": "a9646c8a-49be-4f05-b2aa-103c19d94e25",
+   "frases": [
+    "La idea detrás.",
+    "Del libro The Evolution of Cooperation, de Robert Axelrod.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-04-la-sombra-del-futuro-por-que-la-repeticion-c": {
+   "leccion_id": "41f05242-20f1-4120-ac90-a1edcf6a6558",
+   "frases": [
+    "Del libro The Evolution of Cooperation, de Robert Axelrod.",
+    "En una imagen: Un movimiento frente a repetición.",
+    "Dilema de un solo movimiento.",
+    "Sin sombra del futuro.",
+    "Axelrod: la sombra del futuro cambia el juego.",
+    "La respuesta: La probabilidad significativa de que las partes se encuentren de nuevo.",
+    "El matiz.",
+    "La respuesta: Rotación ejecutiva rápida, mercados financieros de corto plazo, plataformas que rotan vendedores.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-09-limitaciones-cuando-tit-for-tat-falla": {
+   "leccion_id": "77a2d382-e031-4668-a6e9-a13bae690243",
+   "frases": [
+    "Del libro The Evolution of Cooperation, de Robert Axelrod.",
+    "En una imagen: Cuando TIT FOR TAT falla.",
+    "Hay ruido.",
+    "Errores al señalar o interpretar acciones.",
+    "TIT FOR TAT puro responde.",
+    "Replica la defección percibida.",
+    "Ninguno vuelve a cooperar.",
+    "Contextos donde falla.",
+    "Axelrod reconoce sus límites.",
+    "La respuesta: Errores en señalar o interpretar acciones generan espirales de defección mutua basadas en malentendidos.",
+    "El matiz.",
+    "La respuesta: Funciona mejor con partes equivalentes, pagos numerizables, acciones observables y motivación egoísta.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-10-implicaciones-de-la-politica-internacional-a": {
+   "leccion_id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+   "frases": [
+    "Del libro The Evolution of Cooperation, de Robert Axelrod.",
+    "En una imagen: Donde se aplica Axelrod.",
+    "Control de armas y acuerdos comerciales.",
+    "Competencia repetida con clientes y rivales.",
+    "Su marco va más allá de la teoría de juegos.",
+    "La respuesta: Mercados con participantes recurrentes sostienen cooperación implícita (liquidez, ética básica) vía reputación.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  }
+ }
+}

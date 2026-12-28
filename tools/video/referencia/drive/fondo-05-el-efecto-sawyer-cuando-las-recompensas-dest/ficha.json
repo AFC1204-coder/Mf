@@ -1,0 +1,78 @@
+{
+ "titulo": "El Efecto Sawyer: Cuando las Recompensas Destruyen la Pasión",
+ "duracion_s": 206.19,
+ "capitulos": [
+  [
+   "Idea",
+   0.0
+  ],
+  [
+   "Libro",
+   14.99
+  ],
+  [
+   "Explicación",
+   17.93
+  ],
+  [
+   "Esquema",
+   116.13
+  ],
+  [
+   "Matiz",
+   140.62
+  ],
+  [
+   "Práctica",
+   173.5
+  ],
+  [
+   "Repaso",
+   198.28
+  ],
+  [
+   "Cierre",
+   202.58
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural",
+  "edge-tts · en-US-AvaMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 113.389,
+  "voz": 40.782,
+  "transiciones": 105.497,
+  "sonidos": 1.078,
+  "codificacion": 60.912
+ },
+ "sonido": "7f847b1245935884404498fe3b693cf034ec6225c789e68ebe2c30b9c060dd71",
+ "miniatura": "0830946a082f5e69eb7157b07160afb55fbea31aea6b9f2ddd0fa481bdb8ca04",
+ "video": "2231751fa3a1856eb32b53eccd31c437d18e2fd761d66f5f119b8959869c186c",
+ "instantes": [
+  2.41,
+  9.93,
+  16.93,
+  23.9,
+  31.82,
+  40.71,
+  52.15,
+  60.02,
+  68.22,
+  81.53,
+  86.94,
+  97.26,
+  108.64,
+  115.36,
+  121.01,
+  126.08,
+  130.05,
+  134.8,
+  145.5,
+  155.95,
+  164.86,
+  177.23,
+  185.8,
+  193.96
+ ]
+}

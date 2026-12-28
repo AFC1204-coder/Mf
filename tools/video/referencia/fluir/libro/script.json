@@ -1,0 +1,377 @@
+{
+  "key": "libro",
+  "kind": "pieza",
+  "format": "libro",
+  "title": "Fluir",
+  "number": 0,
+  "total": 8,
+  "book_id": "00000000-0000-0000-0000-000000000004",
+  "book_title": "Fluir",
+  "book_author": "Mihaly Csikszentmihalyi",
+  "eje": "Neurociencia y Biología",
+  "lesson_id": "",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Libro",
+      "view": {
+        "style": "idea",
+        "kicker": "EL LIBRO EN UNA FRASE",
+        "tema": "",
+        "words": [
+          "La",
+          "felicidad",
+          "es",
+          "subproducto",
+          "del",
+          "flujo,",
+          "donde",
+          "el",
+          "reto",
+          "iguala",
+          "a",
+          "la",
+          "capacidad."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "La felicidad es subproducto del flujo, donde el reto iguala a la capacidad.",
+          "origin": "mapa.cierre"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 6,
+            "hot": [
+              4,
+              6
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              6,
+              10
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              10,
+              13
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "La felicidad es subproducto del flujo, donde el reto iguala a la capacidad."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "title": "Fluir",
+        "author": "Mihaly Csikszentmihalyi",
+        "eje": "Neurociencia y Biología"
+      },
+      "parts": [
+        {
+          "text": "Fluir, de Mihaly Csikszentmihalyi, en 5 ideas.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Fluir, de Mihaly Csikszentmihalyi, en 5 ideas."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 0,
+        "n": 5,
+        "icon": "diana",
+        "label": "Condiciones del flujo",
+        "text": "La ingeniería del estado óptimo"
+      },
+      "parts": [
+        {
+          "text": "Condiciones del flujo. La ingeniería del estado óptimo.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Condiciones del flujo. La ingeniería del estado óptimo."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 1,
+        "n": 5,
+        "icon": "bombilla",
+        "label": "Flujo simbólico",
+        "text": "El pensamiento abstracto"
+      },
+      "parts": [
+        {
+          "text": "Flujo simbólico. El pensamiento abstracto.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Flujo simbólico. El pensamiento abstracto."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 2,
+        "n": 5,
+        "icon": "brujula",
+        "label": "Flujo y significado",
+        "text": "El compromiso construye sentido"
+      },
+      "parts": [
+        {
+          "text": "Flujo y significado. El compromiso construye sentido.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Flujo y significado. El compromiso construye sentido."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 3,
+        "n": 5,
+        "icon": "grupo",
+        "label": "Flujo en relaciones",
+        "text": "La conexión profunda"
+      },
+      "parts": [
+        {
+          "text": "Flujo en relaciones. La conexión profunda.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Flujo en relaciones. La conexión profunda."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "UN LIBRO EN 5 IDEAS",
+        "index": 4,
+        "n": 5,
+        "icon": "llave",
+        "label": "Autocultivo del yo",
+        "text": "El proyecto de vida"
+      },
+      "parts": [
+        {
+          "text": "Autocultivo del yo. El proyecto de vida.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Autocultivo del yo. El proyecto de vida."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Cierre",
+      "view": {
+        "style": "idea",
+        "kicker": "LA IDEA QUE LAS UNE",
+        "tema": "",
+        "words": [
+          "La",
+          "felicidad",
+          "es",
+          "subproducto",
+          "del",
+          "flujo,",
+          "donde",
+          "el",
+          "reto",
+          "iguala",
+          "a",
+          "la",
+          "capacidad."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "Y la idea que las une.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "La felicidad es subproducto del flujo, donde el reto iguala a la capacidad.",
+          "origin": "mapa.cierre"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 6,
+            "hot": [
+              4,
+              6
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              6,
+              10
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              10,
+              13
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Y la idea que las une. La felicidad es subproducto del flujo, donde el reto iguala a la capacidad."
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Cada idea, con su matiz, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Fluir",
+        "author": "Mihaly Csikszentmihalyi",
+        "recuerda": "La felicidad es subproducto del flujo, donde el reto iguala a la capacidad.",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Cada idea, con su matiz, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Cada idea, con su matiz, en Mente Fría."
+    }
+  ],
+  "summary": "La felicidad es subproducto del flujo, donde el reto iguala a la capacidad.",
+  "tipo": "libro",
+  "leccion_n": 0,
+  "gancho": "La felicidad es subproducto del flujo, donde el reto iguala a la capacidad.",
+  "gancho_origen": "mapa.cierre",
+  "arco": "",
+  "titulo_pub": "Fluir en 5 ideas",
+  "descripcion_pub": "La felicidad es subproducto del flujo, donde el reto iguala a la capacidad.\n\nCondiciones del flujo · Flujo simbólico · Flujo y significado · Flujo en relaciones · Autocultivo del yo\n\nDel libro «Fluir», de Mihaly Csikszentmihalyi.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#neurociencia",
+    "#ciencia",
+    "#MihalyCsikszentmihalyi"
+  ],
+  "portada": {
+    "tag": "UN LIBRO EN 5 IDEAS",
+    "text": "La felicidad es subproducto del flujo, donde el reto iguala a la capacidad.",
+    "tema": ""
+  },
+  "script_version": 3,
+  "total_words": 80,
+  "estimated_seconds": 36.8,
+  "compartir_version": 9
+}

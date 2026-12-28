@@ -9,6 +9,7 @@ El corpus no dice qué lección es «más importante», así que la propuesta se
 
 No juzga el contenido ni lo toca: solo ordena. El resultado va a `tools/video/seleccion.csv`, con una columna
 `decision` que manda sobre la propuesta («sí» o «no»; vacía = lo propuesto) y que se conserva al regenerar.
+«retirada» es un «no» por los hechos: esa lección no puede salir en **ninguna** pieza, tampoco en la del libro.
 """
 
 from __future__ import annotations
@@ -97,7 +98,7 @@ def puntuar(book: Book) -> list[Fila]:
 
 def _si(v: str) -> bool | None:
     v = T.norm(v or "").strip()
-    return True if v in ("si", "s", "x", "1") else False if v in ("no", "n", "0") else None
+    return True if v in ("si", "s", "x", "1") else False if v in ("no", "n", "0", "retirada") else None
 
 
 def leer(ruta: Path = CSV) -> dict[str, dict[str, str]]:
@@ -106,6 +107,29 @@ def leer(ruta: Path = CSV) -> dict[str, dict[str, str]]:
         return {}
     with ruta.open(encoding="utf-8", newline="") as fh:
         return {r["leccion_id"]: r for r in csv.DictReader(fh) if r.get("leccion_id")}
+
+
+def retiradas(book: Book, ruta: Path = CSV) -> set[int]:
+    """Números de las lecciones retiradas del vídeo por los hechos («retirada» en `decision`)."""
+    archivo = leer(ruta)
+    return {n for n, le in enumerate(book.lessons, start=1) if T.norm((archivo.get(le.id) or {}).get("decision") or "").strip() == "retirada"}
+
+
+def con_material_retirado(book: Book, scenes: list, fuera: set[int]) -> list[str]:
+    """Qué hay en esas escenas que salga de una lección retirada: su texto (por la procedencia de cada tramo) o la idea
+    del mapa del libro que le corresponde. Vacía si no hay nada."""
+    if not fuera:
+        return []
+    hallado: list[str] = []
+    del_libro = [(T.norm(e).strip().rstrip("."), i + 1) for i, es in del_mapa(book).items() if i + 1 in fuera for e in es]
+    for s in scenes:
+        for p in s.parts:
+            m = re.match(r"leccion\[(\d+)\]", p.origin)
+            if m and int(m.group(1)) in fuera:
+                hallado.append(f"texto de la lección {m.group(1)}")
+            elif p.origin.startswith("mapa."):
+                hallado += [f"la idea del mapa de la lección {n}" for e, n in del_libro if f"{T.norm(p.text).strip()}.".startswith(f"{e}.")]
+    return list(dict.fromkeys(hallado))
 
 
 def anotar(books: list[Book], ruta: Path = CSV) -> dict[str, int]:

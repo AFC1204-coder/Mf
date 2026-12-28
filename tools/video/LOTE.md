@@ -16,18 +16,36 @@ python3 -m venv tools/video/.venv
 tools/video/.venv/bin/pip install -r tools/video/requirements.txt
 ```
 
-## Lanzar el lote
+## Un lote con una sola orden
 
-Lo normal: una sola orden, con los títulos o con un fichero que los liste (uno por línea).
+Escribe los títulos completos en un archivo de texto, uno por línea (`libros.txt`), y lanza:
 
 ```bash
-tools/video/.venv/bin/python -m tools.video.lote "Drive" "Range"
-tools/video/.venv/bin/python -m tools.video.lote --lista libros.txt
+tools/video/.venv/bin/python -m tools.video.cli lote libros.txt
 ```
 
-Por cada libro genera su vídeo de presentación en vertical y los largos de sus lecciones elegidas en horizontal, escucha cada uno y monta `tools/video/output/revision.html`, la página para decidir. Si algún texto no consta como revisado, deja su guion en `output/_hechos/` listo para el revisor. No publica nada. La escucha necesita una vez `pip install faster-whisper`; con `--sin-escucha` se salta y los vídeos quedan retenidos.
+Por cada libro hace, en orden: guion → revisión de hechos → voz → render → escucha → registro → propuesta de cola.
 
-Lo que sigue son los pasos sueltos, por si hace falta uno solo.
+- **Se puede cortar cuando quieras** (Ctrl-C, apagar el equipo) y retomar con la misma orden. Lo terminado no se repite: solo se pierde la pieza que estaba a medias. Relanzar sin cambios no rehace nada.
+- **Si a una pieza le falta la revisión de hechos, espera y las demás siguen.** El lote deja el guion que hay que revisar en `docs/auditoria/lote-<nombre>/`. Cuando el informe esté al lado (`REVISION-HECHOS.md`), lanza la misma orden otra vez.
+- **Un fallo no lo detiene.** La pieza se reintenta al final y, si vuelve a fallar, dice por qué.
+- **No publica nada ni toca la cola.** Solo entra en el registro lo que ha pasado todas las comprobaciones, y la cola se propone en un archivo aparte para que la copies tú.
+
+Todo queda en `tools/video/output/lotes/<nombre>/`:
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | **La página de revisión**: ábrela con doble clic. Cada pieza con su vídeo, 24 fotogramas, duración, resultado de la escucha, avisos y guion. |
+| `cola-propuesta.txt` | Qué libros se pueden añadir a `cola_youtube.txt` y qué les falta a los demás. |
+| `estado.json` | El estado de cada pieza con su motivo y lo que ha tardado. Se puede mirar mientras corre. |
+
+En qué puede quedar una pieza: **lista**; **espera revisión** (de hechos); **espera una decisión** (el informe señala una frase: se corrige o decides que se queda); **retenida** (no ha pasado la escucha u otra comprobación); **fallo**.
+
+La orden termina con código 0 si todo está listo o en espera, y 1 si algo está retenido o ha fallado.
+
+## Lanzar libros sueltos
+
+Son los pasos sueltos del lote, por si hace falta uno solo.
 
 Un libro entero, con todas sus piezas y con la voz elegida:
 
@@ -49,7 +67,7 @@ tools/video/.venv/bin/python -m tools.video.cli biblioteca --format compartir --
 
 ## Qué esperar
 
-- **Tiempo.** Cada pieza tarda más o menos lo que dura (algo más en un equipo lento). Un libro son unas 25 piezas y 40 minutos de vídeo: cuenta con una hora por libro.
+- **Tiempo.** Con cuatro núcleos, una pieza se monta en menos de la mitad de lo que dura. Las medidas están en `PLAN-MEJORA.md`.
 - **Se puede cortar y retomar.** Si lo paras o se va la red, vuelve a lanzar la misma orden: las piezas ya hechas se saltan («sin cambios») y sigue por donde iba.
 - **Un fallo no detiene el lote.** La pieza que falle queda anotada y las demás siguen. Al terminar, lanza la misma orden otra vez: solo reintenta las que faltan.
 - **La voz necesita conexión.** Es un servicio gratuito en línea y a ratos no responde; el generador reintenta solo durante minuto y medio antes de dar la pieza por fallida.
@@ -110,9 +128,13 @@ Qué avisa la orden:
 - **Guion cambiado:** si regeneras una pieza y su guion ya no es el del vídeo subido, ese vídeo deja de salir en la web. Sube el nuevo y cambia el enlace de la fila.
 - Si lanzas la orden en un equipo donde no están generados todos los libros, los vídeos ya publicados de los demás se conservan.
 
+Qué piezas entran en el registro: solo las elegidas hoy. Lo que ya no lo es (otro tipo de pieza, lección no elegida, desactivada o retirada) pasa a `tools/video/publicados-apartadas.csv` con su motivo; no se borra, y vuelve si se elige otra vez. Una fila con enlace no se aparta nunca: se avisa para que decidas si retirar ese vídeo de YouTube.
+
+En `tools/video/seleccion.csv`, `no` quita la pieza propia de una lección. **`retirada`** es para un problema de hechos: esa lección no sale en ningún vídeo, tampoco nombrada en la presentación del libro.
+
 ## Subir a YouTube
 
-`python -m tools.video.subir_youtube` sube las piezas renderizadas que aún no tienen enlace (las largas, en su versión horizontal si existe) y apunta cada enlace en `publicados.csv`. Quedan **privadas** salvo que se pida otra cosa con `--privacidad`. `--simular` enseña qué subiría.
+`python -m tools.video.subir_youtube` **simula**: dice qué archivo exacto subiría, con qué título, y qué no y por qué. Con `--subir` sube las piezas renderizadas que aún no tienen enlace (las largas, en su versión horizontal si existe) y apunta cada enlace en `publicados.csv`. Quedan **privadas** salvo que se pida otra cosa con `--privacidad`.
 
 Hace falta, una sola vez, dar permiso de subida al canal (pasos en Google Cloud con la cuenta dueña del canal; los nombres de los menús pueden variar):
 
@@ -150,7 +172,7 @@ Los subtítulos y las listas piden un permiso más amplio que el de solo subir: 
 
 Un libro no se añade a `cola_youtube.txt` sin la revisión independiente de `REVISION-HECHOS.md` (el guion se vuelca con `python -m tools.video.guion_para_revision`).
 
-Que el libro tenga informe no basta: cada frase que se va a oír tiene que ser la que se revisó. Lo comprueba, sin renderizar, `python -m tools.video.revision_hechos` (con `--frases` enseña cuáles no). Ni la cola ni la subida dejan pasar una pieza que no esté vigente.
+Que el libro tenga informe no basta: cada frase que se va a oír tiene que ser la que se revisó. Lo comprueba, sin renderizar, `python -m tools.video.revision` (con `--frases` enseña cuáles no). Ni la cola ni la subida dejan pasar una pieza que no esté vigente.
 
 ### Antes de renderizar, se mide la pantalla
 
@@ -161,14 +183,6 @@ python -m tools.video.revisar_visual "Drive"
 python -m tools.video.revisar_visual --registrados --rapida
 ```
 
-### Con el lote hecho, se mira en una página
-
-```
-python -m tools.video.revision_lote
-```
-
-Deja `tools/video/output/revision.html`: por cada vídeo, unos fotogramas, el reproductor y lo que falta para poder publicarlo.
-
 ### Antes de subir, se escucha
 
 Un reconocedor de voz (Whisper, local y gratuito) escucha cada vídeo y comprueba que dice todo su guion y en español. Así se cazaron una voz que el servicio había cambiado por otra con fonética francesa y lecturas como «diez de octubre» por «10/10/10».
@@ -176,10 +190,19 @@ Un reconocedor de voz (Whisper, local y gratuito) escucha cada vídeo y comprueb
 ```
 pip install faster-whisper
 python -m tools.audio.verificar --piezas tools/video/output --marcar --pendientes
-python -m tools.video.subir_youtube --exigir-voz
+python -m tools.video.subir_youtube                # simulación: qué subiría y, de lo demás, por qué no
 ```
 
-`--marcar` deja un `voz.json` junto a cada vídeo y `--exigir-voz` solo sube los que pasaron la escucha de ese mismo archivo con ese mismo guion (se comparan por SHA-256; las marcas anteriores al 24 de diciembre de 2026 no la llevan y hay que repetirlas). El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla la escucha se aparta en `tools/video/retenidas.csv` (libro, pieza y motivo): no se vuelve a generar ni ocupa el sitio de los que vienen detrás, y solo pone en rojo la ejecución en la que falló. Arreglada la causa, se quita su línea y vuelve a la cola.
+`--marcar` deja un `voz.json` junto a cada vídeo, atado al contenido exacto (SHA-256) del vídeo, de sus subtítulos y de su guion: si cambia cualquiera de los tres, la escucha caduca. `subir_youtube` solo sube, y `--simular` solo enseña, lo que cumple todo esto (`vigencia.py`), sin opción para saltárselo:
+
+1. el guion es el que saldría hoy de la biblioteca (si la lección se corrigió después, hay que volver a generar el vídeo);
+2. el vídeo, los subtítulos y la miniatura son los que se generaron, y el título y la descripción, los de hoy;
+3. la escucha es de ese mismo contenido y pasó;
+4. la revisión de hechos está al día para ese texto (`REVISION-HECHOS.md`).
+
+Los vídeos generados antes de este cambio no llevan huella y se vuelven a generar una vez.
+
+El flujo de GitHub lo hace siempre: lo que no pasa no se sube, la ejecución queda en rojo y los vídeos se guardan como artefacto para oírlos. Un vídeo que falla la escucha se aparta en `tools/video/retenidas.csv` (libro, pieza y motivo): no se vuelve a generar ni ocupa el sitio de los que vienen detrás, y solo pone en rojo la ejecución en la que falló. Arreglada la causa, se quita su línea y vuelve a la cola.
 
 El latín y los nombres propios el reconocedor los escribe a su manera («fecistinos adt» por «fecisti nos ad te»). Si un vídeo queda algo por debajo del umbral sin ningún tramo sin oír, se compara letra a letra y sin espacios: si ahí coincide, pasa con un aviso. Así se vio que la voz deletreaba en inglés el «cor» de «inquietum est cor nostrum»; ahora lo dice de corrido.
 

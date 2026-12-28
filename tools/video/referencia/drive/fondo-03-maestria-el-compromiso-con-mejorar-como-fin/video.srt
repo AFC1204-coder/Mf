@@ -1,0 +1,259 @@
+1
+00:00:00,225 --> 00:00:03,088
+El segundo pilar de Pink es la maestría — el deseo
+
+2
+00:00:03,088 --> 00:00:04,525
+de mejorar en algo que importa,
+
+3
+00:00:04,812 --> 00:00:08,375
+no como medio para una recompensa externa sino como fin en sí mismo.
+
+4
+00:00:08,935 --> 00:00:10,935
+Del libro Drive, de Daniel H.
+
+5
+00:00:10,935 --> 00:00:11,409
+Pink.
+
+6
+00:00:11,916 --> 00:00:16,229
+Pink distingue la maestría como estado psicológico de la maestría como habilidad técnica:
+
+7
+00:00:16,554 --> 00:00:19,267
+lo que motiva no es ser experto sino el proceso de progresar
+
+8
+00:00:19,267 --> 00:00:23,554
+hacia la excelencia, que produce la experiencia de flujo que Csikszentmihalyi documentó.
+
+9
+00:00:24,299 --> 00:00:27,399
+El concepto central que Pink toma de Carol Dweck es la mentalidad
+
+10
+00:00:27,399 --> 00:00:31,461
+de crecimiento versus la mentalidad fija: las personas con mentalidad fija creen
+
+11
+00:00:31,461 --> 00:00:35,924
+que sus capacidades son atributos estables (inteligente o no, creativo o no,
+
+12
+00:00:36,099 --> 00:00:40,111
+talentoso o no) y tratan cada tarea como una prueba de ese atributo.
+
+13
+00:00:40,474 --> 00:00:44,136
+Las personas con mentalidad de crecimiento creen que las capacidades se desarrollan
+
+14
+00:00:44,137 --> 00:00:48,774
+mediante esfuerzo y práctica, y tratan cada tarea como una oportunidad de aprender.
+
+15
+00:00:49,137 --> 00:00:52,549
+La consecuencia es dramática para la motivación: ante el fracaso,
+
+16
+00:00:52,762 --> 00:00:57,387
+la mentalidad fija produce evitación (para no confirmar la limitación) mientras la
+
+17
+00:00:57,387 --> 00:01:02,036
+mentalidad de crecimiento produce persistencia (como información sobre qué practicar más).
+
+18
+00:01:02,793 --> 00:01:06,543
+Pink añade tres leyes de la maestría que sintetizan la investigación.
+
+19
+00:01:06,919 --> 00:01:11,681
+Primera: la maestría es una mentalidad — requiere creer que la mejora es posible.
+
+20
+00:01:12,031 --> 00:01:16,406
+Segunda: la maestría es un esfuerzo — requiere práctica deliberada sostenida
+
+21
+00:01:16,406 --> 00:01:19,768
+que es frecuentemente difícil y poco placentera en el momento.
+
+22
+00:01:20,131 --> 00:01:24,281
+Tercera: la maestría es una asíntota — nunca se alcanza completamente,
+
+23
+00:01:24,518 --> 00:01:27,369
+lo que significa que el compromiso con ella nunca termina.
+
+24
+00:01:27,731 --> 00:01:29,618
+Esta tercera ley es la más profunda:
+
+25
+00:01:29,918 --> 00:01:34,181
+la maestría como objetivo final es inalcanzable, lo que puede parecer frustrante,
+
+26
+00:01:34,431 --> 00:01:37,956
+pero como proceso continuo es inagotable como fuente de motivación.
+
+27
+00:01:38,318 --> 00:01:42,656
+Los maestros genuinos no buscan llegar al final — disfrutan de la trayectoria.
+
+28
+00:01:43,401 --> 00:01:46,201
+La tensión con los sistemas de incentivos externos es directa:
+
+29
+00:01:46,501 --> 00:01:50,601
+los sistemas de recompensa por resultado desplazan la atención del proceso al resultado,
+
+30
+00:01:50,851 --> 00:01:52,663
+convirtiendo la maestría de fin en medio,
+
+31
+00:01:52,914 --> 00:01:57,051
+lo que destruye exactamente la fuente de motivación que la maestría genuina produce.
+
+32
+00:01:57,761 --> 00:02:00,186
+En una imagen: Maestría según Pink.
+
+33
+00:02:00,696 --> 00:02:02,184
+Como estado psicológico.
+
+34
+00:02:02,534 --> 00:02:04,683
+Deseo de mejorar en algo que importa.
+
+35
+00:02:05,034 --> 00:02:06,321
+Un fin en sí mismo.
+
+36
+00:02:06,831 --> 00:02:08,206
+Como habilidad técnica.
+
+37
+00:02:08,568 --> 00:02:09,681
+Lo que se domina.
+
+38
+00:02:10,030 --> 00:02:11,418
+No es lo que motiva.
+
+39
+00:02:11,950 --> 00:02:13,838
+Segundo pilar de la motivación.
+
+40
+00:02:17,233 --> 00:02:21,370
+La maestría como proceso continuo y asintótico conecta con la práctica deliberada
+
+41
+00:02:21,371 --> 00:02:25,633
+de Ericsson (Peak): ambos describen el mismo proceso desde ángulos distintos.
+
+42
+00:02:25,996 --> 00:02:30,045
+Ericsson proporciona la metodología (práctica deliberada en la zona de desarrollo
+
+43
+00:02:30,045 --> 00:02:34,833
+próximo con retroalimentación inmediata); Pink proporciona el marco motivacional (la
+
+44
+00:02:34,833 --> 00:02:38,220
+maestría como fin en sí mismo que requiere mentalidad de crecimiento).
+
+45
+00:02:38,833 --> 00:02:42,470
+Sin el marco motivacional de Pink, la práctica deliberada de Ericsson
+
+46
+00:02:42,470 --> 00:02:45,833
+es una prescripción sin motor; sin la metodología de Ericsson,
+
+47
+00:02:46,071 --> 00:02:49,458
+la mentalidad de crecimiento de Pink es una disposición sin método.
+
+48
+00:02:49,821 --> 00:02:53,046
+Los dos libros son complementarios en el mismo sentido que el Por Qué de
+
+49
+00:02:53,046 --> 00:02:57,996
+Sinek y la autonomía de Pink: uno proporciona la dirección, el otro las condiciones.
+
+50
+00:02:58,656 --> 00:02:59,368
+El matiz.
+
+51
+00:02:59,756 --> 00:03:02,356
+Pink presenta la mentalidad de crecimiento de Dweck con un
+
+52
+00:03:02,368 --> 00:03:06,518
+entusiasmo que supera la evidencia actual sobre su efectividad como intervención.
+
+53
+00:03:06,906 --> 00:03:10,368
+Los metaanálisis de los intentos de cultivar la mentalidad de crecimiento en
+
+54
+00:03:10,381 --> 00:03:14,943
+entornos educativos muestran efectos más pequeños y menos consistentes que los estudios
+
+55
+00:03:14,956 --> 00:03:18,818
+originales de Dweck sugerían — en parte porque la mentalidad de crecimiento
+
+56
+00:03:18,831 --> 00:03:23,794
+como declaración abstracta no transfiere automáticamente al comportamiento concreto ante la dificultad.
+
+57
+00:03:24,181 --> 00:03:26,843
+La intervención es válida en dirección pero más difícil de
+
+58
+00:03:26,856 --> 00:03:30,393
+producir mediante las herramientas que Pink describe que el libro sugiere.
+
+59
+00:03:31,088 --> 00:03:35,476
+Identifica una habilidad en tu dominio principal que estás desarrollando actualmente.
+
+60
+00:03:35,838 --> 00:03:39,863
+Aplica el test de la mentalidad de crecimiento: cuando encuentras una dificultad o un
+
+61
+00:03:39,863 --> 00:03:44,100
+fracaso en esa habilidad, ¿tu primera reacción es evitar la situación donde el fracaso
+
+62
+00:03:44,101 --> 00:03:50,701
+ocurrió (mentalidad fija) o diseñar práctica específica para la dificultad identificada (mentalidad de crecimiento)?
+
+63
+00:03:51,388 --> 00:03:54,188
+El patrón de respuesta ante el fracaso — no el fracaso en
+
+64
+00:03:54,188 --> 00:03:57,851
+sí — es el indicador más fiable de qué mentalidad está operando.
+
+65
+00:04:02,811 --> 00:04:05,161
+Más ideas como esta, en Mente Fría.

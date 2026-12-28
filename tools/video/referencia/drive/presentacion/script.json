@@ -1,0 +1,530 @@
+{
+  "key": "presentacion",
+  "kind": "pieza",
+  "format": "presentacion",
+  "title": "Drive",
+  "number": 0,
+  "total": 9,
+  "book_id": "fe28e1a2-33ed-4107-ad72-98b11618f603",
+  "book_title": "Drive",
+  "book_author": "Daniel H. Pink",
+  "eje": "Psicología y Conducta",
+  "lesson_id": "",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Libro",
+      "view": {
+        "style": "idea",
+        "kicker": "EL LIBRO EN UNA FRASE",
+        "tema": "",
+        "words": [
+          "El",
+          "modelo",
+          "de",
+          "recompensas",
+          "y",
+          "castigos",
+          "del",
+          "siglo",
+          "XX",
+          "falla:",
+          "la",
+          "motivación",
+          "3.0",
+          "se",
+          "apoya",
+          "en",
+          "autonomía,",
+          "maestría",
+          "y",
+          "propósito."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito.",
+          "origin": "mapa.cierre"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              14,
+              17
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              17,
+              20
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "eje": "Psicología y Conducta"
+      },
+      "parts": [
+        {
+          "text": "Del libro Drive, de Daniel H. Pink.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Drive, de Daniel H. Pink."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 4 IDEAS",
+        "index": 0,
+        "n": 4,
+        "icon": "brujula",
+        "label": "Autonomía",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "Autonomía.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "Autonomía."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 4 IDEAS",
+        "index": 1,
+        "n": 4,
+        "icon": "diana",
+        "label": "Maestría",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "Maestría.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "Maestría."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 4 IDEAS",
+        "index": 2,
+        "n": 4,
+        "icon": "escudo",
+        "label": "El problema de las recompensas",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "El problema de las recompensas.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "El problema de las recompensas."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Mapa",
+      "view": {
+        "kicker": "UN LIBRO EN 4 IDEAS",
+        "index": 3,
+        "n": 4,
+        "icon": "grupo",
+        "label": "Motivación 3.0",
+        "text": ""
+      },
+      "parts": [
+        {
+          "text": "Motivación 3.0.",
+          "origin": "mapa.nodos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.2,
+      "narration": "Motivación 3.0."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 0,
+        "n": 3,
+        "icon": "bombilla",
+        "label": "Autonomía: El Control como Motor de la Motivación Intrínseca",
+        "text": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "Autonomía: El Control como Motor de la Motivación Intrínseca.",
+          "origin": "leccion[2].titulo"
+        },
+        {
+          "text": "Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase.",
+          "origin": "leccion[2].idea_clave"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 9,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "Autonomía: El Control como Motor de la Motivación Intrínseca. Según Pink, la autonomía en tarea, tiempo, técnica y equipo sostiene la motivación porque la persona actúa por elección propia; su efecto puede variar según el individuo y la fase."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 1,
+        "n": 3,
+        "icon": "bombilla",
+        "label": "Los Goldilocks Tasks y el Estado de Flujo: Motivación en el Borde de la Capacidad",
+        "text": "El secreto de la alta motivación no es buscar la motivación. Es encontrar la tarea correcta.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "Los Goldilocks Tasks y el Estado de Flujo: Motivación en el Borde de la Capacidad.",
+          "origin": "leccion[8].titulo"
+        },
+        {
+          "text": "El secreto de la alta motivación no es buscar la motivación. Es encontrar la tarea correcta.",
+          "origin": "leccion[8].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 15,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "Los Goldilocks Tasks y el Estado de Flujo: Motivación en el Borde de la Capacidad. El secreto de la alta motivación no es buscar la motivación. Es encontrar la tarea correcta."
+    },
+    {
+      "kind": "c-nodo",
+      "section": "Ideas",
+      "view": {
+        "kicker": "EL LIBRO, IDEA A IDEA",
+        "index": 2,
+        "n": 3,
+        "icon": "bombilla",
+        "label": "El Castigo de las Recompensas: Cómo los Incentivos Producen lo Opuesto de lo que Buscan",
+        "text": "El mejor uso del dinero como motivador es pagar a la gente lo suficiente para que el dinero deje de ser un tema.",
+        "espera": true
+      },
+      "parts": [
+        {
+          "text": "El Castigo de las Recompensas: Cómo los Incentivos Producen lo Opuesto de lo que Buscan.",
+          "origin": "leccion[9].titulo"
+        },
+        {
+          "text": "El mejor uso del dinero como motivador es pagar a la gente lo suficiente para que el dinero deje de ser un tema.",
+          "origin": "leccion[9].cita_memorable"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "espera": false
+          },
+          "at_word": 15,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.45,
+      "narration": "El Castigo de las Recompensas: Cómo los Incentivos Producen lo Opuesto de lo que Buscan. El mejor uso del dinero como motivador es pagar a la gente lo suficiente para que el dinero deje de ser un tema."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Cierre",
+      "view": {
+        "style": "idea",
+        "kicker": "LA IDEA QUE LAS UNE",
+        "tema": "",
+        "words": [
+          "El",
+          "modelo",
+          "de",
+          "recompensas",
+          "y",
+          "castigos",
+          "del",
+          "siglo",
+          "XX",
+          "falla:",
+          "la",
+          "motivación",
+          "3.0",
+          "se",
+          "apoya",
+          "en",
+          "autonomía,",
+          "maestría",
+          "y",
+          "propósito."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            20
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ]
+      },
+      "parts": [
+        {
+          "text": "Y la idea que las une.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito.",
+          "origin": "mapa.cierre"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              14,
+              17
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              17,
+              20
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Y la idea que las une. El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito."
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Cada idea, con su matiz, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "recuerda": "El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito.",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Cada idea, con su matiz, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Cada idea, con su matiz, en Mente Fría."
+    }
+  ],
+  "summary": "El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito.",
+  "tipo": "presentacion",
+  "leccion_n": 0,
+  "gancho": "El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito.",
+  "gancho_origen": "mapa.cierre",
+  "arco": "",
+  "titulo_pub": "Idea a idea: Drive",
+  "descripcion_pub": "El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito.\n\nAutonomía: El Control como Motor de la Motivación Intrínseca · Los Goldilocks Tasks y el Estado de Flujo: Motivación en el Borde de la Capacidad · El Castigo de las Recompensas: Cómo los Incentivos Producen lo Opuesto de lo que Buscan\n\nDel libro «Drive», de Daniel H. Pink.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#psicología",
+    "#comportamiento",
+    "#DanielHPink"
+  ],
+  "portada": {
+    "tag": "EL LIBRO, IDEA A IDEA",
+    "text": "El modelo de recompensas y castigos del siglo XX falla: la motivación 3.0 se apoya en autonomía, maestría y propósito.",
+    "tema": ""
+  },
+  "script_version": 3,
+  "total_words": 178,
+  "estimated_seconds": 66.0,
+  "compartir_version": 9
+}

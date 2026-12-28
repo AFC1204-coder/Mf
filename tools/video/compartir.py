@@ -673,6 +673,42 @@ def dicho_literal(piezas: list[dict[str, Any]], tokens: list[str]) -> list[tuple
     return salida
 
 
+# Rótulos partidos («Trampa: inversión de prioridad», «Dos planos (lectura nuestra)»). El dueño dio el visto bueno el
+# 23 de diciembre de 2026 sobre fotogramas de antes y después. Con False, los esquemas se iluminan como antes.
+ROTULOS_PARTIDOS = True
+
+
+def donde_nombra_pieza(titulos: list[str], j: int, tokens: list[str], partidos: bool | None = None) -> int | None:
+    """En qué palabra se nombra el rótulo `j` del esquema. Primero entero (`donde_nombra`); si no, y con `partidos`:
+
+      · «Rótulo (aclaración)»: basta con que se nombre el rótulo, sin el paréntesis;
+      · «Etiqueta: contenido»: solo cuenta el contenido, y con dos o más palabras propias. La etiqueta («El problema»,
+        «Resultado», «Trampa») aparece en el texto con otros sentidos y no señala nada por sí sola. Si la misma frase ha
+        dicho antes la etiqueta («es impersonal, porque no tiene nada contra ti»), se enciende ya ahí.
+
+    Si ese trozo también está en otro rótulo del mismo esquema, no se sabe cuál es: ninguno."""
+    entero = donde_nombra(titulos[j], tokens)
+    if entero is not None or not (ROTULOS_PARTIDOS if partidos is None else partidos):
+        return entero
+    etiqueta = ""
+    if m := re.match(r"^([^()]+?)\s*\([^()]+\)$", titulos[j].strip()):
+        trozo = m.group(1)
+    elif titulos[j].count(": ") == 1:
+        etiqueta, trozo = titulos[j].split(": ")
+        if len([w for w in _limpias(trozo.split()) if w and w not in _VACIAS]) < 2:
+            return None
+    else:
+        return None
+    if any(donde_nombra(trozo, otro.split()) is not None for k, otro in enumerate(titulos) if k != j):
+        return None
+    i = donde_nombra(trozo, tokens)
+    if i is None or not etiqueta:
+        return i
+    frase = next((k + 1 for k in range(i - 1, -1, -1) if re.search(r"[.?!…][»\"”)]*$", tokens[k])), 0)
+    antes = donde_nombra(etiqueta, tokens[frase:i])
+    return i if antes is None else frase + antes
+
+
 def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
     """Pone el esquema de la lección junto a la explicación: sus rótulos (literales) a la vista mientras se explica,
     y cada uno se enciende **en el momento en que la voz lo nombra**. Lo que se oye se ve dos veces: escrito y
@@ -709,9 +745,11 @@ def acompanar(explicacion: list[Scene], figura: list[Scene]) -> bool:
 
 def _que_nombra(completas: list[dict[str, Any]], tokens: list[str]) -> tuple[list[tuple[int, int]], set[int]]:
     """Qué piezas del esquema cuenta el texto y en qué palabra, en orden; y cuáles de ellas, por su rótulo."""
-    hallazgos = sorted((i, j) for j, p in enumerate(completas) for i in [donde_nombra(str(p["t"]), tokens)] if i is not None)
-    por_rotulo = {j for _, j in hallazgos}
-    for otros in (dicho_literal(completas, tokens), frases_que_cuentan(completas, tokens)):
+    titulos = [str(p["t"]) for p in completas]
+    hallazgos = sorted((i, j) for j, t in enumerate(titulos) for i in [donde_nombra(t, tokens)] if i is not None)
+    por_rotulo = {j for _, j in hallazgos}  # solo el rótulo entero ahorra el recorrido: el partido enciende la pieza y nada más
+    partidos = sorted((i, j) for j in range(len(titulos)) for i in [donde_nombra_pieza(titulos, j, tokens)] if i is not None)
+    for otros in (partidos, dicho_literal(completas, tokens), frases_que_cuentan(completas, tokens)):
         ya = {j for _, j in hallazgos}
         hallazgos += [(i, j) for i, j in otros if j not in ya]
     return sorted(hallazgos), por_rotulo

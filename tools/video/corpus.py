@@ -237,7 +237,7 @@ def _load_json(path: Path) -> dict[str, Any]:
         return {}
 
 
-def _find_book_row(query: str) -> dict[str, Any]:
+def _find_book_row(query: str, unico: bool = False) -> dict[str, Any]:
     q = query.strip()
     if not q:
         raise ValueError("Indica el título o el id de un libro.")
@@ -251,14 +251,18 @@ def _find_book_row(query: str) -> dict[str, Any]:
     if not rows:
         raise LookupError(f"No se encontró ningún libro público para: {query!r}")
     if len(rows) > 1:
+        if unico:
+            raise LookupError(f"{query!r} puede ser {' o '.join(repr(r['titulo']) for r in rows)}: pon el título completo o el id")
         otros = ", ".join(repr(r["titulo"]) for r in rows[1:])
         print(f"[corpus] Varios libros coinciden con {query!r}; se usa {rows[0]['titulo']!r} (otros: {otros}).")
     return rows[0]
 
 
-def load_book(query: str) -> Book:
-    """Carga un libro completo (lecciones activas en orden, preguntas, esquemas y mapa) por título o id."""
-    libro = _find_book_row(query)
+def load_book(query: str, unico: bool = False) -> Book:
+    """Carga un libro completo (lecciones activas en orden, preguntas, esquemas y mapa) por título o id.
+
+    Con `unico`, un título que coincide con varios libros es un error (en un lote nadie está mirando cuál se elige)."""
+    libro = _find_book_row(query, unico)
     return load_book_by_row(libro)
 
 

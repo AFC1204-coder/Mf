@@ -1,0 +1,3279 @@
+{
+  "key": "fondo-05-el-efecto-sawyer-cuando-las-recompensas-dest",
+  "kind": "pieza",
+  "format": "fondo",
+  "title": "El Efecto Sawyer: Cuando las Recompensas Destruyen la Pasión",
+  "number": 0,
+  "total": 9,
+  "book_id": "fe28e1a2-33ed-4107-ad72-98b11618f603",
+  "book_title": "Drive",
+  "book_author": "Daniel H. Pink",
+  "eje": "Psicología y Conducta",
+  "lesson_id": "03df1489-9997-408a-b8a7-d138b5870fdd",
+  "sections": [],
+  "scenes": [
+    {
+      "kind": "c-frase",
+      "section": "Idea",
+      "view": {
+        "style": "idea",
+        "kicker": "A FONDO",
+        "tema": "El Efecto Sawyer",
+        "words": [
+          "Pink",
+          "toma",
+          "de",
+          "Mark",
+          "Twain",
+          "el",
+          "nombre",
+          "para",
+          "uno",
+          "de",
+          "los",
+          "fenómenos",
+          "más",
+          "documentados",
+          "y",
+          "menos",
+          "intuitivos",
+          "de",
+          "la",
+          "psicología",
+          "de",
+          "la",
+          "motivación:",
+          "el",
+          "efecto",
+          "Sawyer,",
+          "donde",
+          "convertir",
+          "el",
+          "juego",
+          "en",
+          "trabajo",
+          "mediante",
+          "la",
+          "introducción",
+          "de",
+          "recompensas",
+          "destruye",
+          "la",
+          "motivación",
+          "que",
+          "el",
+          "juego",
+          "producía",
+          "espontáneamente."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            23
+          ],
+          [
+            23,
+            34
+          ],
+          [
+            34,
+            45
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Pink toma de Mark Twain el nombre para uno de los fenómenos más documentados y menos intuitivos de la psicología de la motivación: el efecto Sawyer, donde convertir el juego en trabajo mediante la introducción de recompensas destruye la motivación que el juego producía espontáneamente.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              11,
+              14
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              18,
+              23
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              23,
+              26
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 34,
+            "hot": [
+              30,
+              34
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 37,
+            "hot": [
+              34,
+              37
+            ]
+          },
+          "at_word": 34,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 41,
+            "hot": [
+              37,
+              41
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 45,
+            "hot": [
+              41,
+              45
+            ]
+          },
+          "at_word": 41,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.4,
+      "narration": "Pink toma de Mark Twain el nombre para uno de los fenómenos más documentados y menos intuitivos de la psicología de la motivación: el efecto Sawyer, donde convertir el juego en trabajo mediante la introducción de recompensas destruye la motivación que el juego producía espontáneamente."
+    },
+    {
+      "kind": "c-credito",
+      "section": "Libro",
+      "view": {
+        "kicker": "DEL LIBRO",
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "eje": "Psicología y Conducta",
+        "indice": [
+          "La idea",
+          "La explicación",
+          "El esquema",
+          "El matiz",
+          "Qué probar"
+        ],
+        "indice_rotulo": "EN ESTE VÍDEO"
+      },
+      "parts": [
+        {
+          "text": "Del libro Drive, de Daniel H. Pink.",
+          "origin": "plantilla+titulos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.3,
+      "narration": "Del libro Drive, de Daniel H. Pink."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El Efecto Sawyer",
+        "words": [
+          "Tom",
+          "Sawyer",
+          "convence",
+          "a",
+          "sus",
+          "amigos",
+          "de",
+          "que",
+          "pintar",
+          "una",
+          "valla",
+          "es",
+          "un",
+          "privilegio",
+          "tan",
+          "deseable",
+          "que",
+          "ellos",
+          "pagan",
+          "por",
+          "hacerlo.",
+          "Cuando",
+          "se",
+          "les",
+          "paga",
+          "por",
+          "hacerlo,",
+          "deja",
+          "de",
+          "ser",
+          "deseable."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            21
+          ],
+          [
+            21,
+            31
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "El efecto Sawyer",
+          "pieces": [
+            {
+              "t": "El juego motiva por sí mismo",
+              "tone": "a"
+            },
+            {
+              "t": "Se convierte en trabajo",
+              "tone": "a"
+            },
+            {
+              "t": "Se destruye la motivación",
+              "tone": "mal"
+            },
+            {
+              "t": "Tom Sawyer lo entiende",
+              "tone": "a"
+            }
+          ],
+          "patron": "cadena"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Tom Sawyer convence a sus amigos de que pintar una valla es un privilegio tan deseable que ellos pagan por hacerlo. Cuando se les paga por hacerlo, deja de ser deseable.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 14,
+            "hot": [
+              10,
+              14
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              14,
+              18
+            ]
+          },
+          "at_word": 14,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              18,
+              21
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 21,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              25,
+              27
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              27,
+              31
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Tom Sawyer convence a sus amigos de que pintar una valla es un privilegio tan deseable que ellos pagan por hacerlo. Cuando se les paga por hacerlo, deja de ser deseable."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El Efecto Sawyer",
+        "words": [
+          "El",
+          "experimento",
+          "clásico",
+          "es",
+          "el",
+          "de",
+          "Lepper,",
+          "Greene",
+          "y",
+          "Nisbett",
+          "con",
+          "niños",
+          "que",
+          "dibujaban",
+          "espontáneamente",
+          "con",
+          "rotuladores",
+          "—",
+          "actividad",
+          "que",
+          "realizaban",
+          "con",
+          "alta",
+          "motivación",
+          "intrínseca.",
+          "A",
+          "un",
+          "grupo",
+          "se",
+          "le",
+          "prometió",
+          "un",
+          "premio",
+          "por",
+          "dibujar;",
+          "a",
+          "otro",
+          "se",
+          "le",
+          "dio",
+          "el",
+          "premio",
+          "de",
+          "forma",
+          "inesperada",
+          "después;",
+          "al",
+          "tercero",
+          "no",
+          "se",
+          "le",
+          "dio",
+          "premio.",
+          "Semanas",
+          "después,",
+          "los",
+          "niños",
+          "del",
+          "primer",
+          "grupo",
+          "mostraban",
+          "significativamente",
+          "menos",
+          "interés",
+          "espontáneo",
+          "en",
+          "dibujar",
+          "que",
+          "los",
+          "otros",
+          "dos.",
+          "La",
+          "promesa",
+          "del",
+          "premio",
+          "había",
+          "reencuadrado",
+          "la",
+          "actividad",
+          "de",
+          "fin",
+          "en",
+          "sí",
+          "mismo",
+          "a",
+          "medio",
+          "para",
+          "obtener",
+          "la",
+          "recompensa,",
+          "y",
+          "cuando",
+          "la",
+          "recompensa",
+          "desapareció,",
+          "la",
+          "motivación",
+          "para",
+          "la",
+          "actividad",
+          "cayó",
+          "por",
+          "debajo",
+          "del",
+          "nivel",
+          "original."
+        ],
+        "pages": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            18,
+            25
+          ],
+          [
+            25,
+            35
+          ],
+          [
+            35,
+            46
+          ],
+          [
+            46,
+            53
+          ],
+          [
+            53,
+            64
+          ],
+          [
+            64,
+            71
+          ],
+          [
+            71,
+            80
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            90,
+            95
+          ],
+          [
+            95,
+            106
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "El efecto Sawyer",
+          "pieces": [
+            {
+              "t": "El juego motiva por sí mismo",
+              "tone": "a"
+            },
+            {
+              "t": "Se convierte en trabajo",
+              "tone": "a"
+            },
+            {
+              "t": "Se destruye la motivación",
+              "tone": "mal"
+            },
+            {
+              "t": "Tom Sawyer lo entiende",
+              "tone": "a"
+            }
+          ],
+          "patron": "cadena"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "El experimento clásico es el de Lepper, Greene y Nisbett con niños que dibujaban espontáneamente con rotuladores — actividad que realizaban con alta motivación intrínseca. A un grupo se le prometió un premio por dibujar; a otro se le dio el premio de forma inesperada después; al tercero no se le dio premio. Semanas después, los niños del primer grupo mostraban significativamente menos interés espontáneo en dibujar que los otros dos. La promesa del premio había reencuadrado la actividad de fin en sí mismo a medio para obtener la recompensa, y cuando la recompensa desapareció, la motivación para la actividad cayó por debajo del nivel original.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              4,
+              7
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 11,
+            "hot": [
+              7,
+              11
+            ]
+          },
+          "at_word": 7,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              15,
+              18
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 22,
+            "hot": [
+              18,
+              22
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 25,
+            "hot": [
+              22,
+              25
+            ]
+          },
+          "at_word": 22,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 35,
+            "hot": [
+              33,
+              35
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 39,
+            "hot": [
+              35,
+              39
+            ]
+          },
+          "at_word": 35,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 46,
+            "hot": [
+              43,
+              46
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 50,
+            "hot": [
+              46,
+              50
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 53,
+            "hot": [
+              50,
+              53
+            ]
+          },
+          "at_word": 50,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 55,
+            "hot": [
+              53,
+              55
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 59,
+            "hot": [
+              55,
+              59
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 62,
+            "hot": [
+              59,
+              62
+            ]
+          },
+          "at_word": 59,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 64,
+            "hot": [
+              62,
+              64
+            ]
+          },
+          "at_word": 62,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 68,
+            "hot": [
+              64,
+              68
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 71,
+            "hot": [
+              68,
+              71
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 75,
+            "hot": [
+              71,
+              75
+            ]
+          },
+          "at_word": 71,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 80,
+            "hot": [
+              75,
+              80
+            ]
+          },
+          "at_word": 75,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 84,
+            "hot": [
+              80,
+              84
+            ]
+          },
+          "at_word": 80,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 88,
+            "hot": [
+              84,
+              88
+            ]
+          },
+          "at_word": 84,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 9,
+            "shown": 90,
+            "hot": [
+              88,
+              90
+            ]
+          },
+          "at_word": 88,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 10,
+            "shown": 95,
+            "hot": [
+              90,
+              95
+            ]
+          },
+          "at_word": 90,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 11,
+            "shown": 99,
+            "hot": [
+              95,
+              99
+            ]
+          },
+          "at_word": 95,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 11,
+            "shown": 103,
+            "hot": [
+              99,
+              103
+            ]
+          },
+          "at_word": 99,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 11,
+            "shown": 106,
+            "hot": [
+              103,
+              106
+            ]
+          },
+          "at_word": 103,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "El experimento clásico es el de Lepper, Greene y Nisbett con niños que dibujaban espontáneamente con rotuladores — actividad que realizaban con alta motivación intrínseca. A un grupo se le prometió un premio por dibujar; a otro se le dio el premio de forma inesperada después; al tercero no se le dio premio. Semanas después, los niños del primer grupo mostraban significativamente menos interés espontáneo en dibujar que los otros dos. La promesa del premio había reencuadrado la actividad de fin en sí mismo a medio para obtener la recompensa, y cuando la recompensa desapareció, la motivación para la actividad cayó por debajo del nivel original."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El Efecto Sawyer",
+        "words": [
+          "Pink",
+          "documenta",
+          "la",
+          "generalización",
+          "de",
+          "este",
+          "fenómeno",
+          "al",
+          "trabajo",
+          "del",
+          "conocimiento:",
+          "las",
+          "organizaciones",
+          "que",
+          "introducen",
+          "incentivos",
+          "variables",
+          "ligados",
+          "al",
+          "rendimiento",
+          "creativo",
+          "descubren",
+          "frecuentemente",
+          "que",
+          "después",
+          "de",
+          "un",
+          "período",
+          "de",
+          "incremento",
+          "en",
+          "el",
+          "output",
+          "—",
+          "la",
+          "gente",
+          "produce",
+          "más",
+          "para",
+          "conseguir",
+          "el",
+          "incentivo",
+          "—",
+          "la",
+          "motivación",
+          "intrínseca",
+          "por",
+          "el",
+          "trabajo",
+          "se",
+          "reduce.",
+          "Los",
+          "empleados",
+          "que",
+          "antes",
+          "disfrutaban",
+          "del",
+          "problema",
+          "complejo",
+          "ahora",
+          "lo",
+          "ven",
+          "como",
+          "medio",
+          "para",
+          "el",
+          "bonus."
+        ],
+        "pages": [
+          [
+            0,
+            11
+          ],
+          [
+            11,
+            20
+          ],
+          [
+            20,
+            29
+          ],
+          [
+            29,
+            39
+          ],
+          [
+            39,
+            48
+          ],
+          [
+            48,
+            58
+          ],
+          [
+            58,
+            67
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "El efecto Sawyer",
+          "pieces": [
+            {
+              "t": "El juego motiva por sí mismo",
+              "tone": "a"
+            },
+            {
+              "t": "Se convierte en trabajo",
+              "tone": "a"
+            },
+            {
+              "t": "Se destruye la motivación",
+              "tone": "mal"
+            },
+            {
+              "t": "Tom Sawyer lo entiende",
+              "tone": "a"
+            }
+          ],
+          "patron": "cadena"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "Pink documenta la generalización de este fenómeno al trabajo del conocimiento: las organizaciones que introducen incentivos variables ligados al rendimiento creativo descubren frecuentemente que después de un período de incremento en el output — la gente produce más para conseguir el incentivo — la motivación intrínseca por el trabajo se reduce. Los empleados que antes disfrutaban del problema complejo ahora lo ven como medio para el bonus.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              8,
+              11
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 15,
+            "hot": [
+              11,
+              15
+            ]
+          },
+          "at_word": 11,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 18,
+            "hot": [
+              15,
+              18
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              18,
+              20
+            ]
+          },
+          "at_word": 18,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 23,
+            "hot": [
+              20,
+              23
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 27,
+            "hot": [
+              23,
+              27
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              27,
+              29
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 37,
+            "hot": [
+              33,
+              37
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 39,
+            "hot": [
+              37,
+              39
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 43,
+            "hot": [
+              39,
+              43
+            ]
+          },
+          "at_word": 39,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 48,
+            "hot": [
+              43,
+              48
+            ]
+          },
+          "at_word": 43,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 51,
+            "hot": [
+              48,
+              51
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 55,
+            "hot": [
+              51,
+              55
+            ]
+          },
+          "at_word": 51,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 58,
+            "hot": [
+              55,
+              58
+            ]
+          },
+          "at_word": 55,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 62,
+            "hot": [
+              58,
+              62
+            ]
+          },
+          "at_word": 58,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 67,
+            "hot": [
+              62,
+              67
+            ]
+          },
+          "at_word": 62,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "Pink documenta la generalización de este fenómeno al trabajo del conocimiento: las organizaciones que introducen incentivos variables ligados al rendimiento creativo descubren frecuentemente que después de un período de incremento en el output — la gente produce más para conseguir el incentivo — la motivación intrínseca por el trabajo se reduce. Los empleados que antes disfrutaban del problema complejo ahora lo ven como medio para el bonus."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Explicación",
+      "view": {
+        "style": "explica",
+        "kicker": "LA EXPLICACIÓN",
+        "tema": "El Efecto Sawyer",
+        "words": [
+          "La",
+          "prescripción",
+          "que",
+          "Pink",
+          "deriva",
+          "no",
+          "es",
+          "eliminar",
+          "todos",
+          "los",
+          "incentivos",
+          "económicos",
+          "—",
+          "las",
+          "personas",
+          "necesitan",
+          "compensación",
+          "justa",
+          "—",
+          "sino",
+          "separar",
+          "la",
+          "compensación",
+          "del",
+          "rendimiento",
+          "creativo.",
+          "La",
+          "compensación",
+          "debe",
+          "ser",
+          "suficientemente",
+          "alta",
+          "para",
+          "que",
+          "el",
+          "dinero",
+          "deje",
+          "de",
+          "ser",
+          "un",
+          "factor",
+          "consciente",
+          "en",
+          "la",
+          "motivación;",
+          "a",
+          "partir",
+          "de",
+          "ese",
+          "umbral,",
+          "los",
+          "incentivos",
+          "variables",
+          "por",
+          "rendimiento",
+          "creativo",
+          "producen",
+          "el",
+          "efecto",
+          "Sawyer.",
+          "Por",
+          "encima",
+          "del",
+          "umbral",
+          "de",
+          "suficiencia,",
+          "la",
+          "autonomía,",
+          "la",
+          "maestría",
+          "y",
+          "el",
+          "propósito",
+          "son",
+          "los",
+          "determinantes",
+          "del",
+          "rendimiento."
+        ],
+        "pages": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            19,
+            26
+          ],
+          [
+            26,
+            36
+          ],
+          [
+            36,
+            45
+          ],
+          [
+            45,
+            56
+          ],
+          [
+            56,
+            66
+          ],
+          [
+            66,
+            72
+          ],
+          [
+            72,
+            78
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ],
+        "fig": {
+          "title": "El efecto Sawyer",
+          "pieces": [
+            {
+              "t": "El juego motiva por sí mismo",
+              "tone": "a"
+            },
+            {
+              "t": "Se convierte en trabajo",
+              "tone": "a"
+            },
+            {
+              "t": "Se destruye la motivación",
+              "tone": "mal"
+            },
+            {
+              "t": "Tom Sawyer lo entiende",
+              "tone": "a"
+            }
+          ],
+          "patron": "cadena"
+        },
+        "fig_on": [],
+        "fig_act": -1
+      },
+      "parts": [
+        {
+          "text": "La prescripción que Pink deriva no es eliminar todos los incentivos económicos — las personas necesitan compensación justa — sino separar la compensación del rendimiento creativo. La compensación debe ser suficientemente alta para que el dinero deje de ser un factor consciente en la motivación; a partir de ese umbral, los incentivos variables por rendimiento creativo producen el efecto Sawyer. Por encima del umbral de suficiencia, la autonomía, la maestría y el propósito son los determinantes del rendimiento.",
+          "origin": "leccion.cuerpo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 10,
+            "hot": [
+              8,
+              10
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 13,
+            "hot": [
+              10,
+              13
+            ]
+          },
+          "at_word": 10,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 19,
+            "hot": [
+              17,
+              19
+            ]
+          },
+          "at_word": 17,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 23,
+            "hot": [
+              19,
+              23
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 26,
+            "hot": [
+              23,
+              26
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 30,
+            "hot": [
+              26,
+              30
+            ]
+          },
+          "at_word": 26,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 33,
+            "hot": [
+              30,
+              33
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 36,
+            "hot": [
+              33,
+              36
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 40,
+            "hot": [
+              36,
+              40
+            ]
+          },
+          "at_word": 36,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 45,
+            "hot": [
+              40,
+              45
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 49,
+            "hot": [
+              45,
+              49
+            ]
+          },
+          "at_word": 45,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 53,
+            "hot": [
+              49,
+              53
+            ]
+          },
+          "at_word": 49,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 56,
+            "hot": [
+              53,
+              56
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 66,
+            "hot": [
+              64,
+              66
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 68,
+            "hot": [
+              66,
+              68
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 7,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 76,
+            "hot": [
+              72,
+              76
+            ]
+          },
+          "at_word": 72,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 8,
+            "shown": 78,
+            "hot": [
+              76,
+              78
+            ]
+          },
+          "at_word": 76,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.55,
+      "narration": "La prescripción que Pink deriva no es eliminar todos los incentivos económicos — las personas necesitan compensación justa — sino separar la compensación del rendimiento creativo. La compensación debe ser suficientemente alta para que el dinero deje de ser un factor consciente en la motivación; a partir de ese umbral, los incentivos variables por rendimiento creativo producen el efecto Sawyer. Por encima del umbral de suficiencia, la autonomía, la maestría y el propósito son los determinantes del rendimiento."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El efecto Sawyer",
+          "pie": "Pink toma el nombre de Mark Twain.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "El juego motiva por sí mismo",
+                "d": "Espontáneamente"
+              },
+              {
+                "t": "Se convierte en trabajo",
+                "d": "Con recompensas"
+              },
+              {
+                "t": "Se destruye la motivación",
+                "d": "Que el juego producía",
+                "tono": "mal"
+              },
+              {
+                "t": "Tom Sawyer lo entiende",
+                "d": "Al revés: vende el trabajo como juego"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "El juego motiva por sí mismo",
+            "d": "Espontáneamente",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se convierte en trabajo",
+            "d": "Con recompensas",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se destruye la motivación",
+            "d": "Que el juego producía",
+            "items": [],
+            "tone": "mal"
+          },
+          {
+            "t": "Tom Sawyer lo entiende",
+            "d": "Al revés: vende el trabajo como juego",
+            "items": [],
+            "tone": "a"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El efecto Sawyer",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "titulo",
+        "active": -1,
+        "shown": 0
+      },
+      "parts": [
+        {
+          "text": "En una imagen: El efecto Sawyer.",
+          "origin": "plantilla+esquema.titulo"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "shown": 1
+          },
+          "at_word": null,
+          "at_s": 0.7
+        },
+        {
+          "patch": {
+            "shown": 2
+          },
+          "at_word": null,
+          "at_s": 1.25
+        },
+        {
+          "patch": {
+            "shown": 3
+          },
+          "at_word": null,
+          "at_s": 1.8
+        },
+        {
+          "patch": {
+            "shown": 4
+          },
+          "at_word": null,
+          "at_s": 2.35
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.79,
+      "narration": "En una imagen: El efecto Sawyer."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El efecto Sawyer",
+          "pie": "Pink toma el nombre de Mark Twain.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "El juego motiva por sí mismo",
+                "d": "Espontáneamente"
+              },
+              {
+                "t": "Se convierte en trabajo",
+                "d": "Con recompensas"
+              },
+              {
+                "t": "Se destruye la motivación",
+                "d": "Que el juego producía",
+                "tono": "mal"
+              },
+              {
+                "t": "Tom Sawyer lo entiende",
+                "d": "Al revés: vende el trabajo como juego"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "El juego motiva por sí mismo",
+            "d": "Espontáneamente",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se convierte en trabajo",
+            "d": "Con recompensas",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se destruye la motivación",
+            "d": "Que el juego producía",
+            "items": [],
+            "tone": "mal"
+          },
+          {
+            "t": "Tom Sawyer lo entiende",
+            "d": "Al revés: vende el trabajo como juego",
+            "items": [],
+            "tone": "a"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El efecto Sawyer",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pieza",
+        "active": 0,
+        "shown": 1
+      },
+      "parts": [
+        {
+          "text": "El juego motiva por sí mismo.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Espontáneamente.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "El juego motiva por sí mismo. Espontáneamente."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El efecto Sawyer",
+          "pie": "Pink toma el nombre de Mark Twain.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "El juego motiva por sí mismo",
+                "d": "Espontáneamente"
+              },
+              {
+                "t": "Se convierte en trabajo",
+                "d": "Con recompensas"
+              },
+              {
+                "t": "Se destruye la motivación",
+                "d": "Que el juego producía",
+                "tono": "mal"
+              },
+              {
+                "t": "Tom Sawyer lo entiende",
+                "d": "Al revés: vende el trabajo como juego"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "El juego motiva por sí mismo",
+            "d": "Espontáneamente",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se convierte en trabajo",
+            "d": "Con recompensas",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se destruye la motivación",
+            "d": "Que el juego producía",
+            "items": [],
+            "tone": "mal"
+          },
+          {
+            "t": "Tom Sawyer lo entiende",
+            "d": "Al revés: vende el trabajo como juego",
+            "items": [],
+            "tone": "a"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El efecto Sawyer",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pieza",
+        "active": 1,
+        "shown": 2
+      },
+      "parts": [
+        {
+          "text": "Se convierte en trabajo.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Con recompensas.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Se convierte en trabajo. Con recompensas."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El efecto Sawyer",
+          "pie": "Pink toma el nombre de Mark Twain.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "El juego motiva por sí mismo",
+                "d": "Espontáneamente"
+              },
+              {
+                "t": "Se convierte en trabajo",
+                "d": "Con recompensas"
+              },
+              {
+                "t": "Se destruye la motivación",
+                "d": "Que el juego producía",
+                "tono": "mal"
+              },
+              {
+                "t": "Tom Sawyer lo entiende",
+                "d": "Al revés: vende el trabajo como juego"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "El juego motiva por sí mismo",
+            "d": "Espontáneamente",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se convierte en trabajo",
+            "d": "Con recompensas",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se destruye la motivación",
+            "d": "Que el juego producía",
+            "items": [],
+            "tone": "mal"
+          },
+          {
+            "t": "Tom Sawyer lo entiende",
+            "d": "Al revés: vende el trabajo como juego",
+            "items": [],
+            "tone": "a"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El efecto Sawyer",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pieza",
+        "active": 2,
+        "shown": 3
+      },
+      "parts": [
+        {
+          "text": "Se destruye la motivación.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Que el juego producía.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Se destruye la motivación. Que el juego producía."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El efecto Sawyer",
+          "pie": "Pink toma el nombre de Mark Twain.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "El juego motiva por sí mismo",
+                "d": "Espontáneamente"
+              },
+              {
+                "t": "Se convierte en trabajo",
+                "d": "Con recompensas"
+              },
+              {
+                "t": "Se destruye la motivación",
+                "d": "Que el juego producía",
+                "tono": "mal"
+              },
+              {
+                "t": "Tom Sawyer lo entiende",
+                "d": "Al revés: vende el trabajo como juego"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "El juego motiva por sí mismo",
+            "d": "Espontáneamente",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se convierte en trabajo",
+            "d": "Con recompensas",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se destruye la motivación",
+            "d": "Que el juego producía",
+            "items": [],
+            "tone": "mal"
+          },
+          {
+            "t": "Tom Sawyer lo entiende",
+            "d": "Al revés: vende el trabajo como juego",
+            "items": [],
+            "tone": "a"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El efecto Sawyer",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pieza",
+        "active": 3,
+        "shown": 4
+      },
+      "parts": [
+        {
+          "text": "Tom Sawyer lo entiende.",
+          "origin": "esquema.datos"
+        },
+        {
+          "text": "Al revés: vende el trabajo como juego.",
+          "origin": "esquema.datos"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 0.35,
+      "narration": "Tom Sawyer lo entiende. Al revés: vende el trabajo como juego."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Esquema",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El efecto Sawyer",
+          "pie": "Pink toma el nombre de Mark Twain.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "El juego motiva por sí mismo",
+                "d": "Espontáneamente"
+              },
+              {
+                "t": "Se convierte en trabajo",
+                "d": "Con recompensas"
+              },
+              {
+                "t": "Se destruye la motivación",
+                "d": "Que el juego producía",
+                "tono": "mal"
+              },
+              {
+                "t": "Tom Sawyer lo entiende",
+                "d": "Al revés: vende el trabajo como juego"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "El juego motiva por sí mismo",
+            "d": "Espontáneamente",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se convierte en trabajo",
+            "d": "Con recompensas",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se destruye la motivación",
+            "d": "Que el juego producía",
+            "items": [],
+            "tone": "mal"
+          },
+          {
+            "t": "Tom Sawyer lo entiende",
+            "d": "Al revés: vende el trabajo como juego",
+            "items": [],
+            "tone": "a"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El efecto Sawyer",
+        "kicker": "EN UNA IMAGEN",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 4,
+        "pie": "Pink toma el nombre de Mark Twain."
+      },
+      "parts": [
+        {
+          "text": "Pink toma el nombre de Mark Twain.",
+          "origin": "esquema.pie"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 3.2,
+      "narration": "Pink toma el nombre de Mark Twain."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Matiz",
+      "view": {
+        "style": "matiz",
+        "kicker": "EL MATIZ",
+        "tema": "",
+        "words": [
+          "La",
+          "prescripción",
+          "del",
+          "umbral",
+          "de",
+          "suficiencia",
+          "—",
+          "pagar",
+          "lo",
+          "suficiente",
+          "para",
+          "que",
+          "el",
+          "dinero",
+          "no",
+          "sea",
+          "un",
+          "factor",
+          "y",
+          "luego",
+          "no",
+          "añadir",
+          "incentivos",
+          "variables",
+          "—",
+          "es",
+          "conceptualmente",
+          "correcta",
+          "pero",
+          "operacionalmente",
+          "problemática:",
+          "determinar",
+          "cuál",
+          "es",
+          "el",
+          "umbral",
+          "de",
+          "suficiencia",
+          "para",
+          "cada",
+          "individuo",
+          "es",
+          "difícil,",
+          "el",
+          "umbral",
+          "varía",
+          "con",
+          "las",
+          "circunstancias",
+          "de",
+          "vida,",
+          "y",
+          "las",
+          "organizaciones",
+          "con",
+          "escalas",
+          "salariales",
+          "tienen",
+          "dificultad",
+          "estructural",
+          "para",
+          "personalizar",
+          "la",
+          "compensación",
+          "de",
+          "esta",
+          "manera.",
+          "Pink",
+          "identifica",
+          "el",
+          "principio",
+          "correcto",
+          "pero",
+          "la",
+          "implementación",
+          "práctica",
+          "en",
+          "organizaciones",
+          "reales",
+          "es",
+          "significativamente",
+          "más",
+          "compleja",
+          "de",
+          "lo",
+          "que",
+          "el",
+          "libro",
+          "sugiere."
+        ],
+        "pages": [
+          [
+            0,
+            13
+          ],
+          [
+            13,
+            25
+          ],
+          [
+            25,
+            38
+          ],
+          [
+            38,
+            51
+          ],
+          [
+            51,
+            64
+          ],
+          [
+            64,
+            76
+          ],
+          [
+            76,
+            89
+          ]
+        ],
+        "page": 0,
+        "shown": 0,
+        "hot": [
+          0,
+          0
+        ],
+        "voz": "en-US-AvaMultilingualNeural"
+      },
+      "parts": [
+        {
+          "text": "El matiz.",
+          "origin": "plantilla"
+        },
+        {
+          "text": "La prescripción del umbral de suficiencia — pagar lo suficiente para que el dinero no sea un factor y luego no añadir incentivos variables — es conceptualmente correcta pero operacionalmente problemática: determinar cuál es el umbral de suficiencia para cada individuo es difícil, el umbral varía con las circunstancias de vida, y las organizaciones con escalas salariales tienen dificultad estructural para personalizar la compensación de esta manera. Pink identifica el principio correcto pero la implementación práctica en organizaciones reales es significativamente más compleja de lo que el libro sugiere.",
+          "origin": "leccion.autocorreccion"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 4,
+            "hot": [
+              0,
+              4
+            ]
+          },
+          "at_word": 2,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 7,
+            "hot": [
+              4,
+              7
+            ]
+          },
+          "at_word": 6,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 11,
+            "hot": [
+              7,
+              11
+            ]
+          },
+          "at_word": 9,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 13,
+            "hot": [
+              11,
+              13
+            ]
+          },
+          "at_word": 13,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 17,
+            "hot": [
+              13,
+              17
+            ]
+          },
+          "at_word": 15,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 21,
+            "hot": [
+              17,
+              21
+            ]
+          },
+          "at_word": 19,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              21,
+              25
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 28,
+            "hot": [
+              25,
+              28
+            ]
+          },
+          "at_word": 27,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 31,
+            "hot": [
+              28,
+              31
+            ]
+          },
+          "at_word": 30,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 35,
+            "hot": [
+              31,
+              35
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 38,
+            "hot": [
+              35,
+              38
+            ]
+          },
+          "at_word": 37,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 40,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              42,
+              46
+            ]
+          },
+          "at_word": 44,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 51,
+            "hot": [
+              46,
+              51
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 55,
+            "hot": [
+              51,
+              55
+            ]
+          },
+          "at_word": 53,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 58,
+            "hot": [
+              55,
+              58
+            ]
+          },
+          "at_word": 57,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 61,
+            "hot": [
+              58,
+              61
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 64,
+            "hot": [
+              61,
+              64
+            ]
+          },
+          "at_word": 63,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 67,
+            "hot": [
+              64,
+              67
+            ]
+          },
+          "at_word": 66,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 71,
+            "hot": [
+              67,
+              71
+            ]
+          },
+          "at_word": 69,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 76,
+            "hot": [
+              71,
+              76
+            ]
+          },
+          "at_word": 73,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 80,
+            "hot": [
+              76,
+              80
+            ]
+          },
+          "at_word": 78,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 83,
+            "hot": [
+              80,
+              83
+            ]
+          },
+          "at_word": 82,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 87,
+            "hot": [
+              83,
+              87
+            ]
+          },
+          "at_word": 85,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 6,
+            "shown": 89,
+            "hot": [
+              87,
+              89
+            ]
+          },
+          "at_word": 89,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "El matiz. La prescripción del umbral de suficiencia — pagar lo suficiente para que el dinero no sea un factor y luego no añadir incentivos variables — es conceptualmente correcta pero operacionalmente problemática: determinar cuál es el umbral de suficiencia para cada individuo es difícil, el umbral varía con las circunstancias de vida, y las organizaciones con escalas salariales tienen dificultad estructural para personalizar la compensación de esta manera. Pink identifica el principio correcto pero la implementación práctica en organizaciones reales es significativamente más compleja de lo que el libro sugiere."
+    },
+    {
+      "kind": "c-frase",
+      "section": "Práctica",
+      "view": {
+        "style": "practica",
+        "kicker": "PRUÉBALO",
+        "tema": "",
+        "words": [
+          "Examina",
+          "si",
+          "el",
+          "efecto",
+          "Sawyer",
+          "está",
+          "operando",
+          "en",
+          "alguna",
+          "actividad",
+          "que",
+          "antes",
+          "hacías",
+          "con",
+          "motivación",
+          "intrínseca",
+          "y",
+          "para",
+          "la",
+          "que",
+          "ahora",
+          "recibes",
+          "compensación",
+          "o",
+          "reconocimiento:",
+          "¿ha",
+          "cambiado",
+          "tu",
+          "relación",
+          "con",
+          "esa",
+          "actividad",
+          "desde",
+          "que",
+          "se",
+          "introdujo",
+          "la",
+          "recompensa?",
+          "¿La",
+          "harías",
+          "con",
+          "la",
+          "misma",
+          "energía",
+          "si",
+          "la",
+          "recompensa",
+          "desapareciera?",
+          "La",
+          "respuesta",
+          "honesta",
+          "a",
+          "esa",
+          "pregunta",
+          "revela",
+          "si",
+          "la",
+          "motivación",
+          "intrínseca",
+          "original",
+          "se",
+          "ha",
+          "preservado",
+          "o",
+          "si",
+          "el",
+          "efecto",
+          "Sawyer",
+          "ha",
+          "reencuadrado",
+          "la",
+          "actividad."
+        ],
+        "pages": [
+          [
+            0,
+            12
+          ],
+          [
+            12,
+            25
+          ],
+          [
+            25,
+            38
+          ],
+          [
+            38,
+            48
+          ],
+          [
+            48,
+            60
+          ],
+          [
+            60,
+            72
+          ]
+        ],
+        "page": 0,
+        "shown": 4,
+        "hot": [
+          0,
+          4
+        ]
+      },
+      "parts": [
+        {
+          "text": "Examina si el efecto Sawyer está operando en alguna actividad que antes hacías con motivación intrínseca y para la que ahora recibes compensación o reconocimiento: ¿ha cambiado tu relación con esa actividad desde que se introdujo la recompensa? ¿La harías con la misma energía si la recompensa desapareciera? La respuesta honesta a esa pregunta revela si la motivación intrínseca original se ha preservado o si el efecto Sawyer ha reencuadrado la actividad.",
+          "origin": "leccion.aplicacion_practica"
+        }
+      ],
+      "beats": [
+        {
+          "patch": {
+            "page": 0,
+            "shown": 8,
+            "hot": [
+              4,
+              8
+            ]
+          },
+          "at_word": 4,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 0,
+            "shown": 12,
+            "hot": [
+              8,
+              12
+            ]
+          },
+          "at_word": 8,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 16,
+            "hot": [
+              12,
+              16
+            ]
+          },
+          "at_word": 12,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 20,
+            "hot": [
+              16,
+              20
+            ]
+          },
+          "at_word": 16,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 23,
+            "hot": [
+              20,
+              23
+            ]
+          },
+          "at_word": 20,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 1,
+            "shown": 25,
+            "hot": [
+              23,
+              25
+            ]
+          },
+          "at_word": 23,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 29,
+            "hot": [
+              25,
+              29
+            ]
+          },
+          "at_word": 25,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 33,
+            "hot": [
+              29,
+              33
+            ]
+          },
+          "at_word": 29,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 2,
+            "shown": 38,
+            "hot": [
+              33,
+              38
+            ]
+          },
+          "at_word": 33,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 42,
+            "hot": [
+              38,
+              42
+            ]
+          },
+          "at_word": 38,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 46,
+            "hot": [
+              42,
+              46
+            ]
+          },
+          "at_word": 42,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 3,
+            "shown": 48,
+            "hot": [
+              46,
+              48
+            ]
+          },
+          "at_word": 46,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 52,
+            "hot": [
+              48,
+              52
+            ]
+          },
+          "at_word": 48,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 56,
+            "hot": [
+              52,
+              56
+            ]
+          },
+          "at_word": 52,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 4,
+            "shown": 60,
+            "hot": [
+              56,
+              60
+            ]
+          },
+          "at_word": 56,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 64,
+            "hot": [
+              60,
+              64
+            ]
+          },
+          "at_word": 60,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 68,
+            "hot": [
+              64,
+              68
+            ]
+          },
+          "at_word": 64,
+          "at_s": null
+        },
+        {
+          "patch": {
+            "page": 5,
+            "shown": 72,
+            "hot": [
+              68,
+              72
+            ]
+          },
+          "at_word": 68,
+          "at_s": null
+        }
+      ],
+      "hold_s": 0.0,
+      "pause_after_s": 0.5,
+      "narration": "Examina si el efecto Sawyer está operando en alguna actividad que antes hacías con motivación intrínseca y para la que ahora recibes compensación o reconocimiento: ¿ha cambiado tu relación con esa actividad desde que se introdujo la recompensa? ¿La harías con la misma energía si la recompensa desapareciera? La respuesta honesta a esa pregunta revela si la motivación intrínseca original se ha preservado o si el efecto Sawyer ha reencuadrado la actividad."
+    },
+    {
+      "kind": "c-figura",
+      "section": "Repaso",
+      "view": {
+        "spec": {
+          "tipo": "diagrama",
+          "plantilla": "pasos",
+          "titulo": "El efecto Sawyer",
+          "pie": "Pink toma el nombre de Mark Twain.",
+          "datos": {
+            "pasos": [
+              {
+                "t": "El juego motiva por sí mismo",
+                "d": "Espontáneamente"
+              },
+              {
+                "t": "Se convierte en trabajo",
+                "d": "Con recompensas"
+              },
+              {
+                "t": "Se destruye la motivación",
+                "d": "Que el juego producía",
+                "tono": "mal"
+              },
+              {
+                "t": "Tom Sawyer lo entiende",
+                "d": "Al revés: vende el trabajo como juego"
+              }
+            ]
+          }
+        },
+        "pieces": [
+          {
+            "t": "El juego motiva por sí mismo",
+            "d": "Espontáneamente",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se convierte en trabajo",
+            "d": "Con recompensas",
+            "items": [],
+            "tone": "a"
+          },
+          {
+            "t": "Se destruye la motivación",
+            "d": "Que el juego producía",
+            "items": [],
+            "tone": "mal"
+          },
+          {
+            "t": "Tom Sawyer lo entiende",
+            "d": "Al revés: vende el trabajo como juego",
+            "items": [],
+            "tone": "a"
+          }
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 4,
+        "title": "El efecto Sawyer",
+        "kicker": "REPASO",
+        "patron": "cadena",
+        "marco": {},
+        "mode": "pie",
+        "active": -1,
+        "shown": 4,
+        "pie": "Pink toma el nombre de Mark Twain."
+      },
+      "parts": [],
+      "beats": [],
+      "hold_s": 4.0,
+      "pause_after_s": 0.3,
+      "narration": ""
+    },
+    {
+      "kind": "c-cierre",
+      "section": "",
+      "view": {
+        "brand": "MENTE FRÍA",
+        "lema": "Biblioteca de ideas",
+        "said": "Más ideas como esta, en Mente Fría.",
+        "cta": "Sigue para más ideas con su matiz",
+        "title": "Drive",
+        "author": "Daniel H. Pink",
+        "recuerda": "Pink toma de Mark Twain el nombre para uno de los fenómenos más documentados y menos intuitivos de la psicología de la motivación: el efecto Sawyer…",
+        "recuerda_rotulo": "QUÉDATE CON ESTO",
+        "recuerda_antes": ""
+      },
+      "parts": [
+        {
+          "text": "Más ideas como esta, en Mente Fría.",
+          "origin": "plantilla"
+        }
+      ],
+      "beats": [],
+      "hold_s": 0.0,
+      "pause_after_s": 1.1,
+      "narration": "Más ideas como esta, en Mente Fría."
+    }
+  ],
+  "summary": "Pink toma de Mark Twain el nombre para uno de los fenómenos más documentados y menos intuitivos de la psicología de la motivación: el efecto Sawyer, donde convertir el juego en trabajo mediante la introducción de recompensas destruye la motivación que el juego producía espontáneamente.",
+  "tipo": "fondo",
+  "leccion_n": 5,
+  "gancho": "Pink toma de Mark Twain el nombre para uno de los fenómenos más documentados y menos intuitivos de la psicología de la motivación: el efecto Sawyer, donde convertir el juego en trabajo mediante la introducción de recompensas destruye la motivación que el juego producía espontáneamente.",
+  "gancho_origen": "leccion.cuerpo",
+  "arco": "",
+  "titulo_pub": "A fondo: El Efecto Sawyer",
+  "descripcion_pub": "Pink toma de Mark Twain el nombre para uno de los fenómenos más documentados y menos intuitivos de la psicología de la motivación: el efecto Sawyer, donde convertir el juego en trabajo mediante la introducción de recompensas destruye la motivación que el juego producía espontáneamente.\n\nEl matiz: La prescripción del umbral de suficiencia — pagar lo suficiente para que el dinero no sea un factor y luego no añadir incentivos variables — es conceptualmente correcta pero operacionalmente problemática: determinar cuál es el umbral de suficiencia para cada individuo es difícil, el umbral varía con las circunstancias de vida, y las organizaciones con escalas salariales tienen dificultad estructural para personalizar la compensación de esta manera.\n\nDel libro «Drive», de Daniel H. Pink.\n\nMENTE FRÍA · biblioteca de ideas",
+  "etiquetas_pub": [
+    "#MenteFría",
+    "#libros",
+    "#psicología",
+    "#comportamiento",
+    "#DanielHPink"
+  ],
+  "portada": {
+    "tag": "A FONDO",
+    "text": "Pink toma de Mark Twain el nombre para uno de los fenómenos más documentados y menos intuitivos de la psicología de la motivación: el efecto Sawyer…",
+    "tema": "El Efecto Sawyer"
+  },
+  "script_version": 3,
+  "total_words": 549,
+  "estimated_seconds": 204.0,
+  "compartir_version": 9
+}

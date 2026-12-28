@@ -4,7 +4,6 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest import mock
 
 from PIL import Image
 
@@ -90,8 +89,7 @@ class RepartoTest(unittest.TestCase):
             for im in (a, b):
                 im.paste((200, 90, 90), (20, 0, 30, 10))  # lo que no cambia
             a.save(Path(tmp) / "a.png"); b.save(Path(tmp) / "b.png")  # noqa: E702
-            for p in R._blend_frames(Path(tmp) / "a.png", Path(tmp) / "b.png", 5, Path(tmp) / "f"):
-                im = Image.open(p)
+            for im in R._blend_frames(Path(tmp) / "a.png", Path(tmp) / "b.png", 5):
                 self.assertTrue(min(im.getpixel((5, 5))[0], im.getpixel((15, 5))[0]) <= 11)
                 self.assertEqual(im.getpixel((25, 5)), (200, 90, 90))
 
@@ -102,7 +100,7 @@ class RepartoTest(unittest.TestCase):
 
 
 class TransicionesTest(unittest.TestCase):
-    def test_en_paralelo_salen_en_orden_y_suman_la_duracion(self):
+    def test_salen_en_orden_y_suman_la_duracion(self):
         with tempfile.TemporaryDirectory() as tmp:
             pngs = []
             for n, color in enumerate(("red", "green", "blue", "red")):
@@ -110,32 +108,19 @@ class TransicionesTest(unittest.TestCase):
                 Image.new("RGB", (64, 64), color).save(pngs[-1])
             # escena nueva (fundido) · cambio de sección (empuje) · pieza de esquema (barrido) · imagen repetida
             cortes = [(0.0, pngs[0], 1), (2.0, pngs[1], 1), (4.0, pngs[2], 2), (6.0, pngs[3], 3), (8.0, pngs[3], 4)]
-            entradas = R._video_entries(cortes, 10.0, Path(tmp) / "f", 0.26, 0.0, 0.36, 0.42, 0.13)
+            entradas = list(R._video_entries(cortes, 10.0, 0.26, 0.0, 0.36, 0.42, 0.13))
             self.assertAlmostEqual(sum(d for _, d in entradas), 10.0)
             self.assertEqual([p.name for p, _ in entradas if p in pngs], ["0.png", "1.png", "2.png", "3.png", "3.png"])
-            self.assertEqual([p.name[0] for p, _ in entradas if p not in pngs], ["b"] * 4 + ["e"] * 11 + ["r"] * 13)
+            # Lo que hay entre captura y captura: el fundido (4), el empuje (11) y el barrido (13), ya dibujados.
+            tramos, n = [], 0
             for p, _ in entradas:
-                self.assertTrue(p.is_file())
-
-    def test_sin_comprimir_cambia_el_formato_y_no_la_imagen_ni_los_tiempos(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            a, b = Path(tmp) / "a.png", Path(tmp) / "b.png"
-            Image.new("RGB", (64, 64), "red").save(a)
-            Image.new("RGB", (64, 64), "blue").save(b)
-            cortes = [(0.0, a, 1), (2.0, b, 1)]
-            png = R._video_entries(cortes, 4.0, Path(tmp) / "f", 0.26)
-            ppm = R._sin_comprimir(R._video_entries(cortes, 4.0, Path(tmp) / "g", 0.26, ext=".ppm"), Path(tmp) / "s")
-            self.assertEqual({p.suffix for p, _ in ppm}, {".ppm"})
-            self.assertEqual([d for _, d in png], [d for _, d in ppm])
-            for (p, _), (q, _) in zip(png, ppm):
-                with Image.open(p) as x, Image.open(q) as y:
-                    self.assertEqual(x.convert("RGB").tobytes(), y.tobytes())
-
-    def test_sin_disco_de_sobra_se_queda_en_png(self):
-        with mock.patch.object(R.shutil, "disk_usage", lambda _: mock.Mock(free=3 * 10**9)):
-            self.assertEqual(R._formato_montaje(Path("."), 200, (1920, 1080)), ".png")
-        with mock.patch.object(R.shutil, "disk_usage", lambda _: mock.Mock(free=50 * 10**9)):
-            self.assertEqual(R._formato_montaje(Path("."), 200, (1920, 1080)), ".ppm")
+                if p in pngs:
+                    tramos.append(n)
+                    n = 0
+                else:
+                    self.assertEqual(p.size, (64, 64))
+                    n += 1
+            self.assertEqual(tramos, [0, 4, 11, 13, 0])
 
 
 if __name__ == "__main__":

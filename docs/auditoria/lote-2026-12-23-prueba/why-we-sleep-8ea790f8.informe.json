@@ -1,0 +1,52 @@
+{
+ "libro": "Why We Sleep",
+ "huella_guion": "8ea790f88f1aafe75dacf402",
+ "hallazgos": [
+  {
+   "pieza": "fondo-10-higiene-del-sueno-los-principios-de-interven",
+   "lesson_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+   "severidad": "ERROR",
+   "frase": "Un baño caliente paradójicamente ayuda porque eleva temporalmente la temperatura periférica, que al enfriarse después activa los mecanismos de inicio del sueño.",
+   "problema": "Mecanismo mal descrito (frase de contexto): lo que baja y favorece el sueño es la temperatura central, no la periférica. La piel, manos y pies calientes son lo que permite perder calor.",
+   "correcto": "Walker: al salir del baño, los vasos dilatados de la superficie irradian el calor interno y la temperatura central se desploma. El metaanálisis de 2019 (Haghayegh et al.) atribuye el efecto al descenso de la temperatura central por mayor riego en palmas y plantas.",
+   "evidencia": "https://risewithdrew.com/whats-the-right-temperature-for-a-good-nights-sleep/ ; https://pubmed.ncbi.nlm.nih.gov/31102877/"
+  },
+  {
+   "pieza": "fondo-10-higiene-del-sueno-los-principios-de-interven",
+   "lesson_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+   "severidad": "DUDA",
+   "frase": "Intervenciones con mayor respaldo empírico.",
+   "problema": "Rótulo en pantalla, frase «▶». Presenta la higiene del sueño como lo que más respaldo tiene. La intervención mejor respaldada para el insomnio es la terapia cognitivo-conductual (TCC-I), que la pieza no nombra. La primera frase hablada de la pieza dice lo mismo.",
+   "correcto": "La guía de la AASM (2021) recomienda con fuerza la TCC-I multicomponente y sugiere no usar la higiene del sueño como tratamiento único del insomnio crónico. El propio Walker señala la TCC-I como lo más eficaz.",
+   "evidencia": "https://aasm.org/new-guideline-supports-behavioral-psychological-treatments-for-insomnia/ ; https://mylittlebird.com/2024/12/manage-your-sleep-habits/"
+  },
+  {
+   "pieza": "fondo-10-higiene-del-sueno-los-principios-de-interven",
+   "lesson_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
+   "severidad": "DUDA",
+   "frase": "Las recomendaciones de higiene del sueño de Walker tienen respaldo empírico sólido pero la evidencia es más fuerte para personas con insomnio clínico que para la población general sin trastornos del sueño.",
+   "problema": "Frase de contexto. Puede llevar a alguien con insomnio clínico a creer que la higiene del sueño es lo indicado para su caso. La pieza mezcla higiene con control de estímulos (levantarse a los 20 minutos, cama solo para dormir), que sí tiene respaldo propio.",
+   "correcto": "La AASM sugiere no usar la higiene del sueño sola en el insomnio crónico; sí admite como tratamientos únicos el control de estímulos, la restricción del sueño y la relajación.",
+   "evidencia": "https://aasm.org/new-guideline-supports-behavioral-psychological-treatments-for-insomnia/ ; https://www.aafp.org/pubs/afp/issues/2022/0100/p97.html"
+  },
+  {
+   "pieza": "fondo-03-el-ritmo-circadiano-el-reloj-que-gobierna-to",
+   "lesson_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
+   "severidad": "DUDA",
+   "frase": "Existe variación genética real y robusta en el cronotipo: los genes del reloj circadiano como PER3, CLOCK y CRY determinan si un individuo es naturalmente madrugador o tardío.",
+   "problema": "Frase de contexto. «Determinan» exagera: los genes influyen, pero no deciden solos, y los estudios de genes candidatos como PER3 y CLOCK se han replicado mal.",
+   "correcto": "La heredabilidad en gemelos y familias ronda el 50 % en varias muestras (12-42 % según otra revisión). En un GWAS de unas 100.000 personas, 12 loci explican el 4,3 % de la varianza. Influyen también edad, sexo y entorno.",
+   "evidencia": "https://link.springer.com/10.1038/ncomms10889 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC6084759"
+  },
+  {
+   "pieza": "fondo-03-el-ritmo-circadiano-el-reloj-que-gobierna-to",
+   "lesson_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
+   "severidad": "DUDA",
+   "frase": "Si es mayor de 90 minutos, Walker diría que estás operando con déficit cognitivo crónico que se ha convertido en tu línea de base — y que por tanto no puedes evaluar desde dentro.",
+   "problema": "Frase de contexto. Pone en boca de Walker un umbral de 90 minutos que no se ha encontrado en ninguna fuente. Además se aplica a una diferencia de horario que el guion llama «deuda», cuando jet lag social y deuda de sueño son cosas distintas.",
+   "correcto": "El jet lag social es la diferencia entre los puntos medios del sueño en días libres y laborables; la deuda de sueño es la falta de horas. No se halló un corte de 90 minutos atribuido a Walker.",
+   "evidencia": "https://en.wikipedia.org/wiki/Social_jetlag ; https://pmc.ncbi.nlm.nih.gov/articles/PMC6784249"
+  }
+ ],
+ "comprobado": "Con web (resultados de búsqueda): rótulo «▶» de las intervenciones, baño caliente, temperatura del dormitorio (18,3 °C) y descenso de 2-3 °F, higiene del sueño frente a TCC-I, genética del cronotipo y jet lag social. No se pudieron abrir pubmed.ncbi.nlm.nih.gov ni aasm.org (dominios no permitidos en la red de la sesión): sus datos salen de los resultados de búsqueda. Solo de memoria: rótulo «▶» «Reloj de ~24 h» (correcto), núcleo supraquiasmático, melanopsina, melatonina, regularidad como consejo principal, regla de los 20 minutos, Sapolsky y Clear. No hay frases retiradas."
+}

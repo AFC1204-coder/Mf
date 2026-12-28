@@ -3,6 +3,7 @@
     python -m tools.video.cli leccion "<título o id>"      una lección, contada dentro de su libro
     python -m tools.video.cli libro "<título o id>"        la serie del libro: presentación + lecciones + repaso
     python -m tools.video.cli biblioteca --limit 5         los siguientes libros sin serie completa
+    python -m tools.video.cli lote libros.txt              un lote entero, de guion a propuesta de cola; se puede cortar y retomar
 
 Todo es repetible: si el guion, la voz y el motor de fotogramas no han cambiado, el episodio no se
 vuelve a renderizar (usa --force para obligar).
@@ -18,6 +19,7 @@ import shutil
 import sys
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -32,6 +34,7 @@ from .lint import _textos_de_vista, has_errors, lint_episode
 from .renderer import merge_videos, render_episode
 from . import compartir as K
 from . import seleccion as SEL
+from . import vigencia as V
 from .scriptwriter import FORMATS, SCRIPT_VERSION, Episode, book_series, export_script_markdown
 from .tts import DEFAULT_ENGINE, get_tts_engine
 from .tts.cache import CachedTTS
@@ -39,7 +42,7 @@ from .tts.cache import CachedTTS
 VIDEO_DIR = Path(__file__).resolve().parent
 REPO_ROOT = VIDEO_DIR.parent.parent
 OUTPUT = VIDEO_DIR / "output"
-COMMANDS = ("leccion", "libro", "biblioteca", "calendario", "publicados", "seleccion")
+COMMANDS = ("leccion", "libro", "biblioteca", "calendario", "publicados", "seleccion", "lote")
 
 
 def _load_env() -> None:
@@ -176,6 +179,7 @@ def _dir_compartir(slug: str, args: argparse.Namespace) -> Path:
     return Path(args.out_dir) if args.out_dir else OUTPUT / slug / "compartir" / args.aspecto.replace(":", "x")
 
 
+LETRA_MIN = 30  # px: por debajo, en un móvil cuesta leerlo
 SELECCION_TIPOS = "presentacion,libro,recorrido,fondo,caso"  # con --seleccionadas: la pieza del libro (la primera que haya) y la larga de cada lección elegida
 PIEZA_DE_LIBRO = ("presentacion", "recorrido", "libro")  # por orden de preferencia
 
@@ -184,9 +188,18 @@ def piezas_seleccionadas(book: Book, piezas: list[K.Pieza]) -> list[K.Pieza]:
     """Del plan, las del libro (un solo vídeo, el de la primera clase que haya) y las de sus lecciones elegidas."""
     quiero = SEL.elegidas(book) | {0}
     # De «caso» solo entran las anécdotas elegidas a mano (anecdotas.csv), sean de la lección que sean.
+    fuera = SEL.retiradas(book)
     piezas = [p for p in piezas if (p.lesson_id in K.anecdotas() if p.tipo == "caso" else p.leccion_n in quiero)]
+    # Una lección retirada por los hechos no sale en nada: ni en su pieza ni nombrada en la del libro.
+    piezas = [p for p in piezas if p.leccion_n not in fuera and not SEL.con_material_retirado(book, p.scenes, fuera)]
     del_libro = [t for t in PIEZA_DE_LIBRO if any(p.tipo == t for p in piezas)][:1]
     return [p for p in piezas if p.leccion_n != 0 or p.tipo in del_libro]
+
+
+def apartadas_por_retirada(book: Book, piezas: list[K.Pieza]) -> dict[str, str]:
+    """Las piezas del libro que no salen porque llevan material de una lección retirada: clave → motivo."""
+    fuera = SEL.retiradas(book)
+    return {p.key: f"lleva {' y '.join(que)}, retirada en seleccion.csv" for p in piezas if p.leccion_n == 0 and (que := SEL.con_material_retirado(book, p.scenes, fuera))}
 
 
 def _tipos(args: argparse.Namespace) -> tuple[str, ...]:
@@ -220,15 +233,63 @@ def _filtra_plan(plan: K.Plan, args: argparse.Namespace) -> K.Plan:
     return K.Plan(quedan, omitidas, K.orden_sugerido(quedan))
 
 
+def motivo_de_no_elegida(filas: list[dict[str, Any]] | None = None, carga=load_book_by_row, libros: set[str] | None = None):
+    """Función (libro, pieza) → "" si hoy es una pieza elegida; el motivo si no; None si no se pudo leer la biblioteca.
+
+    Lee la biblioteca una vez por libro (los de `libros`, por adelantado y varios a la vez). Un libro que ya no es público, una lección desactivada, una pieza de otro tipo
+    o una lección no elegida dejan fuera a sus piezas."""
+    try:
+        por_slug = {T.slugify(T.clean(f.get("titulo"))): f for f in (list_book_rows() if filas is None else filas)}
+    except Exception:  # noqa: BLE001 (sin red no se aparta nada)
+        return lambda libro, pieza: None
+    planes: dict[str, Any] = {}
+
+    def planear(libro: str) -> None:
+        try:
+            book = carga(por_slug[libro])
+            todas = K.plan_libro(book, K.TIPOS).piezas
+            elegidas = {p.key for p in piezas_seleccionadas(book, [p for p in todas if p.tipo in SELECCION_TIPOS.split(",")])}
+            planes[libro] = (elegidas, {p.key: p for p in todas}, apartadas_por_retirada(book, todas), SEL.retiradas(book))
+        except LookupError:
+            planes[libro] = "su libro no tiene lecciones activas"
+        except Exception:  # noqa: BLE001
+            planes[libro] = None
+
+    if libros:
+        with ThreadPoolExecutor(max_workers=6) as grupo:
+            list(grupo.map(planear, [x for x in sorted(libros) if x in por_slug]))
+
+    def motivo(libro: str, pieza: str) -> str | None:
+        if libro not in por_slug:
+            return "su libro ya no está en la biblioteca con ese título"
+        if libro not in planes:
+            planear(libro)
+        plan = planes[libro]
+        if plan is None or isinstance(plan, str):
+            return plan
+        elegidas, todas, retiradas, fuera = plan
+        if pieza in elegidas:
+            return ""
+        p = todas.get(pieza)
+        if p is None:
+            return "esa pieza ya no sale de la biblioteca (lección desactivada, renombrada o sin material)"
+        if pieza in retiradas or p.leccion_n in fuera:
+            return retiradas.get(pieza) or "su lección está retirada en seleccion.csv"
+        return f"las piezas de tipo «{p.tipo}» no se publican" if p.tipo not in SELECCION_TIPOS.split(",") else "no está entre las elegidas (seleccion.csv, anecdotas.csv)"
+
+    return motivo
+
+
 def publicados(args: argparse.Namespace) -> int:
     """Registro de vídeos subidos (`tools/video/publicados.csv`) → índice de la web (`datos/videos.json`)."""
     from . import publicados as P
 
     registro, indice = VIDEO_DIR / "publicados.csv", REPO_ROOT / "datos" / "videos.json"
-    recuento, avisos = P.actualizar(registro, indice, OUTPUT, args.aspecto.replace(":", "x"))
+    libros = {f["libro"] for f in P.leer_csv(registro)} | {mf.parent.parent.parent.name for mf in OUTPUT.glob("*/compartir/*/manifiesto.json")}
+    recuento, avisos = P.actualizar(registro, indice, OUTPUT, args.aspecto.replace(":", "x"), motivo_de=motivo_de_no_elegida(libros=libros))
     for a in avisos:
         print(f"  [aviso] {a}")
-    print(f"Registro: {recuento['filas']} piezas, {recuento['con_enlace']} con enlace → {registro}")
+    print(f"Registro: {recuento['filas']} piezas, {recuento['con_enlace']} con enlace → {registro}" + (f" · {recuento['apartadas']} apartadas, con su motivo, en publicados-apartadas.csv" if recuento["apartadas"] else ""))
     print(f"Índice de la web: {recuento['publicados']} vídeos publicados → {indice}")
     return 0
 
@@ -288,6 +349,35 @@ def calendario(args: argparse.Namespace) -> int:
     return 0
 
 
+def huella_de_pieza(p: K.Pieza, book: Book, args: argparse.Namespace) -> dict[str, Any]:
+    """Todo lo que decide cómo sale una pieza: si no cambia, el vídeo hecho sigue valiendo."""
+    from . import compartir_frames as CF
+
+    huella = {
+        "guion": p.fingerprint(),
+        "version": [SCRIPT_VERSION, K.COMPARTIR_VERSION],
+        "motor": args.engine,
+        "voz": args.voice or "",
+        "ajustes_voz": [os.getenv("EDGE_RATE", ""), os.getenv("EDGE_PITCH", "")],
+        "fotogramas": _assets_stamp(CF.dependencias()),
+        "aspecto": args.aspecto,
+        "montaje": 11,  # 11: los fotogramas van a ffmpeg por una tubería · 10: los dibujos se filman y van encima de los fotogramas · 7: las frases de una a tres palabras se dicen tras una frase de apoyo en español · 4: el esquema se dibuja y el texto entra con barrido · sube cuando cambia cómo se monta (2: se recorta el silencio final de cada locución · 3: empuje entre secciones)
+        "motivo": K.motivo_libro(book),
+    }
+    if getattr(args, "sonidos", True):
+        huella["sonidos"] = 1
+    return huella
+
+
+def pieza_hecha(p_dir: Path, huella: dict[str, Any]) -> dict[str, Any] | None:
+    """El `pieza.json` de un vídeo ya hecho con esa huella y con sus archivos intactos; None si hay que hacerlo."""
+    try:
+        previo = json.loads((p_dir / "pieza.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return previo if isinstance(previo, dict) and previo.get("huella") == huella and V.archivos_intactos(p_dir, previo) else None
+
+
 def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, tts) -> Result:
     """Guion → control de calidad → render de una pieza compartible."""
     from . import compartir_frames as CF
@@ -310,28 +400,12 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
         return Result(p.key, p.title, "guion", duration_s=p.estimated_seconds)
 
     motivo = K.motivo_libro(book)
-    huella = {
-        "guion": p.fingerprint(),
-        "version": [SCRIPT_VERSION, K.COMPARTIR_VERSION],
-        "motor": args.engine,
-        "voz": args.voice or "",
-        "ajustes_voz": [os.getenv("EDGE_RATE", ""), os.getenv("EDGE_PITCH", "")],
-        "fotogramas": _assets_stamp(CF.dependencias()),
-        "aspecto": args.aspecto,
-        "montaje": 10,  # 10: los dibujos se filman y van encima de los fotogramas · 7: las frases de una a tres palabras se dicen tras una frase de apoyo en español · 4: el esquema se dibuja y el texto entra con barrido · sube cuando cambia cómo se monta (2: se recorta el silencio final de cada locución · 3: empuje entre secciones)
-        "motivo": motivo,
-    }
-    if getattr(args, "sonidos", True):
-        huella["sonidos"] = 1
+    huella = huella_de_pieza(p, book, args)
     estado_path = p_dir / "pieza.json"
     video = p_dir / "video.mp4"
-    if not args.force and video.exists() and estado_path.exists():
-        try:
-            previo = json.loads(estado_path.read_text(encoding="utf-8"))
-            if previo.get("huella") == huella:
-                return Result(p.key, p.title, "sin-cambios", previo.get("duracion_s", 0.0), video=str(video), voices=previo.get("voces", []))
-        except ValueError:
-            pass
+    if not args.force and (previo := pieza_hecha(p_dir, huella)):
+        (p_dir / "publicacion.txt").write_text(K.texto_publicacion(p, previo.get("duracion_s")), encoding="utf-8")  # con su duración, como al montarla
+        return Result(p.key, p.title, "sin-cambios", previo.get("duracion_s", 0.0), video=str(video), voices=previo.get("voces", []))
 
     ancho, alto = K.ASPECTOS[args.aspecto]
     estilo = RenderStyle(
@@ -345,10 +419,13 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
         vivas=CF.pieza_vivas(p, args.aspecto, motivo),
     )
     (p_dir / "publicacion.txt").write_text(K.texto_publicacion(p, info.duration_s), encoding="utf-8")
-    estado_path.write_text(
-        json.dumps({"huella": huella, "titulo": p.title, "tipo": p.tipo, "duracion_s": info.duration_s, "voces": info.voices, "avisos": [str(i) for i in issues], "capitulos": [[n, round(t, 2)] for n, t in info.chapters], "letra_min": info.letra_min}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    avisos = [str(i) for i in issues]
+    if info.letra_min and info.letra_min < LETRA_MIN:
+        avisos.append(f"hay texto de {info.letra_min:g} px (mínimo recomendado: {LETRA_MIN})")
+    V.escribir_json(
+        estado_path,
+        {"huella": huella, "titulo": p.title, "tipo": p.tipo, "duracion_s": info.duration_s, "voces": info.voices, "avisos": avisos, "capitulos": [[n, round(t, 2)] for n, t in info.chapters], "letra_min": info.letra_min, "tiempos": info.tiempos, "archivos": V.huellas_de_archivos(p_dir)},
+    )  # lo último, y de una vez: sin él la pieza no está hecha
     if not args.keep_work:
         shutil.rmtree(work, ignore_errors=True)
     return Result(p.key, p.title, "ok", info.duration_s, video=str(video), voices=info.voices)
@@ -661,6 +738,12 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("publicados", help="(compartir) Pone al día el registro de vídeos subidos a YouTube y el índice que lee la web.")
     p.add_argument("--aspecto", choices=list(K.ASPECTOS), default="9:16")
 
+    p = sub.add_parser("lote", help="(compartir) Un lote de libros de principio a fin: guion, revisión de hechos, voz, render, escucha, registro y propuesta de cola. Se puede cortar y volver a lanzar.")
+    p.add_argument("lista", help="Archivo de texto con un título completo o id por línea.")
+    p.add_argument("--nombre", default=None, help="Nombre del lote (por defecto, el del archivo). El mismo nombre continúa el mismo lote.")
+    p.add_argument("--engine", choices=["edge", "azure", "kokoro", "mudo"], default=None, help="Motor de voz (por defecto, el de siempre: gratis y sin clave).")
+    p.set_defaults(format="compartir", seleccionadas=True, piezas=None, voice=None, ritmo=None, tono=None, gemini_model=None, script_only=False, force=False, keep_work=False, out_dir=None, sonidos=True, breve=False, max_seg=None, excluir=None, aspecto="9:16")
+
     p = sub.add_parser("biblioteca", parents=[comun], help="Recorre la biblioteca y genera las series que faltan.")
     p.add_argument("--eje", default=None, help="Solo libros de este eje (texto parcial: «Psicología», «Economía»…).")
     p.add_argument("--limit", type=int, default=3, help="Cuántos libros como máximo en esta ejecución (por defecto 3).")
@@ -668,6 +751,20 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--list", action="store_true", help="Solo muestra qué libros faltan; no genera nada.")
     p.set_defaults(only=None)
     return parser
+
+
+def ajustes_de_voz(args: argparse.Namespace) -> None:
+    """Motor, voz, ritmo y tono que tocan, completados con los de siempre."""
+    if not args.engine:  # sin --engine: TTS_ENGINE o el motor gratuito por defecto
+        args.engine = (os.getenv("TTS_ENGINE") or DEFAULT_ENGINE).strip().lower()
+    if getattr(args, "format", "") == "compartir" and args.engine in ("edge", "azure"):
+        # Las piezas compartibles tienen su voz: elegida de oído entre once gratuitas, a su ritmo y tono naturales.
+        args.voice = args.voice or os.getenv("EDGE_VOICE") or K.VOZ_EDGE
+        args.ritmo = args.ritmo or os.getenv("EDGE_RATE") or K.RITMO_EDGE
+        args.tono = args.tono or os.getenv("EDGE_PITCH") or K.TONO_EDGE
+    for opcion, variable in (("ritmo", "EDGE_RATE"), ("tono", "EDGE_PITCH")):
+        if getattr(args, opcion, None):
+            os.environ[variable] = getattr(args, opcion)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -690,26 +787,22 @@ def main(argv: list[str] | None = None) -> int:
         c = SEL.anotar(books)
         print(f"Selección: {c['libros']} libros, {c['propuestas']} lecciones propuestas de {c['lecciones']} · {c['decididas']} decididas a mano → {SEL.CSV}")
         return 0
-    if not args.engine:  # sin --engine: TTS_ENGINE o el motor gratuito por defecto
-        args.engine = (os.getenv("TTS_ENGINE") or DEFAULT_ENGINE).strip().lower()
-    if getattr(args, "format", "") == "compartir" and args.engine in ("edge", "azure"):
-        # Las piezas compartibles tienen su voz: elegida de oído entre once gratuitas, a su ritmo y tono naturales.
-        args.voice = args.voice or os.getenv("EDGE_VOICE") or K.VOZ_EDGE
-        args.ritmo = args.ritmo or os.getenv("EDGE_RATE") or K.RITMO_EDGE
-        args.tono = args.tono or os.getenv("EDGE_PITCH") or K.TONO_EDGE
+    ajustes_de_voz(args)
     if getattr(args, "imagenes_propuestas", False):
         os.environ["IMAGENES_PROPUESTAS"] = "1"
         K.IM.catalogo(recargar=True)
     if getattr(args, "iconos_propuestos", False):
         os.environ["ICONOS_PROPUESTOS"] = "1"
         K.iconos_de_piezas(recargar=True)
-    for opcion, variable in (("ritmo", "EDGE_RATE"), ("tono", "EDGE_PITCH")):
-        if getattr(args, opcion, None):
-            os.environ[variable] = getattr(args, opcion)
     if not hasattr(args, "merge"):
         args.merge = False
     if not hasattr(args, "only"):
         args.only = None
+
+    if args.command == "lote":
+        from . import lote
+
+        return lote.main(args)
 
     if args.command == "leccion":
         book, index = find_lesson(args.query)

@@ -1,0 +1,98 @@
+{
+ "titulo": "Flujo en las relaciones — por qué la conexión profunda es estructuralmente difícil",
+ "duracion_s": 316.14,
+ "capitulos": [
+  [
+   "Idea",
+   0.0
+  ],
+  [
+   "Libro",
+   14.46
+  ],
+  [
+   "Pregunta",
+   17.48
+  ],
+  [
+   "Explicación",
+   25.74
+  ],
+  [
+   "Esquema",
+   118.81
+  ],
+  [
+   "Ampliación",
+   142.57
+  ],
+  [
+   "Pregunta",
+   223.63
+  ],
+  [
+   "Respuesta",
+   228.07
+  ],
+  [
+   "Conexiones",
+   250.71
+  ],
+  [
+   "Matiz",
+   270.35
+  ],
+  [
+   "Práctica",
+   292.77
+  ],
+  [
+   "Repaso",
+   308.23
+  ],
+  [
+   "Cierre",
+   312.53
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural",
+  "edge-tts · en-US-AvaMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 191.443,
+  "voz": 40.384,
+  "transiciones": 184.015,
+  "sonidos": 2.285,
+  "codificacion": 107.922
+ },
+ "sonido": "093f0af493b310bf2a4e4a655b446294e8c022c7bead15e29b5364f3338a3bb3",
+ "miniatura": "2fce7851f7666e09522b9b87d7daf862f56f477099a1cad46107955bccde5c97",
+ "video": "04d702402a399f021cf0667836ff56793493ccc7b1e0ba155cf8cb6d5e9afb50",
+ "instantes": [
+  4.9,
+  16.96,
+  29.15,
+  41.7,
+  56.51,
+  68.98,
+  89.77,
+  102.81,
+  114.84,
+  123.31,
+  130.59,
+  139.15,
+  157.32,
+  168.27,
+  180.88,
+  195.05,
+  209.36,
+  222.86,
+  241.84,
+  255.79,
+  266.23,
+  277.17,
+  289.0,
+  299.31
+ ]
+}

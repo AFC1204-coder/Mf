@@ -1,0 +1,52 @@
+{
+ "libro": "The Psychology of Money",
+ "huella_guion": "d85b8e744eb12218ee4e8221",
+ "hallazgos": [
+  {
+   "pieza": "fondo-04-la-cola-larga-de-la-rentabilidad",
+   "lesson_id": "641060c1-0c3b-4357-be12-9a43d731acee",
+   "severidad": "DUDA",
+   "frase": "La divergencia: Taleb enfatiza las colas negativas (cisnes negros destructivos) y construye defensas; Housel enfatiza las colas positivas (retornos asimétricos) y construye exposición.",
+   "problema": "Reduce a Taleb a la defensa. Su estrategia de la barra (barbell) busca también la máxima exposición a cisnes negros positivos. Además contradice fondo-03 y fondo-07 de este mismo libro, donde Taleb es el «ofensivo» y Housel el «defensivo».",
+   "correcto": "Taleb combina protección frente a los cisnes negros negativos con máxima exposición a los positivos.",
+   "evidencia": "https://slatestarcodex.com/2018/09/19/book-review-the-black-swan/"
+  },
+  {
+   "pieza": "fondo-04-la-cola-larga-de-la-rentabilidad",
+   "lesson_id": "641060c1-0c3b-4357-be12-9a43d731acee",
+   "severidad": "DUDA",
+   "frase": "Esto ignora que la exposición a colas positivas no es aleatoria: requiere capacidad de evaluación para concentrarse en dominios donde las colas existen (tecnología, venture capital) versus dominios donde la distribución es más normal (bonos, salarios fijos).",
+   "problema": "Puede hacer creer que para captar las colas hay que saber elegir y concentrarse. El propio capítulo de Housel pone como modelo comprar mucho y esperar (Berggruen, los marchantes que operaban como fondos indexados), y Bessembinder concluye que la concentración de las ganancias refuerza la diversificación.",
+   "correcto": "Una cartera ampliamente diversificada aumenta la probabilidad de tener a los pocos ganadores sin identificarlos de antemano; las estrategias activas poco diversificadas suelen quedar por debajo de la media.",
+   "evidencia": "https://wpcarey.asu.edu/sites/default/files/2021-10/do-stocks-outperform-treasury-bills.pdf"
+  },
+  {
+   "pieza": "fondo-04-la-cola-larga-de-la-rentabilidad",
+   "lesson_id": "641060c1-0c3b-4357-be12-9a43d731acee",
+   "severidad": "DUDA",
+   "frase": "Las carreras profesionales, las relaciones sociales, los proyectos creativos — todos siguen distribuciones de cola larga.",
+   "problema": "Generalización presentada como hecho. Para el rendimiento laboral está discutido: O'Boyle y Aguinis defienden la ley de potencias, y trabajos posteriores lo cuestionan. Para las relaciones sociales no se buscó ni se da respaldo.",
+   "correcto": "Algunos ámbitos muestran distribuciones muy asimétricas, pero no está establecido que todos las sigan; en rendimiento laboral la evidencia es discutida.",
+   "evidencia": "https://www.gwern.net/doc/economics/2013-beck.pdf"
+  },
+  {
+   "pieza": "fondo-04-la-cola-larga-de-la-rentabilidad",
+   "lesson_id": "641060c1-0c3b-4357-be12-9a43d731acee",
+   "severidad": "DUDA",
+   "frase": "El mecanismo es la ley de potencias aplicada a los retornos: la distribución no es normal sino extremadamente asimétrica.",
+   "problema": "Asimetría no equivale a ley de potencias. Los datos citados del Russell 3000 muestran asimetría, no identifican una ley de potencias ni un mecanismo. La misma idea se repite en «una distribución de ley de potencias».",
+   "correcto": "Bessembinder atribuye la asimetría positiva de los retornos a largo plazo a la asimetría de los retornos mensuales y al efecto de la capitalización compuesta.",
+   "evidencia": "https://wpcarey.asu.edu/sites/default/files/2021-10/do-stocks-outperform-treasury-bills.pdf"
+  },
+  {
+   "pieza": "fondo-05-la-libertad-como-el-mayor-dividendo-del-dine",
+   "lesson_id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+   "severidad": "DUDA",
+   "frase": "La respuesta: Que cada aumento de ingreso tiende a venir acompañado de un aumento proporcional de obligaciones que elimina la libertad ganada.",
+   "problema": "Se atribuye a Housel como tesis («¿Qué paradoja moderna identifica Housel…?»). Tras buscar, los resúmenes del capítulo recogen el control del tiempo como mayor dividendo, pero ninguno esa relación «proporcional» ni la «servidumbre dorada». Parece interpretación de la lección; no confirmado ni refutado con el texto del libro.",
+   "correcto": "De memoria, sin fuente recuperada: Housel dice que la mayor riqueza se ha usado en comprar cosas más grandes y mejores mientras se cedía control sobre el tiempo, en parte por el tipo de trabajo actual; no habla de proporcionalidad.",
+   "evidencia": "https://www.supersummary.com/the-psychology-of-money/chapters-7-9-summary/"
+  }
+ ],
+ "comprobado": "Con web: Gates, Lakeside 1968 y Kent Evans; suerte y riesgo como «siblings» (hermanos; «gemelos» es añadido del guion); 40 % del Russell 3000 que perdió al menos el 70 % sin recuperarse (respalda la ▶ de fondo-04) y 7 % que explica la subida, este en fuente secundaria; Campbell y el control de la propia vida; Kahneman y Killingsworth 2023; ahorrar sin motivo concreto y para lo imprevisible como una de las mejores razones, con casa o coche como buenos motivos (respalda las dos ▶ habladas de fondo-07; jubilación y educación de los hijos no salieron en la búsqueda). Solo de memoria: ▶ «Nassim Nicholas Taleb» (nombre correcto) y vínculos con Duke, DeMarco, Bahcall y Schwartz. Frases «−»: al faltar no queda nada falso ni engañoso. Acceso: solo se vieron resúmenes de resultados de WebSearch; WebFetch falló por la red de la sesión (collabfund.com, swyx.io) y no se consultó el texto íntegro del libro."
+}

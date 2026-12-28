@@ -1,0 +1,82 @@
+{
+ "titulo": "Sesgo de Supervivencia: Los Cementerios Silenciosos",
+ "duracion_s": 249.33,
+ "capitulos": [
+  [
+   "Idea",
+   0.0
+  ],
+  [
+   "Libro",
+   10.13
+  ],
+  [
+   "Explicación",
+   13.92
+  ],
+  [
+   "Esquema",
+   123.87
+  ],
+  [
+   "Conexiones",
+   141.47
+  ],
+  [
+   "Matiz",
+   173.59
+  ],
+  [
+   "Práctica",
+   208.5
+  ],
+  [
+   "Repaso",
+   241.42
+  ],
+  [
+   "Cierre",
+   245.72
+  ]
+ ],
+ "voces": [
+  "edge-tts · en-AU-WilliamMultilingualNeural",
+  "edge-tts · en-US-AvaMultilingualNeural"
+ ],
+ "tiempos": {
+  "captura": 121.213,
+  "voz": 32.693,
+  "transiciones": 143.133,
+  "sonidos": 1.351,
+  "codificacion": 79.995
+ },
+ "sonido": "a37476633052a833a9ce90bb751062621d03bc201dc570cc44b0cedff0676893",
+ "miniatura": "bbacef055679487df90f9332737b830dea299012abc94fded575006b7282dd6b",
+ "video": "25afbbed5c9bd46ce591c67bfed319bad5ff956ee2752e72f2579182a0f469ed",
+ "instantes": [
+  3.07,
+  9.51,
+  20.65,
+  32.24,
+  38.7,
+  55.79,
+  66.16,
+  73.45,
+  83.71,
+  95.55,
+  103.96,
+  112.81,
+  126.46,
+  131.42,
+  134.39,
+  147.21,
+  159.6,
+  172.87,
+  178.08,
+  190.61,
+  203.53,
+  211.49,
+  223.89,
+  236.48
+ ]
+}

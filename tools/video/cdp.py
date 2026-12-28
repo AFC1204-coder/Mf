@@ -1,8 +1,9 @@
-"""Captura de fotogramas con un solo Chrome, por el protocolo DevTools (CDP).
+"""Captura de fotogramas por el protocolo DevTools (CDP), con unos pocos Chrome a la vez.
 
 `chrome --screenshot` arranca un navegador por fotograma y en algunos entornos (contenedores, CI)
-se queda colgado. Aquí se abre **un** Chrome sin cabeza y se le piden todas las capturas por su
-puerto de depuración local: es más rápido y no depende de que el proceso termine solo.
+se queda colgado. Aquí se abren **unos pocos** Chrome sin cabeza (uno por núcleo, hasta cuatro) y se les piden todas
+las capturas por su puerto de depuración local: es más rápido y no depende de que el proceso termine solo. Varias
+pestañas de un mismo Chrome no sirven: dibujan por turnos.
 
 Solo usa `aiohttp` (ya viene con `edge-tts`). Si no está o algo falla, `frames.py` vuelve a la vía
 clásica de un proceso por fotograma.
@@ -13,16 +14,16 @@ from __future__ import annotations
 import asyncio
 import base64
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from queue import Empty, Queue
-from typing import Any, Callable
+from typing import Any, Callable, Coroutine
 
 LISTO_JS = (
     "(async () => { try { await document.fonts.ready; } catch (e) {} "
@@ -107,7 +108,7 @@ class _Tab:
                 return data.get("result", {})
 
 
-async def _capture_all(port: int, jobs: list[tuple[Path, Path | None]], width: int, height: int, workers: int) -> dict[Path, dict]:
+async def _capture_all(ports: list[int], jobs: list[tuple[Path, Path | None]], width: int, height: int) -> dict[Path, dict]:
     import aiohttp
 
     revisiones: dict[Path, dict] = {}
@@ -117,7 +118,7 @@ async def _capture_all(port: int, jobs: list[tuple[Path, Path | None]], width: i
 
     async with aiohttp.ClientSession() as session:
 
-        async def trabajador() -> None:
+        async def trabajador(port: int) -> None:
             async with session.put(f"http://127.0.0.1:{port}/json/new?about:blank") as r:
                 info = await r.json(content_type=None)
             async with session.ws_connect(info["webSocketDebuggerUrl"], max_msg_size=0) as ws:
@@ -159,7 +160,7 @@ async def _capture_all(port: int, jobs: list[tuple[Path, Path | None]], width: i
             except Exception:
                 pass
 
-        await asyncio.gather(*(trabajador() for _ in range(max(1, min(workers, len(jobs))))))
+        await asyncio.gather(*(trabajador(p) for p in ports))
     return revisiones
 
 
@@ -209,38 +210,45 @@ def capture_vivas(chrome: str, trabajos: list[Viva], width: int, height: int, wo
     n = min(workers, cola.qsize())
     if not n:
         return
-    with ThreadPoolExecutor(max_workers=n) as pool:
-        for tarea in [pool.submit(_con_chrome, chrome, width, height, lambda port: _filmar(port, cola, width, height)) for _ in range(n)]:
-            tarea.result()
+
+    async def filmar(ports: list[int]) -> None:
+        await asyncio.gather(*(_filmar(p, cola, width, height) for p in ports))
+
+    _con_chromes(chrome, n, width, height, filmar)
 
 
 def capture_pages(chrome: str, jobs: list[tuple[Path, Path | None]], width: int, height: int, workers: int = 4) -> dict[Path, dict]:
-    """Captura cada (html, png) con un único Chrome. Lanza CDPError si no se puede.
+    """Captura cada (html, png) con hasta `workers` Chrome a la vez. Lanza CDPError si no se puede.
 
     Devuelve lo que cada página dice de sí misma ({html: {"graves": […], "letra": px}}). Con `png` a None no hay captura."""
     if not jobs:
         return {}
-    return _con_chrome(chrome, width, height, lambda port: _capture_all(port, jobs, width, height, workers))
+    n = max(1, min(workers, os.cpu_count() or 1, -(-len(jobs) // 4)))  # por menos de cuatro capturas no compensa abrir otro
+    return _con_chromes(chrome, n, width, height, lambda ports: _capture_all(ports, jobs, width, height))
 
 
-def _con_chrome(chrome: str, width: int, height: int, tarea: Callable[[int], Any]) -> Any:
+def _con_chromes(chrome: str, n: int, width: int, height: int, tarea: Callable[[list[int]], Coroutine[Any, Any, Any]]) -> Any:
+    """Abre `n` Chrome, ejecuta `tarea` con sus puertos y los cierra pase lo que pase."""
     try:
         import aiohttp  # noqa: F401
     except ImportError as exc:
         raise CDPError("Falta aiohttp (se instala con edge-tts).") from exc
-    profile = Path(tempfile.mkdtemp(prefix="vf-cdp-"))
-    proc = _launch(chrome, profile, width, height)
+    abiertos: list[tuple[Path, subprocess.Popen]] = []
     try:
-        port = _wait_port(profile, proc)
-        return asyncio.run(tarea(port))
+        for _ in range(n):
+            profile = Path(tempfile.mkdtemp(prefix="vf-cdp-"))
+            abiertos.append((profile, _launch(chrome, profile, width, height)))
+        return asyncio.run(tarea([_wait_port(*x) for x in abiertos]))
     except CDPError:
         raise
     except Exception as exc:  # red local, tiempo agotado, protocolo…
         raise CDPError(f"Captura por DevTools fallida: {exc}") from exc
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-        shutil.rmtree(profile, ignore_errors=True)
+        for _, proc in abiertos:
+            proc.terminate()
+        for profile, proc in abiertos:
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+            shutil.rmtree(profile, ignore_errors=True)

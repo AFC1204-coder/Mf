@@ -1,0 +1,259 @@
+1
+00:00:00,225 --> 00:00:03,175
+El cementerio de los traders arruinados no tiene voz.
+
+2
+00:00:03,538 --> 00:00:06,588
+Los supervivientes publican libros sobre su genialidad mientras
+
+3
+00:00:06,588 --> 00:00:09,612
+miles con la misma estrategia desaparecieron en silencio.
+
+4
+00:00:10,172 --> 00:00:13,497
+Del libro Fooled by Randomness, de Nassim Nicholas Taleb.
+
+5
+00:00:13,992 --> 00:00:17,505
+El capítulo más directamente aplicable a la evaluación del éxito ajeno — y
+
+6
+00:00:17,504 --> 00:00:20,755
+del propio — es el que Taleb dedica al sesgo de supervivencia:
+
+7
+00:00:21,067 --> 00:00:25,079
+el error sistemático de inferir sobre la población total a partir de la subpoblación que
+
+8
+00:00:25,079 --> 00:00:29,605
+sobrevivió y es visible, ignorando la subpoblación que fracasó y es invisible.
+
+9
+00:00:30,337 --> 00:00:32,337
+El ejemplo más vívido de Taleb es el
+
+10
+00:00:32,337 --> 00:00:34,463
+de los traders exitosos de Wall Street.
+
+11
+00:00:34,825 --> 00:00:38,800
+Considera una cohorte de 10.000 traders que al inicio aplican
+
+12
+00:00:38,800 --> 00:00:44,963
+estrategias completamente aleatorias — sin habilidad, sin información superior, sin ventaja sistemática.
+
+13
+00:00:45,325 --> 00:00:50,900
+Por azar puro, aproximadamente la mitad tendrá un buen primer año: 5.000.
+
+14
+00:00:51,250 --> 00:00:55,888
+De esos, la mitad tendrá un buen segundo año: 2.500.
+
+15
+00:00:56,225 --> 00:01:00,150
+Después de cinco años, habrá aproximadamente 313 traders
+
+16
+00:01:00,150 --> 00:01:03,013
+con cinco años consecutivos de rendimiento positivo.
+
+17
+00:01:03,375 --> 00:01:06,262
+Estos 313 traders tendrán libros publicados,
+
+18
+00:01:06,563 --> 00:01:10,150
+entrevistas en Bloomberg y gestoras de fondos que les pagarán fortunas.
+
+19
+00:01:10,512 --> 00:01:13,550
+El hecho de que su rendimiento sea estadísticamente indistinguible del
+
+20
+00:01:13,550 --> 00:01:17,688
+azar no es visible — los 9.687 que fracasaron no están
+
+21
+00:01:17,688 --> 00:01:19,875
+en los datos porque ya no están en el mercado.
+
+22
+00:01:20,620 --> 00:01:23,808
+Taleb extiende el sesgo de supervivencia más allá de los mercados:
+
+23
+00:01:24,095 --> 00:01:28,233
+las autobiografías de emprendedores exitosos, los libros de management que extraen
+
+24
+00:01:28,233 --> 00:01:31,745
+lecciones de las empresas más rentables, los estudios sobre los hábitos
+
+25
+00:01:31,745 --> 00:01:35,645
+de las personas más longevas — todos están sesgados por la supervivencia.
+
+26
+00:01:36,008 --> 00:01:38,445
+Las empresas que siguieron las mismas prácticas que las
+
+27
+00:01:38,445 --> 00:01:41,295
+del estudio pero fracasaron no están en el estudio.
+
+28
+00:01:41,658 --> 00:01:44,057
+Los emprendedores que tomaron los mismos riesgos que
+
+29
+00:01:44,057 --> 00:01:47,770
+los exitosos pero no tuvieron suerte no escriben autobiografías.
+
+30
+00:01:48,515 --> 00:01:52,915
+La implicación epistémica es radical: la mayor parte de la sabiduría convencional sobre
+
+31
+00:01:52,915 --> 00:01:58,053
+el éxito — en negocios, en inversión, en salud, en carrera — está construida sobre
+
+32
+00:01:58,053 --> 00:02:03,202
+datos sesgados por la supervivencia y puede ser estadísticamente inútil o activamente perjudicial.
+
+33
+00:02:03,947 --> 00:02:06,560
+En una imagen: Sesgo de supervivencia.
+
+34
+00:02:07,070 --> 00:02:07,845
+Lo visible.
+
+35
+00:02:08,208 --> 00:02:10,170
+La subpoblación que sobrevivió.
+
+36
+00:02:10,520 --> 00:02:11,520
+Sus éxitos.
+
+37
+00:02:12,030 --> 00:02:12,893
+Lo ignorado.
+
+38
+00:02:13,255 --> 00:02:14,493
+Los que fracasaron.
+
+39
+00:02:14,855 --> 00:02:16,043
+Quedan invisibles.
+
+40
+00:02:16,553 --> 00:02:18,153
+Los cementerios silenciosos.
+
+41
+00:02:21,548 --> 00:02:27,311
+El sesgo de supervivencia como fuente de conocimiento ilusorio conecta directamente con Tetlock (Superforecasting):
+
+42
+00:02:27,311 --> 00:02:30,661
+Tetlock documenta que los expertos que aparecen en los medios — los que
+
+43
+00:02:30,661 --> 00:02:34,748
+sobrevivieron en la selección de visibilidad mediática — no predicen mejor que el azar
+
+44
+00:02:34,748 --> 00:02:39,698
+en dominios complejos, exactamente el mecanismo de sesgo de supervivencia que Taleb describe.
+
+45
+00:02:40,060 --> 00:02:44,310
+Epstein (Range) añade el mismo argumento aplicado a la especialización temprana:
+
+46
+00:02:44,623 --> 00:02:49,623
+los casos visibles de especialistas exitosos son los supervivientes de un proceso de selección que excluye
+
+47
+00:02:49,623 --> 00:02:52,973
+a todos los que se especializaron temprano y no llegaron a la élite.
+
+48
+00:02:53,633 --> 00:02:54,320
+El matiz.
+
+49
+00:02:54,708 --> 00:02:58,182
+Taleb presenta el sesgo de supervivencia como si su reconocimiento fuera
+
+50
+00:02:58,195 --> 00:03:02,645
+suficiente para corregirlo, pero la investigación sobre sesgos cognitivos muestra que el
+
+51
+00:03:02,658 --> 00:03:06,532
+conocimiento de un sesgo raramente elimina su efecto sobre el comportamiento.
+
+52
+00:03:06,908 --> 00:03:10,707
+Los traders que conocen perfectamente el sesgo de supervivencia siguen evaluando el
+
+53
+00:03:10,720 --> 00:03:14,570
+rendimiento histórico como evidencia de habilidad futura porque no tienen alternativa
+
+54
+00:03:14,582 --> 00:03:19,095
+práctica — los datos de los fracasos frecuentemente no existen o son inasequibles.
+
+55
+00:03:19,495 --> 00:03:23,633
+Taleb diagnostica el problema con precisión pero la prescripción práctica de recordar el
+
+56
+00:03:23,645 --> 00:03:27,883
+sesgo es insuficiente para modificar el comportamiento en la mayoría de los contextos.
+
+57
+00:03:28,565 --> 00:03:31,590
+Aplica el filtro del sesgo de supervivencia a la última pieza de
+
+58
+00:03:31,590 --> 00:03:34,990
+consejo sobre el éxito que consumiste — un libro de negocios,
+
+59
+00:03:35,240 --> 00:03:39,841
+una entrevista con un emprendedor exitoso, un estudio sobre hábitos de alto rendimiento.
+
+60
+00:03:40,216 --> 00:03:43,990
+Pregunta: ¿los datos incluyen solo los casos exitosos o también
+
+61
+00:03:43,991 --> 00:03:46,628
+los casos que siguieron el mismo camino y fracasaron?
+
+62
+00:03:46,978 --> 00:03:51,553
+Si solo incluyen los exitosos, el consejo puede ser estadísticamente vacío.
+
+63
+00:03:51,916 --> 00:03:56,578
+Esto no significa que todo consejo basado en casos de éxito sea inútil — significa
+
+64
+00:03:56,578 --> 00:04:00,803
+que requiere un nivel adicional de escepticismo que la presentación habitual no invita.
+
+65
+00:04:05,763 --> 00:04:08,113
+Más ideas como esta, en Mente Fría.

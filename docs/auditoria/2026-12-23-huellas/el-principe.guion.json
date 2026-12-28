@@ -1,0 +1,126 @@
+{
+ "libro": "El príncipe",
+ "libro_id": "aedf4bdd-a4dc-4bc8-a601-652d863f3910",
+ "base": "reconstruido",
+ "piezas": {
+  "presentacion": {
+   "leccion_id": "",
+   "frases": [
+    "Un tratado breve sobre cómo conquistar y conservar el poder: realismo político, virtud y fortuna.",
+    "Del libro El príncipe, de Nicolás Maquiavelo.",
+    "Tratado breve sobre cómo conquistar y conservar el poder, escrito en 1513 y publicado en 1532: realismo político, virtud y fortuna, crueldad bien usada, ser temido o amado y la importancia de las apariencias.",
+    "¿Amado o temido?.",
+    "El zorro y el león.",
+    "Armas propias.",
+    "Cómo se vive, no cómo se debería vivir.",
+    "Maquiavelo analiza el poder tal como se ejerce realmente, no como debería ejercerse, separando la política de la moral tradicional.",
+    "Si no se puede ser amado y temido, Maquiavelo cree más seguro ser temido, pero nunca odiado, lo que exige respetar los bienes de los súbditos.",
+    "El príncipe debe combinar la astucia del zorro y la fuerza del león, y cuidar las apariencias, porque la mayoría juzga por lo que ve.",
+    "Armas propias y lecturas de Maquiavelo.",
+    "Maquiavelo defendía ejércitos propios y es leído de formas opuestas: como manual del tirano, como advertencia o como fundador de la ciencia política.",
+    "Y la idea que las une.",
+    "Cada idea, con su matiz, en Mente Fría."
+   ]
+  },
+  "caso-01-como-se-vive-no-como-se-deberia-vivir": {
+   "leccion_id": "ae7a42e3-68f1-4329-bb2f-3384539af730",
+   "frases": [
+    "Maquiavelo escribió El príncipe en 1513, tras perder su cargo en la república de Florencia cuando los Médici volvieron al poder.",
+    "Fue encarcelado, torturado y desterrado a su finca, desde donde escribió el libro, dedicado a un Médici, en parte para recuperar su favor.",
+    "Se publicó en 1532, después de su muerte.",
+    "La idea detrás.",
+    "Maquiavelo analiza el poder tal como se ejerce realmente, no como debería ejercerse, separando la política de la moral tradicional.",
+    "Del libro El príncipe, de Nicolás Maquiavelo.",
+    "El matiz.",
+    "Separar la descripción de la moral no equivale a defender la inmoralidad; la interpretación de las intenciones de Maquiavelo sigue en debate.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-02-virtud-y-fortuna": {
+   "leccion_id": "1202ece2-a8a8-48de-8421-fd7fce071055",
+   "frases": [
+    "Del libro El príncipe, de Nicolás Maquiavelo.",
+    "En una imagen: Virtud y fortuna.",
+    "Lo que no depende de nosotros: azar y circunstancias.",
+    "Río torrencial que arrasa donde no hay resistencia.",
+    "Virtù.",
+    "No es virtud moral: capacidad, energía y habilidad.",
+    "Diques en tiempos de calma.",
+    "Adaptar el modo de actuar a los tiempos.",
+    "Visión de Maquiavelo: la «mitad» es una imagen, no un cálculo, y que el carácter no cambie es discutible.",
+    "La respuesta: Capacidad, energía y habilidad para actuar con eficacia.",
+    "El matiz.",
+    "La respuesta: Con un río torrencial que se puede contener con diques construidos en la calma.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "caso-03-cesar-borgia-y-la-crueldad-bien-usada": {
+   "leccion_id": "0b198af1-9f98-443c-93b9-ba5c0c8a8cf3",
+   "frases": [
+    "La idea detrás.",
+    "Del libro El príncipe, de Nicolás Maquiavelo.",
+    "El matiz.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-03-cesar-borgia-y-la-crueldad-bien-usada": {
+   "leccion_id": "0b198af1-9f98-443c-93b9-ba5c0c8a8cf3",
+   "frases": [
+    "Del libro El príncipe, de Nicolás Maquiavelo.",
+    "En una imagen: La crueldad bien y mal usada.",
+    "Daños todos juntos, beneficios poco a poco.",
+    "Distinción de Maquiavelo, ilustrada con Borgia; lo que describe como eficaz es moralmente reprobable y entenderlo no es aprobarlo.",
+    "La respuesta: La aplicada de una vez, por necesidad, que luego se convierte en beneficios.",
+    "El matiz.",
+    "La respuesta: Tras usarlo para imponer el orden con dureza, lo hizo ejecutar para desviar el odio.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  },
+  "fondo-04-amado-o-temido": {
+   "leccion_id": "06535ce0-8eb6-4e0b-a33d-5d898079e31d",
+   "frases": [
+    "Si no se puede ser amado y temido, Maquiavelo cree más seguro ser temido, pero nunca odiado, lo que exige respetar los bienes de los súbditos.",
+    "Del libro El príncipe, de Nicolás Maquiavelo.",
+    "Maquiavelo plantea una pregunta célebre: ¿es mejor ser amado o temido?",
+    "Lo ideal sería ser ambas cosas, pero como es difícil, considera más seguro ser temido.",
+    "Su razón es una visión pesimista de la naturaleza humana: los hombres son ingratos, volubles y codiciosos; el amor se rompe cuando deja de convenir, mientras que el temor se sostiene por el miedo al castigo, que no falla.",
+    "La pregunta está en el capítulo XVII, que empieza discutiendo si conviene ser clemente o cruel.",
+    "Allí Maquiavelo pone como ejemplo al ejército de Aníbal, que según él se mantuvo unido en tierras extranjeras gracias a una crueldad que lo hacía temible.",
+    "Pero añade una condición decisiva: el príncipe debe ser temido sin ser odiado.",
+    "El odio es peligroso porque lleva a conspiraciones.",
+    "Para evitarlo, basta con no tocar los bienes ni las mujeres de los súbditos: los hombres olvidan antes la muerte de su padre que la pérdida de su patrimonio, escribe.",
+    "La lección es más matizada de lo que suele citarse: no se trata de inspirar terror, sino de evitar a la vez la debilidad que invita a la traición y el abuso que provoca odio.",
+    "Otro peligro que Maquiavelo señala, en el capítulo XIX, es el desprecio: odio y desprecio son las dos cosas que el príncipe debe evitar.",
+    "El desprecio nace de parecer voluble, frívolo o débil, y por eso la firmeza importa tanto como la moderación.",
+    "En el capítulo XX sostiene además que la mejor fortaleza es no ser odiado por el pueblo, idea que encaja con la condición del odio.",
+    "Lectura nuestra: la tesis tiene una lógica de riesgo más que de valor.",
+    "Maquiavelo no dice que el miedo sea deseable en sí mismo, sino que, entre dos males posibles, el temor sostenido por el castigo es menos frágil que una lealtad basada en la conveniencia del momento.",
+    "Su argumento depende de su premisa pesimista, y quien rechace esa premisa tiene motivos para rechazar la conclusión.",
+    "En una imagen: ¿Amado o temido?.",
+    "Más seguro: ser temido.",
+    "Lo ideal sería ser ambas cosas, pero es difícil.",
+    "El amor se rompe cuando deja de convenir.",
+    "El temor se sostiene por el miedo al castigo.",
+    "A evitar: odio y desprecio.",
+    "El odio lleva a conspiraciones.",
+    "Para evitarlo, no tocar los bienes de los súbditos.",
+    "El desprecio nace de parecer voluble, frívolo o débil.",
+    "Tesis de Maquiavelo, basada en una premisa pesimista; la investigación muestra que la confianza también sostiene el poder.",
+    "Si no se puede ser amado y temido a la vez, ¿qué considera más seguro?",
+    "La respuesta: Ser temido, pero sin ser odiado.",
+    "El temor se sostiene por miedo al castigo; el amor, sólo mientras conviene.",
+    "Sun Tzu (El arte de la guerra) trata la disciplina del ejército.",
+    "Grove (High Output Management) aborda la autoridad del directivo.",
+    "Cialdini estudia la autoridad como forma de influencia.",
+    "El matiz.",
+    "La visión de la naturaleza humana de Maquiavelo es deliberadamente pesimista; la investigación sobre liderazgo muestra que la confianza también sostiene el poder.",
+    "Si lideras un equipo, busca ser respetado por tu firmeza y justo en lo que toca a los intereses de cada persona.",
+    "La debilidad y el abuso destruyen la autoridad por igual.",
+    "¿Cómo evita el príncipe ser odiado?",
+    "La respuesta: No tocando los bienes ni las mujeres de los súbditos.",
+    "Los hombres olvidan antes la muerte del padre que la pérdida del patrimonio, escribe.",
+    "Más ideas como esta, en Mente Fría."
+   ]
+  }
+ }
+}

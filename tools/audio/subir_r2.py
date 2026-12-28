@@ -67,7 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     indice = G.leer_indice()
     hay = en_cubo(args.cuenta, args.cubo)
     subidos = fallidos = 0
-    for leccion_id in sorted(indice["lecciones"]):
+    espera = indice.get("por_subir") or {}
+    ids = sorted({*indice["lecciones"], *espera})
+    for leccion_id in ids:
         mp3 = G.SALIDA / f"{leccion_id}.mp3"
         if not mp3.is_file():
             if f"{leccion_id}.mp3" not in hay:
@@ -76,14 +78,18 @@ def main(argv: list[str] | None = None) -> int:
             continue
         datos = mp3.read_bytes()
         if hay.get(mp3.name) == hashlib.md5(datos).hexdigest():
+            if leccion_id in espera:
+                G.anotar(leccion_id, espera[leccion_id])  # se subió en otra ocasión y no llegó a apuntarse
             continue
         try:
             subir(args.cuenta, args.cubo, mp3.name, datos)
             subidos += 1
+            if leccion_id in espera:
+                G.anotar(leccion_id, espera[leccion_id])  # ya está arriba: ahora sí, la app puede usarla
         except Exception as exc:  # noqa: BLE001 (un archivo que falla no detiene la subida)
             print(f"  ✗ {mp3.name}: {exc}", flush=True)
             fallidos += 1
-    print(f"Subidos {subidos}, ya estaban {len(indice['lecciones']) - subidos - fallidos}, fallidos {fallidos}.", flush=True)
+    print(f"Subidos {subidos}, ya estaban {len(ids) - subidos - fallidos}, fallidos {fallidos}.", flush=True)
     if fallidos:
         print("El índice no se toca hasta que todo esté arriba: vuelve a lanzar la orden.", flush=True)
         return 1

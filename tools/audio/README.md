@@ -32,6 +32,10 @@ Salida:
 
 Es repetible: una lección cuyo texto, voz y receta no han cambiado no se vuelve a generar. Una lección que falla no detiene el libro, y un libro que falla no detiene la tanda.
 
+**Una grabación que falla no borra la anterior.** El MP3 nuevo se monta aparte y solo ocupa su sitio cuando está entero. Si algo falla, se conservan el archivo y su línea del índice; si el texto o la voz ya son otros, la línea lleva `"desactualizado": true`. La app no la usa mientras el texto no coincida (compara `h`), así que nunca suena algo distinto de lo que se lee.
+
+**Lo recién grabado espera en `por_subir`** cuando los audios viven en R2, y pasa a `lecciones` al subirlo con `subir_r2`. Antes la línea nueva se apuntaba sin haber subido el audio, y la app habría puesto la grabación vieja creyéndola nueva.
+
 ## Cómo llega a la página
 
 La app (`app.js`, bloque TTS, y `lib/audio.js`) carga `datos/audios.json` con el resto del corpus. Al pulsar «Escuchar lección»:
@@ -78,7 +82,7 @@ La app está preparada para cualquiera de ellas con un cambio pequeño: hoy `bas
 El servicio de voz devuelve a veces una locución **cortada sin dar error**: el archivo llega, suena bien y le falta la última frase. En la primera grabación de los diez libros pasó en 2 de 74 lecciones (una frase del matiz y otra del cuerpo sin decir). Hay tres barreras:
 
 1. **En el motor de voz** (`tools/video/tts/edge_tts_engine.py`, `incompleta`; vale también para los vídeos): una locución con marcas para menos palabras de las que tiene el texto, o cuyo audio acaba antes que su última palabra, se vuelve a pedir.
-2. **En el montaje:** el MP3 final debe durar lo que suman sus locuciones y pausas (±1 s); si no, la lección falla y no entra en el índice.
+2. **En el montaje:** el MP3 final debe durar lo que suman sus locuciones y pausas (±1 s); si no, la lección falla y se queda la grabación anterior, si la había.
 3. **De extremo a extremo, con un reconocedor de voz** (opcional, `pip install faster-whisper`):
 
    ```bash

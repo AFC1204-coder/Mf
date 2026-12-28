@@ -1,0 +1,34 @@
+{
+ "libro": "Fooled by Randomness",
+ "huella_guion": "55f9952a4ecd22f6684396fc",
+ "hallazgos": [
+  {
+   "pieza": "fondo-02-el-problema-de-la-induccion-y-los-cisnes-neg",
+   "lesson_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
+   "severidad": "DUDA",
+   "frase": "¿Cómo conecta Taleb el problema de la inducción con la crisis financiera de 2008?",
+   "problema": "La pregunta da por hecho que Taleb hace esa conexión en este libro, que se publicó en 2001 y no puede hablar de la crisis de 2008. La respuesta que sigue es una lectura retrospectiva de la lección.",
+   "correcto": "Fooled by Randomness es de 2001; el libro al que se atribuye haber anticipado la crisis de 2008 es El Cisne Negro (2007). Habría que preguntar cómo se ve en 2008 el problema que Taleb planteó en 2001.",
+   "evidencia": "https://www.Wikipedia.org/wiki/Incerto"
+  },
+  {
+   "pieza": "fondo-02-el-problema-de-la-induccion-y-los-cisnes-neg",
+   "lesson_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
+   "severidad": "DUDA",
+   "frase": "Los modelos de riesgo bancario excluían eventos extremos por ser estadísticamente raros, y los gestores habían observado que funcionaban durante años — inducción clásica.",
+   "problema": "Simplifica la causa: sugiere que se descartaban a propósito los eventos extremos por raros. Afecta igual a la frase «▶» anterior («calibrados con datos históricos que excluían eventos extremos»).",
+   "correcto": "La crítica del Turner Review al VaR es que usaba periodos de observación cortos y suponía una distribución normal, con lo que subestimaba mucho la probabilidad de pérdidas extremas; no que las excluyera por raras.",
+   "evidencia": "https://www.msci.com/documents/10199/2efc8f69-adfd-4e37-b4b1-47910ef1d4f2"
+  },
+  {
+   "pieza": "fondo-02-el-problema-de-la-induccion-y-los-cisnes-neg",
+   "lesson_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
+   "severidad": "DUDA",
+   "frase": "Taleb describió este mecanismo en 2001 como vulnerabilidad teórica; en 2008 materializó como descripción exacta, convirtiendo el libro de curiosidad intelectual en texto de cabecera de gestión de riesgo.",
+   "problema": "Dos problemas. (1) «Teórica»: en 2001 ya había ocurrido; LTCM cayó en 1998 con la crisis rusa, y el libro habla de operadores reales que quebraron tras años de ganancias. (2) «Descripción exacta» exagera, y el vuelco de fama por 2008 se asocia a El Cisne Negro (2007); no se encontró fuente que lo diga de este libro.",
+   "correcto": "La reseña de Jorion (2001) recoge que el libro trata de operadores que quebraron tras una racha de años rentables y menciona LTCM. A El Cisne Negro es al que se atribuye haber predicho la crisis bancaria de 2008.",
+   "evidencia": "https://faculty.sites.uci.edu/pjorion/files/2018/03/Jorion-2001-BookReviewTaleb.pdf (visto solo en resultados de búsqueda; acceso bloqueado) ; https://www.Wikipedia.org/wiki/Incerto"
+  }
+ ],
+ "comprobado": "Con web (resultados de búsqueda): las cuatro frases «▶» (fecha del libro, crítica al VaR, LTCM 1998, fama ligada a El Cisne Negro) y el pavo. El pavo es de El Cisne Negro, como dice el guion; allí la sorpresa llega el miércoles anterior a Acción de Gracias, no el mismo día (detalle menor, no se cuenta como hallazgo). Las frases retiradas del pavo repetían lo que sigue en el cuerpo: no falta nada. No se pudo abrir la reseña de Jorion (dominio no permitido en la red de la sesión). Solo de memoria: Hume, Popper, Deutsch, Schwartz y que el propio libro comenta LTCM y el verano de 1998."
+}
