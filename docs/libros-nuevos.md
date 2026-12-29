@@ -772,3 +772,12 @@ Generados, verificados por revisores independientes, corregidos y cargados con h
 - *Built to Move* (Kelly y Juliet Starrett, 2023): ERROR en una cita invertida y una concordancia; segunda sin ERROR. Se reforzaron los avisos de salud.
 - *Story* (McKee, 1997): ERROR: faltaba el arco del personaje en el contraste con Sartre; segunda sin ERROR.
 - Quedan en revisión los otros 9 de la lista. Ficheros de carga en `supabase/datos/20261229/`. Caché v190.
+
+## Lote 28, segunda tanda (8 libros publicados y 1 cargado oculto)
+Mismo proceso y mismos límites que la primera tanda (64 figuras más con sus mapas).
+- *How Not to Be Wrong* (Ellenberg, 2014), *Zonal Marking* (Michael Cox, 2019), *How to Do Nothing* (Odell, 2019), *Brilliant Orange* (David Winner, 2000) y *The Matter With Things* (McGilchrist, 2021): sin ERROR; se aplicaron las DUDA. Las preguntas de Ellenberg, Odell y McGilchrist se revisaron a mano por avisos léxicos del lint.
+- *The Numbers Game* (Anderson y Sally, 2013): ERROR: los 53,4 segundos con balón son de un estudio de Carling, no de los autores; segunda sin ERROR.
+- *The Varieties of Religious Experience* (James, 1902): ERROR sobre la «ley del justo medio», que James sí invoca; segunda sin ERROR.
+- *Fever Pitch* (Hornby, 1992): ERROR: era el primer título de liga en dieciocho años, no el primer título; segunda sin ERROR.
+- *The Dao of Capital* (Spitznagel, 2013): ERROR en el ejemplo de Yellowstone, contado sin su objeción; segunda sin ERROR. **Oculto**: la puerta pide visto bueno de una persona por ser tema de finanzas.
+- Ficheros de carga en `supabase/datos/20261229/`. Caché v191.
