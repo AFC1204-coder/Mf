@@ -763,3 +763,12 @@ Generados, verificados por revisores independientes, corregidos y cargados con h
 - *The Collapse of Complex Societies* (Tainter, 1988), *The Human Tide* (Morland, 2019), *Against the Grain* (James C. Scott, 2017), *The Great Divergence* (Pomeranz, 2000) y *The Secret of Our Success* (Henrich, 2015): sin ERROR; se aplicaron las DUDA.
 - La puerta dio «revisar» en Henrich por 6 avisos léxicos del lint (respuestas correctas parafraseadas). Se revisaron sus 18 preguntas a mano: claves correctas y únicas.
 - Audios de los lotes 25 y 26 activados (125). Caché v188. Páginas de compartir: +54.
+
+## Lote 28, primera tanda (10 libros publicados, pedidos por el usuario)
+Generados, verificados por revisores independientes, corregidos y cargados con huellas (0 diferencias). Los revisores no pudieron abrir los libros, solo extractos del buscador: confianza media, tesis generales y lecturas propias rotuladas. Con esquema por lección y mapa por libro (65 figuras, 10 mapas), revisados dibujados.
+- *Energy and Civilization* (Smil, 2017), *Prisoners of Geography* (Marshall, 2015), *The Pyramid Principle* (Minto), *The Checklist Manifesto* (Gawande, 2009), *The Nature of Technology* (Arthur, 2009) y *The Accidental Superpower* (Zeihan, 2014): sin ERROR; se aplicaron las DUDA.
+- *The Logic of Collective Action* (Olson, 1965): 2 ERROR en la primera verificación; segunda sin ERROR.
+- *Six Easy Pieces* (Feynman, 1994): ERROR en las historias de los bloques y del ajedrez; segunda sin ERROR.
+- *Built to Move* (Kelly y Juliet Starrett, 2023): ERROR en una cita invertida y una concordancia; segunda sin ERROR. Se reforzaron los avisos de salud.
+- *Story* (McKee, 1997): ERROR: faltaba el arco del personaje en el contraste con Sartre; segunda sin ERROR.
+- Quedan en revisión los otros 9 de la lista. Ficheros de carga en `supabase/datos/20261229/`. Caché v190.
