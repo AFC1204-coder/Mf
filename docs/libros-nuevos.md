@@ -779,7 +779,7 @@ Mismo proceso y mismos límites que la primera tanda (64 figuras más con sus ma
 - *The Numbers Game* (Anderson y Sally, 2013): ERROR: los 53,4 segundos con balón son de un estudio de Carling, no de los autores; segunda sin ERROR.
 - *The Varieties of Religious Experience* (James, 1902): ERROR sobre la «ley del justo medio», que James sí invoca; segunda sin ERROR.
 - *Fever Pitch* (Hornby, 1992): ERROR: era el primer título de liga en dieciocho años, no el primer título; segunda sin ERROR.
-- *The Dao of Capital* (Spitznagel, 2013): ERROR en el ejemplo de Yellowstone, contado sin su objeción; segunda sin ERROR. **Oculto**: la puerta pide visto bueno de una persona por ser tema de finanzas.
+- *The Dao of Capital* (Spitznagel, 2013): ERROR en el ejemplo de Yellowstone, contado sin su objeción; segunda sin ERROR. La puerta pidió visto bueno por ser tema de finanzas; el usuario lo aprobó y está publicado.
 - Ficheros de carga en `supabase/datos/20261229/`. Caché v191.
 
 ## Lote 29 (6 libros publicados y 1 cargado oculto, pedidos por el usuario)
@@ -788,5 +788,5 @@ Mismo proceso y mismos límites que el lote 28: los revisores no pudieron abrir 
 - *The Untethered Soul* (Singer, 2007): ERROR sobre cómo termina el libro; segunda sin ERROR.
 - *Choke* (Beilock, 2010): ERROR sobre qué experimento repitió la réplica de Camerer; segunda sin ERROR.
 - *The Tell-Tale Brain* (Ramachandran, 2011): 2 ERROR (experimento de las gaviotas y edades del estudio de la onda mu); segunda sin ERROR.
-- *A Liberated Mind* (Hayes, 2019): sin ERROR. **Oculto**: la puerta pide visto bueno de una persona por ser tema de salud.
+- *A Liberated Mind* (Hayes, 2019): sin ERROR. La puerta pidió visto bueno por ser tema de salud; el usuario lo aprobó y está publicado.
 - Ficheros de carga en `supabase/datos/20261230/`. Caché v192.
