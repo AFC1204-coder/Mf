@@ -754,3 +754,12 @@ Generados, verificados dos veces por revisores independientes, corregidos y carg
 - *The Art of Doing Science and Engineering* (Richard Hamming, 1997): ERROR: la ingeniería de sistemas ocupa un capítulo, no varios. Corregido; segunda verificación sin ERROR. Se quitó el ejemplo del guiado de un misil por no poder confirmarlo.
 - Ya estaban en la biblioteca otros títulos pedidos: *Risk Savvy*, *Gut Feelings*, *Poor Charlie's Almanack* y *The Logic of Failure*.
 - Los ficheros de carga están en `supabase/datos/20261228/`: la base los descarga por commit y comprueba el md5 antes de ejecutarlos. Caché v187. Páginas de compartir: +13.
+
+## Lote 27 (8 libros publicados: historia, demografía y evolución; el de Turchin, pedido por el usuario)
+Generados, verificados por revisores independientes, corregidos y cargados con huellas (0 diferencias). Los revisores no pudieron abrir los libros, solo extractos del buscador: confianza media, tesis generales y lecturas propias rotuladas. Con esquema por lección y mapa por libro (56 figuras, 8 mapas), revisados dibujados.
+- *War and Peace and War* (Peter Turchin, 2006; a la venta desde 2005): sin ERROR. Lo de *Secular Cycles*, *Ages of Discord* y *End Times* va separado.
+- *Muqaddimah* (Ibn Jaldún): ERROR en la primera verificación: los impuestos bajos del principio tienen dos causas según el autor (la ley religiosa o la sencillez de la vida del campo), y la práctica intercalada no «choca» con su consejo de no estudiar dos materias a la vez (se cambió también la pregunta). Segunda verificación sin ERROR.
+- *Other Minds* (Peter Godfrey-Smith, 2016): ERROR: los guppies de Reznick (2004) se criaron en laboratorio y sí perdían antes la capacidad de nadar. Segunda verificación sin ERROR.
+- *The Collapse of Complex Societies* (Tainter, 1988), *The Human Tide* (Morland, 2019), *Against the Grain* (James C. Scott, 2017), *The Great Divergence* (Pomeranz, 2000) y *The Secret of Our Success* (Henrich, 2015): sin ERROR; se aplicaron las DUDA.
+- La puerta dio «revisar» en Henrich por 6 avisos léxicos del lint (respuestas correctas parafraseadas). Se revisaron sus 18 preguntas a mano: claves correctas y únicas.
+- Audios de los lotes 25 y 26 activados (125). Caché v188. Páginas de compartir: +54.
