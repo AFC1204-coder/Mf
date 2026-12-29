@@ -790,3 +790,11 @@ Mismo proceso y mismos límites que el lote 28: los revisores no pudieron abrir 
 - *The Tell-Tale Brain* (Ramachandran, 2011): 2 ERROR (experimento de las gaviotas y edades del estudio de la onda mu); segunda sin ERROR.
 - *A Liberated Mind* (Hayes, 2019): sin ERROR. La puerta pidió visto bueno por ser tema de salud; el usuario lo aprobó y está publicado.
 - Ficheros de carga en `supabase/datos/20261230/`. Caché v192.
+
+## Lote 30 (8 libros publicados: diseño, lenguaje, lectura, escritura y sociedad)
+Mismo proceso y mismos límites: los revisores no pudieron abrir los libros. *El Arte de Amar* y *Peak* se propusieron y ya estaban.
+- *The Design of Everyday Things* (Norman), *How to Read a Book* (Adler y Van Doren), *Bowling Alone* (Putnam), *How Buildings Learn* (Brand) y *Escape from Freedom* (Fromm): sin ERROR; se aplicaron las DUDA.
+- *Bird by Bird* (Lamott): ERROR en la imagen de las piedras para cruzar; segunda sin ERROR.
+- *The Sciences of the Artificial* (Simon): ERROR sobre la meta para las generaciones futuras; segunda sin ERROR.
+- *Metaphors We Live By* (Lakoff y Johnson): ERROR de concordancia; segunda sin ERROR.
+- Ficheros de carga en `supabase/datos/20261231/`. Caché v196.
