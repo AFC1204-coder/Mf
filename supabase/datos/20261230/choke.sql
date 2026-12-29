@@ -25,7 +25,7 @@ insert into lecciones (id, libro_id, titulo, cuerpo, idea_clave, conexion_cruzad
 
 La presión puede deshacer ese arreglo. Como el resultado importa, la persona intenta asegurarlo controlando el movimiento, y vuelve a tratar como piezas sueltas lo que ya funcionaba como un todo. Eso es la parálisis por análisis: pensar de más en algo que corre mejor solo.
 
-Los experimentos de Beilock y sus colegas lo ponen a prueba con un contraste. A futbolistas expertos se les pidió conducir el balón atendiendo en unos casos a qué parte del pie lo tocaba y, en otros, a unas palabras que oían, ajenas a la tarea. Vigilar el pie los perjudicó; las palabras los molestaron mucho menos. En principiantes el patrón se invierte, porque todavía necesitan su atención para el gesto y la distracción se la quita.
+Los experimentos de Beilock y sus colegas lo ponen a prueba con un contraste. A futbolistas expertos se les pidió conducir el balón atendiendo en unos casos a qué parte del pie lo tocaba y, en otros, a unas palabras que oían, ajenas a la tarea. Con el pie bueno, vigilarlo los perjudicó y las palabras los molestaron mucho menos; con el pie menos diestro ocurrió al revés. En principiantes el patrón se invierte, porque todavía necesitan su atención para el gesto y la distracción se la quita.
 
 Por eso los remedios para el experto parecen extraños: ocupar la mente con algo inocuo. Sirven, según la autora, tararear, contar hacia atrás, fijarse en un detalle de la pelota, repetir una sola palabra que resuma el gesto o no demorarse antes de ejecutarlo. La idea es pensar en el objetivo y dejar libre la mecánica.
 
