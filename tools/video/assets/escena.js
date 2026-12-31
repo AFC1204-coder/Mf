@@ -45,6 +45,7 @@
     p.dataset.t = 'translate(' + (x - ax * w * escala).toFixed(2) + 'px,' + (y - ay * h * escala).toFixed(2) + 'px) scale(' + escala.toFixed(4) + ')';
     p.style.transform = p.dataset.t;  // con el origen arriba a la izquierda (CSS)
     p.style.opacity = op.toFixed(3);
+    p.style.visibility = op < 0.004 ? 'hidden' : '';  // lo que no se ve tampoco pisa a nadie
   }
 
   function monta(host, d) {
@@ -468,7 +469,7 @@
           q.g.setAttribute('transform', q.g.getAttribute('transform').replace(/scale\(([^)]+)\)/, function (_, k) { return 'scale(' + (k * s).toFixed(4) + ')'; }));
           q.g.style.opacity = v;
           var sl = mezcla(1, 0.62, lejos), medio = +q.lab.dataset.w * sl / 2;  // un rótulo nunca se sale: en vertical, solo el de la que está en medio
-          coloca(q.lab, Math.max(medio, Math.min(W - medio, x)), cy + r * 1.2 * mezcla(1, 0.7, lejos) + 18, 0.5, 0, sl, opaco(j, t) * v * (alto ? acota(1 - 2 * lejos) : 1));
+          coloca(q.lab, Math.max(medio, Math.min(W - medio, x)), cy + r * 1.2 * mezcla(1, 0.7, lejos) + 18, 0.5, 0, sl, opaco(j, t) * (alto ? acota(1 - 2 * lejos) : acota((1.35 - Math.abs(off)) / 0.35)));
         });
       };
     }
