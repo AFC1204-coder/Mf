@@ -422,17 +422,48 @@ def _blend_frames(a: Path, b: Path, steps: int) -> Iterator[Image.Image]:
         yield Image.blend(ia, medio, t) if t <= 1 else Image.blend(medio, ib, t - 1)
 
 
-def _push_frames(a: Path, b: Path, steps: int) -> Iterator[Image.Image]:
-    """Fotogramas de un empuje lateral de `a` a `b`: el nuevo entra por la derecha y frena al llegar."""
+TRANSICIONES = ("empuje", "iris", "subida", "cortina", "zoom")  # se turnan en los cambios de sección; todas duran lo mismo
+
+
+def _push_frames(a: Path, b: Path, steps: int, tipo: str = "empuje") -> Iterator[Image.Image]:
+    """Fotogramas de un cambio de sección, de `a` a `b`; todos salen deprisa y frenan al llegar.
+
+    empuje: el nuevo entra por la derecha · subida: por abajo · iris: se abre en círculo desde el centro ·
+    cortina: un barrido en diagonal · zoom: el viejo se acerca hasta irse y el nuevo llega desde el fondo."""
     ia, ib = _rgb(a), _rgb(b)
-    ancho = ia.width
+    w, h = ia.size
     for i in range(steps):
         t = (i + 1) / (steps + 1)
-        dx = int(round(ancho * (1 - (1 - t) ** 3)))  # sale deprisa y frena
-        lienzo = Image.new("RGB", ia.size)
-        lienzo.paste(ia, (-dx, 0))
-        lienzo.paste(ib, (ancho - dx, 0))
-        yield lienzo
+        k = 1 - (1 - t) ** 3
+        if tipo == "iris":
+            mascara = Image.new("L", (w // 2, h // 2), 0)  # a mitad de tamaño y ampliada: el borde queda suave
+            r = k * (w * w + h * h) ** 0.5 / 4 * 1.02
+            ImageDraw.Draw(mascara).ellipse((w / 4 - r, h / 4 - r, w / 4 + r, h / 4 + r), fill=255)
+            yield Image.composite(ib, ia, mascara.resize((w, h), Image.BILINEAR))
+        elif tipo == "cortina":
+            mascara = Image.new("L", (w // 2, h // 2), 0)
+            sesgo = h * 0.2
+            x = k * (w / 2 + sesgo)
+            ImageDraw.Draw(mascara).polygon([(0, 0), (x, 0), (x - sesgo, h / 2), (0, h / 2)], fill=255)
+            yield Image.composite(ib, ia, mascara.resize((w, h), Image.BILINEAR))
+        elif tipo == "zoom":
+            # Primero se va el viejo y luego llega el nuevo: nunca se leen los dos a la vez.
+            im, z, luz = (ia, 1 + 0.5 * (2 * t) ** 2, 1 - 2 * t) if t < 0.5 else (ib, 1 - 0.18 * (2 - 2 * t) ** 2, 2 * t - 1)
+            luz = max(0.0, min(1.0, luz))
+            if z >= 1:
+                cw, ch = w / z, h / z
+                im = im.resize((w, h), Image.BILINEAR, box=((w - cw) / 2, (h - ch) / 2, (w + cw) / 2, (h + ch) / 2))
+            else:
+                chico = im.resize((max(1, round(w * z)), max(1, round(h * z))), Image.BILINEAR)
+                im = Image.new("RGB", (w, h), im.getpixel((2, h - 3)))
+                im.paste(chico, ((w - chico.width) // 2, (h - chico.height) // 2))
+            yield Image.blend(Image.new("RGB", (w, h), ib.getpixel((2, h - 3))), im, luz)
+        else:
+            dx, dy = (int(round(w * k)), 0) if tipo == "empuje" else (0, int(round(h * k)))
+            lienzo = Image.new("RGB", ia.size)
+            lienzo.paste(ia, (-dx, -dy))
+            lienzo.paste(ib, (w - dx, 0) if tipo == "empuje" else (0, h - dy))
+            yield lienzo
 
 
 def _reveal_frames(a: Path, b: Path, steps: int, hacia: str = "abajo") -> list[Image.Image]:
@@ -477,6 +508,7 @@ def _video_entries(
     """De una lista de cortes (segundo, imagen, ¿cambia de escena?) a imágenes con duración, con fundidos.
 
     Una captura va por su ruta; un fotograma de transición, ya dibujado. De uno en uno: en memoria solo están los que tocan."""
+    secciones = 0
     for i, (t0, png, new_scene) in enumerate(cuts):
         t1 = cuts[i + 1][0] if i + 1 < len(cuts) else total_s
         slot = t1 - t0
@@ -506,7 +538,9 @@ def _video_entries(
         if fade and push_s and new_scene == 2 and slot >= push_s + 0.2:
             fade = push_s
             steps = max(4, int(round(fade * FPS)))
-            for b in _push_frames(cuts[i - 1][1], png, steps):
+            tipo = TRANSICIONES[secciones % len(TRANSICIONES)]
+            secciones += 1
+            for b in _push_frames(cuts[i - 1][1], png, steps, tipo):
                 yield (b, fade / steps)
         elif fade:
             steps = max(2, int(round(fade / FADE_STEP_S)))

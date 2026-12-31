@@ -359,6 +359,232 @@
       };
     }
 
+    /* ══ Otras formas de lo mismo: cada esquema puede dibujarse de varias maneras, sin cambiar lo que dice. La elige
+       `compartir.variar_formas` (d.forma), que las va turnando para que un vídeo no repita siempre el mismo dibujo. ══ */
+
+    /* ── balanza (un contraste de dos): baja el platillo del que se habla ── */
+    function balanza() {
+      var cx = W / 2, y0 = 46, L = W * (alto ? 0.25 : 0.27), r = Math.min(74, H * 0.13), cuerda = Math.min(120, H * 0.2);
+      nodo(svg, 'path', { d: 'M' + cx + ' ' + y0 + ' V' + (H - 14) + ' M' + (cx - 90) + ' ' + (H - 14) + ' H' + (cx + 90) }, 'fill:none;stroke:var(--cs-ink3);stroke-width:8;stroke-linecap:round');
+      var viga = nodo(svg, 'path', {}, 'fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round');
+      nodo(svg, 'circle', { cx: cx, cy: y0, r: 17 }, 'fill:#121214;stroke:var(--accent);stroke-width:8');
+      piezas.forEach(function (q) { q.hilo = nodo(svg, 'path', { 'class': q.tn }, 'fill:none;stroke:var(--tn2);stroke-width:5;stroke-linecap:round'); disco(q, r); q.lab = rotulo(host, rot(q), W * (alto ? 0.44 : 0.36), H - y0 - cuerda - 2 * r - 110, 62, 'c ' + q.tn); });
+      pinta = function (t) {
+        var giro = valor(t, function (e) { return e.act === 0 ? -1 : e.act === 1 ? 1 : 0; }), g = (8 * giro + 1.1 * Math.sin(t * 1.3)) * Math.PI / 180, dx = L * Math.cos(g), dy = L * Math.sin(g);
+        pon(viga, { d: 'M' + (cx - dx) + ' ' + (y0 - dy) + ' L' + (cx + dx) + ' ' + (y0 + dy) });
+        piezas.forEach(function (q, j) {
+          var s = j ? 1 : -1, x = cx + s * dx, y = y0 + s * dy + 62, py = y + cuerda, bal = 5 * Math.sin(t * 1.1 + j);
+          pon(q.hilo, { d: 'M' + x + ' ' + (y - 62) + ' L' + (x + bal - r) + ' ' + py + ' M' + x + ' ' + (y - 62) + ' L' + (x + bal + r) + ' ' + py, opacity: acota(entra(j, t)) * mezcla(0.45, 1, dicho(j, t)) });
+          pintaDisco(q, x + bal, py, t);
+          coloca(q.lab, x + bal, py + r * 1.2 + 16, 0.5, 0, mezcla(1, 1.08, activo(j, t)), opaco(j, t));
+        });
+      };
+    }
+
+    /* ── bifurcación (un contraste): un camino que se abre, y la luz va por el que se nombra ── */
+    function bifurcacion() {
+      var r = Math.min(74, H / n * 0.3), x0 = 24, y0 = H / 2, xf = W * 0.16, xn = W * (alto ? 0.36 : 0.38);
+      piezas.forEach(function (q, j) {
+        q.x = xn; q.y = H * (j + 0.5) / n;
+        var m = (xf + xn) / 2;
+        q.via = nodo(svg, 'path', { d: 'M' + x0 + ' ' + y0 + ' H' + xf + ' C' + m + ' ' + y0 + ' ' + m + ' ' + q.y + ' ' + xn + ' ' + q.y, 'class': q.tn }, 'fill:none;stroke:var(--tn2);stroke-linecap:round');
+        q.largo = q.via.getTotalLength();
+        q.luces = [0, 1, 2, 3].map(function () { return nodo(svg, 'circle', { r: 9 }, 'fill:#fff6df'); });
+      });
+      var origen = nodo(svg, 'circle', { cx: x0, cy: y0, r: 17 }, 'fill:#121214;stroke:var(--accent);stroke-width:8');
+      piezas.forEach(function (q) { disco(q, r); q.lab = rotulo(host, rot(q), (W - xn - r * 1.3 - 30) / 1.1, H / n * 0.86, 76, q.tn); });
+      pinta = function (t) {
+        pon(origen, { r: 17 + 2 * Math.sin(t * 2) });
+        piezas.forEach(function (q, j) {
+          var a = activo(j, t), o = dicho(j, t);
+          q.via.style.strokeWidth = mezcla(6, 13, a); q.via.style.opacity = 0.22 + 0.33 * o + 0.45 * a;
+          q.via.style.strokeDasharray = (q.largo * frena(entra(j, t))).toFixed(1) + ' ' + (q.largo + 20);
+          q.luces.forEach(function (c, i) { var f = (t * 0.45 + i / 4) % 1, p = q.via.getPointAtLength(f * q.largo); pon(c, { cx: p.x, cy: p.y, opacity: a * Math.sin(Math.PI * f) }); });
+          pintaDisco(q, q.x, q.y, t);
+          coloca(q.lab, q.x + r * 1.3 + 16, q.y, 0, 0.5, mezcla(1, 1.1, a), opaco(j, t));
+        });
+      };
+    }
+
+    /* ── escalera (una cadena): cada paso sube un peldaño ── */
+    function escalera() {
+      var paso = W / n, r = Math.min(58, paso * 0.2), h0 = H * 0.36, h1 = H - r * 2.5 - 10;
+      piezas.forEach(function (q, j) {
+        q.h = mezcla(h0, h1, n > 1 ? j / (n - 1) : 1); q.x = paso * j;
+        q.g0 = nodo(svg, 'g', { 'class': q.tn });
+        q.caja = nodo(q.g0, 'rect', { x: q.x + 5, width: paso - 10, rx: 20 }, 'fill:var(--tn2);stroke:var(--tn2);stroke-width:5');
+      });
+      piezas.forEach(function (q) { disco(q, r); q.lab = rotulo(host, rot(q), (paso - 44) / 1.06, (h0 - 34) / 1.06, 54, 'c ' + q.tn); });
+      pinta = function (t) {
+        piezas.forEach(function (q, j) {
+          var a = activo(j, t), o = dicho(j, t), h = Math.max(1, q.h * frena(entra(j, t)));
+          pon(q.caja, { y: H - h + 3, height: Math.max(1, h - 6), 'fill-opacity': 0.05 + 0.07 * o + 0.2 * a, 'stroke-opacity': 0.3 + 0.25 * o + 0.45 * a });
+          q.caja.style.strokeDasharray = o > 0.5 ? 'none' : '14 12';
+          pintaDisco(q, q.x + paso / 2, H - h - r * 1.22 - 7 * a * Math.abs(Math.sin(t * 2.4)), t);
+          coloca(q.lab, q.x + paso / 2, H - h + 20, 0.5, 0, mezcla(1, 1.06, a), opaco(j, t));
+        });
+      };
+    }
+
+    /* ── engranajes (una cadena): cada pieza mueve a la siguiente ── */
+    function engranajes() {
+      var paso = W / n, r = Math.min(paso * 0.36, H * 0.25), y = r * 1.22 + 8, dientes = 12;
+      function rueda(R) {
+        var dd = '';
+        for (var i = 0; i < dientes; i++) [[0, 1], [0.22, 1], [0.3, 1.17], [0.62, 1.17], [0.7, 1]].forEach(function (p, k) {
+          var g = (i + p[0]) / dientes * 2 * Math.PI; dd += (i || k ? 'L' : 'M') + (R * p[1] * Math.cos(g)).toFixed(1) + ' ' + (R * p[1] * Math.sin(g)).toFixed(1);
+        });
+        return dd + 'Z';
+      }
+      var correa = nodo(svg, 'path', { d: 'M' + paso / 2 + ' ' + (y - r * 0.5) + ' H' + (W - paso / 2) + ' M' + paso / 2 + ' ' + (y + r * 0.5) + ' H' + (W - paso / 2) }, 'fill:none;stroke:var(--cs-ink3);stroke-width:7;stroke-dasharray:20 14;stroke-linecap:round');
+      piezas.forEach(function (q) {
+        q.gr = nodo(svg, 'g', { 'class': q.tn });
+        q.eng = nodo(q.gr, 'path', { d: rueda(r) }, 'fill:#141416;stroke:var(--tn2);stroke-width:5;stroke-linejoin:round');
+        disco(q, r * 0.62);
+        q.lab = rotulo(host, rot(q), (paso - 34) / 1.1, (H - y - r * 1.2 - 24) / 1.1, 56, 'c ' + q.tn);
+      });
+      pinta = function (t) {
+        correa.style.strokeDashoffset = (-t * 46).toFixed(1); correa.style.opacity = acota(entra(0, t)) * 0.8;
+        piezas.forEach(function (q, j) {
+          var a = activo(j, t), o = dicho(j, t), x = paso * (j + 0.5), e = Math.max(0.001, rebota(entra(j, t)));
+          pon(q.eng, { transform: 'translate(' + x + ' ' + y + ') rotate(' + (t * 20).toFixed(2) + ') scale(' + (e * mezcla(0.94, 1.04, a)).toFixed(4) + ')', opacity: mezcla(0.4, 1, o) });
+          pintaDisco(q, x, y, t);
+          coloca(q.lab, x, y + r * 1.2 + 24, 0.5, 0, mezcla(1, 1.1, a), opaco(j, t));
+        });
+      };
+    }
+
+    /* ── secuencia: una cosa cada vez, en primer plano; al nombrar la siguiente, la fila avanza ── */
+    function secuencia(unida) {
+      var r = Math.min(alto ? 150 : 170, H * 0.27), sep = alto ? W * 0.56 : W * 0.33, cx = W / 2, cy = r * 1.2 + 6;
+      if (unida) var via = nodo(svg, 'path', {}, 'fill:none;stroke:var(--accent);stroke-width:7;stroke-dasharray:4 18;stroke-linecap:round');
+      piezas.forEach(function (q) { disco(q, r); q.lab = rotulo(host, rot(q), sep * 0.98, H - cy - r * 1.2 - 20, 76, 'c ' + q.tn); });
+      pinta = function (t) {
+        var c = valor(t, function (e) { return Math.max(0, e.act >= 0 ? e.act : Math.max.apply(null, e.on.concat([0]))); });
+        if (unida) { pon(via, { d: 'M' + (cx - c * sep) + ' ' + cy + ' H' + (cx + (n - 1 - c) * sep) }); via.style.opacity = acota(entra(0, t)) * 0.7; via.style.strokeDashoffset = (-t * 40).toFixed(1); }
+        piezas.forEach(function (q, j) {
+          var off = j - c, lejos = Math.min(1, Math.abs(off)), s = mezcla(1, 0.6, lejos), x = cx + off * sep, v = acota(1.75 - Math.abs(off));
+          pintaDisco(q, x, cy, t);
+          q.g.setAttribute('transform', q.g.getAttribute('transform').replace(/scale\(([^)]+)\)/, function (_, k) { return 'scale(' + (k * s).toFixed(4) + ')'; }));
+          q.g.style.opacity = v;
+          var sl = mezcla(1, 0.62, lejos), medio = +q.lab.dataset.w * sl / 2;  // un rótulo nunca se sale: en vertical, solo el de la que está en medio
+          coloca(q.lab, Math.max(medio, Math.min(W - medio, x)), cy + r * 1.2 * mezcla(1, 0.7, lejos) + 18, 0.5, 0, sl, opaco(j, t) * v * (alto ? acota(1 - 2 * lejos) : 1));
+        });
+      };
+    }
+
+    /* ── cartas: boca abajo hasta que la voz las nombra ── */
+    function cartas() {
+      var fil = alto && n > 2 ? 2 : 1, col = Math.ceil(n / fil), px = W / col, py = H / fil, w = Math.min(px - 34, 400), h = Math.min(py - 26, w * 1.25);
+      piezas.forEach(function (q, j) {
+        var f = Math.floor(j / col), enFila = f === fil - 1 ? n - f * col : col;
+        q.x = W / 2 + (j - f * col - (enFila - 1) / 2) * Math.min(px, w + 60); q.y = py * (f + 0.5); q.inclina = (j % 2 ? 1 : -1) * 2.2;
+        q.g0 = nodo(svg, 'g', { 'class': q.tn });
+        q.caja = nodo(q.g0, 'rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 30 }, 'stroke:var(--tn2);stroke-width:5');
+        q.dorso = nodo(q.g0, 'g', {}, 'fill:none;stroke:var(--tn2);stroke-width:3');
+        for (var k = 1; k < 5; k++) nodo(q.dorso, 'rect', { x: -w / 2 + 20 * k, y: -h / 2 + 20 * k, width: Math.max(1, w - 40 * k), height: Math.max(1, h - 40 * k), rx: Math.max(4, 30 - 5 * k), opacity: 0.5 - 0.08 * k });
+        disco(q, Math.min(w * 0.27, h * 0.27));
+        q.lab = rotulo(host, rot(q), w - 36, h * 0.27, 58, 'c ' + q.tn);
+      });
+      pinta = function (t) {
+        piezas.forEach(function (q, j) {
+          var a = activo(j, t), o = dicho(j, t), e = frena(entra(j, t)), ancho = Math.max(0.02, Math.abs(1 - 2 * o)), cara = o > 0.5, s = mezcla(0.95, 1.03, a);
+          var x = q.x + (1 - e) * W * 0.4, y = q.y + 5 * Math.sin(t * 1.1 + j * 1.6);
+          pon(q.g0, { transform: 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (q.inclina * (1 - o)).toFixed(2) + ') scale(' + (ancho * s).toFixed(4) + ' ' + s + ')', opacity: acota(e * 1.5) });
+          q.caja.style.fill = cara ? 'color-mix(in srgb, var(--tn2) ' + Math.round(10 + 14 * a) + '%, #121214)' : '#151517';
+          q.dorso.style.opacity = cara ? 0 : 0.75;
+          pintaDisco(q, x, y - h * 0.13, t);
+          q.g.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + (y - h * 0.13 * s).toFixed(2) + ') scale(' + (cara ? ancho * mezcla(0.95, 1.08, a) : 0.001).toFixed(4) + ' ' + (cara ? mezcla(0.95, 1.08, a) : 0.001).toFixed(4) + ')');
+          coloca(q.lab, x, y + h * 0.33 * s, 0.5, 0.5, s, cara ? acota(o * 3 - 2) : 0);
+        });
+      };
+    }
+
+    /* ── a trazo: el dibujo solo, grande y sin disco, que se traza cuando se nombra ── */
+    function trazo() {
+      var fil = alto && n > 2 ? 2 : 1, col = Math.ceil(n / fil), px = W / col, py = H / fil, lado = Math.min(px * 0.62, py * 0.62, 330);
+      piezas.forEach(function (q, j) {
+        var f = Math.floor(j / col), enFila = f === fil - 1 ? n - f * col : col;
+        q.x = W / 2 + (j - f * col - (enFila - 1) / 2) * px; q.y = py * f + lado / 2 + 14;
+        q.mancha = nodo(svg, 'circle', { 'class': q.tn, r: lado * 0.56 }, 'fill:var(--tn2)');
+        q.capas = [0, 1].map(function (k) {
+          var g = nodo(svg, 'g', { 'class': q.tn }, 'fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:' + (k ? 'var(--tn2)' : 'var(--cs-ink3)') + ';stroke-width:' + (k ? 1.7 : 1.1));
+          g.innerHTML = window.csIcono(q.p.icon); return g;
+        });
+        q.trazos = [].map.call(q.capas[1].querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse'), function (e) { return { e: e, l: e.getTotalLength ? e.getTotalLength() : 60 }; });
+        q.lab = rotulo(host, rot(q), (px - 30) / 1.1, py - lado - 34, 62, 'c ' + q.tn);
+      });
+      pinta = function (t) {
+        piezas.forEach(function (q, j) {
+          var a = activo(j, t), o = dicho(j, t), e = Math.max(0.001, rebota(entra(j, t))), s = lado / 24 * e * mezcla(0.9, 1.06, a), y = q.y + 6 * Math.sin(t * 1.1 + j * 1.8);
+          q.capas.forEach(function (g, k) { pon(g, { transform: 'translate(' + q.x + ' ' + y.toFixed(2) + ') rotate(' + ((j % 2 ? 4 : -4) + 2 * Math.sin(t * 0.8 + j)).toFixed(2) + ') scale(' + s.toFixed(4) + ') translate(-12 -12)', opacity: k ? 1 : 0.6 * (1 - o) }); });
+          q.trazos.forEach(function (z) { z.e.style.strokeDasharray = o > 0.995 ? 'none' : (z.l * o).toFixed(2) + ' ' + (z.l + 1); z.e.style.opacity = o < 0.01 ? 0 : 1; });
+          pon(q.mancha, { cx: q.x, cy: y, r: lado * 0.56 * mezcla(0.6, 1 + 0.03 * Math.sin(t * 2), a), opacity: 0.03 + 0.13 * a });
+          coloca(q.lab, q.x, q.y + lado / 2 + 16, 0.5, 0, mezcla(1, 1.08, a), opaco(j, t));
+        });
+      };
+    }
+
+    /* ── panal: las piezas alrededor de su tema, en celdas que se encienden ── */
+    function panal() {
+      var celdas = (d.centro ? [null] : []).concat(piezas), N = celdas.length, col = alto ? 2 : Math.ceil(N / 2), fil = Math.ceil(N / col);
+      var h = Math.min(H / (fil * 0.75 + 0.25), 330), w = Math.min(W / (col + (fil > 1 ? 0.5 : 0)), 520), x0 = (W - w * (col + (fil > 1 ? 0.5 : 0))) / 2, y0 = (H - h * (fil * 0.75 + 0.25)) / 2;
+      var k = 0.16, dd = 'M' + [[-0.5 + k, -0.5], [0.5 - k, -0.5], [0.5, 0], [0.5 - k, 0.5], [-0.5 + k, 0.5], [-0.5, 0]].map(function (p) { return (p[0] * (w - 16)).toFixed(1) + ' ' + (p[1] * h * 0.72).toFixed(1); }).join('L') + 'Z';
+      var hub = null;
+      celdas.forEach(function (q, i) {
+        var f = Math.floor(i / col), x = x0 + w * (i % col + 0.5 + (f % 2 ? 0.5 : 0)), y = y0 + h * (0.5 + 0.75 * f);
+        if (!q) {
+          hub = { x: x, y: y, g: nodo(svg, 'path', { d: dd }, 'fill:color-mix(in srgb, var(--accent) 20%, #101012);stroke:var(--accent);stroke-width:7;stroke-linejoin:round') };
+          hub.lab = rotulo(host, htmlCentro, w * 0.72, h * 0.6, 48, 'c hub');
+          return;
+        }
+        q.x = x; q.y = y;
+        q.celda = nodo(svg, 'path', { d: dd, 'class': q.tn }, 'fill:var(--tn2);stroke:var(--tn2);stroke-width:5;stroke-linejoin:round');
+        var ic = q.p.icon ? window.csIcono(q.p.icon) : '';
+        q.ic = nodo(svg, 'g', { 'class': q.tn }, 'fill:none;stroke:var(--tn2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round'); q.ic.innerHTML = ic;
+        q.baja = ic ? h * 0.13 : 0;
+        q.lab = rotulo(host, rot(q), w * 0.76, h * (ic ? 0.34 : 0.56), 50, 'c ' + q.tn);
+      });
+      pinta = function (t) {
+        if (hub) { var e0 = typeof d.entra === 'number' ? acota((t - d.entra) * 3) : 1; pon(hub.g, { transform: 'translate(' + hub.x + ' ' + hub.y + ') scale(' + Math.max(0.001, rebota(e0) * (1 + 0.012 * Math.sin(t * 1.7))) + ')' }); coloca(hub.lab, hub.x, hub.y, 0.5, 0.5, 1, e0); }
+        piezas.forEach(function (q, j) {
+          var a = activo(j, t), o = dicho(j, t), s = Math.max(0.001, rebota(entra(j, t)) * mezcla(0.96, 1.05, a)), y = q.y + 3 * Math.sin(t * 1.2 + j * 1.5);
+          pon(q.celda, { transform: 'translate(' + q.x + ' ' + y.toFixed(2) + ') scale(' + s.toFixed(4) + ')', 'fill-opacity': 0.05 + 0.08 * o + (0.2 + 0.05 * Math.sin(t * 2.2)) * a, 'stroke-opacity': 0.32 + 0.25 * o + 0.43 * a });
+          q.celda.style.strokeDasharray = o > 0.5 ? 'none' : '14 12';
+          pon(q.ic, { transform: 'translate(' + q.x + ' ' + (y - h * 0.17 * s).toFixed(2) + ') scale(' + (h * 0.2 / 24 * s).toFixed(4) + ') translate(-12 -12)', opacity: opaco(j, t) });
+          coloca(q.lab, q.x, y + q.baja * s, 0.5, 0.5, s, opaco(j, t));
+        });
+      };
+    }
+
+    /* ── giro («no es esto, sino esto»): lo primero se tacha cuando la voz dice «sino» y entra lo segundo ── */
+    function giro() {
+      var A = piezas[0], B = piezas[1], w = alto ? W - 30 : W * 0.43, h = alto ? H * 0.41 : H * 0.8, r = Math.min(46, h * 0.16);
+      var pa = alto ? { x: W / 2, y: h / 2 + 6 } : { x: w / 2 + 10, y: H / 2 }, pb = alto ? { x: W / 2, y: H - h / 2 - 6 } : { x: W - w / 2 - 10, y: H / 2 };
+      [[A, pa, 'M-9 -9 L9 9 M9 -9 L-9 9'], [B, pb, 'M-10 0 L-3 8 L11 -9']].forEach(function (c) {
+        var q = c[0]; q.x = c[1].x; q.y = c[1].y;
+        q.g0 = nodo(svg, 'g', { 'class': q.tn });
+        nodo(q.g0, 'rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 36 }, 'fill:color-mix(in srgb, var(--tn2) 13%, #111113);stroke:var(--tn2);stroke-width:5');
+        q.marca = nodo(q.g0, 'g', { transform: 'translate(0 ' + (-h / 2 + r + 26) + ')' });
+        nodo(q.marca, 'circle', { r: r }, 'fill:var(--tn2)');
+        nodo(q.marca, 'path', { d: c[2], transform: 'scale(' + r / 20 + ')' }, 'fill:none;stroke:#0a0a0b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round');
+        q.lab = rotulo(host, rot(q), w - 70, h - 2 * r - 66, 64, 'c ' + q.tn);
+      });
+      var raya = nodo(svg, 'path', { d: 'M' + (pa.x - w * 0.42) + ' ' + (pa.y + h * 0.3) + ' L' + (pa.x + w * 0.42) + ' ' + (pa.y - h * 0.12), 'class': A.tn }, 'fill:none;stroke:var(--tn2);stroke-width:9;stroke-linecap:round');
+      var flecha = nodo(svg, 'path', { d: alto ? 'M' + W / 2 + ' ' + (h + 12) + ' V' + (H - h - 18) : 'M' + (w + 26) + ' ' + H / 2 + ' H' + (W - w - 34), 'class': B.tn }, 'fill:none;stroke:var(--tn2);stroke-width:10;stroke-linecap:round');
+      var LR = raya.getTotalLength(), LF = Math.max(1, flecha.getTotalLength());
+      pinta = function (t) {
+        var ea = rebota(entra(0, t)), b = dicho(1, t), a = dicho(0, t), bb = Math.max(0.001, b * mezcla(0.8, 1, rebota(b)));
+        pon(A.g0, { transform: 'translate(' + pa.x + ' ' + pa.y + ') rotate(' + (-2.5 * b).toFixed(2) + ') scale(' + Math.max(0.001, ea * mezcla(1, 0.93, b)).toFixed(4) + ')', opacity: mezcla(mezcla(0.6, 1, a), 0.5, b) });
+        coloca(A.lab, pa.x, pa.y + r + 14, 0.5, 0.5, mezcla(1, 0.94, b), acota(entra(0, t) * 1.6) * mezcla(mezcla(0.6, 1, a), 0.62, b));
+        raya.style.strokeDasharray = (LR * b).toFixed(1) + ' ' + (LR + 20); raya.style.opacity = b > 0.01 ? 0.85 : 0;
+        flecha.style.strokeDasharray = (LF * b).toFixed(1) + ' ' + (LF + 20); flecha.style.opacity = b > 0.01 ? 1 : 0;
+        pon(B.g0, { transform: 'translate(' + pb.x + ' ' + (pb.y + 5 * b * Math.sin(t * 1.3)).toFixed(2) + ') scale(' + bb.toFixed(4) + ')', opacity: b });
+        pon(B.marca, { opacity: b });
+        coloca(B.lab, pb.x, pb.y + r + 14 + 5 * b * Math.sin(t * 1.3), 0.5, 0.5, mezcla(0.9, 1, b), acota(2 * b - 1));
+      };
+    }
+
     /* Todos los rótulos de las piezas, con la misma letra: la del que menos sitio tiene. Si no, el tamaño diría que uno importa más. */
     function iguala() {
       var px = Math.min.apply(null, piezas.map(function (q) { return parseFloat(q.lab.style.fontSize); }));
@@ -372,6 +598,16 @@
       nodo(svg, 'circle', { cx: cx, cy: cy, r: R }, 'fill:color-mix(in srgb, var(--tone) 15%, #101012)');
       var carril = nodo(svg, 'circle', { cx: cx, cy: cy, r: R * 1.3 }, 'fill:none;stroke:color-mix(in srgb, var(--tone) 26%, transparent);stroke-width:6;stroke-dasharray:3 15;stroke-linecap:round');
       var arco = nodo(svg, 'circle', { cx: cx, cy: cy, r: R * 1.3, transform: 'rotate(-90 ' + cx + ' ' + cy + ')' }, 'fill:none;stroke:var(--tone);stroke-width:9;stroke-linecap:round');
+      // El marco del emblema: anillo, hexágono que se va cerrando, o rayos que se van encendiendo.
+      var marco = d.forma || 'anillo', LADOS = 6, lados = nodo(svg, 'g', {}, 'fill:none;stroke:var(--tone);stroke-linecap:round;stroke-linejoin:round'), trozos = [];
+      if (marco === 'poligono') {
+        var v = []; for (var i = 0; i < LADOS; i++) { var g = -Math.PI / 2 + i * 2 * Math.PI / LADOS; v.push([R * 1.42 * Math.cos(g), R * 1.42 * Math.sin(g)]); }
+        nodo(lados, 'path', { d: 'M' + v.join('L') + 'Z', 'stroke-width': 4, opacity: 0.3 });
+        v.forEach(function (p, i) { var q = v[(i + 1) % LADOS]; trozos.push(nodo(lados, 'path', { d: 'M' + p + 'L' + q, 'stroke-width': 10 })); nodo(lados, 'circle', { cx: p[0], cy: p[1], r: 9, 'stroke-width': 0 }, 'fill:var(--tone)'); });
+      } else if (marco === 'rayos') {
+        for (var k = 0; k < 40; k++) { var z = -Math.PI / 2 + k * Math.PI / 20, f = k % 2 ? 1.34 : 1.42; trozos.push(nodo(lados, 'path', { d: 'M' + R * 1.17 * Math.cos(z) + ' ' + R * 1.17 * Math.sin(z) + 'L' + R * f * Math.cos(z) + ' ' + R * f * Math.sin(z), 'stroke-width': 8 })); }
+      }
+      if (marco !== 'anillo') carril.style.display = arco.style.display = 'none';
       var sat = [0, 1].map(function (i) { return nodo(svg, 'circle', { r: i ? 7 : 11 }, 'fill:var(--tone)'); });
       // El icono del momento y los de lo que la voz nombra en él: uno se encoge y el siguiente se dibuja en su sitio.
       var icos = [d.icono].concat(d.iconos || []).map(function (nombre, k) {
@@ -394,6 +630,11 @@
         pon(carril, { transform: 'rotate(' + (t * 7 % 360).toFixed(2) + ' ' + cx + ' ' + cy + ')', opacity: acota(e) });
         var parte = valor(t, function (x) { return x.on.length / Math.max(1, d.pasos); });
         arco.style.strokeDasharray = (vuelta * parte).toFixed(1) + ' ' + (vuelta + 20); arco.style.opacity = parte > 0.005 ? 1 : 0;
+        if (trozos.length) {
+          pon(lados, { transform: 'translate(' + cx + ' ' + cy + ') rotate(' + (marco === 'rayos' ? 0 : 3 * Math.sin(t * 0.5)).toFixed(2) + ') scale(' + Math.max(0.001, frena(e) * (1 + 0.04 * golpe)).toFixed(4) + ')' });
+          trozos.forEach(function (p, i) { p.style.opacity = mezcla(0.18, 1, acota(parte * trozos.length - i + (marco === 'rayos' ? 0.25 * Math.sin(t * 3 - i * 0.6) * (parte * trozos.length > i ? 1 : 0) : 0))).toFixed(3); });
+        }
+        if (marco !== 'anillo') sat.forEach(function (c) { c.style.display = 'none'; });
         sat.forEach(function (c, i) { var g = (i ? -0.5 : 0.7) * t + i * 2.2, r = R * (i ? 1.12 : 1.3); pon(c, { cx: cx + r * Math.cos(g), cy: cy + r * Math.sin(g), opacity: acota(e) }); });
       };
     }
@@ -460,7 +701,11 @@
     if (pt === 'ruta') { ruta(); return camara(pinta); }
     if (pt === 'porciento') { porciento(); return camara(pinta); }
     if (pt === 'emblema') { emblema(); return pinta; }
-    if (pt === 'contraste') campos();
+    var FORMAS = { balanza: balanza, bifurcacion: bifurcacion, escalera: escalera, engranajes: engranajes, cartas: cartas, trazo: trazo, panal: panal, secuencia: function () { secuencia(pt === 'cadena'); }, giro: giro };
+    if (pt === 'giro') { giro(); return camara(pinta); }
+    if (alto && (d.forma === 'escalera' || d.forma === 'engranajes')) secuencia(true);  // en fila no caben sus rótulos
+    else if (d.forma && FORMAS[d.forma]) FORMAS[d.forma]();
+    else if (pt === 'contraste') campos();
     else if (pt === 'cadena') { if (alto) filas(true); else camino(); }
     else if (pt === 'ciclo' && n > 2 && !alto) alrededor(true);
     else if (pt === 'radial' && n > 2 && !alto) alrededor(false);

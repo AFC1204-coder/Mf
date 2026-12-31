@@ -17,6 +17,18 @@ from tools.video.tests import fixtures
 
 
 class MedidasTest(unittest.TestCase):
+    def test_las_transiciones_van_del_viejo_al_nuevo_sin_huecos(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.png", Path(tmp) / "b.png"
+            Image.new("RGB", (320, 180), (200, 0, 0)).save(a)
+            Image.new("RGB", (320, 180), (0, 0, 200)).save(b)
+            for tipo in R.TRANSICIONES:
+                cuadros = list(R._push_frames(a, b, 11, tipo))
+                self.assertEqual({c.size for c in cuadros}, {(320, 180)})
+                rojo = [sum(c.resize((1, 1), Image.BOX).getpixel((0, 0))[:1]) for c in cuadros]
+                self.assertEqual(rojo, sorted(rojo, reverse=True), tipo)  # lo viejo solo se va, no vuelve
+                self.assertLess(rojo[-1], 25, tipo)
+
     def test_un_defecto_guardado_para_el_montaje(self):
         with tempfile.TemporaryDirectory() as tmp:
             a, b, c = (Path(tmp) / f"{n}.png" for n in "abc")

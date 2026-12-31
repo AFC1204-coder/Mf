@@ -503,7 +503,39 @@ class PiezasTest(unittest.TestCase):
         self.assertNotIn("cosas", q.view)
         self.assertNotIn("fig", q.view)
 
-    def test_el_diccionario_espera_el_visto_bueno_y_solo_usa_iconos_que_existen(self):
+    def test_no_es_esto_sino_esto_se_dibuja_con_sus_palabras(self):
+        g = lambda t: [x for _, x in K.giro(t.split(), 0, len(t.split()))]  # noqa: E731
+        self.assertEqual(g("El valor no es la cifra exacta, sino el cambio de escala."), ["la cifra exacta", "el cambio de escala"])
+        self.assertEqual(g("No por mala gestión sino por la estructura."), ["por mala gestión", "por la estructura"])
+        self.assertEqual(g("No solo pide esfuerzo, sino también constancia."), [])  # suma, no opone
+        self.assertEqual(g("No es fácil: conviene hacerlo despacio, sino falla."), [])  # la negación era de otra frase
+        self.assertEqual(g("No importa el silencio, sino el pensamiento de quien"), [])  # se queda a medias
+        s = K.escena_frase("Matiz", "matiz", "", [Part("El valor no es la cifra exacta, sino el cambio de escala.", "leccion.cuerpo")])
+        self.assertEqual(K.dibujar_lo_nombrado([s]), 1)
+        self.assertEqual((s.view["fig"]["patron"], s.view["fig_on"]), ("giro", []))
+        sino = next(b for b in s.beats if b.patch.get("fig_act") == 1)
+        self.assertEqual(s.narration.split()[sino.at_word], "sino")  # se tacha en esa palabra, no antes
+
+    def test_las_formas_se_turnan_pero_un_esquema_conserva_la_suya_en_su_seccion(self):
+        def escena(seccion):
+            s = K.escena_frase(seccion, "explica", "", [Part("Una frase cualquiera de la lección.", "leccion.cuerpo")])
+            s.view.update({"fig": {"pieces": [{"t": "A"}, {"t": "B"}], "patron": "contraste"}, "fig_on": [], "fig_act": -1})
+            return s
+        escenas = [escena(x) for x in ("Idea", "Explicación", "Explicación", "Explicación", "Matiz")]
+        K.variar_formas(escenas, "semilla")
+        formas = [s.view["fig"]["forma"] for s in escenas]
+        self.assertEqual(len(set(formas)), 3)
+        self.assertEqual(formas[1], formas[2])
+        self.assertNotEqual(formas[2], formas[3])
+        otra = K.escena_frase("Idea", "idea", "", [Part("Una frase cualquiera.", "leccion.cuerpo")])
+        otra.view["fig"] = {"pieces": [{"t": str(i)} for i in range(4)], "patron": "cadena"}
+        vistas = set()
+        for i in range(9):
+            K.variar_formas([otra], "x" * i, vertical=True)
+            vistas.add(otra.view["fig"]["forma"])
+        self.assertFalse(vistas & K.FORMAS_ANCHAS)  # en vertical, sus rótulos no caben
+
+    def test_el_diccionario_solo_usa_iconos_que_existen(self):
         datos = json.loads(K.ICONOS_PALABRAS.read_text(encoding="utf-8"))
         self.assertLessEqual({*datos["palabras"].values(), *datos["rotulos"].values()}, set(K.ICONOS_VALIDOS))
         self.assertTrue(all(p == p.lower() and len(p.split()) == 1 for p in datos["palabras"]))

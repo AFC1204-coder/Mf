@@ -214,12 +214,12 @@ def datos_escena(kind: str, v: dict[str, Any]) -> dict[str, Any] | None:
         if not en_escena(v):
             return None
         marco = v.get("marco") or {}
-        fig = {"pieces": v.get("pieces"), "patron": v.get("patron"), **{k: marco.get(k) for k in ("centro", "centro_sub", "polos", "pos")}}
+        fig = {"pieces": v.get("pieces"), "patron": v.get("patron"), **{k: marco.get(k) for k in ("centro", "centro_sub", "polos", "pos")}, "forma": v.get("forma")}
     elif kind in ("c-frase", "c-portada"):
         fig = v.get("fig") or {}
         icono = K.ICONOS.get(str(v.get("style") or ""))
         if not fig.get("pieces") and icono and not _foto(v):
-            return {"patron": "emblema", "pieces": [], "icono": icono, "pasos": len(v.get("pages") or [0]), **({"iconos": v["cosas"]} if v.get("cosas") else {}), "ev": [{"t": 0, **_suceso(kind, v)}]}
+            return {"patron": "emblema", "pieces": [], "icono": icono, "pasos": len(v.get("pages") or [0]), **({"iconos": v["cosas"]} if v.get("cosas") else {}), "ev": [{"t": 0, **_suceso(kind, v)}], **({"forma": v["forma"]} if v.get("forma") else {})}
     else:
         return None
     if not fig.get("pieces"):
@@ -232,7 +232,7 @@ def datos_escena(kind: str, v: dict[str, Any]) -> dict[str, Any] | None:
             q.pop("icon", None)
             q["ini"] = "".join(iniciales(str(p.get("t")))[:1])
         piezas.append(q)
-    return {"patron": patron, "pieces": piezas, "ev": [{"t": 0, **_suceso(kind, v)}], **{k: fig[k] for k in ("centro", "centro_sub", "polos", "pos") if fig.get(k)}}
+    return {"patron": patron, "pieces": piezas, "ev": [{"t": 0, **_suceso(kind, v)}], **{k: fig[k] for k in ("centro", "centro_sub", "polos", "pos", "forma") if fig.get(k)}}
 
 
 SIN_ESCENA = ("piramide", "embudo", "iceberg", "matriz")  # su forma (niveles, línea de flotación, ejes) dice algo que la escena no dibuja

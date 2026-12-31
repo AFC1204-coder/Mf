@@ -1582,6 +1582,7 @@ def _base(book: Book, **kw: Any) -> Pieza:
     pieza = Pieza(book_id=book.id, book_title=book.titulo, book_author=book.autor, eje=book.eje, total=len(book.lessons), kind="pieza", number=0, **kw)
     _con_ruta(pieza.scenes)
     dibujar_lo_nombrado(pieza.scenes)
+    variar_formas(pieza.scenes, f"{pieza.book_id} {pieza.key}", vertical=pieza.format != "fondo")
     # Las imágenes que salen en la pieza se atribuyen también en la descripción, junto al crédito del libro.
     usadas = {str(s.view["foto"]["src"]) for s in pieza.scenes if isinstance(s.view.get("foto"), dict)}
     fichas = [e for e in IM.catalogo().values() if str(e.get("archivo")) in usadas]
@@ -2136,11 +2137,46 @@ def cosas_nombradas(palabras: list[str], a: int, b: int) -> list[tuple[int, str,
     return out
 
 
+GIRO = (8, 10)  # palabras, como mucho, de lo que se niega y de lo que se afirma
+_CORTA = re.compile(r"[.,;:?!…—]$")
+_COPULA = {"es", "son", "era", "eran", "fue", "fueron", "ser", "sería", "está", "están"}
+
+
+def giro(palabras: list[str], a: int, b: int) -> list[tuple[int, str]]:
+    """«No es A, sino B» entre las palabras `a` y `b`: [(dónde, A), (dónde, B)], literales y sin el verbo. [] si no está claro:
+    otra negación por medio, un «no solo… sino también» (que suma, no opone), un inciso, o partes demasiado largas."""
+    ligeras = [w.strip(_BORDES).lower() for w in palabras]
+    for k in range(a + 2, b - 1):
+        if ligeras[k] != "sino":
+            continue
+        no = next((i for i in range(k - 1, a - 1, -1) if ligeras[i] in ("no", "ni", "nunca", "tampoco")), None)
+        if no is None or ligeras[no] != "no" or "también" in ligeras[k + 1 : k + 3] or {"solo", "sólo", "solamente", "únicamente", "tanto", "simplemente"} & set(ligeras[no + 1 : k]):
+            continue
+        if any(_CORTA.search(w) for w in palabras[no + 1 : k - 1]) or "—" in palabras[no + 1 : k] or any(x in ("no", "ni") for x in ligeras[a:no] if x):
+            continue
+        fin = next((i + 1 for i in range(k + 1, b) if _CORTA.search(palabras[i]) or (i + 1 < b and palabras[i + 1].startswith(("—", "(")))), b)
+        if not _CORTA.search(palabras[fin - 1]) and not (fin < b) or (palabras[fin - 1].endswith(",") and fin - k > 4):
+            continue  # la frase sigue: lo que se afirma quedaría a medias
+        if any(c in "".join(palabras[no + 1 : fin]) for c in "«»\"“”()"):
+            continue  # con comillas o paréntesis, un trozo suelto quedaría cojo
+        ini_a, ini_b = no + 1, k + 1
+        if ligeras[ini_a] in _COPULA and ligeras[ini_b] == "que":
+            continue  # «no es X, sino que Y»: Y no se entiende sin ese «que»
+        if ligeras[ini_a] in _COPULA:
+            ini_a += 1
+        if ligeras[ini_b] == "que" or ligeras[ini_b] in _COPULA:
+            ini_b += 1
+        if 1 <= k - ini_a <= GIRO[0] and 1 <= fin - ini_b <= GIRO[1]:
+            return [(ini_a, " ".join(palabras[ini_a:k]).strip(" ,.;:—")), (k, " ".join(palabras[ini_b:fin]).strip(" ,.;:—"))]
+    return []
+
+
 def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
     """Que el dibujo cuente lo que la voz nombra, con los iconos del diccionario y la palabra literal, en su palabra.
 
     - Una página que nombra varias cosas las dibuja una a una (`vineta`), en lugar del emblema o de un esquema del que esa
       página no nombra ninguna pieza. Al pasar de página vuelve lo que hubiera. El esquema se ve siempre al estrenarse.
+    - Una que corrige algo («no es A, sino B») lo dibuja así (`giro`): A se tacha y entra B cuando la voz dice «sino».
     - Si nombra una sola y lo que hay es el emblema del momento, el emblema se transforma en ella.
     Las preguntas no: un dibujo podría dar la respuesta. Devuelve cuántas viñetas ha puesto."""
     puestas, vistos = 0, set()
@@ -2161,6 +2197,7 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
             antes.append(ahora)
             figs.setdefault(int(paso.get("page") or 0), []).append(ahora)
         vinetas: dict[int, list[tuple[int, str, str]]] = {}
+        giros: set[int] = set()
         sueltas: list[tuple[int, str, str]] = []
         for n, (a, b) in enumerate(paginas):
             vistas = figs.get(n) or []
@@ -2173,6 +2210,11 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
                 vistos.add(marca)
                 if estrena or fig.get("patron") in ("enumera", "nombres", "porciento") or any((x["fig_act"] if x["fig_act"] is not None else -1) >= 0 for x in vistas):
                     continue
+            vuelta = giro(palabras, a, b)
+            if vuelta:
+                vinetas[n] = [(i, t, "") for i, t in vuelta]
+                giros.add(n)
+                continue
             cosas = cosas_nombradas(palabras, a, b)[: VINETA[1]]
             if len(cosas) >= VINETA[0]:
                 vinetas[n] = cosas
@@ -2188,7 +2230,10 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
         for paso, era in zip(pasos, antes):
             n = int(paso.get("page") or 0)
             if n in vinetas:
-                dibujo = {"pieces": [{"t": t, "tone": "x", "icon": i} for _, t, i in vinetas[n]], "patron": "vineta"}
+                if n in giros:
+                    dibujo = {"pieces": [{"t": t, "tone": tono} for (_, t, _), tono in zip(vinetas[n], ("mute", "x"))], "patron": "giro"}
+                else:
+                    dibujo = {"pieces": [{"t": t, "tone": "x", "icon": i} for _, t, i in vinetas[n]], "patron": "vineta"}
                 inicio = paginas[n][0]
                 # Al entrar la página no se ha dicho nada; en cada grupo, lo dicho hasta su primera palabra.
                 desde = int((paso.get("hot") or [inicio])[0]) if paso is not v else 0
@@ -2212,6 +2257,63 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
             if n and n not in con_cosa and n - 1 in con_cosa and not paso.get("cosa"):
                 paso["cosa"] = None
     return puestas
+
+
+# De cuántas maneras puede dibujarse cada esquema sin cambiar lo que dice («» = la de siempre). Las que no caben con muchas
+# piezas, o en vertical, se saltan (`_formas_que_caben`).
+FORMAS: dict[str, tuple[str, ...]] = {
+    "contraste": ("", "balanza", "bifurcacion"),
+    "cadena": ("", "escalera", "secuencia", "engranajes"),
+    "radial": ("", "panal"),
+    "vineta": ("", "trazo", "cartas", "secuencia"),
+    "nombres": ("", "secuencia", "cartas"),
+    "enumera": ("", "cartas", "panal"),
+    "ambitos": ("", "panal"),
+    "emblema": ("", "poligono", "rayos"),
+}
+FORMAS_ANCHAS = {"escalera", "engranajes"}  # las piezas van en fila: en vertical no caben sus rótulos
+
+
+def variar_formas(scenes: list[Scene], semilla: str, vertical: bool = False) -> None:
+    """Turna las formas de cada dibujo para que un vídeo no repita siempre la misma. Un esquema conserva la suya mientras
+    dura la sección, o dos escenas seguidas en una sección larga: cambiar en cada frase obligaría a reconocerlo de nuevo."""
+    turno = {k: sum(map(ord, semilla + k)) for k in FORMAS}
+    actual: dict[str, tuple[str, str]] = {}  # esquema → (forma, sección)
+    usos: dict[str, int] = {}
+
+    def forma(patron: str, n: int, marca: str, seccion: str, nueva_escena: bool) -> str:
+        if patron not in FORMAS:
+            return ""
+        caben = [x for x in FORMAS[patron] if not (vertical and x in FORMAS_ANCHAS) and not (x in ("balanza", "bifurcacion") and n != 2) and not (x in FORMAS_ANCHAS and n > 5) and not (x == "panal" and not 3 <= n <= 6)]
+        antes = actual.get(marca)
+        if antes and antes[1] == seccion and not (nueva_escena and usos.get(marca, 0) >= 2):
+            usos[marca] = usos.get(marca, 0) + nueva_escena
+            return antes[0]
+        turno[patron] += 1
+        usos[marca] = 1
+        actual[marca] = (caben[turno[patron] % len(caben)], seccion)
+        return actual[marca][0]
+
+    for k, scene in enumerate(scenes):
+        if scene.kind == "c-figura":
+            v = scene.view
+            marca = json.dumps([v.get("patron"), [p.get("t") for p in v.get("pieces") or []]], ensure_ascii=False)
+            v["forma"] = forma(str(v.get("patron")), len(v.get("pieces") or []), marca, scene.section, False)
+            continue
+        if scene.kind != "c-frase":
+            continue
+        v = scene.view
+        if not v.get("historia"):
+            v["forma"] = forma("emblema", 0, f"emblema {k}", scene.section, False)
+        estrenada: set[str] = set()
+        for paso in [v, *(b.patch for b in scene.beats)]:
+            fig = paso.get("fig")
+            if not fig:
+                continue
+            marca = json.dumps([fig.get("patron"), [p.get("t") for p in fig.get("pieces") or []]], ensure_ascii=False)
+            f = forma(str(fig.get("patron")), len(fig.get("pieces") or []), marca, scene.section, marca not in estrenada)
+            estrenada.add(marca)
+            paso["fig"] = {**fig, "forma": f}
 
 
 def _en_su_palabra(scene: Scene, palabra: int, cambio: dict[str, Any]) -> None:
