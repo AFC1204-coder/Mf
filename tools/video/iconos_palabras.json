@@ -2,7 +2,7 @@
  "como_se_usa": "Qué icono dibuja cada palabra cuando la voz la dice (`palabras`: tal cual, en minúscula y con sus acentos) y cada rótulo de una lista o un ámbito (`rotulos`: entero). Solo palabras que nombran algo dibujable; las que dicen otra cosa en una expresión hecha se saltan en `salvo`. Aprobado por el dueño el 31-dic-2026.",
  "aprobado": true,
  "salvo": [
-  "en lugar",
+  "naturaleza humana", "naturaleza del", "naturaleza de", "de naturaleza", "naturaleza presente", "naturaleza cognoscible", "en lugar",
   "en su lugar",
   "primer lugar",
   "segundo lugar",
