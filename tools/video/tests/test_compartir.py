@@ -528,6 +528,22 @@ class PiezasTest(unittest.TestCase):
             self.assertEqual(html.count('<span class="w'), b - a)
         self.assertEqual("".join(" ".join(v["words"][slice(*CF.subtitulo(v))]) + " " for v in vistas).split(), s.view["words"])  # entre todas, la frase entera
 
+    def test_un_esquema_del_que_no_se_habla_deja_el_sitio_a_lo_que_se_nombra(self):
+        relleno = "Aquí se dice algo que no nombra nada de nada y que sigue así todavía un buen rato más hasta acabar. "
+        s = K.escena_frase("Explicación", "explica", "", [Part(relleno + "Entonces todo aquello acabó dependiendo de un médico que apenas pudo decir gran cosa sobre el asunto que tenían entre manos. " + relleno.strip(), "leccion.cuerpo")])
+        self.assertGreaterEqual(len(s.view["pages"]), 3)
+        fig = {"title": "T", "patron": "contraste", "pieces": [{"t": "Uno"}, {"t": "Otro"}]}
+        s.view.update({"fig": fig, "fig_on": [0], "fig_act": 0})  # encendida al entrar: en la página 1 ya nadie la nombra
+        K.dibujar_lo_nombrado([s])
+        por_pagina = {}
+        for v in CF.estados(s):
+            por_pagina.setdefault(v["page"], []).append(v.get("fig"))
+        self.assertTrue(all(por_pagina[0]))  # al estrenarse, se ve
+        medico = next(n for n, (a, b) in enumerate(s.view["pages"]) if "médico" in s.view["words"][a:b])
+        self.assertFalse(any(por_pagina[medico]))
+        self.assertEqual(s.view["cosas_t"], {K.iconos_de_palabras()["palabras"]["médico"]: "médico"})
+        self.assertTrue(all(por_pagina[max(por_pagina)]))  # y vuelve
+
     def test_una_cifra_se_dibuja_con_lo_que_cuenta(self):
         s = K.escena_frase("Matiz", "matiz", "", [Part("Hicieron falta 200 rondas para verlo con claridad.", "leccion.cuerpo")])
         K.dibujar_lo_nombrado([s])

@@ -2182,7 +2182,8 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
       página no nombra ninguna pieza. Al pasar de página vuelve lo que hubiera. El esquema se ve siempre al estrenarse.
     - Una que corrige algo («no es A, sino B») lo dibuja así (`giro`): A se tacha y entra B cuando la voz dice «sino».
     - Una que da una cifra la enseña en grande (`dato`), cuando la voz la dice.
-    - Si nombra una sola y lo que hay es el emblema del momento, el emblema se transforma en ella.
+    - Si nombra una sola, el emblema del momento se transforma en ella; también si había un esquema del que esa página no
+      nombra nada, que vuelve en la siguiente: el mismo esquema quieto durante un minuto no explica nada nuevo.
     Las preguntas no: un dibujo podría dar la respuesta. Devuelve cuántas viñetas ha puesto."""
     from .compartir_frames import dato_de_pagina
 
@@ -2199,6 +2200,8 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
         pasos = [v, *(b.patch for b in scene.beats)]
         figs: dict[int, list[dict[str, Any]]] = {}
         antes: list[dict[str, Any]] = []
+        # Páginas en las que la voz nombra una pieza. Que siga encendida la de la página anterior no cuenta.
+        nombra = {int(p.get("page") or 0) for p in pasos if (p.get("fig_act") if p.get("fig_act") is not None else -1) >= 0}
         for paso in pasos:
             ahora = {**ahora, **{k: paso[k] for k in CLAVES if k in paso}}
             antes.append(ahora)
@@ -2207,6 +2210,7 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
         giros: set[int] = set()
         datos: set[int] = set()
         sueltas: list[tuple[int, str, str]] = []
+        en_emblema: set[int] = set()  # páginas en las que el esquema deja el sitio a la única cosa que se nombra
         for n, (a, b) in enumerate(paginas):
             vistas = figs.get(n) or []
             if not vistas:
@@ -2216,7 +2220,7 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
                 marca = json.dumps([fig.get("patron"), [p.get("t") for p in fig.get("pieces") or []]], ensure_ascii=False)
                 estrena = marca not in vistos
                 vistos.add(marca)
-                if estrena or fig.get("patron") in ("enumera", "nombres", "porciento") or any((x["fig_act"] if x["fig_act"] is not None else -1) >= 0 for x in vistas):
+                if estrena or fig.get("patron") in ("enumera", "nombres", "porciento") or n in nombra:
                     continue
             vuelta = giro(palabras, a, b)
             if vuelta:
@@ -2235,8 +2239,10 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
             cosas = cosas_nombradas(palabras, a, b)[: VINETA[1]]
             if len(cosas) >= VINETA[0]:
                 vinetas[n] = cosas
-            elif cosas and not fig:
+            elif cosas and (not fig or ICONOS.get(str(v.get("style") or ""))):
                 sueltas.append(cosas[0])
+                if fig:
+                    en_emblema.add(n)
         if not vinetas and not sueltas:
             continue
         puestas += len(vinetas)
@@ -2259,6 +2265,9 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
                 desde = int((paso.get("hot") or [inicio])[0]) if paso is not v else 0
                 hechas = [j for j, (i, _, _) in enumerate(vinetas[n]) if i < desde]
                 paso.update({"fig": dibujo, "fig_on": hechas, "fig_act": hechas[-1] if hechas else -1})
+                puesto = True
+            elif n in en_emblema:
+                paso.update({"fig": None, "fig_on": [], "fig_act": -1})
                 puesto = True
             elif puesto:
                 paso.update(era)
