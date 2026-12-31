@@ -26,6 +26,7 @@ duda, no se saca la pieza.
 | 13 | **Engancha desde el primer segundo** | `medir_dibujo`: vídeos largos que abren con su esquema dibujándose mientras se dice la idea, y miniaturas con dibujo | 0 y 0 de 200 | 165 y 138 de 200 | 180 y 160 |
 | 14 | **Se dibuja lo que se nombra** | vídeos largos: veces que cambia el dibujo por cada 100 palabras; parte de la locución en tramos de más de 30 palabras sin que cambie; iconos distintos por vídeo | 4,3 · 68 % · 6 | 8,2 · 36 % · 17 | 9 · 25 % · 15 |
 | 15 | **Ningún vídeo repite siempre el mismo dibujo** | vídeos largos: formas distintas de dibujar por vídeo; parte de la locución con la más usada; transiciones distintas entre secciones | 4,5 · 26 % · 1 | 10,4 · 9 % · 5 | 10 · 10 % · 5 |
+| 16 | **Lo explica el dibujo, no el texto** | vídeos largos: palabras de la frase a la vista, de media y en el 95 % de los momentos; parte de la locución con el dibujo a todo el escenario | 11,3 · 20 · 0 % | 6,4 · 9 · 97 % | 6 · 9 · 95 % |
 
 Matices de las cifras:
 
@@ -130,3 +131,8 @@ Matices de las cifras:
   (`variar_formas`): un esquema conserva la suya en su sección, o dos escenas seguidas si es larga. Forma nueva, además, para «no es A,
   sino B» (`giro`): A se tacha y entra B cuando la voz dice «sino»; 75 casos en los 65 libros, leídos uno a uno. Cinco transiciones entre
   secciones, de la misma duración que la única que había. Ni el texto, ni las páginas, ni la voz cambian.
+- **31-dic-2026, ciclo 23.** «Que se vea explicado más en formato visual que no tanto en formato de texto, porque para el texto ya tenemos
+  nuestra página.» El dibujo ocupa todo el escenario y crece con él, y el texto pasa a subtítulo: solo la cláusula que suena
+  (`_stage_visual`). El emblema, que iba al lado del texto, va al centro y lleva debajo la palabra que dibuja. Una cifra se enseña en
+  grande con lo que cuenta («200 rondas», `dato`). En el recorrido del esquema se ve una línea por pieza y el resto se oye. Las preguntas
+  siguen en grande, porque hay que leerlas. La voz, los tiempos y los subtítulos (.srt), que llevan el texto entero, no cambian.
