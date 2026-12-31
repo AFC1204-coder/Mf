@@ -1582,6 +1582,10 @@ def _base(book: Book, **kw: Any) -> Pieza:
     pieza = Pieza(book_id=book.id, book_title=book.titulo, book_author=book.autor, eje=book.eje, total=len(book.lessons), kind="pieza", number=0, **kw)
     _con_ruta(pieza.scenes)
     dibujar_lo_nombrado(pieza.scenes)
+    for s in pieza.scenes:
+        # Lo explica el dibujo y el texto se queda en subtítulo. No en las preguntas, que hay que leer, ni sobre una foto.
+        if s.kind == "c-frase" and s.view.get("style") != "pregunta" and not s.view.get("foto") and (ICONOS.get(str(s.view.get("style") or "")) or s.view.get("fig")):
+            s.view["visual"] = True
     variar_formas(pieza.scenes, f"{pieza.book_id} {pieza.key}", vertical=pieza.format != "fondo")
     # Las imágenes que salen en la pieza se atribuyen también en la descripción, junto al crédito del libro.
     usadas = {str(s.view["foto"]["src"]) for s in pieza.scenes if isinstance(s.view.get("foto"), dict)}
@@ -2177,8 +2181,11 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
     - Una página que nombra varias cosas las dibuja una a una (`vineta`), en lugar del emblema o de un esquema del que esa
       página no nombra ninguna pieza. Al pasar de página vuelve lo que hubiera. El esquema se ve siempre al estrenarse.
     - Una que corrige algo («no es A, sino B») lo dibuja así (`giro`): A se tacha y entra B cuando la voz dice «sino».
+    - Una que da una cifra la enseña en grande (`dato`), cuando la voz la dice.
     - Si nombra una sola y lo que hay es el emblema del momento, el emblema se transforma en ella.
     Las preguntas no: un dibujo podría dar la respuesta. Devuelve cuántas viñetas ha puesto."""
+    from .compartir_frames import dato_de_pagina
+
     puestas, vistos = 0, set()
     for scene in scenes:
         v = scene.view
@@ -2198,6 +2205,7 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
             figs.setdefault(int(paso.get("page") or 0), []).append(ahora)
         vinetas: dict[int, list[tuple[int, str, str]]] = {}
         giros: set[int] = set()
+        datos: set[int] = set()
         sueltas: list[tuple[int, str, str]] = []
         for n, (a, b) in enumerate(paginas):
             vistas = figs.get(n) or []
@@ -2215,6 +2223,15 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
                 vinetas[n] = [(i, t, "") for i, t in vuelta]
                 giros.add(n)
                 continue
+            dato = dato_de_pagina(palabras, a, b)
+            if dato:
+                # Con lo que cuenta, si va detrás: «10.000 horas» dice más que «10.000».
+                i, cifra = dato
+                que = palabras[i + 1].strip(_BORDES) if i + 1 < b and not _CORTA.search(palabras[i]) else ""
+                junto = f"{palabras[i].strip(_BORDES)} {que}"
+                vinetas[n] = [(i, junto if cifra in junto and len(que) > 3 and que.isalpha() and que.islower() and que not in ("para", "como", "entre", "según", "sobre", "desde", "hasta", "sino", "cuando", "pero") else cifra, "")]
+                datos.add(n)
+                continue
             cosas = cosas_nombradas(palabras, a, b)[: VINETA[1]]
             if len(cosas) >= VINETA[0]:
                 vinetas[n] = cosas
@@ -2226,12 +2243,15 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
         cosas_escena = list(dict.fromkeys(i for _, _, i in sueltas))
         if cosas_escena:
             v["cosas"] = cosas_escena
+            v["cosas_t"] = {i: t for _, t, i in reversed(sueltas)}
         puesto = False
         for paso, era in zip(pasos, antes):
             n = int(paso.get("page") or 0)
             if n in vinetas:
                 if n in giros:
                     dibujo = {"pieces": [{"t": t, "tone": tono} for (_, t, _), tono in zip(vinetas[n], ("mute", "x"))], "patron": "giro"}
+                elif n in datos:
+                    dibujo = {"pieces": [{"t": vinetas[n][0][1], "tone": "x"}], "patron": "dato"}
                 else:
                     dibujo = {"pieces": [{"t": t, "tone": "x", "icon": i} for _, t, i in vinetas[n]], "patron": "vineta"}
                 inicio = paginas[n][0]

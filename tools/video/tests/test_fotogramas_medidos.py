@@ -45,7 +45,7 @@ class MedidasTest(unittest.TestCase):
             self.skipTest("sin Chrome")
         pieza = next(p for p in K.plan_libro(fixtures.libro()).piezas if p.tipo == "idea")
         bien = CF.pieza_pages(pieza, "16:9")[1]
-        i = next(i for i, d in enumerate(bien) if "cs-kin" in d and "w off" not in d)
+        i = next(i for i, d in enumerate(bien) if "cs-kin" in d and "w off" not in d and "cs-sub" not in d)  # una pregunta: su texto llena el escenario
         mal = bien[i].replace("</main>", '<p style="position:absolute;top:0;left:0;right:0;bottom:0;font-size:90px">un texto que pisa al de la lección y sigue y sigue y sigue y sigue hasta cubrirlo todo de lado a lado</p></main>')
         fuera = bien[i].replace("</main>", '<p style="position:absolute;left:1500px;white-space:nowrap;font-size:90px">se sale por la derecha</p></main>')
         # Un rótulo que nace pequeño se sube al mínimo, y la página sigue sin defectos.

@@ -85,11 +85,12 @@
   /* Ningún texto del escenario por debajo de MIN_LETRA: si al encoger el conjunto un rótulo pasa de ahí, se queda
      en el mínimo y ceden los demás. Devuelve si ha tocado algo. */
   var MIN_LETRA = 30;
+  function zoom(el) { var z = el.closest('[data-zoom]'); return z ? +z.dataset.zoom : 1; }  // dentro de un dibujo ampliado, la letra se ve mayor
   function sostener(esc) {
     var tocados = 0;
     [].forEach.call(esc.querySelectorAll('*'), function (el) {
       if (el.closest('svg') || ![].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); })) return;
-      if (parseFloat(getComputedStyle(el).fontSize) < MIN_LETRA - 0.05) { el.style.fontSize = MIN_LETRA + 'px'; tocados++; }
+      if (parseFloat(getComputedStyle(el).fontSize) * zoom(el) < MIN_LETRA - 0.05) { el.style.fontSize = Math.ceil(MIN_LETRA / zoom(el) * 100) / 100 + 'px'; tocados++; }
     });
     return tocados > 0;
   }
@@ -187,7 +188,7 @@
       var cs = getComputedStyle(el);
       if (cs.visibility === 'hidden' || cs.display === 'none') continue;
       var bloque = el.closest('p, li, h1, h2, .cs-foot, .cs-top, .cs-pan, .cs-card, .cs-dato, .cs-hub, .cs-comp-t') || el;
-      var px = parseFloat(cs.fontSize);
+      var px = parseFloat(cs.fontSize) * zoom(el);
       if (el.closest('.cs-stage') && (letra === null || px < letra)) { letra = px; letraEn = nodo.nodeValue.trim().slice(0, 40); }
       var rango = document.createRange(); rango.selectNodeContents(nodo);
       var cajas = rango.getClientRects();

@@ -140,6 +140,8 @@ def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
     # Su hueco está desde el principio de la página: si no, al aparecer movería el texto que se está leyendo.
     grande = f'<div class="cs-dato{"" if dato[0] < visto else " aun-no"}">{_e(dato[1])}</div>' if dato else ""
     hist = v.get("historia") or []
+    if v.get("visual"):
+        return _stage_visual(v, rotulo)
     if hist:
         # El hilo de la historia: una ruta con una parada por momento (el año, si ese momento lo dice). La voz lleva la cámara.
         hilo = f'<div class="cs-ruta">{_kicker(rotulo, icono=str(v.get("style") or ""))}<div class="esc"></div></div>'
@@ -157,6 +159,29 @@ def _stage_frase(v: dict[str, Any], tag: str) -> tuple[str, str]:
         return f'<div class="cs-emb"><div class="esc"></div></div>{texto}', "con-emb" + (" con-dato" if grande else "")
     cuerpo = foto + _kicker(rotulo, tema=bool(v.get("tema")), icono=str(v.get("style") or "")) + grande + f'<p class="cs-kin{talla}">{trozos}</p>' + puntos
     return cuerpo, ("con-foto" if foto else "solo" if visto == 0 else "") + (" con-dato" if grande else "")
+
+
+def subtitulo(v: dict[str, Any]) -> tuple[int, int]:
+    """Qué palabras lleva el subtítulo de una escena visual: solo la cláusula que suena. (a, a): ninguna, entre frase y frase."""
+    paginas = v.get("pages") or [[0, len(v.get("words") or [])]]
+    a = paginas[min(int(v.get("page") or 0), len(paginas) - 1)][0]
+    h0, h1 = (v.get("hot") or [0, 0])[:2]
+    visto = int(v.get("shown") or 0)
+    return (h0, h1) if h1 > h0 else (a, max(a, visto))
+
+
+def _stage_visual(v: dict[str, Any], rotulo: str) -> tuple[str, str]:
+    """La explicación la lleva el dibujo, a todo el escenario; debajo, como un subtítulo, solo la cláusula que suena.
+    El texto entero ya está en la lección de la web."""
+    palabras, (a, b) = v.get("words") or [], subtitulo(v)
+    trozos = _unir([f'<span class="w{" num" if _CIFRA.search(w) else ""}">{_e(w)}</span>' for w in palabras[a:b]])
+    sub = f'<div class="cs-voz"><p class="cs-kin cs-sub">{trozos}</p></div>'
+    if v.get("historia"):
+        return f'<div class="cs-ruta">{_kicker(rotulo, icono=str(v.get("style") or ""))}<div class="esc"></div></div>{sub}', "con-ruta con-hist visual"
+    comp = _companero(v) or '<div class="cs-comp cs-esc cp-emblema"><div class="esc"></div></div>'
+    if not (v.get("fig") or {}).get("title"):  # sin el título del esquema, el rótulo dice qué momento es
+        comp = _kicker(rotulo, icono=str(v.get("style") or "")) + comp
+    return comp + sub, "con-comp con-esc visual"
 
 
 def _companero(v: dict[str, Any]) -> str:
@@ -219,7 +244,7 @@ def datos_escena(kind: str, v: dict[str, Any]) -> dict[str, Any] | None:
         fig = v.get("fig") or {}
         icono = K.ICONOS.get(str(v.get("style") or ""))
         if not fig.get("pieces") and icono and not _foto(v):
-            return {"patron": "emblema", "pieces": [], "icono": icono, "pasos": len(v.get("pages") or [0]), **({"iconos": v["cosas"]} if v.get("cosas") else {}), "ev": [{"t": 0, **_suceso(kind, v)}], **({"forma": v["forma"]} if v.get("forma") else {})}
+            return {"patron": "emblema", "pieces": [], "icono": icono, "pasos": len(v.get("pages") or [0]), **({"iconos": v["cosas"], "nombres": v.get("cosas_t") or {}} if v.get("cosas") else {}), "ev": [{"t": 0, **_suceso(kind, v)}], **({"forma": v["forma"]} if v.get("forma") else {})}
     else:
         return None
     if not fig.get("pieces"):
@@ -433,7 +458,7 @@ def _stage_figura(v: dict[str, Any], tag: str) -> tuple[str, str]:
         pz = v.get("pieces") or []
         j = int(v.get("active") if v.get("active") is not None else -1)
         if modo == "pieza" and 0 <= j < len(pz):
-            lineas = [str(x) for x in [pz[j].get("d"), *(pz[j].get("items") or [])] if x]
+            lineas = [str(x) for x in [pz[j].get("d"), *(pz[j].get("items") or [])] if x][:1]  # el resto se oye: la lista entera está en la web
         else:
             lineas = [str(v.get("pie") or "")] if modo == "pie" else [str(v.get("title") or "")]
         n = sum(T.n_words(x) for x in lineas)
@@ -441,7 +466,7 @@ def _stage_figura(v: dict[str, Any], tag: str) -> tuple[str, str]:
         clase = "tit" if modo == "titulo" else "xxl" if n > 21 else "xl"
         return (
             f'<div class="cs-comp cs-esc">{_kicker(v.get("kicker"), icono=str(patron or ""))}<div class="esc"></div></div><div class="cs-voz"><p class="cs-kin {clase}">{texto}</p></div>',
-            f"m-{modo} con-comp con-esc",
+            f"m-{modo} con-comp con-esc visual",
         )
     if patron in LISTAS:
         # Mientras se recorre, el título de la figura ya se ha visto: el sitio es para la pieza.
@@ -576,6 +601,9 @@ def palabras_en_pantalla(kind: str, view: dict[str, Any]) -> int:
         rotulos = T.n_words(str(fig.get("title") or "")) + sum(T.n_words(str(p.get("t") or "")) for p in fig.get("pieces") or [])
         rotulos += T.n_words(str(fig.get("centro") or "")) + T.n_words(str(fig.get("centro_sub") or "")) + sum(T.n_words(str(x)) for x in fig.get("polos") or [])
         visto = int(v.get("shown") or 0)
+        if v.get("visual"):
+            a, b = subtitulo(v)
+            return b - a + rotulos
         return max(0, min(b, visto) - a) + rotulos
     if kind == "c-pausa":
         return T.n_words(str(v.get("question") or ""))

@@ -35,7 +35,7 @@
     p.innerHTML = texto;
     host.appendChild(p);
     var px = max;
-    do { p.style.fontSize = px + 'px'; px -= 2; } while (px >= MIN && (p.offsetHeight > alto || p.scrollWidth > ancho));
+    do { p.style.fontSize = px + 'px'; px -= 2; } while (px >= MIN / (+host.dataset.zoom || 1) && (p.offsetHeight > alto || p.scrollWidth > ancho));
     p.dataset.w = p.offsetWidth; p.dataset.h = p.offsetHeight;
     return p;
   }
@@ -51,6 +51,15 @@
   function monta(host, d) {
     var W = host.clientWidth, H = host.clientHeight, n = d.pieces.length, alto = H > W * 0.62;
     host.innerHTML = '';
+    // Los dibujos están pensados para un escenario de esta altura; en uno mayor crecen enteros, letra incluida.
+    var E = d.patron === 'emblema' || d.patron === 'ruta' ? 1 : Math.max(1, alto ? Math.min(1.15, H / 690) : H / (W < 1100 ? 430 : 480));
+    if (E > 1) {
+      var dentroDe = document.createElement('div');
+      W = Math.floor(W / E); H = Math.floor(H / E);
+      dentroDe.setAttribute('style', 'position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;transform-origin:0 0;transform:scale(' + E.toFixed(4) + ')');
+      dentroDe.dataset.zoom = E.toFixed(4);  // quien mida la letra ha de contarlo
+      host.appendChild(dentroDe); host = dentroDe;
+    }
     var svg = nodo(host, 'svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H });
     var ev = d.ev && d.ev.length ? d.ev : [{ t: 0, on: [], act: -1 }];
     var piezas = d.pieces.map(function (p, j) { return { p: p, j: j, tn: 'tn-' + (p.tone || 'a') }; });
@@ -594,7 +603,7 @@
 
     /* ── emblema: qué tipo de momento es (la respuesta, el matiz, qué probar…), con un anillo que se completa frase a frase ── */
     function emblema() {
-      var R = Math.min(W, H) * 0.31, cx = W / 2, cy = H / 2, vuelta = 2 * Math.PI * R * 1.3;
+      var conNombre = !!(d.iconos || []).length, R = Math.min(W * 0.31, H * (conNombre ? 0.265 : 0.31)), cx = W / 2, cy = conNombre ? R * 1.42 + 14 : H / 2, vuelta = 2 * Math.PI * R * 1.3;
       var ondas = [0, 1, 2].map(function () { return nodo(svg, 'circle', { cx: cx, cy: cy }, 'fill:none;stroke:var(--tone);stroke-width:3'); });
       nodo(svg, 'circle', { cx: cx, cy: cy, r: R }, 'fill:color-mix(in srgb, var(--tone) 15%, #101012)');
       var carril = nodo(svg, 'circle', { cx: cx, cy: cy, r: R * 1.3 }, 'fill:none;stroke:color-mix(in srgb, var(--tone) 26%, transparent);stroke-width:6;stroke-dasharray:3 15;stroke-linecap:round');
@@ -614,7 +623,8 @@
       var icos = [d.icono].concat(d.iconos || []).map(function (nombre, k) {
         var g = nodo(svg, 'g', {}, 'fill:none;stroke:var(--tone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round');
         g.innerHTML = window.csIcono(nombre);
-        return { g: g, es: function (s) { return (k ? s.ico === nombre : !s.ico) ? 1 : 0; }, trazos: [].map.call(g.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse'), function (e) { return { e: e, l: e.getTotalLength ? e.getTotalLength() : 60 }; }) };
+        var nombre_ = k && (d.nombres || {})[nombre] ? rotulo(host, window.csRotulo(d.nombres[nombre]), W * 0.8, H - 2 * R * 1.42 - 34, 84, 'c') : null;
+        return { g: g, lab: nombre_, es: function (s) { return (k ? s.ico === nombre : !s.ico) ? 1 : 0; }, trazos: [].map.call(g.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse'), function (e) { return { e: e, l: e.getTotalLength ? e.getTotalLength() : 60 }; }) };
       });
       pinta = function (t) {
         var e = typeof d.entra === 'number' ? (t - d.entra) / 0.9 : 1, golpe = 0;
@@ -624,6 +634,7 @@
         icos.forEach(function (i) {
           var w = i.es(ev[0]) && ev.length < 2 ? 1 : valor(t, i.es), k = acota(2 * w - 1);  // nunca dos a la vez
           pon(i.g, { transform: 'translate(' + cx + ' ' + (cy + 4 * Math.sin(t * 1.2)).toFixed(2) + ') rotate(' + (3 * Math.sin(t * 0.8) - 40 * (1 - k)).toFixed(2) + ') scale(' + (s * mezcla(0.55, 1, k)).toFixed(4) + ') translate(-12 -12)', opacity: k });
+          if (i.lab) coloca(i.lab, cx, cy + R * 1.42 + 18, 0.5, 0, 1, k);
           var h = Math.min(e, k);
           i.trazos.forEach(function (q) { q.e.style.strokeDasharray = h >= 1 ? 'none' : (q.l * suave(h)).toFixed(2) + ' ' + (q.l + 1); q.e.style.opacity = h <= 0 ? 0 : 1; });
         });
@@ -655,6 +666,24 @@
         linea(t);
         pon(mundo, { transform: 'translate(' + (W * (alto || W < 1000 ? 0.42 : 0.5) - c * paso).toFixed(2) + ' 0)' });
         piezas.forEach(function (q) { pintaDisco(q, q.x, q.y + 6 * Math.sin(t * 1.1 + q.j), t); });
+      };
+    }
+
+    /* ── una cifra: en grande, con un cerco de marcas que salta cuando la voz la dice ── */
+    function dato() {
+      var q = piezas[0], cx = W / 2, cy = H / 2;
+      q.lab = rotulo(host, window.csRotulo(q.p.t).replace(/ /g, '&nbsp;'), W * 0.86, H * 0.6, alto ? 230 : 250, 'c cifra ' + q.tn);
+      var g = nodo(svg, 'g', { 'class': q.tn }, 'stroke:var(--tn2);stroke-width:7;stroke-linecap:round'), marcas = [];
+      for (var i = 0; i < 48; i++) marcas.push(nodo(g, 'path'));
+      var rx = Math.min(W * 0.47, +q.lab.dataset.w * 0.5 + 60), ry = H * 0.4, caja = q.lab.querySelector('b') || q.lab;
+      var rango = document.createRange(); rango.selectNodeContents(caja); rx = Math.min(W * 0.45, rango.getBoundingClientRect().width / E / 2 + 90);
+      pinta = function (t) {
+        var o = dicho(0, t), e = acota(entra(0, t));
+        marcas.forEach(function (m, i) {
+          var a = i * Math.PI / 24 + t * 0.06, l = 1 + (0.05 + 0.05 * Math.sin(t * 2.6 + i * 0.9)) * o + 0.03;
+          pon(m, { d: 'M' + (cx + rx * Math.cos(a)).toFixed(1) + ' ' + (cy + ry * Math.sin(a)).toFixed(1) + 'L' + (cx + rx * l * Math.cos(a)).toFixed(1) + ' ' + (cy + ry * l * Math.sin(a)).toFixed(1), opacity: e * mezcla(0.22, 0.85, o) });
+        });
+        coloca(q.lab, cx, cy, 0.5, 0.5, mezcla(0.6, 1, rebota(o)), acota(o * 1.5));
       };
     }
 
@@ -701,6 +730,7 @@
     var pt = d.patron;
     if (pt === 'ruta') { ruta(); return camara(pinta); }
     if (pt === 'porciento') { porciento(); return camara(pinta); }
+    if (pt === 'dato') { dato(); return camara(pinta); }
     if (pt === 'emblema') { emblema(); return pinta; }
     var FORMAS = { balanza: balanza, bifurcacion: bifurcacion, escalera: escalera, engranajes: engranajes, cartas: cartas, trazo: trazo, panal: panal, secuencia: function () { secuencia(pt === 'cadena'); }, giro: giro };
     if (pt === 'giro') { giro(); return camara(pinta); }

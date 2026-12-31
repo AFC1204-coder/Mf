@@ -301,7 +301,7 @@ class PiezasTest(unittest.TestCase):
         self.assertEqual(estados[-1]["fig_on"], [0])  # «La respuesta rápida suele ser…»
         self.assertEqual(estados[-1]["fig_act"], 0)
         html, clase = CF._stage_frase(estados[-1], "")
-        self.assertEqual(clase, "con-comp con-esc")  # el dibujo, en grande; la frase, debajo
+        self.assertEqual(clase, "con-comp con-esc visual")  # el dibujo, en grande; debajo, solo lo que suena
         self.assertIn('<div class="esc"></div>', html)
         dibujo = CF.datos_escena("c-frase", estados[-1])
         self.assertEqual([x["t"] for x in dibujo["pieces"]], ["Respuesta rápida", "Pensar despacio"])
@@ -515,6 +515,23 @@ class PiezasTest(unittest.TestCase):
         self.assertEqual((s.view["fig"]["patron"], s.view["fig_on"]), ("giro", []))
         sino = next(b for b in s.beats if b.patch.get("fig_act") == 1)
         self.assertEqual(s.narration.split()[sino.at_word], "sino")  # se tacha en esa palabra, no antes
+
+    def test_en_una_escena_visual_solo_se_ve_la_clausula_que_suena(self):
+        s = K.escena_frase("Explicación", "explica", "", [Part("Primero viene una parte larga de la frase, y después llega la otra parte.", "leccion.cuerpo")])
+        s.view["visual"] = True
+        vistas = CF.estados(s)
+        self.assertGreater(len(vistas), 1)
+        for v in vistas:
+            a, b = CF.subtitulo(v)
+            html, clase = CF._stage_frase(v, "")
+            self.assertIn("visual", clase)
+            self.assertEqual(html.count('<span class="w'), b - a)
+        self.assertEqual("".join(" ".join(v["words"][slice(*CF.subtitulo(v))]) + " " for v in vistas).split(), s.view["words"])  # entre todas, la frase entera
+
+    def test_una_cifra_se_dibuja_con_lo_que_cuenta(self):
+        s = K.escena_frase("Matiz", "matiz", "", [Part("Hicieron falta 200 rondas para verlo con claridad.", "leccion.cuerpo")])
+        K.dibujar_lo_nombrado([s])
+        self.assertEqual((s.view["fig"]["patron"], s.view["fig"]["pieces"][0]["t"]), ("dato", "200 rondas"))
 
     def test_las_formas_se_turnan_pero_un_esquema_conserva_la_suya_en_su_seccion(self):
         def escena(seccion):

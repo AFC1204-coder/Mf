@@ -217,7 +217,7 @@ def _formulas_permitidas(pieza, book: Book) -> set[str]:
 
 
 # Claves de las vistas que no llevan contenido (estructura, estilos, rótulos fijos que se comprueban aparte).
-_CLAVES_SIN_TEXTO = {"voz", "spec", "style", "mode", "patron", "icon", "tone", "words", "pos", "order", "foto", "ruta", "cosa", "cosas", "forma"}  # «foto» se comprueba aparte
+_CLAVES_SIN_TEXTO = {"voz", "spec", "style", "mode", "patron", "icon", "tone", "words", "pos", "order", "foto", "ruta", "cosa", "cosas", "cosas_t", "forma"}  # «foto» se comprueba aparte
 _CLAVES_ROTULO = {"kicker", "brand", "lema", "cta", "recuerda_rotulo", "tag", "indice", "indice_rotulo"}
 
 
@@ -265,8 +265,8 @@ def _lint_lo_que_solo_se_ve(pieza, book: Book, src: dict[str, str]) -> list[Issu
         # Los términos de una serie («…: tarea, tiempo, técnica y equipo.») son trozos de frase: valen solo si son, tal cual,
         # los que el texto de esa misma escena enumera, y ese texto sí está comprobado palabra a palabra.
         de_serie = {r for _, r in K.enumeracion(list(view.get("words") or []))} if (view.get("fig") or {}).get("patron") == "enumera" else set()
-        if (view.get("fig") or {}).get("patron") == "porciento":  # la cifra, tal cual está en el texto de la escena
-            de_serie = {c for c in [str(view["fig"]["pieces"][0]["t"])] if K._PORCIENTO.match(c) and any(c == w.strip("¿¡«\"“(.,;:!?»”)…") for par in zip(view["words"], [*view["words"][1:], ""]) for w in (par[0], " ".join(par)))}
+        if (view.get("fig") or {}).get("patron") in ("porciento", "dato"):  # la cifra, tal cual está en el texto de la escena
+            de_serie = {c for c in [str(view["fig"]["pieces"][0]["t"])] if any(c == w.strip("¿¡«\"“(.,;:!?»”)…") for par in zip(view["words"], [*view["words"][1:], ""]) for w in (par[0], " ".join(par)))}
         if (view.get("fig") or {}).get("patron") == "vineta":  # lo que la voz nombra: palabras de esa misma escena
             de_serie = {w.strip(K._BORDES) for w in view.get("words") or []}
         if (view.get("fig") or {}).get("patron") == "giro":  # las dos partes de «no es A, sino B», tal cual en esa escena

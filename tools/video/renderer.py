@@ -785,7 +785,7 @@ def render_episode(
         elif scene.kind == "c-frase" and style.reveal_text_s:
             limpia = st.view.get("shown") == ((st.view.get("pages") or [[0]])[int(st.view.get("page") or 0)][0])  # se retira la frase anterior
             misma_pagina = bool(states_prev) and states_prev[-1].scene_index == st.scene_index and states_prev[-1].view.get("page") == st.view.get("page")
-            codigo = 4 if misma_pagina and not limpia else 5
+            codigo = 4 if misma_pagina and not limpia and not st.view.get("visual") else 5  # un subtítulo sustituye al anterior
         else:
             codigo = 0
         if es_inicio and cambia and st.scene_index > 0:

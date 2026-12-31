@@ -650,3 +650,13 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-parada { font-size: 4.4em; font-weight: 700; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 0.5em; }
 .cs-stage.con-ruta { justify-content: flex-start; }
 .con-hist .cs-ruta .cs-kicker { margin-bottom: 10px; }
+
+/* ── escena visual: el dibujo lleva la explicación, a todo el escenario, y el texto es un subtítulo ── */
+.cs-stage.con-esc.visual { --esc-alto: 590px; } .ar-9x16 .cs-stage.con-esc.visual { --esc-alto: 960px; } .ar-1x1 .cs-stage.con-esc.visual { --esc-alto: 560px; }
+.visual .cs-voz { padding-top: 20px; align-items: flex-start; }
+.ar-9x16 .visual .cs-voz { padding-top: 50px; }
+.cs-frame .visual .cs-voz .cs-kin { padding: 0; border: 0; text-align: center; font-family: 'VF Serif', serif; font-weight: 600; font-size: 50px; line-height: 1.22; text-wrap: balance; }
+.ar-9x16 .cs-frame .visual .cs-voz .cs-kin, .ar-9x16.cs-frame .visual .cs-voz .cs-kin { font-size: 54px; } .ar-1x1 .cs-frame .visual .cs-voz .cs-kin { font-size: 42px; }
+.cs-frame .visual .cs-kin.cs-sub .w:not(.num) { color: var(--cs-ink); }
+.cs-frame .visual .cs-kin .w.num { font-size: 1em; }
+.visual .cs-ruta .esc, .ar-16x9 .visual .cs-ruta .esc { height: 560px; margin-bottom: 0; } .ar-9x16 .visual .cs-ruta .esc { height: 860px; } .ar-1x1 .visual .cs-ruta .esc { height: 500px; }
