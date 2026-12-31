@@ -1,0 +1,87 @@
+{
+  "libro": "El Cisne Negro",
+  "libro_id": "0e19630b-dafc-4bdf-9df3-491848e93983",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "571b7a45-65e8-4ee4-8de9-5455a7ca3058",
+      "leccion": "El País de los Ciegos — La Episteme del Experto y sus Límites",
+      "esquema": "El experto en Extremistán",
+      "pieza": "Qué los hace expertos",
+      "icono": "lu-book-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "571b7a45-65e8-4ee4-8de9-5455a7ca3058",
+      "leccion": "El País de los Ciegos — La Episteme del Experto y sus Límites",
+      "esquema": "El experto en Extremistán",
+      "pieza": "Por qué fallan",
+      "icono": "lu-eye-off",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6bf94fd3-357a-4ed8-8d7d-1a529f258eec",
+      "leccion": "La Distribución de Cola Gruesa — Por Qué la Campana de Gauss Miente",
+      "esquema": "Por qué la campana de Gauss miente",
+      "pieza": "Distribución normal",
+      "icono": "lu-chart-column",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6bf94fd3-357a-4ed8-8d7d-1a529f258eec",
+      "leccion": "La Distribución de Cola Gruesa — Por Qué la Campana de Gauss Miente",
+      "esquema": "Por qué la campana de Gauss miente",
+      "pieza": "Cola gruesa",
+      "icono": "lu-triangle-exclamation-point",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "015b406e-6a38-4258-8f85-362c0ea62392",
+      "leccion": "El Problema de la Confirmación — Por Qué Buscamos lo que ya Creemos",
+      "esquema": "El problema de la confirmación",
+      "pieza": "Tienes una creencia",
+      "icono": "lu-lightbulb",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "015b406e-6a38-4258-8f85-362c0ea62392",
+      "leccion": "El Problema de la Confirmación — Por Qué Buscamos lo que ya Creemos",
+      "esquema": "El problema de la confirmación",
+      "pieza": "Buscas casos que la apoyan",
+      "icono": "lu-search",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "015b406e-6a38-4258-8f85-362c0ea62392",
+      "leccion": "El Problema de la Confirmación — Por Qué Buscamos lo que ya Creemos",
+      "esquema": "El problema de la confirmación",
+      "pieza": "Los casos contrarios se ignoran",
+      "icono": "lu-eye-off",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "015b406e-6a38-4258-8f85-362c0ea62392",
+      "leccion": "El Problema de la Confirmación — Por Qué Buscamos lo que ya Creemos",
+      "esquema": "El problema de la confirmación",
+      "pieza": "Ceguera ante el Cisne Negro",
+      "icono": "lu-bird",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4cf0c8eb-ab0c-4532-98b5-30137d63fa6b",
+      "leccion": "El Silencioso Reino de los Cementerios — El Sesgo de Supervivencia",
+      "esquema": "Cementerios silenciosos",
+      "pieza": "Lo que vemos",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4cf0c8eb-ab0c-4532-98b5-30137d63fa6b",
+      "leccion": "El Silencioso Reino de los Cementerios — El Sesgo de Supervivencia",
+      "esquema": "Cementerios silenciosos",
+      "pieza": "Lo que no vemos",
+      "icono": "lu-eye-off",
+      "aprobado": false
+    }
+  ]
+}

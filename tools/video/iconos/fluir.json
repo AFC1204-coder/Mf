@@ -1,0 +1,55 @@
+{
+  "libro": "Fluir",
+  "libro_id": "00000000-0000-0000-0000-000000000004",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "214fec01-5759-4384-b034-416970d48ee3",
+      "leccion": "Flujo y significado — cómo el compromiso óptimo construye una vida",
+      "esquema": "Placer y disfrute",
+      "pieza": "El placer",
+      "icono": "lu-apple",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "214fec01-5759-4384-b034-416970d48ee3",
+      "leccion": "Flujo y significado — cómo el compromiso óptimo construye una vida",
+      "esquema": "Placer y disfrute",
+      "pieza": "El disfrute",
+      "icono": "lu-sprout",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
+      "leccion": "Flujo en las relaciones — por qué la conexión profunda es estructuralmente difícil",
+      "esquema": "Flujo en las relaciones",
+      "pieza": "Relaciones cómodas",
+      "icono": "lu-house",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
+      "leccion": "Flujo en las relaciones — por qué la conexión profunda es estructuralmente difícil",
+      "esquema": "Flujo en las relaciones",
+      "pieza": "Relaciones que desafían",
+      "icono": "lu-mountain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+      "leccion": "El flujo en actividades simbólicas — cómo el pensamiento abstracto puede generar estados óptimos",
+      "esquema": "Dónde nace el flujo",
+      "pieza": "Intuición popular",
+      "icono": "lu-dumbbell",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
+      "leccion": "El flujo en actividades simbólicas — cómo el pensamiento abstracto puede generar estados óptimos",
+      "esquema": "Dónde nace el flujo",
+      "pieza": "Actividades simbólicas",
+      "icono": "lu-chess-knight",
+      "aprobado": false
+    }
+  ]
+}

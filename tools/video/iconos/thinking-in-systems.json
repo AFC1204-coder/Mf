@@ -1,0 +1,119 @@
+{
+  "libro": "Thinking in Systems",
+  "libro_id": "73e8ad44-111c-47f8-a9dc-a2c02bff6c4b",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "84e35f90-dbf2-4894-a5f7-c1836e0d330e",
+      "leccion": "Stocks y Flows: La Anatomía Básica de un Sistema",
+      "esquema": "Stocks y flows",
+      "pieza": "Stock",
+      "icono": "lu-droplet",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "84e35f90-dbf2-4894-a5f7-c1836e0d330e",
+      "leccion": "Stocks y Flows: La Anatomía Básica de un Sistema",
+      "esquema": "Stocks y flows",
+      "pieza": "Flow",
+      "icono": "lu-waves-horizontal",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "218d9ac1-efd0-4cd5-9590-f009b07399d2",
+      "leccion": "Dominancia de Bucles y Comportamiento No Lineal",
+      "esquema": "Un bucle dominante",
+      "pieza": "Un solo bucle",
+      "icono": "lu-refresh-cw",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "218d9ac1-efd0-4cd5-9590-f009b07399d2",
+      "leccion": "Dominancia de Bucles y Comportamiento No Lineal",
+      "esquema": "Un bucle dominante",
+      "pieza": "Varios bucles activos",
+      "icono": "lu-network",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4cb8bf9c-9c8d-46a9-b195-7580cce25c47",
+      "leccion": "El Problema de las Fronteras del Sistema",
+      "esquema": "Las fronteras del sistema",
+      "pieza": "Una empresa",
+      "icono": "lu-factory",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4cb8bf9c-9c8d-46a9-b195-7580cce25c47",
+      "leccion": "El Problema de las Fronteras del Sistema",
+      "esquema": "Las fronteras del sistema",
+      "pieza": "Un modelo económico",
+      "icono": "lu-chart-line",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4cb8bf9c-9c8d-46a9-b195-7580cce25c47",
+      "leccion": "El Problema de las Fronteras del Sistema",
+      "esquema": "Las fronteras del sistema",
+      "pieza": "Una política de salud pública",
+      "icono": "lu-stethoscope",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+      "leccion": "Trampas Sistémicas: Cómo los Sistemas Producen sus Propios Problemas",
+      "esquema": "Trampas sistémicas",
+      "pieza": "Una estructura de incentivos",
+      "icono": "lu-coins",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+      "leccion": "Trampas Sistémicas: Cómo los Sistemas Producen sus Propios Problemas",
+      "esquema": "Trampas sistémicas",
+      "pieza": "Los actores la siguen",
+      "icono": "lu-users",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+      "leccion": "Trampas Sistémicas: Cómo los Sistemas Producen sus Propios Problemas",
+      "esquema": "Trampas sistémicas",
+      "pieza": "Eso produce el problema",
+      "icono": "lu-repeat",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+      "leccion": "Trampas Sistémicas: Cómo los Sistemas Producen sus Propios Problemas",
+      "esquema": "Trampas sistémicas",
+      "pieza": "No es mala gestión",
+      "icono": "lu-network",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+      "leccion": "Trampas Sistémicas: Cómo los Sistemas Producen sus Propios Problemas",
+      "esquema": "La deriva hacia bajo rendimiento",
+      "pieza": "Más desempeño",
+      "icono": "lu-gauge",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+      "leccion": "Trampas Sistémicas: Cómo los Sistemas Producen sus Propios Problemas",
+      "esquema": "La deriva hacia bajo rendimiento",
+      "pieza": "Más estándar de desempeño",
+      "icono": "lu-ruler",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5e7662c2-524a-4494-9632-d51d0b388e0f",
+      "leccion": "Trampas Sistémicas: Cómo los Sistemas Producen sus Propios Problemas",
+      "esquema": "La deriva hacia bajo rendimiento",
+      "pieza": "Más presión para mejorar",
+      "icono": "lu-weight",
+      "aprobado": false
+    }
+  ]
+}

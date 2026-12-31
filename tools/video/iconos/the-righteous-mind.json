@@ -1,0 +1,103 @@
+{
+  "libro": "The Righteous Mind",
+  "libro_id": "1d465b0d-5d5c-4cd8-a255-a8fc9d4b3852",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "1beb2445-7131-4070-ad83-d80178882f6f",
+      "leccion": "Los Seis Fundamentos Morales: La Gramática Universal de la Moralidad",
+      "esquema": "Los seis fundamentos morales",
+      "pieza": "Cuidado/Daño",
+      "icono": "lu-heart",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1beb2445-7131-4070-ad83-d80178882f6f",
+      "leccion": "Los Seis Fundamentos Morales: La Gramática Universal de la Moralidad",
+      "esquema": "Los seis fundamentos morales",
+      "pieza": "Justicia/Trampa",
+      "icono": "lu-scale",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1beb2445-7131-4070-ad83-d80178882f6f",
+      "leccion": "Los Seis Fundamentos Morales: La Gramática Universal de la Moralidad",
+      "esquema": "Los seis fundamentos morales",
+      "pieza": "Lealtad/Traición",
+      "icono": "lu-handshake",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1beb2445-7131-4070-ad83-d80178882f6f",
+      "leccion": "Los Seis Fundamentos Morales: La Gramática Universal de la Moralidad",
+      "esquema": "Los seis fundamentos morales",
+      "pieza": "Autoridad/Subversión",
+      "icono": "lu-crown",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1beb2445-7131-4070-ad83-d80178882f6f",
+      "leccion": "Los Seis Fundamentos Morales: La Gramática Universal de la Moralidad",
+      "esquema": "Los seis fundamentos morales",
+      "pieza": "Santidad/Degradación",
+      "icono": "lu-droplet",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1beb2445-7131-4070-ad83-d80178882f6f",
+      "leccion": "Los Seis Fundamentos Morales: La Gramática Universal de la Moralidad",
+      "esquema": "Los seis fundamentos morales",
+      "pieza": "Libertad/Opresión",
+      "icono": "lu-lock-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3e6f152a-2294-415b-9517-35dfdf526339",
+      "leccion": "El Razonamiento Motivado: Cómo la Mente Protege sus Conclusiones",
+      "esquema": "Razonamiento motivado",
+      "pieza": "Tienes una conclusión preferida",
+      "icono": "lu-anchor",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3e6f152a-2294-415b-9517-35dfdf526339",
+      "leccion": "El Razonamiento Motivado: Cómo la Mente Protege sus Conclusiones",
+      "esquema": "Razonamiento motivado",
+      "pieza": "Buscas razones que la apoyen",
+      "icono": "lu-search",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3e6f152a-2294-415b-9517-35dfdf526339",
+      "leccion": "El Razonamiento Motivado: Cómo la Mente Protege sus Conclusiones",
+      "esquema": "Razonamiento motivado",
+      "pieza": "Las encuentras",
+      "icono": "lu-circle-check",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3e6f152a-2294-415b-9517-35dfdf526339",
+      "leccion": "El Razonamiento Motivado: Cómo la Mente Protege sus Conclusiones",
+      "esquema": "Razonamiento motivado",
+      "pieza": "Tu conclusión sale intacta",
+      "icono": "lu-shield",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4a0a942a-18bc-48a2-94bc-2b71f5771835",
+      "leccion": "La Religión como Tecnología Social: El Darwinismo Cultural de la Moral",
+      "esquema": "La religión como tecnología social",
+      "pieza": "La religión",
+      "icono": "lu-church",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4a0a942a-18bc-48a2-94bc-2b71f5771835",
+      "leccion": "La Religión como Tecnología Social: El Darwinismo Cultural de la Moral",
+      "esquema": "La religión como tecnología social",
+      "pieza": "Los sistemas morales seculares",
+      "icono": "lu-scale",
+      "aprobado": false
+    }
+  ]
+}

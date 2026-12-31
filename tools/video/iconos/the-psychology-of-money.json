@@ -1,0 +1,55 @@
+{
+  "libro": "The Psychology of Money",
+  "libro_id": "82186521-a028-45ec-9f36-48c4b506a8f8",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "3b6f775d-b7e2-47f7-a06c-83e771503067",
+      "leccion": "Suerte, riesgo y la ilusión de control",
+      "esquema": "Habilidad y suerte en Gates",
+      "pieza": "Habilidad",
+      "icono": "lu-dumbbell",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3b6f775d-b7e2-47f7-a06c-83e771503067",
+      "leccion": "Suerte, riesgo y la ilusión de control",
+      "esquema": "Habilidad y suerte en Gates",
+      "pieza": "Suerte",
+      "icono": "lu-dices",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+      "leccion": "La libertad como el mayor dividendo del dinero",
+      "esquema": "El mayor retorno del dinero",
+      "pieza": "No es",
+      "icono": "lu-shopping-cart",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
+      "leccion": "La libertad como el mayor dividendo del dinero",
+      "esquema": "El mayor retorno del dinero",
+      "pieza": "Sí es",
+      "icono": "lu-sailboat",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4fc01613-6e70-42a4-b10e-d90ff8b21ebf",
+      "leccion": "Ahorro sin motivo específico",
+      "esquema": "Ahorrar con y sin destino",
+      "pieza": "Con objetivo definido",
+      "icono": "lu-target",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4fc01613-6e70-42a4-b10e-d90ff8b21ebf",
+      "leccion": "Ahorro sin motivo específico",
+      "esquema": "Ahorrar con y sin destino",
+      "pieza": "Sin motivo específico",
+      "icono": "lu-umbrella",
+      "aprobado": false
+    }
+  ]
+}

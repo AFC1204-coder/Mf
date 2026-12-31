@@ -1,0 +1,111 @@
+{
+  "libro": "Extreme Ownership",
+  "libro_id": "d51be8fe-5f09-4d13-8606-80a2c46dc0f0",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "47a6ccae-9d69-4e72-93de-077681fae1b8",
+      "leccion": "Extreme Ownership: El Líder Es Responsable de Todo",
+      "esquema": "Extreme Ownership",
+      "pieza": "El principio",
+      "icono": "lu-user-check",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "47a6ccae-9d69-4e72-93de-077681fae1b8",
+      "leccion": "Extreme Ownership: El Líder Es Responsable de Todo",
+      "esquema": "Extreme Ownership",
+      "pieza": "No solo de lo que controla",
+      "icono": "lu-globe",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "47a6ccae-9d69-4e72-93de-077681fae1b8",
+      "leccion": "Extreme Ownership: El Líder Es Responsable de Todo",
+      "esquema": "Extreme Ownership",
+      "pieza": "Ramadi",
+      "icono": "lu-crosshair",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "47a6ccae-9d69-4e72-93de-077681fae1b8",
+      "leccion": "Extreme Ownership: El Líder Es Responsable de Todo",
+      "esquema": "Extreme Ownership",
+      "pieza": "Asumir la responsabilidad",
+      "icono": "lu-hand",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "671ee9a7-b1c9-4f73-a6b6-9570c2c220e9",
+      "leccion": "El Ego Es el Enemigo: Cómo la Identidad Sabotea la Ejecución",
+      "esquema": "El ego como enemigo operativo",
+      "pieza": "Tener razón",
+      "icono": "lu-circle-check",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "671ee9a7-b1c9-4f73-a6b6-9570c2c220e9",
+      "leccion": "El Ego Es el Enemigo: Cómo la Identidad Sabotea la Ejecución",
+      "esquema": "El ego como enemigo operativo",
+      "pieza": "Proteger la reputación",
+      "icono": "lu-award",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "671ee9a7-b1c9-4f73-a6b6-9570c2c220e9",
+      "leccion": "El Ego Es el Enemigo: Cómo la Identidad Sabotea la Ejecución",
+      "esquema": "El ego como enemigo operativo",
+      "pieza": "No admitir errores",
+      "icono": "lu-eye-off",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "20b89873-2fe7-40a3-903c-b05762395273",
+      "leccion": "Priorizar y Ejecutar: El Algoritmo del Caos",
+      "esquema": "Priorizar y ejecutar",
+      "pieza": "Todo estalla a la vez",
+      "icono": "lu-bomb",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "20b89873-2fe7-40a3-903c-b05762395273",
+      "leccion": "Priorizar y Ejecutar: El Algoritmo del Caos",
+      "esquema": "Priorizar y ejecutar",
+      "pieza": "El error común",
+      "icono": "lu-layers",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "20b89873-2fe7-40a3-903c-b05762395273",
+      "leccion": "Priorizar y Ejecutar: El Algoritmo del Caos",
+      "esquema": "Priorizar y ejecutar",
+      "pieza": "Priorizar",
+      "icono": "lu-list-ordered",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "20b89873-2fe7-40a3-903c-b05762395273",
+      "leccion": "Priorizar y Ejecutar: El Algoritmo del Caos",
+      "esquema": "Priorizar y ejecutar",
+      "pieza": "Ejecutar",
+      "icono": "lu-target",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "76b78b13-54e8-48f1-9d9a-668edb793817",
+      "leccion": "Liderar Hacia Arriba y Hacia los Lados",
+      "esquema": "Liderar hacia abajo y hacia arriba",
+      "pieza": "Hacia abajo",
+      "icono": "lu-users",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "76b78b13-54e8-48f1-9d9a-668edb793817",
+      "leccion": "Liderar Hacia Arriba y Hacia los Lados",
+      "esquema": "Liderar hacia abajo y hacia arriba",
+      "pieza": "Hacia arriba",
+      "icono": "lu-building",
+      "aprobado": false
+    }
+  ]
+}

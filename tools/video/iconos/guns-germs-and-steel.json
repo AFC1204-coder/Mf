@@ -1,0 +1,63 @@
+{
+  "libro": "Guns, Germs, and Steel",
+  "libro_id": "29bc9012-0618-43ff-95b8-8f29b1fb5400",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "5b3a34bd-ddf1-49c6-822d-7fba4077cf89",
+      "leccion": "La pregunta de Yali y la cadena de causas",
+      "esquema": "Causas inmediatas y causa última",
+      "pieza": "Resultado: Eurasia conquista",
+      "icono": "lu-crown",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5b3a34bd-ddf1-49c6-822d-7fba4077cf89",
+      "leccion": "La pregunta de Yali y la cadena de causas",
+      "esquema": "Causas inmediatas y causa última",
+      "pieza": "Causas inmediatas",
+      "icono": "lu-sword",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5b3a34bd-ddf1-49c6-822d-7fba4077cf89",
+      "leccion": "La pregunta de Yali y la cadena de causas",
+      "esquema": "Causas inmediatas y causa última",
+      "pieza": "Causa última: el entorno",
+      "icono": "lu-wheat",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "571973fd-dd70-4870-a9c3-01c5fe58a0aa",
+      "leccion": "Por qué la agricultura empezó donde empezó",
+      "esquema": "Por qué la agricultura empezó donde empezó",
+      "pieza": "Creciente Fértil",
+      "icono": "lu-wheat",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "571973fd-dd70-4870-a9c3-01c5fe58a0aa",
+      "leccion": "Por qué la agricultura empezó donde empezó",
+      "esquema": "Por qué la agricultura empezó donde empezó",
+      "pieza": "Otras regiones",
+      "icono": "lu-hourglass",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "23fb3e3f-481f-47e2-9d41-739fdfe4e82c",
+      "leccion": "El eje de los continentes",
+      "esquema": "El eje de los continentes",
+      "pieza": "Eje este-oeste (Eurasia)",
+      "icono": "lu-sun",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "23fb3e3f-481f-47e2-9d41-739fdfe4e82c",
+      "leccion": "El eje de los continentes",
+      "esquema": "El eje de los continentes",
+      "pieza": "Eje norte-sur (América/África)",
+      "icono": "lu-thermometer",
+      "aprobado": false
+    }
+  ]
+}

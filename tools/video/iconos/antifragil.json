@@ -1,0 +1,71 @@
+{
+  "libro": "Antifragil",
+  "libro_id": "57bf6cad-71d6-426e-98c3-4b453ac53b76",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "1a21d94c-bd12-4a65-9177-0a47b9238b7d",
+      "leccion": "La Tríada: Frágil, Robusto, Antifrágil",
+      "esquema": "Lo frágil frente al desorden",
+      "pieza": "Lo frágil",
+      "icono": "lu-package",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1a21d94c-bd12-4a65-9177-0a47b9238b7d",
+      "leccion": "La Tríada: Frágil, Robusto, Antifrágil",
+      "esquema": "Lo frágil frente al desorden",
+      "pieza": "Lo que necesita",
+      "icono": "lu-anchor",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "93d08a22-6c27-4165-8d09-8ca0e8505c27",
+      "leccion": "Orden vs. Desorden: La Tesis Central",
+      "esquema": "Orden frente a desorden",
+      "pieza": "Lo que busca nuestra mente",
+      "icono": "lu-list-ordered",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "93d08a22-6c27-4165-8d09-8ca0e8505c27",
+      "leccion": "Orden vs. Desorden: La Tesis Central",
+      "esquema": "Orden frente a desorden",
+      "pieza": "Cómo funciona la realidad",
+      "icono": "lu-waves-horizontal",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8c22850b-77a2-46ae-b2a1-dcc5e08bad86",
+      "leccion": "Sistemas Vivos vs. Sistemas Mecánicos",
+      "esquema": "Mecánico frente a vivo",
+      "pieza": "Sistema mecánico",
+      "icono": "lu-settings",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8c22850b-77a2-46ae-b2a1-dcc5e08bad86",
+      "leccion": "Sistemas Vivos vs. Sistemas Mecánicos",
+      "esquema": "Mecánico frente a vivo",
+      "pieza": "Sistema vivo",
+      "icono": "lu-leaf",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "58b8c949-5984-4edc-9839-3aef0eb0f4c4",
+      "leccion": "Skin in the Game: La Ética de la Exposición",
+      "esquema": "Skin in the game",
+      "pieza": "Con exposición",
+      "icono": "lu-weight",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "58b8c949-5984-4edc-9839-3aef0eb0f4c4",
+      "leccion": "Skin in the Game: La Ética de la Exposición",
+      "esquema": "Skin in the game",
+      "pieza": "Sin exposición",
+      "icono": "lu-umbrella",
+      "aprobado": false
+    }
+  ]
+}

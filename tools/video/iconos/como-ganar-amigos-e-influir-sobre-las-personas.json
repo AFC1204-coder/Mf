@@ -1,0 +1,87 @@
+{
+  "libro": "Cómo Ganar Amigos e Influir sobre las Personas",
+  "libro_id": "6810f80a-8dba-4714-98ed-33e5988f9875",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
+      "leccion": "Cómo manejar el desacuerdo — ganar discusiones perdiendo y perder discusiones ganando",
+      "esquema": "Por qué no se puede ganar una discusión",
+      "pieza": "Ganar humilla",
+      "icono": "lu-heart-crack",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
+      "leccion": "Cómo manejar el desacuerdo — ganar discusiones perdiendo y perder discusiones ganando",
+      "esquema": "Por qué no se puede ganar una discusión",
+      "pieza": "La confrontación activa defensas",
+      "icono": "lu-shield",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
+      "leccion": "Cómo manejar el desacuerdo — ganar discusiones perdiendo y perder discusiones ganando",
+      "esquema": "Por qué no se puede ganar una discusión",
+      "pieza": "En modo debate no busca la verdad",
+      "icono": "lu-swords",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
+      "leccion": "Cómo manejar el desacuerdo — ganar discusiones perdiendo y perder discusiones ganando",
+      "esquema": "Por qué no se puede ganar una discusión",
+      "pieza": "Cada argumento es munición",
+      "icono": "lu-crosshair",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "27b4d270-b424-4148-b082-3db48567492f",
+      "leccion": "Hacer que el otro diga sí — la inercia del acuerdo",
+      "esquema": "La inercia del acuerdo",
+      "pieza": "Impulso de coherencia",
+      "icono": "lu-link",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "27b4d270-b424-4148-b082-3db48567492f",
+      "leccion": "Hacer que el otro diga sí — la inercia del acuerdo",
+      "esquema": "La inercia del acuerdo",
+      "pieza": "Dice sí a lo menor",
+      "icono": "lu-circle-check",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "27b4d270-b424-4148-b082-3db48567492f",
+      "leccion": "Hacer que el otro diga sí — la inercia del acuerdo",
+      "esquema": "La inercia del acuerdo",
+      "pieza": "Su estado mental se orienta",
+      "icono": "lu-compass",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "27b4d270-b424-4148-b082-3db48567492f",
+      "leccion": "Hacer que el otro diga sí — la inercia del acuerdo",
+      "esquema": "La inercia del acuerdo",
+      "pieza": "Es más fácil que siga diciendo sí",
+      "icono": "lu-thumbs-up",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5bb6eeb0-7328-4418-b61f-e0e8cae0f220",
+      "leccion": "Cómo cambiar a las personas sin generar resentimiento — el elogio como punto de entrada",
+      "esquema": "Por qué el elogio abre la puerta",
+      "pieza": "Se siente valorado",
+      "icono": "lu-thumbs-up",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5bb6eeb0-7328-4418-b61f-e0e8cae0f220",
+      "leccion": "Cómo cambiar a las personas sin generar resentimiento — el elogio como punto de entrada",
+      "esquema": "Por qué el elogio abre la puerta",
+      "pieza": "Se siente criticado",
+      "icono": "lu-shield",
+      "aprobado": false
+    }
+  ]
+}

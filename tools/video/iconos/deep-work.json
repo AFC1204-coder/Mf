@@ -1,0 +1,55 @@
+{
+  "libro": "Deep Work",
+  "libro_id": "e70d331b-ca75-4e4b-8f6b-2c7d27d435fc",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "70a2dbfc-a0aa-4688-90d3-cd0e1387c761",
+      "leccion": "Deep work vs. shallow work: la distinción que lo cambia todo",
+      "esquema": "Deep work frente a shallow work",
+      "pieza": "Deep work",
+      "icono": "lu-brain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "70a2dbfc-a0aa-4688-90d3-cd0e1387c761",
+      "leccion": "Deep work vs. shallow work: la distinción que lo cambia todo",
+      "esquema": "Deep work frente a shallow work",
+      "pieza": "Shallow work",
+      "icono": "lu-mail",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0bb98e4e-553e-489d-a19e-7293b6d8bed7",
+      "leccion": "Por qué el deep work es raro: la cultura de la conectividad y el principio de la menor resistencia",
+      "esquema": "Por qué es raro el deep work",
+      "pieza": "No es porque",
+      "icono": "lu-circle-x",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0bb98e4e-553e-489d-a19e-7293b6d8bed7",
+      "leccion": "Por qué el deep work es raro: la cultura de la conectividad y el principio de la menor resistencia",
+      "esquema": "Por qué es raro el deep work",
+      "pieza": "Es porque",
+      "icono": "lu-building",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
+      "leccion": "La hipótesis del deep work: valor económico y significado psicológico",
+      "esquema": "Dos capacidades premiadas",
+      "pieza": "Dominar herramientas",
+      "icono": "lu-wrench",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
+      "leccion": "La hipótesis del deep work: valor económico y significado psicológico",
+      "esquema": "Dos capacidades premiadas",
+      "pieza": "Producir trabajo de élite",
+      "icono": "lu-award",
+      "aprobado": false
+    }
+  ]
+}

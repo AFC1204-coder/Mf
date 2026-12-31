@@ -1,0 +1,119 @@
+{
+  "libro": "Thinking, Fast and Slow",
+  "libro_id": "d9dc77a0-4aae-438a-9300-9e691ad9d38b",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
+      "leccion": "Heurísticas y Sesgos: Los Atajos que Producen Errores Sistemáticos",
+      "esquema": "Heurísticas y sesgos",
+      "pieza": "Pregunta de partida",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
+      "leccion": "Heurísticas y Sesgos: Los Atajos que Producen Errores Sistemáticos",
+      "esquema": "Heurísticas y sesgos",
+      "pieza": "De los principios estadísticos correctos",
+      "icono": "lu-chart-line",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
+      "leccion": "Heurísticas y Sesgos: Los Atajos que Producen Errores Sistemáticos",
+      "esquema": "Heurísticas y sesgos",
+      "pieza": "Heurísticas",
+      "icono": "lu-zap",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
+      "leccion": "Heurísticas y Sesgos: Los Atajos que Producen Errores Sistemáticos",
+      "esquema": "Heurísticas y sesgos",
+      "pieza": "Sesgos",
+      "icono": "lu-triangle-exclamation-point",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
+      "leccion": "El Efecto de Anclaje y la Facilidad Cognitiva",
+      "esquema": "Anclaje y facilidad cognitiva",
+      "pieza": "Efecto de anclaje",
+      "icono": "lu-anchor",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
+      "leccion": "El Efecto de Anclaje y la Facilidad Cognitiva",
+      "esquema": "Anclaje y facilidad cognitiva",
+      "pieza": "Facilidad cognitiva",
+      "icono": "lu-feather",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+      "leccion": "Coherencia Asociativa y la Mente como Máquina de Narrar",
+      "esquema": "La coherencia asociativa",
+      "pieza": "Llega información disponible",
+      "icono": "lu-puzzle",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+      "leccion": "Coherencia Asociativa y la Mente como Máquina de Narrar",
+      "esquema": "La coherencia asociativa",
+      "pieza": "El Sistema 1 la conecta",
+      "icono": "lu-link",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+      "leccion": "Coherencia Asociativa y la Mente como Máquina de Narrar",
+      "esquema": "La coherencia asociativa",
+      "pieza": "Añade lo que falta",
+      "icono": "lu-wand-sparkles",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
+      "leccion": "Coherencia Asociativa y la Mente como Máquina de Narrar",
+      "esquema": "La coherencia asociativa",
+      "pieza": "Una historia que parece sólida",
+      "icono": "lu-book-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+      "leccion": "Depleción del Ego y los Límites del Sistema 2",
+      "esquema": "Depleción del ego",
+      "pieza": "Usas el Sistema 2 de forma sostenida",
+      "icono": "lu-brain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+      "leccion": "Depleción del Ego y los Límites del Sistema 2",
+      "esquema": "Depleción del ego",
+      "pieza": "Se agota un recurso cognitivo",
+      "icono": "lu-battery-low",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+      "leccion": "Depleción del Ego y los Límites del Sistema 2",
+      "esquema": "Depleción del ego",
+      "pieza": "Baja el rendimiento",
+      "icono": "lu-trending-down",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
+      "leccion": "Depleción del Ego y los Límites del Sistema 2",
+      "esquema": "Depleción del ego",
+      "pieza": "Gestionar la energía cognitiva",
+      "icono": "lu-battery-full",
+      "aprobado": false
+    }
+  ]
+}

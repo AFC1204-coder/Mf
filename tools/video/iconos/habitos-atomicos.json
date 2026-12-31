@@ -186,6 +186,22 @@
       "pieza": "Marco integrado",
       "icono": "lu-workflow",
       "aprobado": true
+    },
+    {
+      "leccion_id": "149ffd37-1493-4b73-82af-5eec8cfdcfef",
+      "leccion": "El Poder del 1%: Mejora Marginal Compuesta y la Trampa de las Metas",
+      "esquema": "La dicotomía sistema/meta",
+      "pieza": "Las metas",
+      "icono": "lu-goal",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "149ffd37-1493-4b73-82af-5eec8cfdcfef",
+      "leccion": "El Poder del 1%: Mejora Marginal Compuesta y la Trampa de las Metas",
+      "esquema": "La dicotomía sistema/meta",
+      "pieza": "Los sistemas",
+      "icono": "lu-workflow",
+      "aprobado": false
     }
   ]
 }

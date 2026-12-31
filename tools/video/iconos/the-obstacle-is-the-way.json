@@ -1,0 +1,63 @@
+{
+  "libro": "The Obstacle Is the Way",
+  "libro_id": "0cf5fc3a-a212-4f96-8e86-261ff5af587c",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "7a822b7f-56ad-4b39-8c6b-00ca6d17e5fb",
+      "leccion": "«El obstáculo es el camino»: de un pasaje de Marco Aurelio a un eslogan",
+      "esquema": "Un eslogan y su pasaje",
+      "pieza": "Eslogan mal leído",
+      "icono": "lu-quote",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7a822b7f-56ad-4b39-8c6b-00ca6d17e5fb",
+      "leccion": "«El obstáculo es el camino»: de un pasaje de Marco Aurelio a un eslogan",
+      "esquema": "Un eslogan y su pasaje",
+      "pieza": "Pasaje de Marco Aurelio",
+      "icono": "lu-scroll",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d3765c42-9fff-4eb3-8414-0a9847d17c2f",
+      "leccion": "Percepción: separar el hecho de la historia que le añadimos",
+      "esquema": "Hecho e historia añadida",
+      "pieza": "El hecho",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d3765c42-9fff-4eb3-8414-0a9847d17c2f",
+      "leccion": "Percepción: separar el hecho de la historia que le añadimos",
+      "esquema": "Hecho e historia añadida",
+      "pieza": "La historia",
+      "icono": "lu-speech",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "fae9499d-f388-427e-849e-1910f0c20c91",
+      "leccion": "Acción: moverse, persistir y corregir sobre la marcha",
+      "esquema": "Moverse, observar y corregir",
+      "pieza": "Paso pequeño",
+      "icono": "lu-footprints",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "fae9499d-f388-427e-849e-1910f0c20c91",
+      "leccion": "Acción: moverse, persistir y corregir sobre la marcha",
+      "esquema": "Moverse, observar y corregir",
+      "pieza": "Observar qué ocurre",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "fae9499d-f388-427e-849e-1910f0c20c91",
+      "leccion": "Acción: moverse, persistir y corregir sobre la marcha",
+      "esquema": "Moverse, observar y corregir",
+      "pieza": "Corregir",
+      "icono": "lu-sliders-horizontal",
+      "aprobado": false
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "libro": "The Intelligent Investor",
+  "libro_id": "f8f5f5b0-0b79-4df2-a43b-eacf3539c5bd",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "1a294c91-0572-4645-ab87-70ad0eff63f4",
+      "leccion": "Inversión frente a especulación",
+      "esquema": "Inversión frente a especulación",
+      "pieza": "Inversión",
+      "icono": "lu-calculator",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1a294c91-0572-4645-ab87-70ad0eff63f4",
+      "leccion": "Inversión frente a especulación",
+      "esquema": "Inversión frente a especulación",
+      "pieza": "Especulación",
+      "icono": "lu-trending-up",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2baade3f-7ba6-4a63-b0d0-8d7f785254e3",
+      "leccion": "El Sr. Mercado: tu socio maníaco-depresivo",
+      "esquema": "El Sr. Mercado de Graham",
+      "pieza": "Socio inestable",
+      "icono": "lu-activity",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2baade3f-7ba6-4a63-b0d0-8d7f785254e3",
+      "leccion": "El Sr. Mercado: tu socio maníaco-depresivo",
+      "esquema": "El Sr. Mercado de Graham",
+      "pieza": "Ánimo cambiante",
+      "icono": "lu-cloud-rain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2baade3f-7ba6-4a63-b0d0-8d7f785254e3",
+      "leccion": "El Sr. Mercado: tu socio maníaco-depresivo",
+      "esquema": "El Sr. Mercado de Graham",
+      "pieza": "Sin obligación",
+      "icono": "lu-door-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2baade3f-7ba6-4a63-b0d0-8d7f785254e3",
+      "leccion": "El Sr. Mercado: tu socio maníaco-depresivo",
+      "esquema": "El Sr. Mercado de Graham",
+      "pieza": "Valor y precio",
+      "icono": "lu-scale",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2baade3f-7ba6-4a63-b0d0-8d7f785254e3",
+      "leccion": "El Sr. Mercado: tu socio maníaco-depresivo",
+      "esquema": "El Sr. Mercado de Graham",
+      "pieza": "Condición previa",
+      "icono": "lu-calculator",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2baade3f-7ba6-4a63-b0d0-8d7f785254e3",
+      "leccion": "El Sr. Mercado: tu socio maníaco-depresivo",
+      "esquema": "El Sr. Mercado de Graham",
+      "pieza": "El peligro",
+      "icono": "lu-triangle-exclamation-point",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8a003e30-644f-4b8f-af19-952662f82fd7",
+      "leccion": "Margen de seguridad: la idea central",
+      "esquema": "Margen de seguridad",
+      "pieza": "Qué es",
+      "icono": "lu-ruler",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8a003e30-644f-4b8f-af19-952662f82fd7",
+      "leccion": "Margen de seguridad: la idea central",
+      "esquema": "Margen de seguridad",
+      "pieza": "Para qué sirve",
+      "icono": "lu-shield",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8a003e30-644f-4b8f-af19-952662f82fd7",
+      "leccion": "Margen de seguridad: la idea central",
+      "esquema": "Margen de seguridad",
+      "pieza": "Como un puente",
+      "icono": "lu-weight",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8a003e30-644f-4b8f-af19-952662f82fd7",
+      "leccion": "Margen de seguridad: la idea central",
+      "esquema": "Margen de seguridad",
+      "pieza": "De dónde viene",
+      "icono": "lu-receipt",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8a003e30-644f-4b8f-af19-952662f82fd7",
+      "leccion": "Margen de seguridad: la idea central",
+      "esquema": "Margen de seguridad",
+      "pieza": "Protege de uno mismo",
+      "icono": "lu-hourglass",
+      "aprobado": false
+    }
+  ]
+}

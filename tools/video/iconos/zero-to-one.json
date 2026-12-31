@@ -1,0 +1,55 @@
+{
+  "libro": "Zero to One",
+  "libro_id": "4b78db1b-960d-490d-8203-7df402d3e013",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "d21fb34f-3d92-4925-869d-3d2c8fb5d837",
+      "leccion": "De cero a uno y de uno a n: dos formas de progreso",
+      "esquema": "Dos formas de progreso según Thiel",
+      "pieza": "De uno a n",
+      "icono": "lu-square-stack",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d21fb34f-3d92-4925-869d-3d2c8fb5d837",
+      "leccion": "De cero a uno y de uno a n: dos formas de progreso",
+      "esquema": "Dos formas de progreso según Thiel",
+      "pieza": "De cero a uno",
+      "icono": "lu-rocket",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "124d8f3f-4a4d-475f-8ae5-1b6e72b4adab",
+      "leccion": "Las lecciones de la burbuja puntocom y por qué Thiel las invierte",
+      "esquema": "Las lecciones de la burbuja y sus contrarias",
+      "pieza": "Lecciones aprendidas",
+      "icono": "lu-clipboard-list",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "124d8f3f-4a4d-475f-8ae5-1b6e72b4adab",
+      "leccion": "Las lecciones de la burbuja puntocom y por qué Thiel las invierte",
+      "esquema": "Las lecciones de la burbuja y sus contrarias",
+      "pieza": "Las contrarias de Thiel",
+      "icono": "lu-split",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "cce58ebb-87a4-4a6c-895e-4862521a2e15",
+      "leccion": "La ley de potencias: pocos resultados lo deciden casi todo",
+      "esquema": "Campana frente a ley de potencias",
+      "pieza": "Reparto en campana",
+      "icono": "lu-chart-column",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "cce58ebb-87a4-4a6c-895e-4862521a2e15",
+      "leccion": "La ley de potencias: pocos resultados lo deciden casi todo",
+      "esquema": "Campana frente a ley de potencias",
+      "pieza": "Ley de potencias",
+      "icono": "lu-trending-up",
+      "aprobado": false
+    }
+  ]
+}

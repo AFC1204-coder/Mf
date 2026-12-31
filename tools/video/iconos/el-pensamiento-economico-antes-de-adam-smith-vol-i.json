@@ -1,0 +1,55 @@
+{
+  "libro": "El Pensamiento Económico Antes de Adam Smith (Vol. I)",
+  "libro_id": "81a6bd2f-bcb2-4736-b74f-bbb4826134ba",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "57664c71-2601-4812-823e-78ed7b5df506",
+      "leccion": "Los griegos: Aristóteles, la ley natural y los primeros análisis económicos",
+      "esquema": "Aristóteles frente a Platón",
+      "pieza": "Aristóteles",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "57664c71-2601-4812-823e-78ed7b5df506",
+      "leccion": "Los griegos: Aristóteles, la ley natural y los primeros análisis económicos",
+      "esquema": "Aristóteles frente a Platón",
+      "pieza": "Platón",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "487a85b8-6960-412b-8c10-6f0555306e8d",
+      "leccion": "Los escolásticos medievales: proto-austriacos con teoría subjetiva del valor",
+      "esquema": "Los escolásticos según Rothbard",
+      "pieza": "Caricatura",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "487a85b8-6960-412b-8c10-6f0555306e8d",
+      "leccion": "Los escolásticos medievales: proto-austriacos con teoría subjetiva del valor",
+      "esquema": "Los escolásticos según Rothbard",
+      "pieza": "Rothbard",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "586a7267-6f93-4728-aaae-747382dd158b",
+      "leccion": "La Ilustración escocesa: Hume, Ferguson y los precursores directos",
+      "esquema": "Más valiosos que Smith",
+      "pieza": "Adam Smith",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "586a7267-6f93-4728-aaae-747382dd158b",
+      "leccion": "La Ilustración escocesa: Hume, Ferguson y los precursores directos",
+      "esquema": "Más valiosos que Smith",
+      "pieza": "Hume y Ferguson",
+      "icono": "",
+      "aprobado": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "libro": "The Lean Startup",
+  "libro_id": "fd383d67-3f12-41f2-8e17-f92d8d2954dd",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "244edcc3-6784-4882-8583-9c06e103ba14",
+      "leccion": "Construir, medir, aprender: el bucle que sustituye al plan",
+      "esquema": "Construir, medir, aprender",
+      "pieza": "Construir",
+      "icono": "lu-hammer",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "244edcc3-6784-4882-8583-9c06e103ba14",
+      "leccion": "Construir, medir, aprender: el bucle que sustituye al plan",
+      "esquema": "Construir, medir, aprender",
+      "pieza": "Medir",
+      "icono": "lu-chart-column",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "244edcc3-6784-4882-8583-9c06e103ba14",
+      "leccion": "Construir, medir, aprender: el bucle que sustituye al plan",
+      "esquema": "Construir, medir, aprender",
+      "pieza": "Aprender",
+      "icono": "lu-graduation-cap",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c495820a-9458-42be-8b27-287587027075",
+      "leccion": "El producto mínimo viable: la versión que cierra el ciclo con menos esfuerzo",
+      "esquema": "El MVP es un experimento, no un recorte",
+      "pieza": "No se define por",
+      "icono": "lu-ban",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c495820a-9458-42be-8b27-287587027075",
+      "leccion": "El producto mínimo viable: la versión que cierra el ciclo con menos esfuerzo",
+      "esquema": "El MVP es un experimento, no un recorte",
+      "pieza": "Se define por su propósito",
+      "icono": "lu-target",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "baa6aa3c-0d99-4784-8ba0-b9064b428018",
+      "leccion": "Pivotar o perseverar: cambiar la estrategia sin cambiar la visión",
+      "esquema": "Pivotar: cambiar la estrategia, no la visión",
+      "pieza": "Visión: el destino",
+      "icono": "lu-map-pin",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "baa6aa3c-0d99-4784-8ba0-b9064b428018",
+      "leccion": "Pivotar o perseverar: cambiar la estrategia sin cambiar la visión",
+      "esquema": "Pivotar: cambiar la estrategia, no la visión",
+      "pieza": "Estrategia: camino provisional",
+      "icono": "lu-route",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "baa6aa3c-0d99-4784-8ba0-b9064b428018",
+      "leccion": "Pivotar o perseverar: cambiar la estrategia sin cambiar la visión",
+      "esquema": "Pivotar: cambiar la estrategia, no la visión",
+      "pieza": "Métricas accionables",
+      "icono": "lu-chart-line",
+      "aprobado": false
+    }
+  ]
+}

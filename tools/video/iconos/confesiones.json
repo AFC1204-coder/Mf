@@ -1,0 +1,103 @@
+{
+  "libro": "Confesiones",
+  "libro_id": "e37164c2-6b40-4e6d-a656-e11a1fc4d7f3",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+      "leccion": "El tiempo como distensión del alma — qué es el tiempo si nadie me lo pregunta",
+      "esquema": "El tiempo según Agustín",
+      "pieza": "La pregunta parece simple",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+      "leccion": "El tiempo como distensión del alma — qué es el tiempo si nadie me lo pregunta",
+      "esquema": "El tiempo según Agustín",
+      "pieza": "Si nadie me lo pregunta, lo sé",
+      "icono": "lu-speech",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+      "leccion": "El tiempo como distensión del alma — qué es el tiempo si nadie me lo pregunta",
+      "esquema": "El tiempo según Agustín",
+      "pieza": "Distensión del alma",
+      "icono": "lu-brain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
+      "leccion": "El tiempo como distensión del alma — qué es el tiempo si nadie me lo pregunta",
+      "esquema": "El tiempo según Agustín",
+      "pieza": "La reflexión más influyente",
+      "icono": "lu-book-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+      "leccion": "La escena del jardín — fenomenología de la conversión",
+      "esquema": "La escena del jardín",
+      "pieza": "Agustín llora en Milán",
+      "icono": "lu-trees",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+      "leccion": "La escena del jardín — fenomenología de la conversión",
+      "esquema": "La escena del jardín",
+      "pieza": "Una voz infantil repite",
+      "icono": "lu-ear",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+      "leccion": "La escena del jardín — fenomenología de la conversión",
+      "esquema": "La escena del jardín",
+      "pieza": "Abre al azar las epístolas",
+      "icono": "lu-book-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
+      "leccion": "La escena del jardín — fenomenología de la conversión",
+      "esquema": "La escena del jardín",
+      "pieza": "Lo transforma al instante",
+      "icono": "lu-sunrise",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "038c8b64-5ca7-4b0f-97ff-eec2a035fd56",
+      "leccion": "Ordo amoris — la jerarquía de los amores como brújula moral",
+      "esquema": "Amar en orden: ordo amoris",
+      "pieza": "Amor desordenado",
+      "icono": "lu-heart-crack",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "038c8b64-5ca7-4b0f-97ff-eec2a035fd56",
+      "leccion": "Ordo amoris — la jerarquía de los amores como brújula moral",
+      "esquema": "Amar en orden: ordo amoris",
+      "pieza": "Amor ordenado",
+      "icono": "lu-list-ordered",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+      "leccion": "La confesión como acto epistémico — por qué decir la verdad transforma al que la dice",
+      "esquema": "Contar o transformarse",
+      "pieza": "Contar la conversión",
+      "icono": "lu-book-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
+      "leccion": "La confesión como acto epistémico — por qué decir la verdad transforma al que la dice",
+      "esquema": "Contar o transformarse",
+      "pieza": "Confesar",
+      "icono": "lu-speech",
+      "aprobado": false
+    }
+  ]
+}

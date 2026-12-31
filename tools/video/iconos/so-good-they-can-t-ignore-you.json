@@ -1,0 +1,87 @@
+{
+  "libro": "So Good They Can't Ignore You",
+  "libro_id": "44dbb9b6-7c2c-441c-8e0b-da29dfe6007c",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "f71d5aaf-d449-4d1c-80fb-9bf7f55f8fe0",
+      "leccion": "La hipótesis de la pasión: un consejo atractivo y mal fundado",
+      "esquema": "La hipótesis de la pasión",
+      "pieza": "Descubre tu pasión",
+      "icono": "lu-heart",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f71d5aaf-d449-4d1c-80fb-9bf7f55f8fe0",
+      "leccion": "La hipótesis de la pasión: un consejo atractivo y mal fundado",
+      "esquema": "La hipótesis de la pasión",
+      "pieza": "Busca un empleo que encaje",
+      "icono": "lu-briefcase",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f71d5aaf-d449-4d1c-80fb-9bf7f55f8fe0",
+      "leccion": "La hipótesis de la pasión: un consejo atractivo y mal fundado",
+      "esquema": "La hipótesis de la pasión",
+      "pieza": "Según Newport, puede perjudicar",
+      "icono": "lu-triangle-exclamation-point",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f71d5aaf-d449-4d1c-80fb-9bf7f55f8fe0",
+      "leccion": "La hipótesis de la pasión: un consejo atractivo y mal fundado",
+      "esquema": "La hipótesis de la pasión",
+      "pieza": "Cambia la pregunta",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "37782249-e415-43f5-8d84-dc23f27d34f1",
+      "leccion": "Mentalidad de artesano: pregunta qué aportas, no qué recibes",
+      "esquema": "Pasión o mentalidad de artesano",
+      "pieza": "Mentalidad de la pasión",
+      "icono": "lu-heart",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "37782249-e415-43f5-8d84-dc23f27d34f1",
+      "leccion": "Mentalidad de artesano: pregunta qué aportas, no qué recibes",
+      "esquema": "Pasión o mentalidad de artesano",
+      "pieza": "Mentalidad de artesano",
+      "icono": "lu-hammer",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4481651e-493c-48f1-88f5-c0360c89e6d2",
+      "leccion": "Capital de carrera: la moneda para comprar un trabajo excelente",
+      "esquema": "El capital de carrera",
+      "pieza": "Dominas habilidades valiosas",
+      "icono": "lu-wrench",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4481651e-493c-48f1-88f5-c0360c89e6d2",
+      "leccion": "Capital de carrera: la moneda para comprar un trabajo excelente",
+      "esquema": "El capital de carrera",
+      "pieza": "Acumulas capital",
+      "icono": "lu-piggy-bank",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4481651e-493c-48f1-88f5-c0360c89e6d2",
+      "leccion": "Capital de carrera: la moneda para comprar un trabajo excelente",
+      "esquema": "El capital de carrera",
+      "pieza": "Lo intercambias",
+      "icono": "lu-hand-coins",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4481651e-493c-48f1-88f5-c0360c89e6d2",
+      "leccion": "Capital de carrera: la moneda para comprar un trabajo excelente",
+      "esquema": "El capital de carrera",
+      "pieza": "Obtienes un gran trabajo",
+      "icono": "lu-trophy",
+      "aprobado": false
+    }
+  ]
+}

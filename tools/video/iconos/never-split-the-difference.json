@@ -1,0 +1,55 @@
+{
+  "libro": "Never Split the Difference",
+  "libro_id": "4b846efc-c737-4a74-9a10-9988ccc840c2",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "bb382ec4-2762-4d11-92c7-b43f2c381657",
+      "leccion": "Mirroring y Labeling: Las Técnicas de Espejo",
+      "esquema": "Mirroring y labeling",
+      "pieza": "Mirroring",
+      "icono": "lu-repeat",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "bb382ec4-2762-4d11-92c7-b43f2c381657",
+      "leccion": "Mirroring y Labeling: Las Técnicas de Espejo",
+      "esquema": "Mirroring y labeling",
+      "pieza": "Labeling",
+      "icono": "lu-speech",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b7da5f7a-bebc-4b3c-8caf-c80ac13a5c66",
+      "leccion": "Calibrated Questions: Preguntas que Transfieren Carga Cognitiva",
+      "esquema": "Calibrated questions de Voss",
+      "pieza": "Cerradas",
+      "icono": "lu-door-closed",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b7da5f7a-bebc-4b3c-8caf-c80ac13a5c66",
+      "leccion": "Calibrated Questions: Preguntas que Transfieren Carga Cognitiva",
+      "esquema": "Calibrated questions de Voss",
+      "pieza": "Calibradas",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "80740aba-13bb-4143-ba7d-94d86372ad08",
+      "leccion": "El Sistema de Acusación Preventiva",
+      "esquema": "Acusación preventiva de Voss",
+      "pieza": "Esperar la objeción",
+      "icono": "lu-hourglass",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "80740aba-13bb-4143-ba7d-94d86372ad08",
+      "leccion": "El Sistema de Acusación Preventiva",
+      "esquema": "Acusación preventiva de Voss",
+      "pieza": "Acusación preventiva",
+      "icono": "lu-megaphone",
+      "aprobado": false
+    }
+  ]
+}

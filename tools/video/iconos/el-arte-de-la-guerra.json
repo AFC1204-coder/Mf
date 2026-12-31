@@ -1,0 +1,55 @@
+{
+  "libro": "El arte de la guerra",
+  "libro_id": "95bb7366-6a1c-492b-a782-b138354bd6d2",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "95fc8934-e495-4b58-86d2-84d26c88cb43",
+      "leccion": "El coste de la guerra: ganar rápido o no luchar",
+      "esquema": "Guerra larga frente a victoria rápida",
+      "pieza": "Guerra prolongada",
+      "icono": "lu-hourglass",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "95fc8934-e495-4b58-86d2-84d26c88cb43",
+      "leccion": "El coste de la guerra: ganar rápido o no luchar",
+      "esquema": "Guerra larga frente a victoria rápida",
+      "pieza": "Lo que busca el buen general",
+      "icono": "lu-zap",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "16e2bc33-9336-4eb3-a4e8-74781a4db119",
+      "leccion": "Hacerse invencible y esperar la ocasión",
+      "esquema": "Lo que depende de uno y lo que no",
+      "pieza": "Depende de uno mismo",
+      "icono": "lu-shield",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "16e2bc33-9336-4eb3-a4e8-74781a4db119",
+      "leccion": "Hacerse invencible y esperar la ocasión",
+      "esquema": "Lo que depende de uno y lo que no",
+      "pieza": "Depende del rival",
+      "icono": "lu-door-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "a059f5da-3a4f-4c94-9afc-b828f7c2c992",
+      "leccion": "Energía y sorpresa: la fuerza directa y la indirecta",
+      "esquema": "Cheng y qi: fuerza directa e indirecta",
+      "pieza": "Cheng: fuerza directa",
+      "icono": "lu-sword",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "a059f5da-3a4f-4c94-9afc-b828f7c2c992",
+      "leccion": "Energía y sorpresa: la fuerza directa y la indirecta",
+      "esquema": "Cheng y qi: fuerza directa e indirecta",
+      "pieza": "Qi: fuerza inesperada",
+      "icono": "lu-zap",
+      "aprobado": false
+    }
+  ]
+}

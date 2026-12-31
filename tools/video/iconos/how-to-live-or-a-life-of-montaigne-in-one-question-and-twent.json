@@ -1,0 +1,71 @@
+{
+  "libro": "How to Live, or A Life of Montaigne in One Question and Twenty Attempts at an Answer",
+  "libro_id": "3a3256aa-f5bc-42d6-85fa-ff8557c49512",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "4b3f7503-117c-4bdc-8a24-00b6fc063a2f",
+      "leccion": "Presta atención: ensayarse a sí mismo sin maquillaje",
+      "esquema": "Ensayarse a sí mismo sin maquillaje",
+      "pieza": "La mente es un caballo desbocado",
+      "icono": "lu-wind",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4b3f7503-117c-4bdc-8a24-00b6fc063a2f",
+      "leccion": "Presta atención: ensayarse a sí mismo sin maquillaje",
+      "esquema": "Ensayarse a sí mismo sin maquillaje",
+      "pieza": "El ensayo: prueba de juicio",
+      "icono": "lu-pencil",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4b3f7503-117c-4bdc-8a24-00b6fc063a2f",
+      "leccion": "Presta atención: ensayarse a sí mismo sin maquillaje",
+      "esquema": "Ensayarse a sí mismo sin maquillaje",
+      "pieza": "Él mismo como materia",
+      "icono": "lu-user",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4b3f7503-117c-4bdc-8a24-00b6fc063a2f",
+      "leccion": "Presta atención: ensayarse a sí mismo sin maquillaje",
+      "esquema": "Ensayarse a sí mismo sin maquillaje",
+      "pieza": "Registra su inconstancia",
+      "icono": "lu-notebook-pen",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6a3e6081-c5e3-477c-8b90-c4cc8d2d7b47",
+      "leccion": "Una trastienda propia: retiro sin romper con el mundo",
+      "esquema": "La trastienda: retiro sin romper con el mundo",
+      "pieza": "Trastienda (torre)",
+      "icono": "lu-castle",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6a3e6081-c5e3-477c-8b90-c4cc8d2d7b47",
+      "leccion": "Una trastienda propia: retiro sin romper con el mundo",
+      "esquema": "La trastienda: retiro sin romper con el mundo",
+      "pieza": "Tienda abierta",
+      "icono": "lu-store",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "09c906fa-12fa-4bbd-8927-fe552f21dab2",
+      "leccion": "Ver el mundo y despertar del sueño de la costumbre",
+      "esquema": "Despertar del sueño de la costumbre",
+      "pieza": "La costumbre",
+      "icono": "lu-house",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "09c906fa-12fa-4bbd-8927-fe552f21dab2",
+      "leccion": "Ver el mundo y despertar del sueño de la costumbre",
+      "esquema": "Despertar del sueño de la costumbre",
+      "pieza": "Mirar desde fuera",
+      "icono": "lu-globe",
+      "aprobado": false
+    }
+  ]
+}

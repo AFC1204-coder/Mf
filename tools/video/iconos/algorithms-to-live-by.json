@@ -1,0 +1,103 @@
+{
+  "libro": "Algorithms to Live By",
+  "libro_id": "4d46a70d-bca9-4bb0-a770-8c33ecc55790",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "859e8caa-50ea-41dd-8e83-1c0f769d4018",
+      "leccion": "Parada óptima: la regla del 37 %",
+      "esquema": "La regla del 37 % en la parada óptima",
+      "pieza": "Observar sin elegir",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "859e8caa-50ea-41dd-8e83-1c0f769d4018",
+      "leccion": "Parada óptima: la regla del 37 %",
+      "esquema": "La regla del 37 % en la parada óptima",
+      "pieza": "Quedarte con la primera mejor",
+      "icono": "lu-hand",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "859e8caa-50ea-41dd-8e83-1c0f769d4018",
+      "leccion": "Parada óptima: la regla del 37 %",
+      "esquema": "La regla del 37 % en la parada óptima",
+      "pieza": "Resultado",
+      "icono": "lu-chart-pie",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "874c9d0a-acb5-44b4-9122-a384ea61af55",
+      "leccion": "Planificar tareas",
+      "esquema": "Planificar tareas: qué optimizar",
+      "pieza": "No llegar tarde",
+      "icono": "lu-alarm-clock",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "874c9d0a-acb5-44b4-9122-a384ea61af55",
+      "leccion": "Planificar tareas",
+      "esquema": "Planificar tareas: qué optimizar",
+      "pieza": "Terminar más tareas antes",
+      "icono": "lu-list-checks",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "874c9d0a-acb5-44b4-9122-a384ea61af55",
+      "leccion": "Planificar tareas",
+      "esquema": "Planificar tareas: qué optimizar",
+      "pieza": "Tareas de distinta importancia",
+      "icono": "lu-scale",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "874c9d0a-acb5-44b4-9122-a384ea61af55",
+      "leccion": "Planificar tareas",
+      "esquema": "Planificar tareas: qué optimizar",
+      "pieza": "Trampa: inversión de prioridad",
+      "icono": "lu-lock",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "874c9d0a-acb5-44b4-9122-a384ea61af55",
+      "leccion": "Planificar tareas",
+      "esquema": "Planificar tareas: qué optimizar",
+      "pieza": "Trampa: cambios constantes",
+      "icono": "lu-refresh-cw",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8b683e5c-f8b4-4b2c-8fe5-bd7abbe781e5",
+      "leccion": "Predecir con pocos datos: la regla de Bayes",
+      "esquema": "Predecir con pocos datos: la regla de Bayes",
+      "pieza": "Sin saber nada",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8b683e5c-f8b4-4b2c-8fe5-bd7abbe781e5",
+      "leccion": "Predecir con pocos datos: la regla de Bayes",
+      "esquema": "Predecir con pocos datos: la regla de Bayes",
+      "pieza": "Distribución normal",
+      "icono": "lu-chart-column",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8b683e5c-f8b4-4b2c-8fe5-bd7abbe781e5",
+      "leccion": "Predecir con pocos datos: la regla de Bayes",
+      "esquema": "Predecir con pocos datos: la regla de Bayes",
+      "pieza": "Ley de potencias",
+      "icono": "lu-trending-up",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8b683e5c-f8b4-4b2c-8fe5-bd7abbe781e5",
+      "leccion": "Predecir con pocos datos: la regla de Bayes",
+      "esquema": "Predecir con pocos datos: la regla de Bayes",
+      "pieza": "Sucesos sin memoria",
+      "icono": "lu-timer",
+      "aprobado": false
+    }
+  ]
+}

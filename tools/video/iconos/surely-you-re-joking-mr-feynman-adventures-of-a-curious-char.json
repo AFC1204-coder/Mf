@@ -1,0 +1,87 @@
+{
+  "libro": "Surely You're Joking, Mr. Feynman!: Adventures of a Curious Character",
+  "libro_id": "f598c416-8935-4135-84a4-603ccd219779",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "3daf32cf-a333-42ec-8c3a-09c106299329",
+      "leccion": "Conocer el nombre de algo no es entenderlo: el relato de Brasil",
+      "esquema": "Saber el nombre y entender",
+      "pieza": "Conocer la etiqueta",
+      "icono": "lu-quote",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3daf32cf-a333-42ec-8c3a-09c106299329",
+      "leccion": "Conocer el nombre de algo no es entenderlo: el relato de Brasil",
+      "esquema": "Saber el nombre y entender",
+      "pieza": "Entender el fenómeno",
+      "icono": "lu-search",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f7b13916-25e4-41d2-821a-b4af96c6a099",
+      "leccion": "Jugar con problemas triviales: el plato que se tambaleaba en Cornell",
+      "esquema": "Del agotamiento al juego",
+      "pieza": "Llega a Cornell agotado",
+      "icono": "lu-battery-low",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f7b13916-25e4-41d2-821a-b4af96c6a099",
+      "leccion": "Jugar con problemas triviales: el plato que se tambaleaba en Cornell",
+      "esquema": "Del agotamiento al juego",
+      "pieza": "Decide hacer solo lo que le divierta",
+      "icono": "lu-sparkles",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f7b13916-25e4-41d2-821a-b4af96c6a099",
+      "leccion": "Jugar con problemas triviales: el plato que se tambaleaba en Cornell",
+      "esquema": "Del agotamiento al juego",
+      "pieza": "Ve un plato lanzado al aire",
+      "icono": "lu-utensils",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f7b13916-25e4-41d2-821a-b4af96c6a099",
+      "leccion": "Jugar con problemas triviales: el plato que se tambaleaba en Cornell",
+      "esquema": "Del agotamiento al juego",
+      "pieza": "Recupera las ganas de trabajar",
+      "icono": "lu-battery-full",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "04b5bc40-c416-433b-8b60-efd8a3fc57cf",
+      "leccion": "Aprender haciendo: cajas fuertes, dibujo y percusión",
+      "esquema": "Probar, mirar, corregir",
+      "pieza": "Probar con las manos",
+      "icono": "lu-hand",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "04b5bc40-c416-433b-8b60-efd8a3fc57cf",
+      "leccion": "Aprender haciendo: cajas fuertes, dibujo y percusión",
+      "esquema": "Probar, mirar, corregir",
+      "pieza": "Respuesta inmediata",
+      "icono": "lu-zap",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "04b5bc40-c416-433b-8b60-efd8a3fc57cf",
+      "leccion": "Aprender haciendo: cajas fuertes, dibujo y percusión",
+      "esquema": "Probar, mirar, corregir",
+      "pieza": "Ver qué ajustar",
+      "icono": "lu-search",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "04b5bc40-c416-433b-8b60-efd8a3fc57cf",
+      "leccion": "Aprender haciendo: cajas fuertes, dibujo y percusión",
+      "esquema": "Probar, mirar, corregir",
+      "pieza": "Corregir y repetir",
+      "icono": "lu-repeat",
+      "aprobado": false
+    }
+  ]
+}

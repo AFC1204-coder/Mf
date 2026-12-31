@@ -1,0 +1,79 @@
+{
+  "libro": "Superforecasting",
+  "libro_id": "00000000-0000-0000-0000-000000000016",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "55d8dc77-e163-4df8-8a03-6010f6c41ce7",
+      "leccion": "La predicción es una habilidad entrenable, no un talento innato",
+      "esquema": "La predicción es una habilidad entrenable",
+      "pieza": "Pensamiento probabilístico calibrado",
+      "icono": "lu-gauge",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "55d8dc77-e163-4df8-8a03-6010f6c41ce7",
+      "leccion": "La predicción es una habilidad entrenable, no un talento innato",
+      "esquema": "La predicción es una habilidad entrenable",
+      "pieza": "Actualización bayesiana disciplinada",
+      "icono": "lu-refresh-cw",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "55d8dc77-e163-4df8-8a03-6010f6c41ce7",
+      "leccion": "La predicción es una habilidad entrenable, no un talento innato",
+      "esquema": "La predicción es una habilidad entrenable",
+      "pieza": "Descomposición de preguntas complejas",
+      "icono": "lu-puzzle",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "55d8dc77-e163-4df8-8a03-6010f6c41ce7",
+      "leccion": "La predicción es una habilidad entrenable, no un talento innato",
+      "esquema": "La predicción es una habilidad entrenable",
+      "pieza": "Búsqueda activa de perspectivas",
+      "icono": "lu-binoculars",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "55d8dc77-e163-4df8-8a03-6010f6c41ce7",
+      "leccion": "La predicción es una habilidad entrenable, no un talento innato",
+      "esquema": "La predicción es una habilidad entrenable",
+      "pieza": "Humildad epistémica activa",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56e7cb61-9118-4a24-b5f2-3fba3833ed32",
+      "leccion": "El torneo IARPA — cómo se descubrieron los Superforecasters",
+      "esquema": "El torneo IARPA",
+      "pieza": "Fracaso institucional masivo",
+      "icono": "lu-triangle-exclamation-point",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56e7cb61-9118-4a24-b5f2-3fba3833ed32",
+      "leccion": "El torneo IARPA — cómo se descubrieron los Superforecasters",
+      "esquema": "El torneo IARPA",
+      "pieza": "IARPA lanza un torneo de predicción",
+      "icono": "lu-trophy",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56e7cb61-9118-4a24-b5f2-3fba3833ed32",
+      "leccion": "El torneo IARPA — cómo se descubrieron los Superforecasters",
+      "esquema": "El torneo IARPA",
+      "pieza": "Good Judgment Project compite 4 años",
+      "icono": "lu-users",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56e7cb61-9118-4a24-b5f2-3fba3833ed32",
+      "leccion": "El torneo IARPA — cómo se descubrieron los Superforecasters",
+      "esquema": "El torneo IARPA",
+      "pieza": "Se descubren los superforecasters",
+      "icono": "lu-telescope",
+      "aprobado": false
+    }
+  ]
+}

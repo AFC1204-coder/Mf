@@ -1,0 +1,87 @@
+{
+  "libro": "Moonwalking with Einstein",
+  "libro_id": "9f580354-95fc-43b8-8188-63d138b2189d",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "fbb4a888-87cc-41a2-890b-16bd1e2efb91",
+      "leccion": "Un campeón de memoria se hace, no nace",
+      "esquema": "Un campeón de memoria se hace",
+      "pieza": "2005: Foer cubre el campeonato",
+      "icono": "lu-newspaper",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "fbb4a888-87cc-41a2-890b-16bd1e2efb91",
+      "leccion": "Un campeón de memoria se hace, no nace",
+      "esquema": "Un campeón de memoria se hace",
+      "pieza": "Neuroimagen de campeones",
+      "icono": "lu-brain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "fbb4a888-87cc-41a2-890b-16bd1e2efb91",
+      "leccion": "Un campeón de memoria se hace, no nace",
+      "esquema": "Un campeón de memoria se hace",
+      "pieza": "Cambia la estrategia, no el cerebro",
+      "icono": "lu-route",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "fbb4a888-87cc-41a2-890b-16bd1e2efb91",
+      "leccion": "Un campeón de memoria se hace, no nace",
+      "esquema": "Un campeón de memoria se hace",
+      "pieza": "2006: Foer gana el campeonato",
+      "icono": "lu-trophy",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d56cd921-1fdd-47f4-846a-bbfa0232ce73",
+      "leccion": "El palacio de la memoria: imágenes extrañas en lugares conocidos",
+      "esquema": "El palacio de la memoria en cuatro piezas",
+      "pieza": "Lugar conocido",
+      "icono": "lu-house",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d56cd921-1fdd-47f4-846a-bbfa0232ce73",
+      "leccion": "El palacio de la memoria: imágenes extrañas en lugares conocidos",
+      "esquema": "El palacio de la memoria en cuatro piezas",
+      "pieza": "Imágenes vívidas y extravagantes",
+      "icono": "lu-palette",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d56cd921-1fdd-47f4-846a-bbfa0232ce73",
+      "leccion": "El palacio de la memoria: imágenes extrañas en lugares conocidos",
+      "esquema": "El palacio de la memoria en cuatro piezas",
+      "pieza": "Persona, acción y objeto",
+      "icono": "lu-drama",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d56cd921-1fdd-47f4-846a-bbfa0232ce73",
+      "leccion": "El palacio de la memoria: imágenes extrañas en lugares conocidos",
+      "esquema": "El palacio de la memoria en cuatro piezas",
+      "pieza": "Repetir el paseo",
+      "icono": "lu-footprints",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "e3181f19-5a6e-47bc-8faa-32117fe34062",
+      "leccion": "La meseta OK: por qué practicar no basta para mejorar",
+      "esquema": "Practicar sin más o practicar deliberadamente",
+      "pieza": "La meseta OK",
+      "icono": "lu-bot",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "e3181f19-5a6e-47bc-8faa-32117fe34062",
+      "leccion": "La meseta OK: por qué practicar no basta para mejorar",
+      "esquema": "Practicar sin más o practicar deliberadamente",
+      "pieza": "Práctica deliberada",
+      "icono": "lu-target",
+      "aprobado": false
+    }
+  ]
+}

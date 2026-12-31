@@ -1,0 +1,79 @@
+{
+  "libro": "Grit: The Power of Passion and Perseverance",
+  "libro_id": "da847f60-f9d5-4655-81bb-559f114d3889",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "ef90632c-7b2b-4208-8acb-cee090590b47",
+      "leccion": "Grit como pasión y perseverancia sostenidas hacia metas lejanas",
+      "esquema": "Jerarquía de metas del grit",
+      "pieza": "Meta final lejana",
+      "icono": "lu-mountain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "ef90632c-7b2b-4208-8acb-cee090590b47",
+      "leccion": "Grit como pasión y perseverancia sostenidas hacia metas lejanas",
+      "esquema": "Jerarquía de metas del grit",
+      "pieza": "Objetivos concretos y cercanos",
+      "icono": "lu-milestone",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "ef90632c-7b2b-4208-8acb-cee090590b47",
+      "leccion": "Grit como pasión y perseverancia sostenidas hacia metas lejanas",
+      "esquema": "Jerarquía de metas del grit",
+      "pieza": "Tareas de bajo nivel",
+      "icono": "lu-list-checks",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
+      "leccion": "Interés, propósito y esperanza como fuentes del grit",
+      "esquema": "Fuentes del grit que se refuerzan",
+      "pieza": "Interés",
+      "icono": "lu-sparkles",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
+      "leccion": "Interés, propósito y esperanza como fuentes del grit",
+      "esquema": "Fuentes del grit que se refuerzan",
+      "pieza": "Práctica",
+      "icono": "lu-dumbbell",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
+      "leccion": "Interés, propósito y esperanza como fuentes del grit",
+      "esquema": "Fuentes del grit que se refuerzan",
+      "pieza": "Propósito",
+      "icono": "lu-hand-heart",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
+      "leccion": "Interés, propósito y esperanza como fuentes del grit",
+      "esquema": "Fuentes del grit que se refuerzan",
+      "pieza": "Esperanza",
+      "icono": "lu-sunrise",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2aa68b64-86dd-44d8-8052-f7b4679efc95",
+      "leccion": "Las críticas al grit: solapamiento con la responsabilidad y límites de la escala",
+      "esquema": "Crítica al grit y respuesta",
+      "pieza": "Crítica de Credé y otros",
+      "icono": "lu-chart-column",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2aa68b64-86dd-44d8-8052-f7b4679efc95",
+      "leccion": "Las críticas al grit: solapamiento con la responsabilidad y límites de la escala",
+      "esquema": "Crítica al grit y respuesta",
+      "pieza": "Respuesta de Duckworth",
+      "icono": "lu-message-circle",
+      "aprobado": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "libro": "The Structure of Scientific Revolutions",
+  "libro_id": "3b8ee484-0c76-476d-9135-20b30c7ee307",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
+      "leccion": "El Paradigma: La Lente Invisible que Determina lo que Puedes Ver",
+      "esquema": "Qué es un paradigma",
+      "pieza": "No es",
+      "icono": "lu-circle-x",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
+      "leccion": "El Paradigma: La Lente Invisible que Determina lo que Puedes Ver",
+      "esquema": "Qué es un paradigma",
+      "pieza": "Es",
+      "icono": "lu-circle-check",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1cc7a604-79f5-415f-bf40-6a1ea4de7a85",
+      "leccion": "Ciencia Normal: El Motor Productivo del Pensamiento Convergente",
+      "esquema": "Ciencia normal",
+      "pieza": "Idea común",
+      "icono": "lu-lightbulb",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1cc7a604-79f5-415f-bf40-6a1ea4de7a85",
+      "leccion": "Ciencia Normal: El Motor Productivo del Pensamiento Convergente",
+      "esquema": "Ciencia normal",
+      "pieza": "Ciencia normal de Kuhn",
+      "icono": "lu-puzzle",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0",
+      "leccion": "La Revolución Científica: Cambio de Mundo, No Solo de Teoría",
+      "esquema": "Revolución científica",
+      "pieza": "Descubrimiento normal",
+      "icono": "lu-puzzle",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0",
+      "leccion": "La Revolución Científica: Cambio de Mundo, No Solo de Teoría",
+      "esquema": "Revolución científica",
+      "pieza": "Revolución",
+      "icono": "lu-globe",
+      "aprobado": false
+    }
+  ]
+}

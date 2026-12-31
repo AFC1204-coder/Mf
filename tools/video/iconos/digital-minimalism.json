@@ -1,0 +1,79 @@
+{
+  "libro": "Digital Minimalism",
+  "libro_id": "d2a2dbd4-ae4f-49d0-bcb6-5dbe2c7b74eb",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "5085aef9-14d0-49b7-8aa6-4ff1e3ca98b8",
+      "leccion": "La filosofía del minimalismo digital",
+      "esquema": "La filosofía del minimalismo digital",
+      "pieza": "Definición",
+      "icono": "lu-list-checks",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5085aef9-14d0-49b7-8aa6-4ff1e3ca98b8",
+      "leccion": "La filosofía del minimalismo digital",
+      "esquema": "La filosofía del minimalismo digital",
+      "pieza": "El desorden es costoso",
+      "icono": "lu-smartphone",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5085aef9-14d0-49b7-8aa6-4ff1e3ca98b8",
+      "leccion": "La filosofía del minimalismo digital",
+      "esquema": "La filosofía del minimalismo digital",
+      "pieza": "La optimización importa",
+      "icono": "lu-sliders-horizontal",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5085aef9-14d0-49b7-8aa6-4ff1e3ca98b8",
+      "leccion": "La filosofía del minimalismo digital",
+      "esquema": "La filosofía del minimalismo digital",
+      "pieza": "La intencionalidad satisface",
+      "icono": "lu-target",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8d50ba0a-c80c-4252-9502-de3ccd795ea1",
+      "leccion": "La depuración de treinta días",
+      "esquema": "La depuración de treinta días",
+      "pieza": "Definir las reglas",
+      "icono": "lu-list-checks",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8d50ba0a-c80c-4252-9502-de3ccd795ea1",
+      "leccion": "La depuración de treinta días",
+      "esquema": "La depuración de treinta días",
+      "pieza": "Explorar durante los treinta días",
+      "icono": "lu-calendar",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8d50ba0a-c80c-4252-9502-de3ccd795ea1",
+      "leccion": "La depuración de treinta días",
+      "esquema": "La depuración de treinta días",
+      "pieza": "Reintroducir con filtro",
+      "icono": "lu-funnel",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5dac6102-4974-4a7f-8df3-f76b36b870e9",
+      "leccion": "Recuperar la soledad",
+      "esquema": "Soledad: sin información de otras mentes",
+      "pieza": "Soledad (según Newport)",
+      "icono": "lu-person-standing",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "5dac6102-4974-4a7f-8df3-f76b36b870e9",
+      "leccion": "Recuperar la soledad",
+      "esquema": "Soledad: sin información de otras mentes",
+      "pieza": "Sin soledad",
+      "icono": "lu-smartphone",
+      "aprobado": false
+    }
+  ]
+}

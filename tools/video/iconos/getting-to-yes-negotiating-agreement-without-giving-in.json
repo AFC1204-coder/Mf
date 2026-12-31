@@ -1,0 +1,87 @@
+{
+  "libro": "Getting to Yes: Negotiating Agreement Without Giving In",
+  "libro_id": "f4648efa-9e86-4c38-8842-faeef5e34a20",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "149a889e-d020-4852-81a1-07b87195967d",
+      "leccion": "Separar a las personas del problema: dos intereses que se enredan",
+      "esquema": "Fondo y relación: no mezclar los dos intereses",
+      "pieza": "Dos intereses del negociador",
+      "icono": "lu-users",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "149a889e-d020-4852-81a1-07b87195967d",
+      "leccion": "Separar a las personas del problema: dos intereses que se enredan",
+      "esquema": "Fondo y relación: no mezclar los dos intereses",
+      "pieza": "El error: mezclarlos",
+      "icono": "lu-git-merge",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "149a889e-d020-4852-81a1-07b87195967d",
+      "leccion": "Separar a las personas del problema: dos intereses que se enredan",
+      "esquema": "Fondo y relación: no mezclar los dos intereses",
+      "pieza": "Tratar aparte los problemas de personas",
+      "icono": "lu-messages-square",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "149a889e-d020-4852-81a1-07b87195967d",
+      "leccion": "Separar a las personas del problema: dos intereses que se enredan",
+      "esquema": "Fondo y relación: no mezclar los dos intereses",
+      "pieza": "Blando con personas, duro con problema",
+      "icono": "lu-handshake",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b0416b80-07a7-4a06-8ae1-e0e4e6c1d656",
+      "leccion": "Intereses frente a posiciones: por qué la ventana y el Sinaí",
+      "esquema": "Dos casos: de la posición al interés",
+      "pieza": "La ventana de la biblioteca",
+      "icono": "lu-library",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b0416b80-07a7-4a06-8ae1-e0e4e6c1d656",
+      "leccion": "Intereses frente a posiciones: por qué la ventana y el Sinaí",
+      "esquema": "Dos casos: de la posición al interés",
+      "pieza": "El Sinaí en Camp David",
+      "icono": "lu-map",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7e9e95a4-7043-490b-8f6f-805260797c76",
+      "leccion": "Inventar opciones de beneficio mutuo antes de decidir",
+      "esquema": "Inventar opciones antes de decidir",
+      "pieza": "Separar inventar de decidir",
+      "icono": "lu-split",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7e9e95a4-7043-490b-8f6f-805260797c76",
+      "leccion": "Inventar opciones de beneficio mutuo antes de decidir",
+      "esquema": "Inventar opciones antes de decidir",
+      "pieza": "Ampliar las opciones",
+      "icono": "lu-lightbulb",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7e9e95a4-7043-490b-8f6f-805260797c76",
+      "leccion": "Inventar opciones de beneficio mutuo antes de decidir",
+      "esquema": "Inventar opciones antes de decidir",
+      "pieza": "Buscar ganancias mutuas",
+      "icono": "lu-handshake",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7e9e95a4-7043-490b-8f6f-805260797c76",
+      "leccion": "Inventar opciones de beneficio mutuo antes de decidir",
+      "esquema": "Inventar opciones antes de decidir",
+      "pieza": "Facilitar la decisión del otro",
+      "icono": "lu-thumbs-up",
+      "aprobado": false
+    }
+  ]
+}

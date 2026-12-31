@@ -1,0 +1,95 @@
+{
+  "libro": "Endless Forms Most Beautiful: The New Science of Evo Devo",
+  "libro_id": "fa95ae65-4339-484a-85e1-76235093dc95",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
+      "leccion": "Los genes Hox: un mapa de identidades para el cuerpo animal",
+      "esquema": "Hox: etiquetas de posición del cuerpo",
+      "pieza": "Mutantes de Drosophila",
+      "icono": "lu-bug",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
+      "leccion": "Los genes Hox: un mapa de identidades para el cuerpo animal",
+      "esquema": "Hox: etiquetas de posición del cuerpo",
+      "pieza": "El homeobox, en 1984",
+      "icono": "lu-dna",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
+      "leccion": "Los genes Hox: un mapa de identidades para el cuerpo animal",
+      "esquema": "Hox: etiquetas de posición del cuerpo",
+      "pieza": "Orden y activación",
+      "icono": "lu-list-ordered",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
+      "leccion": "Los genes Hox: un mapa de identidades para el cuerpo animal",
+      "esquema": "Hox: etiquetas de posición del cuerpo",
+      "pieza": "Etiqueta de posición",
+      "icono": "lu-map-pin",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
+      "leccion": "Los genes Hox: un mapa de identidades para el cuerpo animal",
+      "esquema": "Hox: etiquetas de posición del cuerpo",
+      "pieza": "Lectura nuestra",
+      "icono": "lu-recycle",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d2d0b1e8-2dbe-4d91-8ef9-e53c186ee3d3",
+      "leccion": "Pax6 y el ojo: un gen iniciador compartido por ojos muy distintos",
+      "esquema": "Pax6 y el ojo",
+      "pieza": "Ojos ectópicos en patas, alas y antenas",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d2d0b1e8-2dbe-4d91-8ef9-e53c186ee3d3",
+      "leccion": "Pax6 y el ojo: un gen iniciador compartido por ojos muy distintos",
+      "esquema": "Pax6 y el ojo",
+      "pieza": "Homólogo del Pax6 del ratón",
+      "icono": "lu-dna",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d2d0b1e8-2dbe-4d91-8ef9-e53c186ee3d3",
+      "leccion": "Pax6 y el ojo: un gen iniciador compartido por ojos muy distintos",
+      "esquema": "Pax6 y el ojo",
+      "pieza": "Ojos de insecto y vertebrado distintos",
+      "icono": "lu-bug",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d2d0b1e8-2dbe-4d91-8ef9-e53c186ee3d3",
+      "leccion": "Pax6 y el ojo: un gen iniciador compartido por ojos muy distintos",
+      "esquema": "Pax6 y el ojo",
+      "pieza": "Gen de control reclutado varias veces",
+      "icono": "lu-repeat",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "35a572f8-749f-455b-82d8-ebdb28ad2993",
+      "leccion": "Interruptores genéticos: la evolución de la forma depende de dónde y cuándo",
+      "esquema": "Dos vías para cambiar la forma",
+      "pieza": "Cambia el interruptor",
+      "icono": "lu-sliders-horizontal",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "35a572f8-749f-455b-82d8-ebdb28ad2993",
+      "leccion": "Interruptores genéticos: la evolución de la forma depende de dónde y cuándo",
+      "esquema": "Dos vías para cambiar la forma",
+      "pieza": "Cambia la proteína",
+      "icono": "lu-atom",
+      "aprobado": false
+    }
+  ]
+}

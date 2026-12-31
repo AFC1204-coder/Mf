@@ -1,0 +1,63 @@
+{
+  "libro": "Visual Explanations",
+  "libro_id": "20df953d-b737-43a0-8f8e-0e64a3f96353",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "270d6eab-a15e-434c-89ef-cbc57360b0c0",
+      "leccion": "Dibujar verbos: explicar es mostrar mecanismos, no inventariar cosas",
+      "esquema": "De la imagen al razonamiento que la sostiene",
+      "pieza": "La imagen que explica",
+      "icono": "lu-workflow",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "270d6eab-a15e-434c-89ef-cbc57360b0c0",
+      "leccion": "Dibujar verbos: explicar es mostrar mecanismos, no inventariar cosas",
+      "esquema": "De la imagen al razonamiento que la sostiene",
+      "pieza": "Decisiones de diseño",
+      "icono": "lu-ruler",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "270d6eab-a15e-434c-89ef-cbc57360b0c0",
+      "leccion": "Dibujar verbos: explicar es mostrar mecanismos, no inventariar cosas",
+      "esquema": "De la imagen al razonamiento que la sostiene",
+      "pieza": "El pensamiento detrás",
+      "icono": "lu-brain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0db5908a-5ad3-4a50-84db-edd3cc4a0d23",
+      "leccion": "Challenger según Tufte: cuando el orden de los gráficos esconde la causa",
+      "esquema": "Challenger: dos formas de ordenar los datos",
+      "pieza": "Los 13 gráficos originales",
+      "icono": "lu-list-ordered",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0db5908a-5ad3-4a50-84db-edd3cc4a0d23",
+      "leccion": "Challenger según Tufte: cuando el orden de los gráficos esconde la causa",
+      "esquema": "Challenger: dos formas de ordenar los datos",
+      "pieza": "Rediseño de Tufte",
+      "icono": "lu-chart-line",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "a4008bb0-1f8a-46ed-8447-9977449d2e2b",
+      "leccion": "Explicar la magia: instrucciones visuales y diseño de la desinformación",
+      "esquema": "Dos perspectivas en un truco de magia",
+      "pieza": "Lo que ve el público",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "a4008bb0-1f8a-46ed-8447-9977449d2e2b",
+      "leccion": "Explicar la magia: instrucciones visuales y diseño de la desinformación",
+      "esquema": "Dos perspectivas en un truco de magia",
+      "pieza": "Lo que hace el ejecutante",
+      "icono": "lu-hand",
+      "aprobado": false
+    }
+  ]
+}

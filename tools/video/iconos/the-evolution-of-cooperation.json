@@ -1,0 +1,111 @@
+{
+  "libro": "The Evolution of Cooperation",
+  "libro_id": "0a9d51af-4b8b-40a0-af91-dbb1520f5ce1",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "8d0f223d-e4d7-4cd5-9db9-17e72469d6d6",
+      "leccion": "El Dilema del Prisionero Iterado: el Problema Fundacional",
+      "esquema": "El dilema del prisionero",
+      "pieza": "Ambos cooperan",
+      "icono": "lu-handshake",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8d0f223d-e4d7-4cd5-9db9-17e72469d6d6",
+      "leccion": "El Dilema del Prisionero Iterado: el Problema Fundacional",
+      "esquema": "El dilema del prisionero",
+      "pieza": "Tú cooperas, él deserta",
+      "icono": "lu-gavel",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8d0f223d-e4d7-4cd5-9db9-17e72469d6d6",
+      "leccion": "El Dilema del Prisionero Iterado: el Problema Fundacional",
+      "esquema": "El dilema del prisionero",
+      "pieza": "Tú desertas, él coopera",
+      "icono": "lu-door-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "8d0f223d-e4d7-4cd5-9db9-17e72469d6d6",
+      "leccion": "El Dilema del Prisionero Iterado: el Problema Fundacional",
+      "esquema": "El dilema del prisionero",
+      "pieza": "Ambos desertan",
+      "icono": "lu-lock",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "41f05242-20f1-4120-ac90-a1edcf6a6558",
+      "leccion": "La Sombra del Futuro: Por qué la Repetición Cambia el Juego",
+      "esquema": "Un movimiento frente a repetición",
+      "pieza": "Dilema de un solo movimiento",
+      "icono": "lu-chess-knight",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "41f05242-20f1-4120-ac90-a1edcf6a6558",
+      "leccion": "La Sombra del Futuro: Por qué la Repetición Cambia el Juego",
+      "esquema": "Un movimiento frente a repetición",
+      "pieza": "Dilema iterado",
+      "icono": "lu-repeat",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "77a2d382-e031-4668-a6e9-a13bae690243",
+      "leccion": "Limitaciones: Cuando TIT FOR TAT Falla",
+      "esquema": "Cuando TIT FOR TAT falla",
+      "pieza": "Hay ruido",
+      "icono": "lu-waves-horizontal",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "77a2d382-e031-4668-a6e9-a13bae690243",
+      "leccion": "Limitaciones: Cuando TIT FOR TAT Falla",
+      "esquema": "Cuando TIT FOR TAT falla",
+      "pieza": "TIT FOR TAT puro responde",
+      "icono": "lu-refresh-cw",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "77a2d382-e031-4668-a6e9-a13bae690243",
+      "leccion": "Limitaciones: Cuando TIT FOR TAT Falla",
+      "esquema": "Cuando TIT FOR TAT falla",
+      "pieza": "Espirales de defección mutua",
+      "icono": "lu-trending-down",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "77a2d382-e031-4668-a6e9-a13bae690243",
+      "leccion": "Limitaciones: Cuando TIT FOR TAT Falla",
+      "esquema": "Cuando TIT FOR TAT falla",
+      "pieza": "Requiere modificación sustancial",
+      "icono": "lu-wrench",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+      "leccion": "Implicaciones: De la Política Internacional al Trading",
+      "esquema": "Donde se aplica Axelrod",
+      "pieza": "Relaciones internacionales",
+      "icono": "lu-globe",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+      "leccion": "Implicaciones: De la Política Internacional al Trading",
+      "esquema": "Donde se aplica Axelrod",
+      "pieza": "Negocios",
+      "icono": "lu-briefcase",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0b3c972d-690e-4edf-a8eb-dfb0569b3c15",
+      "leccion": "Implicaciones: De la Política Internacional al Trading",
+      "esquema": "Donde se aplica Axelrod",
+      "pieza": "Plataformas digitales",
+      "icono": "lu-star",
+      "aprobado": false
+    }
+  ]
+}

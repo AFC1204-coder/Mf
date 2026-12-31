@@ -48,8 +48,9 @@ Matices de las cifras:
 
 ## Siguiente ciclo, por orden
 
-0. **Goal 11, iconos.** De 3.034 piezas de esquema que salen, 805 tienen icono aprobado; las demás llevan número. Con el dibujo en
-   grande, un icono por pieza es lo que más sumaría. Proponerlos por lotes y que el dueño los apruebe de un vistazo.
+0. **Goal 11, iconos.** Propuestos 474 iconos para los esquemas de 53 libros (`iconos/<libro>.json`, `"aprobado": false`); falta que el
+   dueño los apruebe. 13 rótulos se quedan con número a propósito: nombres propios (Aristóteles y Platón), las dos Nogales, los niveles
+   de *Factfulness* y «Patéame». Cuando dé el sí: poner `true` en los aprobados y rehacer los vídeos de esos libros.
 1. **Goal 1.** Volver a revisar las 207 piezas retenidas, si el dueño da el sí a lanzar revisores: 116 son de los primeros libros, cuyo informe no guardó el
    texto revisado, y 91 tienen frases que cambiaron después, casi todas ideas clave nuevas. `revision --frases` las enumera.
 2. **Goal 7.** Probar un lote de diez libros, cortándolo a mitad.
@@ -108,3 +109,6 @@ Matices de las cifras:
   mismo sonido y mismos subtítulos; en la imagen solo cambian 45 de 8.840 fotogramas, por un fotograma de diferencia dentro de
   las transiciones. Tarda lo mismo (276 y 263 s). Las fichas de `referencia/` son del estilo anterior y hay que
   volver a congelarlas.
+- **31-dic-2026, ciclo 20.** Al dueño le gusta el estilo. Iconos: contadas una vez y sin los ámbitos (que son etiquetas y no llevan número),
+  faltaban 487 piezas de 65 libros, no las 2.229 que salían al contar cada aparición. Se eligen leyendo el texto de la pieza, sin repetir
+  icono dentro de un mismo esquema, y sin mezclar iconos y números en él.

@@ -1,0 +1,79 @@
+{
+  "libro": "Mindset: The New Psychology of Success",
+  "libro_id": "a13a1ed3-b8c8-49f7-8847-5db0017d651f",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "d914daa1-ef9d-48e5-8274-046e1c8615f1",
+      "leccion": "Dos creencias sobre lo que somos capaces de ser",
+      "esquema": "Una misma tarea, dos significados",
+      "pieza": "Mentalidad fija",
+      "icono": "lu-lock",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d914daa1-ef9d-48e5-8274-046e1c8615f1",
+      "leccion": "Dos creencias sobre lo que somos capaces de ser",
+      "esquema": "Una misma tarea, dos significados",
+      "pieza": "Mentalidad de crecimiento",
+      "icono": "lu-sprout",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c6de5266-d0c5-4457-8115-8507447bdbc5",
+      "leccion": "Elogiar la inteligencia puede salir caro",
+      "esquema": "Cómo actúa el elogio de la inteligencia",
+      "pieza": "Se elogia la inteligencia",
+      "icono": "lu-award",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c6de5266-d0c5-4457-8115-8507447bdbc5",
+      "leccion": "Elogiar la inteligencia puede salir caro",
+      "esquema": "Cómo actúa el elogio de la inteligencia",
+      "pieza": "Arriesgarse pone en juego la etiqueta",
+      "icono": "lu-shield",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c6de5266-d0c5-4457-8115-8507447bdbc5",
+      "leccion": "Elogiar la inteligencia puede salir caro",
+      "esquema": "Cómo actúa el elogio de la inteligencia",
+      "pieza": "Peor reacción ante el fracaso",
+      "icono": "lu-trending-down",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c6de5266-d0c5-4457-8115-8507447bdbc5",
+      "leccion": "Elogiar la inteligencia puede salir caro",
+      "esquema": "Cómo actúa el elogio de la inteligencia",
+      "pieza": "El esfuerzo señala algo controlable",
+      "icono": "lu-sliders-horizontal",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c555b8ab-daca-48fe-820c-0a144e284e07",
+      "leccion": "Qué significa fracasar según cada mentalidad",
+      "esquema": "Dos lecturas del mismo fracaso",
+      "pieza": "Soy alguien que falla",
+      "icono": "lu-user-x",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c555b8ab-daca-48fe-820c-0a144e284e07",
+      "leccion": "Qué significa fracasar según cada mentalidad",
+      "esquema": "Dos lecturas del mismo fracaso",
+      "pieza": "El fracaso duele igual",
+      "icono": "lu-heart-crack",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c555b8ab-daca-48fe-820c-0a144e284e07",
+      "leccion": "Qué significa fracasar según cada mentalidad",
+      "esquema": "Dos lecturas del mismo fracaso",
+      "pieza": "Aún no lo domino",
+      "icono": "lu-clock",
+      "aprobado": false
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "libro": "A Short History of Nearly Everything",
+  "libro_id": "e3ae7e75-40dd-4bb3-8d5b-e8a09df45de7",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "7b11a89c-b8ae-4962-8db2-28fe016498c9",
+      "leccion": "Saber cómo se sabe: de Venus al peso de la Tierra",
+      "esquema": "Medir lo que nadie puede tocar",
+      "pieza": "Distancia al Sol",
+      "icono": "lu-sun",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7b11a89c-b8ae-4962-8db2-28fe016498c9",
+      "leccion": "Saber cómo se sabe: de Venus al peso de la Tierra",
+      "esquema": "Medir lo que nadie puede tocar",
+      "pieza": "Peso de la Tierra",
+      "icono": "lu-weight",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "82047c4f-53ce-43c0-817e-f0c652c1c08e",
+      "leccion": "Newton, Halley y Hooke: la ciencia también se hace con favores y rencillas",
+      "esquema": "Una gran obra necesita algo más que un genio",
+      "pieza": "Plantee la pregunta",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "82047c4f-53ce-43c0-817e-f0c652c1c08e",
+      "leccion": "Newton, Halley y Hooke: la ciencia también se hace con favores y rencillas",
+      "esquema": "Una gran obra necesita algo más que un genio",
+      "pieza": "Corrija el borrador",
+      "icono": "lu-pencil",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "82047c4f-53ce-43c0-817e-f0c652c1c08e",
+      "leccion": "Newton, Halley y Hooke: la ciencia también se hace con favores y rencillas",
+      "esquema": "Una gran obra necesita algo más que un genio",
+      "pieza": "Apacigüe los egos",
+      "icono": "lu-handshake",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "82047c4f-53ce-43c0-817e-f0c652c1c08e",
+      "leccion": "Newton, Halley y Hooke: la ciencia también se hace con favores y rencillas",
+      "esquema": "Una gran obra necesita algo más que un genio",
+      "pieza": "Pague la imprenta",
+      "icono": "lu-coins",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0286c7d7-6b98-46c1-8a18-109aed308415",
+      "leccion": "Hutton y Lyell: una Tierra antigua hecha por procesos lentos",
+      "esquema": "Una Tierra antigua hecha por procesos lentos",
+      "pieza": "El suelo se desgasta",
+      "icono": "lu-cloud-rain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0286c7d7-6b98-46c1-8a18-109aed308415",
+      "leccion": "Hutton y Lyell: una Tierra antigua hecha por procesos lentos",
+      "esquema": "Una Tierra antigua hecha por procesos lentos",
+      "pieza": "Los ríos arrastran sedimentos al mar",
+      "icono": "lu-waves-horizontal",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0286c7d7-6b98-46c1-8a18-109aed308415",
+      "leccion": "Hutton y Lyell: una Tierra antigua hecha por procesos lentos",
+      "esquema": "Una Tierra antigua hecha por procesos lentos",
+      "pieza": "Los sedimentos se elevan",
+      "icono": "lu-mountain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "0286c7d7-6b98-46c1-8a18-109aed308415",
+      "leccion": "Hutton y Lyell: una Tierra antigua hecha por procesos lentos",
+      "esquema": "Una Tierra antigua hecha por procesos lentos",
+      "pieza": "La Tierra es mucho más antigua",
+      "icono": "lu-hourglass",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b405b226-2286-4f96-8d1b-6aa50ffbebaa",
+      "leccion": "Un planeta peligroso: impactos, supervolcanes y el mito del «ya toca»",
+      "esquema": "Riesgos raros y graves, sin calendario",
+      "pieza": "El mito del «ya toca»",
+      "icono": "lu-timer",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "b405b226-2286-4f96-8d1b-6aa50ffbebaa",
+      "leccion": "Un planeta peligroso: impactos, supervolcanes y el mito del «ya toca»",
+      "esquema": "Riesgos raros y graves, sin calendario",
+      "pieza": "Lo que sostiene la lección",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    }
+  ]
+}

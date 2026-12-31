@@ -1,0 +1,55 @@
+{
+  "libro": "Meditaciones",
+  "libro_id": "ecc94278-0064-4bd3-9a8f-a3ca52fb4f9d",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "152546c5-69d1-4097-8c6e-a444a537c5e1",
+      "leccion": "La dicotomía de control — la distinción que lo cambia todo",
+      "esquema": "La dicotomía de control",
+      "pieza": "Depende de nosotros",
+      "icono": "lu-brain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "152546c5-69d1-4097-8c6e-a444a537c5e1",
+      "leccion": "La dicotomía de control — la distinción que lo cambia todo",
+      "esquema": "La dicotomía de control",
+      "pieza": "No depende de nosotros",
+      "icono": "lu-wind",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c1074a40-2d5d-4462-8680-ef6426180e3b",
+      "leccion": "El momento presente como único territorio de acción real",
+      "esquema": "El presente es lo único real",
+      "pieza": "Pasado y futuro",
+      "icono": "lu-hourglass",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c1074a40-2d5d-4462-8680-ef6426180e3b",
+      "leccion": "El momento presente como único territorio de acción real",
+      "esquema": "El presente es lo único real",
+      "pieza": "Presente",
+      "icono": "lu-map-pin",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "74705a99-2d9d-445c-9604-787867ccd90b",
+      "leccion": "Memento mori — la muerte como herramienta de claridad",
+      "esquema": "Memento mori según Marco Aurelio",
+      "pieza": "Lo que parece",
+      "icono": "lu-siren",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "74705a99-2d9d-445c-9604-787867ccd90b",
+      "leccion": "Memento mori — la muerte como herramienta de claridad",
+      "esquema": "Memento mori según Marco Aurelio",
+      "pieza": "Desde la finitud",
+      "icono": "lu-hourglass",
+      "aprobado": false
+    }
+  ]
+}

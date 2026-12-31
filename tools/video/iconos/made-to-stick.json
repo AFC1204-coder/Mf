@@ -1,0 +1,55 @@
+{
+  "libro": "Made to Stick",
+  "libro_id": "e38619b0-3f97-44a5-9355-b3878c956e1f",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "2097deb8-b1d6-41e8-89ff-23d97d5d3014",
+      "leccion": "Simple y Unexpected: La Brecha de Curiosidad como Motor de Atención",
+      "esquema": "Simple y Unexpected",
+      "pieza": "Simple",
+      "icono": "lu-feather",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "2097deb8-b1d6-41e8-89ff-23d97d5d3014",
+      "leccion": "Simple y Unexpected: La Brecha de Curiosidad como Motor de Atención",
+      "esquema": "Simple y Unexpected",
+      "pieza": "Unexpected",
+      "icono": "lu-zap",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "43700332-49a8-4add-ad05-fc99128447b5",
+      "leccion": "Concrete y Credible: Por Qué el Cerebro Recuerda Imágenes, No Abstracciones",
+      "esquema": "Concreto frente a abstracto",
+      "pieza": "Imágenes concretas",
+      "icono": "lu-camera",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "43700332-49a8-4add-ad05-fc99128447b5",
+      "leccion": "Concrete y Credible: Por Qué el Cerebro Recuerda Imágenes, No Abstracciones",
+      "esquema": "Concreto frente a abstracto",
+      "pieza": "Abstracciones",
+      "icono": "lu-cloud",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "78682247-294a-4ed5-89d0-0efe85701884",
+      "leccion": "Emotional: Apelar al Individuo, No a las Masas",
+      "esquema": "Apelar al individuo, no a las masas",
+      "pieza": "Las estadísticas",
+      "icono": "lu-chart-column",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "78682247-294a-4ed5-89d0-0efe85701884",
+      "leccion": "Emotional: Apelar al Individuo, No a las Masas",
+      "esquema": "Apelar al individuo, no a las masas",
+      "pieza": "La historia individual",
+      "icono": "lu-user",
+      "aprobado": false
+    }
+  ]
+}

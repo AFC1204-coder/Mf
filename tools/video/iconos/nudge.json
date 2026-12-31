@@ -1,0 +1,71 @@
+{
+  "libro": "Nudge",
+  "libro_id": "aacb9efe-892d-4a18-9974-e27c9a4aa55b",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "3a1386d1-3769-4605-a4c7-c86f41cffd03",
+      "leccion": "No existe el diseño neutral",
+      "esquema": "No existe el diseño neutral",
+      "pieza": "Hay que colocar las opciones",
+      "icono": "lu-utensils",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3a1386d1-3769-4605-a4c7-c86f41cffd03",
+      "leccion": "No existe el diseño neutral",
+      "esquema": "No existe el diseño neutral",
+      "pieza": "Todo diseño tiene forma",
+      "icono": "lu-shapes",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3a1386d1-3769-4605-a4c7-c86f41cffd03",
+      "leccion": "No existe el diseño neutral",
+      "esquema": "No existe el diseño neutral",
+      "pieza": "Influir es inevitable",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "3a1386d1-3769-4605-a4c7-c86f41cffd03",
+      "leccion": "No existe el diseño neutral",
+      "esquema": "No existe el diseño neutral",
+      "pieza": "La pregunta es cómo",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "ab1e1db4-56f3-485b-8b0c-cb699200c059",
+      "leccion": "Paternalismo libertario",
+      "esquema": "Qué es un nudge y qué no",
+      "pieza": "Es un nudge",
+      "icono": "lu-signpost",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "ab1e1db4-56f3-485b-8b0c-cb699200c059",
+      "leccion": "Paternalismo libertario",
+      "esquema": "Qué es un nudge y qué no",
+      "pieza": "No es un nudge",
+      "icono": "lu-ban",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6faac9f1-ab2e-47de-8315-cffa162a6f4a",
+      "leccion": "Valores por defecto: el caso de la donación de órganos",
+      "esquema": "Donación de órganos: defecto frente a pregunta",
+      "pieza": "Consentimiento presunto",
+      "icono": "lu-user-check",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6faac9f1-ab2e-47de-8315-cffa162a6f4a",
+      "leccion": "Valores por defecto: el caso de la donación de órganos",
+      "esquema": "Donación de órganos: defecto frente a pregunta",
+      "pieza": "Preguntar activamente",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    }
+  ]
+}

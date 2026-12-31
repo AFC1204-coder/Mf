@@ -1,0 +1,87 @@
+{
+  "libro": "Factfulness",
+  "libro_id": "c1bcc6bc-4a57-481d-8685-10f03fb354f7",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "6c4501b2-be86-4eaf-bad6-4751f73457bd",
+      "leccion": "Peor que los chimpancés",
+      "esquema": "Test de Rosling: personas frente a un chimpancé",
+      "pieza": "Un chimpancé al azar",
+      "icono": "lu-dices",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6c4501b2-be86-4eaf-bad6-4751f73457bd",
+      "leccion": "Peor que los chimpancés",
+      "esquema": "Test de Rosling: personas frente a un chimpancé",
+      "pieza": "Las personas",
+      "icono": "lu-users",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "31889254-600c-4da0-9299-e979b9d0ef62",
+      "leccion": "El instinto de la brecha y los cuatro niveles",
+      "esquema": "Los cuatro niveles de ingresos de Rosling",
+      "pieza": "Nivel 1",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "31889254-600c-4da0-9299-e979b9d0ef62",
+      "leccion": "El instinto de la brecha y los cuatro niveles",
+      "esquema": "Los cuatro niveles de ingresos de Rosling",
+      "pieza": "Nivel 2",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "31889254-600c-4da0-9299-e979b9d0ef62",
+      "leccion": "El instinto de la brecha y los cuatro niveles",
+      "esquema": "Los cuatro niveles de ingresos de Rosling",
+      "pieza": "Nivel 3",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "31889254-600c-4da0-9299-e979b9d0ef62",
+      "leccion": "El instinto de la brecha y los cuatro niveles",
+      "esquema": "Los cuatro niveles de ingresos de Rosling",
+      "pieza": "Nivel 4",
+      "icono": "",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56add7c9-abda-414f-bfcb-c57f96ed2a97",
+      "leccion": "Negatividad y línea recta",
+      "esquema": "Negatividad y línea recta",
+      "pieza": "Negatividad",
+      "icono": "lu-cloud-rain",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56add7c9-abda-414f-bfcb-c57f96ed2a97",
+      "leccion": "Negatividad y línea recta",
+      "esquema": "Negatividad y línea recta",
+      "pieza": "Regla contra la negatividad",
+      "icono": "lu-trending-up",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56add7c9-abda-414f-bfcb-c57f96ed2a97",
+      "leccion": "Negatividad y línea recta",
+      "esquema": "Negatividad y línea recta",
+      "pieza": "Línea recta",
+      "icono": "lu-ruler",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56add7c9-abda-414f-bfcb-c57f96ed2a97",
+      "leccion": "Negatividad y línea recta",
+      "esquema": "Negatividad y línea recta",
+      "pieza": "Regla contra la línea recta",
+      "icono": "lu-activity",
+      "aprobado": false
+    }
+  ]
+}

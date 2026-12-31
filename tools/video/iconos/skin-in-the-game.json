@@ -1,0 +1,63 @@
+{
+  "libro": "Skin in the Game",
+  "libro_id": "bd43454e-149a-4e3f-af6b-da77e8609230",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "9daa29b8-2f89-4377-a4cf-e4cffa9055e6",
+      "leccion": "La asimetría oculta: el «Bob Rubin trade» y la regla de plata",
+      "esquema": "El «Bob Rubin trade»",
+      "pieza": "Quien decide",
+      "icono": "lu-coins",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "9daa29b8-2f89-4377-a4cf-e4cffa9055e6",
+      "leccion": "La asimetría oculta: el «Bob Rubin trade» y la regla de plata",
+      "esquema": "El «Bob Rubin trade»",
+      "pieza": "Quien paga",
+      "icono": "lu-receipt",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d3e062c3-32f4-454f-b826-69e059b145d0",
+      "leccion": "El filtro del tiempo y el efecto Lindy",
+      "esquema": "El efecto Lindy",
+      "pieza": "No perecedero",
+      "icono": "lu-library",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "d3e062c3-32f4-454f-b826-69e059b145d0",
+      "leccion": "El filtro del tiempo y el efecto Lindy",
+      "esquema": "El efecto Lindy",
+      "pieza": "Perecedero",
+      "icono": "lu-heart-pulse",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "ae631852-b02c-43c7-86d4-3ebf333b6f03",
+      "leccion": "La minoría intransigente impone su regla",
+      "esquema": "La minoría intransigente impone su regla",
+      "pieza": "Dos reglas distintas",
+      "icono": "lu-git-branch",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "ae631852-b02c-43c7-86d4-3ebf333b6f03",
+      "leccion": "La minoría intransigente impone su regla",
+      "esquema": "La minoría intransigente impone su regla",
+      "pieza": "Una sola línea sale más barata",
+      "icono": "lu-coins",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "ae631852-b02c-43c7-86d4-3ebf333b6f03",
+      "leccion": "La minoría intransigente impone su regla",
+      "esquema": "La minoría intransigente impone su regla",
+      "pieza": "Su regla acaba siendo la de todos",
+      "icono": "lu-users",
+      "aprobado": false
+    }
+  ]
+}

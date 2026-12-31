@@ -1,0 +1,87 @@
+{
+  "libro": "Supercommunicators",
+  "libro_id": "e2c2caf6-a1a7-4b42-8981-dad341c63b68",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "7df837b4-2aea-469b-802b-e3e4190b9096",
+      "leccion": "Tres conversaciones en una: práctica, emocional y social",
+      "esquema": "Tres conversaciones, una pregunta",
+      "pieza": "Práctica",
+      "icono": "lu-wrench",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7df837b4-2aea-469b-802b-e3e4190b9096",
+      "leccion": "Tres conversaciones en una: práctica, emocional y social",
+      "esquema": "Tres conversaciones, una pregunta",
+      "pieza": "Emocional",
+      "icono": "lu-heart",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7df837b4-2aea-469b-802b-e3e4190b9096",
+      "leccion": "Tres conversaciones en una: práctica, emocional y social",
+      "esquema": "Tres conversaciones, una pregunta",
+      "pieza": "Social",
+      "icono": "lu-users",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "7df837b4-2aea-469b-802b-e3e4190b9096",
+      "leccion": "Tres conversaciones en una: práctica, emocional y social",
+      "esquema": "Tres conversaciones, una pregunta",
+      "pieza": "Pausa de diagnóstico",
+      "icono": "lu-stethoscope",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f94180a6-f526-4e6d-8e2c-ff9046d39e17",
+      "leccion": "El principio de coincidencia: hablar en el mismo registro que el otro",
+      "esquema": "El principio de coincidencia en tres movimientos",
+      "pieza": "Observa",
+      "icono": "lu-ear",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f94180a6-f526-4e6d-8e2c-ff9046d39e17",
+      "leccion": "El principio de coincidencia: hablar en el mismo registro que el otro",
+      "esquema": "El principio de coincidencia en tres movimientos",
+      "pieza": "Responde en su registro",
+      "icono": "lu-messages-square",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "f94180a6-f526-4e6d-8e2c-ff9046d39e17",
+      "leccion": "El principio de coincidencia: hablar en el mismo registro que el otro",
+      "esquema": "El principio de coincidencia en tres movimientos",
+      "pieza": "Propón el cambio",
+      "icono": "lu-signpost",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "cfecc88b-8bf9-460d-89ff-b629e013835b",
+      "leccion": "Hacer un bucle de comprensión: preguntar, resumir y comprobar",
+      "esquema": "Bucle de comprensión",
+      "pieza": "Pregunta",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "cfecc88b-8bf9-460d-89ff-b629e013835b",
+      "leccion": "Hacer un bucle de comprensión: preguntar, resumir y comprobar",
+      "esquema": "Bucle de comprensión",
+      "pieza": "Resume",
+      "icono": "lu-message-circle",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "cfecc88b-8bf9-460d-89ff-b629e013835b",
+      "leccion": "Hacer un bucle de comprensión: preguntar, resumir y comprobar",
+      "esquema": "Bucle de comprensión",
+      "pieza": "Comprueba",
+      "icono": "lu-circle-check",
+      "aprobado": false
+    }
+  ]
+}

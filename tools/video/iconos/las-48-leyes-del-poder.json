@@ -1,0 +1,71 @@
+{
+  "libro": "Las 48 Leyes del Poder",
+  "libro_id": "00000000-0000-0000-0000-000000000019",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "6f1ba5b1-7b96-4097-91a3-f5e6574e900e",
+      "leccion": "Leyes de la Reputación: El Activo más Frágil",
+      "esquema": "La reputación en las 48 leyes",
+      "pieza": "Idea común",
+      "icono": "lu-users",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "6f1ba5b1-7b96-4097-91a3-f5e6574e900e",
+      "leccion": "Leyes de la Reputación: El Activo más Frágil",
+      "esquema": "La reputación en las 48 leyes",
+      "pieza": "Para Greene",
+      "icono": "lu-shield",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
+      "leccion": "Leyes del Engaño: Ocultar las Intenciones",
+      "esquema": "Leyes del engaño",
+      "pieza": "Ocultar las intenciones",
+      "icono": "lu-venetian-mask",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
+      "leccion": "Leyes del Engaño: Ocultar las Intenciones",
+      "esquema": "Leyes del engaño",
+      "pieza": "Engaño selectivo",
+      "icono": "lu-eye-off",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
+      "leccion": "Leyes del Engaño: Ocultar las Intenciones",
+      "esquema": "Leyes del engaño",
+      "pieza": "Que otros revelen sus cartas",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "12e55803-16e1-42a7-9d74-84bd63998425",
+      "leccion": "Leyes de la Corte: Navegar Jerarquías de Poder",
+      "esquema": "Las leyes de la corte",
+      "pieza": "Estructuras jerárquicas",
+      "icono": "lu-pyramid",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "12e55803-16e1-42a7-9d74-84bd63998425",
+      "leccion": "Leyes de la Corte: Navegar Jerarquías de Poder",
+      "esquema": "Las leyes de la corte",
+      "pieza": "Oportunidad y riesgo",
+      "icono": "lu-scale",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "12e55803-16e1-42a7-9d74-84bd63998425",
+      "leccion": "Leyes de la Corte: Navegar Jerarquías de Poder",
+      "esquema": "Las leyes de la corte",
+      "pieza": "Cualquier organización",
+      "icono": "lu-building",
+      "aprobado": false
+    }
+  ]
+}

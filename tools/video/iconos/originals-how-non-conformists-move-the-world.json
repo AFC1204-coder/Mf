@@ -1,0 +1,87 @@
+{
+  "libro": "Originals: How Non-Conformists Move the World",
+  "libro_id": "6d55b921-a5e7-4132-8959-9f76b9af2a34",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "e8128929-6db9-41c5-893b-04f5d5626078",
+      "leccion": "Originalidad es rechazar lo establecido y buscar alternativas",
+      "esquema": "Los dos pasos de la originalidad",
+      "pieza": "Rechazar la opción por defecto",
+      "icono": "lu-ban",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "e8128929-6db9-41c5-893b-04f5d5626078",
+      "leccion": "Originalidad es rechazar lo establecido y buscar alternativas",
+      "esquema": "Los dos pasos de la originalidad",
+      "pieza": "Dudar de lo que parece inevitable",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "e8128929-6db9-41c5-893b-04f5d5626078",
+      "leccion": "Originalidad es rechazar lo establecido y buscar alternativas",
+      "esquema": "Los dos pasos de la originalidad",
+      "pieza": "Explorar alternativas de verdad",
+      "icono": "lu-signpost",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "e8128929-6db9-41c5-893b-04f5d5626078",
+      "leccion": "Originalidad es rechazar lo establecido y buscar alternativas",
+      "esquema": "Los dos pasos de la originalidad",
+      "pieza": "Tratar los supuestos como hipótesis",
+      "icono": "lu-flask-conical",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "84a923be-b282-42de-898b-ed9b6395d8a0",
+      "leccion": "Los originales no son temerarios: equilibran el riesgo",
+      "esquema": "Audacia en la idea, prudencia en el resto",
+      "pieza": "El mito",
+      "icono": "lu-dices",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "84a923be-b282-42de-898b-ed9b6395d8a0",
+      "leccion": "Los originales no son temerarios: equilibran el riesgo",
+      "esquema": "Audacia en la idea, prudencia en el resto",
+      "pieza": "Cartera de riesgos",
+      "icono": "lu-briefcase",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "003717de-2ede-4a77-888c-80c4fac0f949",
+      "leccion": "Más cantidad de ideas, más probabilidad de una gran idea",
+      "esquema": "Más ideas, más posibilidades",
+      "pieza": "Producir mucho",
+      "icono": "lu-factory",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "003717de-2ede-4a77-888c-80c4fac0f949",
+      "leccion": "Más cantidad de ideas, más probabilidad de una gran idea",
+      "esquema": "Más ideas, más posibilidades",
+      "pieza": "Aumentan fracasos y aciertos",
+      "icono": "lu-chart-line",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "003717de-2ede-4a77-888c-80c4fac0f949",
+      "leccion": "Más cantidad de ideas, más probabilidad de una gran idea",
+      "esquema": "Más ideas, más posibilidades",
+      "pieza": "Nadie predice cuál perdurará",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "003717de-2ede-4a77-888c-80c4fac0f949",
+      "leccion": "Más cantidad de ideas, más probabilidad de una gran idea",
+      "esquema": "Más ideas, más posibilidades",
+      "pieza": "El fracaso es parte del coste",
+      "icono": "lu-receipt",
+      "aprobado": false
+    }
+  ]
+}

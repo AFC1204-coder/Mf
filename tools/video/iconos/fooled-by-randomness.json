@@ -1,0 +1,55 @@
+{
+  "libro": "Fooled by Randomness",
+  "libro_id": "8ef29386-e514-4f97-a8e8-291c71660320",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
+      "leccion": "El Problema de la Inducción y los Cisnes Negros Embrionarios",
+      "esquema": "El problema de la inducción en Taleb",
+      "pieza": "Aprendemos de la experiencia",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
+      "leccion": "El Problema de la Inducción y los Cisnes Negros Embrionarios",
+      "esquema": "El problema de la inducción en Taleb",
+      "pieza": "Limitación filosófica fundamental",
+      "icono": "lu-question-mark",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
+      "leccion": "El Problema de la Inducción y los Cisnes Negros Embrionarios",
+      "esquema": "El problema de la inducción en Taleb",
+      "pieza": "Taleb lo convierte en herramienta",
+      "icono": "lu-wrench",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
+      "leccion": "El Problema de la Inducción y los Cisnes Negros Embrionarios",
+      "esquema": "El problema de la inducción en Taleb",
+      "pieza": "Cisnes negros embrionarios",
+      "icono": "lu-bird",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "34db93ea-2c60-4d5a-88eb-e227a6394212",
+      "leccion": "Sesgo de Supervivencia: Los Cementerios Silenciosos",
+      "esquema": "Sesgo de supervivencia",
+      "pieza": "Lo visible",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "34db93ea-2c60-4d5a-88eb-e227a6394212",
+      "leccion": "Sesgo de Supervivencia: Los Cementerios Silenciosos",
+      "esquema": "Sesgo de supervivencia",
+      "pieza": "Lo ignorado",
+      "icono": "lu-eye-off",
+      "aprobado": false
+    }
+  ]
+}

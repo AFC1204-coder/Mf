@@ -1,0 +1,71 @@
+{
+  "libro": "Free-Range Kids: Giving Our Children the Freedom We Had Without Going Nuts with Worry",
+  "libro_id": "1f8c21d6-00dd-4800-8490-9d21c94ad046",
+  "como_se_usa": "Cada entrada propone un icono de la biblioteca para una pieza de esquema. No sale en ningún vídeo hasta que alguien revisa la propuesta y pone \"aprobado\": true. Iconos válidos: balanza, bandera, bombilla, brujula, camino, ciclo, dado, diana, escudo, grafico, grupo, libro, llave, lupa, ojo, pregunta, red, reloj.",
+  "piezas": [
+    {
+      "leccion_id": "56ef730f-bdb1-4531-844d-d362624cf29e",
+      "leccion": "De un viaje en metro a un movimiento de crianza",
+      "esquema": "De una columna polémica a un movimiento",
+      "pieza": "Columna de 2008",
+      "icono": "lu-newspaper",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56ef730f-bdb1-4531-844d-d362624cf29e",
+      "leccion": "De un viaje en metro a un movimiento de crianza",
+      "esquema": "De una columna polémica a un movimiento",
+      "pieza": "Escándalo mediático",
+      "icono": "lu-tv",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56ef730f-bdb1-4531-844d-d362624cf29e",
+      "leccion": "De un viaje en metro a un movimiento de crianza",
+      "esquema": "De una columna polémica a un movimiento",
+      "pieza": "Blog y libro de 2009",
+      "icono": "lu-book-open",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "56ef730f-bdb1-4531-844d-d362624cf29e",
+      "leccion": "De un viaje en metro a un movimiento de crianza",
+      "esquema": "De una columna polémica a un movimiento",
+      "pieza": "La tesis",
+      "icono": "lu-triangle-exclamation-point",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c52990fc-0a81-4ff9-87df-17f164f28d54",
+      "leccion": "Comparar riesgos en lugar de sentirlos",
+      "esquema": "Lo que más asusta y lo cotidiano",
+      "pieza": "Lo que más asusta",
+      "icono": "lu-siren",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "c52990fc-0a81-4ff9-87df-17f164f28d54",
+      "leccion": "Comparar riesgos en lugar de sentirlos",
+      "esquema": "Lo que más asusta y lo cotidiano",
+      "pieza": "Lo cotidiano",
+      "icono": "lu-house",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1c0d6768-15ac-4736-810a-6bc3d81e7006",
+      "leccion": "La autonomía se aprende haciéndola",
+      "esquema": "Supervisión constante o autonomía gradual",
+      "pieza": "Supervisión constante",
+      "icono": "lu-eye",
+      "aprobado": false
+    },
+    {
+      "leccion_id": "1c0d6768-15ac-4736-810a-6bc3d81e7006",
+      "leccion": "La autonomía se aprende haciéndola",
+      "esquema": "Supervisión constante o autonomía gradual",
+      "pieza": "Autonomía gradual",
+      "icono": "lu-footprints",
+      "aprobado": false
+    }
+  ]
+}
