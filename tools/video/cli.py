@@ -794,6 +794,7 @@ def main(argv: list[str] | None = None) -> int:
     if getattr(args, "iconos_propuestos", False):
         os.environ["ICONOS_PROPUESTOS"] = "1"
         K.iconos_de_piezas(recargar=True)
+        K.iconos_de_palabras(recargar=True)
     if not hasattr(args, "merge"):
         args.merge = False
     if not hasattr(args, "only"):

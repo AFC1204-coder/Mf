@@ -175,6 +175,25 @@ def iconos_de_piezas(recargar: bool = False) -> dict[tuple[str, str], str]:
     return _iconos_cache
 
 
+ICONOS_PALABRAS = Path(__file__).with_name("iconos_palabras.json")
+_palabras_cache: dict[str, Any] | None = None
+
+
+def iconos_de_palabras(recargar: bool = False) -> dict[str, Any]:
+    """El diccionario de lo que la voz nombra: `palabras` y `rotulos` → icono, y `salvo`, las expresiones hechas que no cuentan.
+    Vacío mientras una persona no lo apruebe entero; con ICONOS_PROPUESTOS=1 se previsualiza."""
+    global _palabras_cache
+    if _palabras_cache is None or recargar:
+        try:
+            datos = json.loads(ICONOS_PALABRAS.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            datos = {}
+        vale = datos.get("aprobado") is True or os.getenv("ICONOS_PROPUESTOS", "") not in ("", "0")
+        tabla = {k: {w: i for w, i in (datos.get(k) or {}).items() if vale and i in ICONOS_VALIDOS} for k in ("palabras", "rotulos")}
+        _palabras_cache = {**tabla, "salvo": [str(x).split() for x in datos.get("salvo") or []]}
+    return _palabras_cache
+
+
 # Prefijos fijos de los textos de publicación (título y descripción). Como las fórmulas: declarados y comprobados.
 PREFIJOS_PUB = ("El matiz: ", "La respuesta: ", "La idea detrás: ", "Pruébalo: ", "Un caso: ", "A fondo: ", "Idea a idea: ")
 
@@ -1562,6 +1581,7 @@ def _sin_pie_repetido(figura: list[Scene], lesson: Lesson) -> list[Scene]:
 def _base(book: Book, **kw: Any) -> Pieza:
     pieza = Pieza(book_id=book.id, book_title=book.titulo, book_author=book.autor, eje=book.eje, total=len(book.lessons), kind="pieza", number=0, **kw)
     _con_ruta(pieza.scenes)
+    dibujar_lo_nombrado(pieza.scenes)
     # Las imágenes que salen en la pieza se atribuyen también en la descripción, junto al crédito del libro.
     usadas = {str(s.view["foto"]["src"]) for s in pieza.scenes if isinstance(s.view.get("foto"), dict)}
     fichas = [e for e in IM.catalogo().values() if str(e.get("archivo")) in usadas]
@@ -2005,13 +2025,20 @@ def _lista_tras_dos_puntos(tokens: list[str]) -> list[tuple[int, str]]:
     return []
 
 
+def _con_iconos_de_rotulo(piezas: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Cada rótulo con su icono, si lo tienen todos: una lista mitad números y mitad iconos diría que hay dos clases de cosas."""
+    tabla = iconos_de_palabras()["rotulos"]
+    iconos = [tabla.get(p["t"]) for p in piezas]
+    return [{**p, "icon": i} for p, i in zip(piezas, iconos)] if piezas and all(iconos) else piezas
+
+
 def _con_lista(scene: Scene, puntos: list[tuple[int, str]], patron: str, todas: bool = False) -> Scene:
     """Pone junto al texto de una escena una lista de rótulos literales; cada uno se enciende en su palabra
     (o están todos encendidos desde el principio, con `todas`). La página de texto se acorta para que quepan."""
     rotulos = sum(T.n_words(r) for _, r in puntos)
     pagina = max(PAGINA_MIN, min(PAGINA, EN_PANTALLA - rotulos))
     salto = _repaginar(scene, pagina)
-    fig = {"pieces": [{"t": r, "tone": "x"} for _, r in puntos], "patron": patron}
+    fig = {"pieces": _con_iconos_de_rotulo([{"t": r, "tone": "x"} for _, r in puntos]), "patron": patron}
     scene.view.update({"fig": fig, "fig_on": list(range(len(puntos))) if todas else [], "fig_act": -1})
     if todas:
         return scene
@@ -2086,6 +2113,117 @@ def dibujar_porcentajes(scene: Scene) -> bool:
             paso.update(lo_de_antes)
             puesto = False
     return True
+
+
+VINETA = (2, 4)  # cuántas cosas nombradas en una página hacen una viñeta, y cuántas caben
+_BORDES = "«»\"“”'(){}[]¿?¡!.,;:…—–"
+
+
+def cosas_nombradas(palabras: list[str], a: int, b: int) -> list[tuple[int, str, str]]:
+    """Lo dibujable que la voz nombra entre las palabras `a` y `b`: (posición, palabra tal cual, icono). Cada icono, una vez."""
+    dic = iconos_de_palabras()
+    limpias = [w.strip(_BORDES).lower() for w in palabras]
+    out: list[tuple[int, str, str]] = []
+    for i in range(a, min(b, len(palabras))):
+        icono = dic["palabras"].get(limpias[i])
+        if not icono or any(icono == x[2] for x in out):
+            continue
+        hecha = any(
+            limpias[k : k + len(e)] == e for e in dic["salvo"] for k in range(max(0, i - len(e) + 1), i + 1) if k + len(e) > i
+        )
+        if not hecha:
+            out.append((i, palabras[i].strip(_BORDES), icono))
+    return out
+
+
+def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
+    """Que el dibujo cuente lo que la voz nombra, con los iconos del diccionario y la palabra literal, en su palabra.
+
+    - Una página que nombra varias cosas las dibuja una a una (`vineta`), en lugar del emblema o de un esquema del que esa
+      página no nombra ninguna pieza. Al pasar de página vuelve lo que hubiera. El esquema se ve siempre al estrenarse.
+    - Si nombra una sola y lo que hay es el emblema del momento, el emblema se transforma en ella.
+    Las preguntas no: un dibujo podría dar la respuesta. Devuelve cuántas viñetas ha puesto."""
+    puestas, vistos = 0, set()
+    for scene in scenes:
+        v = scene.view
+        if scene.kind != "c-frase" or v.get("foto") or v.get("historia") or v.get("style") == "pregunta":
+            continue
+        palabras, paginas = v.get("words") or [], v.get("pages") or []
+        salto = len(scene.narration.split()) - len(palabras)
+        # Lo que se ve en cada página, tal como estaba.
+        CLAVES = ("fig", "fig_on", "fig_act")
+        ahora: dict[str, Any] = {"fig": v.get("fig"), "fig_on": v.get("fig_on") or [], "fig_act": v.get("fig_act", -1)}
+        pasos = [v, *(b.patch for b in scene.beats)]
+        figs: dict[int, list[dict[str, Any]]] = {}
+        antes: list[dict[str, Any]] = []
+        for paso in pasos:
+            ahora = {**ahora, **{k: paso[k] for k in CLAVES if k in paso}}
+            antes.append(ahora)
+            figs.setdefault(int(paso.get("page") or 0), []).append(ahora)
+        vinetas: dict[int, list[tuple[int, str, str]]] = {}
+        sueltas: list[tuple[int, str, str]] = []
+        for n, (a, b) in enumerate(paginas):
+            vistas = figs.get(n) or []
+            if not vistas:
+                continue
+            fig = next((x["fig"] for x in vistas if x["fig"]), None)
+            if fig:
+                marca = json.dumps([fig.get("patron"), [p.get("t") for p in fig.get("pieces") or []]], ensure_ascii=False)
+                estrena = marca not in vistos
+                vistos.add(marca)
+                if estrena or fig.get("patron") in ("enumera", "nombres", "porciento") or any((x["fig_act"] if x["fig_act"] is not None else -1) >= 0 for x in vistas):
+                    continue
+            cosas = cosas_nombradas(palabras, a, b)[: VINETA[1]]
+            if len(cosas) >= VINETA[0]:
+                vinetas[n] = cosas
+            elif cosas and not fig:
+                sueltas.append(cosas[0])
+        if not vinetas and not sueltas:
+            continue
+        puestas += len(vinetas)
+        cosas_escena = list(dict.fromkeys(i for _, _, i in sueltas))
+        if cosas_escena:
+            v["cosas"] = cosas_escena
+        puesto = False
+        for paso, era in zip(pasos, antes):
+            n = int(paso.get("page") or 0)
+            if n in vinetas:
+                dibujo = {"pieces": [{"t": t, "tone": "x", "icon": i} for _, t, i in vinetas[n]], "patron": "vineta"}
+                inicio = paginas[n][0]
+                # Al entrar la página no se ha dicho nada; en cada grupo, lo dicho hasta su primera palabra.
+                desde = int((paso.get("hot") or [inicio])[0]) if paso is not v else 0
+                hechas = [j for j, (i, _, _) in enumerate(vinetas[n]) if i < desde]
+                paso.update({"fig": dibujo, "fig_on": hechas, "fig_act": hechas[-1] if hechas else -1})
+                puesto = True
+            elif puesto:
+                paso.update(era)
+                puesto = False
+        nuevos: list[tuple[int, dict[str, Any]]] = []
+        for cosas in vinetas.values():
+            nuevos += [(i, {"fig_on": list(range(j + 1)), "fig_act": j}) for j, (i, _, _) in enumerate(cosas)]
+        for i, _, icono in sueltas:
+            nuevos.append((i, {"cosa": icono}))
+        for i, cambio in nuevos:
+            _en_su_palabra(scene, salto + i, cambio)
+        # Una página después de la suya, el emblema vuelve a ser el del momento.
+        con_cosa = {next(n for n, (a, b) in enumerate(paginas) if a <= i < b) for i, _, _ in sueltas}
+        for paso in pasos:
+            n = paso.get("page")
+            if n and n not in con_cosa and n - 1 in con_cosa and not paso.get("cosa"):
+                paso["cosa"] = None
+    return puestas
+
+
+def _en_su_palabra(scene: Scene, palabra: int, cambio: dict[str, Any]) -> None:
+    """Aplica un cambio justo cuando la voz llega a esa palabra: en el paso que ya haya ahí o en uno nuevo."""
+    if palabra <= 0:
+        scene.view.update(cambio)
+        return
+    previos = [k for k, b in enumerate(scene.beats) if b.at_word is not None and b.at_word <= palabra]
+    if previos and scene.beats[previos[-1]].at_word == palabra:
+        scene.beats[previos[-1]].patch.update(cambio)
+        return
+    scene.beats.insert(previos[-1] + 1 if previos else 0, Beat(at_word=palabra, patch=cambio))
 
 
 DETALLE_PALABRAS = (25, 140)  # un apartado de ampliación va entero o no va

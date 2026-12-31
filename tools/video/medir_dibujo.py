@@ -23,7 +23,7 @@ def clase(kind: str, vista: dict) -> str:
     d = CF.datos_escena(kind, vista)
     if not d:
         return "panel" if kind == "c-figura" else "sin dibujo"
-    return d["patron"] if d["patron"] in ("ruta", "emblema") else "esquema"
+    return d["patron"] if d["patron"] in ("ruta", "emblema", "vineta") else "esquema"
 
 
 def medir(piezas: list[K.Pieza]) -> dict[str, Counter]:
@@ -58,9 +58,9 @@ def main(titulos: list[str]) -> int:
     for book in libros:
         piezas += C.piezas_seleccionadas(book, K.plan_libro(book, tuple(C.SELECCION_TIPOS.split(","))).piezas)
     for tipo, c in medir(piezas).items():
-        total = sum(c[k] for k in ("esquema", "ruta", "emblema", "panel", "sin dibujo")) or 1
+        total = sum(c[k] for k in ("esquema", "vineta", "ruta", "emblema", "panel", "sin dibujo")) or 1
         print(f"{tipo}: {c['piezas']} piezas · abren con el esquema {c['abre con esquema']} · miniatura con esquema {c['miniatura con esquema']}")
-        print("   palabras dichas con " + " · ".join(f"{k} {c[k] / total:.0%}" for k in ("esquema", "ruta", "emblema", "panel", "sin dibujo")))
+        print("   palabras dichas con " + " · ".join(f"{k} {c[k] / total:.0%}" for k in ("esquema", "vineta", "ruta", "emblema", "panel", "sin dibujo")))
     return 0
 
 

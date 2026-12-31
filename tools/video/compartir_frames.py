@@ -193,7 +193,7 @@ def _suceso(kind: str, v: dict[str, Any]) -> dict[str, Any]:
     # El emblema marca el paso: su anillo se completa frase a frase.
     paginas = v.get("pages") or [[0, 0]]
     pi = min(int(v.get("page") or 0), len(paginas) - 1)
-    return {"on": list(range(pi + 1)), "act": pi}
+    return {"on": list(range(pi + 1)), "act": pi, **({"ico": v.get("cosa")} if v.get("cosas") else {})}
 
 
 def datos_escena(kind: str, v: dict[str, Any]) -> dict[str, Any] | None:
@@ -219,7 +219,7 @@ def datos_escena(kind: str, v: dict[str, Any]) -> dict[str, Any] | None:
         fig = v.get("fig") or {}
         icono = K.ICONOS.get(str(v.get("style") or ""))
         if not fig.get("pieces") and icono and not _foto(v):
-            return {"patron": "emblema", "pieces": [], "icono": icono, "pasos": len(v.get("pages") or [0]), "ev": [{"t": 0, **_suceso(kind, v)}]}
+            return {"patron": "emblema", "pieces": [], "icono": icono, "pasos": len(v.get("pages") or [0]), **({"iconos": v["cosas"]} if v.get("cosas") else {}), "ev": [{"t": 0, **_suceso(kind, v)}]}
     else:
         return None
     if not fig.get("pieces"):
@@ -768,7 +768,7 @@ class EscenaViva:
         pasos = [round(t, 3) for a, b, t in zip(self.marcas, self.marcas[1:], segundos[1:]) if a != b]  # cada frase nueva
         ev = [{"t": -9.0, "on": [], "act": -1}]
         for t, s in zip(segundos, self.sucesos):
-            if {k: ev[-1][k] for k in s} != s:
+            if {k: ev[-1].get(k) for k in s} != s:
                 ev.append({"t": round(max(t, 0.35), 3), **s})
         return self._html({**self.datos, "ev": ev, "pasos_t": pasos, "entra": 0.0, "ahora": round(ahora, 3)}, estado)
 

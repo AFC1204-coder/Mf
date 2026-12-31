@@ -9,7 +9,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var CAMBIO = 0.6;   // lo que tarda la escena en pasar de una pieza a otra
   var ENTRADA = 0.5;  // lo que tarda en dibujarse cada pieza al empezar, escalonadas
-  var MIN = 34;       // ningún rótulo se dibuja con letra menor
+  var MIN = 32;       // ningún rótulo se dibuja con letra menor
 
   function acota(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function suave(x) { x = acota(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -277,7 +277,7 @@
     function burbujas(dentro) {
       var fil = alto && n > 2 ? Math.ceil(n / 2) : 1, col = Math.ceil(n / fil), px = W / col, py = H / fil;
       var r = dentro ? Math.min(px * 0.43, py * 0.42, 215) : Math.min(px * 0.3, py * 0.27, 130);
-      if (!dentro && n > 1) piezas.forEach(function (q, j) { if (j) q.lazo = nodo(svg, 'path', {}, 'fill:none;stroke:var(--tn2);stroke-width:5;stroke-dasharray:3 15;stroke-linecap:round'); });
+      if (!dentro && n > 1 && d.patron !== 'vineta') piezas.forEach(function (q, j) { if (j) q.lazo = nodo(svg, 'path', {}, 'fill:none;stroke:var(--tn2);stroke-width:5;stroke-dasharray:3 15;stroke-linecap:round'); });
       piezas.forEach(function (q, j) {
         var f = Math.floor(j / col), enFila = f === fil - 1 ? n - f * col : col;
         q.x = W / 2 + (j - f * col - (enFila - 1) / 2) * px; q.y = py * (f + 0.5) + (fil === 1 && n > 2 ? (j % 2 ? 1 : -1) * Math.min(18, H * 0.03) : 0);
@@ -287,7 +287,10 @@
           q.onda = nodo(q.g, 'circle', {}, 'fill:none;stroke:var(--tn2);stroke-width:4');
           q.bola = nodo(q.g, 'circle', { r: r }, 'fill:color-mix(in srgb, var(--tn2) 16%, #111113);stroke:var(--tn2);stroke-width:5');
           q.orbita = nodo(q.g, 'circle', { r: 11 }, 'fill:var(--tn2)');
-          q.lab = rotulo(host, rot(q), r * 1.62, r * 1.2, 66, 'c ' + q.tn);
+          var trazo = q.p.icon ? window.csIcono(q.p.icon) : '';
+          if (trazo) nodo(q.g, 'g', { transform: 'translate(0 ' + (-r * 0.5) + ') scale(' + (r * 0.5 / 24) + ') translate(-12 -12)' }, 'fill:none;stroke:var(--tn2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round').innerHTML = trazo;
+          q.baja = trazo ? r * 0.22 : 0;
+          q.lab = rotulo(host, rot(q), r * 1.62, r * (trazo ? 0.86 : 1.2), 66, 'c ' + q.tn);
         } else {
           disco(q, r);
           q.lab = rotulo(host, rot(q), (px - 30) / 1.08, py - r * 2.55 - 40, 56, 'c ' + q.tn);
@@ -302,7 +305,7 @@
             pon(q.g, { transform: 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ') scale(' + s.toFixed(4) + ')', opacity: mezcla(0.55, 1, o) });
             pon(q.orbita, { cx: r * Math.cos(g), cy: r * Math.sin(g) });
             pon(q.onda, { r: r * (1 + 0.16 * f), opacity: (1 - f) * 0.4 * o });
-            coloca(q.lab, p.x, p.y, 0.5, 0.5, s, opaco(j, t));
+            coloca(q.lab, p.x, p.y + q.baja * s, 0.5, 0.5, s, opaco(j, t));
           } else {
             var dy = -(+q.lab.dataset.h + 26) / 2;
             if (q.lazo) { var w = pos[j - 1]; pon(q.lazo, { d: 'M' + (w.x + r * 1.3) + ' ' + (w.y + dy) + ' L' + (p.x - r * 1.3) + ' ' + (p.y + dy), opacity: Math.abs(q.y - piezas[j - 1].y) < py / 2 ? 0.7 * acota(e) * mezcla(0.4, 1, o) : 0 }); }
@@ -370,16 +373,23 @@
       var carril = nodo(svg, 'circle', { cx: cx, cy: cy, r: R * 1.3 }, 'fill:none;stroke:color-mix(in srgb, var(--tone) 26%, transparent);stroke-width:6;stroke-dasharray:3 15;stroke-linecap:round');
       var arco = nodo(svg, 'circle', { cx: cx, cy: cy, r: R * 1.3, transform: 'rotate(-90 ' + cx + ' ' + cy + ')' }, 'fill:none;stroke:var(--tone);stroke-width:9;stroke-linecap:round');
       var sat = [0, 1].map(function (i) { return nodo(svg, 'circle', { r: i ? 7 : 11 }, 'fill:var(--tone)'); });
-      var ico = nodo(svg, 'g', {}, 'fill:none;stroke:var(--tone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round');
-      ico.innerHTML = window.csIcono(d.icono);
-      var trazos = [].map.call(ico.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse'), function (e) { return { e: e, l: e.getTotalLength ? e.getTotalLength() : 60 }; });
+      // El icono del momento y los de lo que la voz nombra en él: uno se encoge y el siguiente se dibuja en su sitio.
+      var icos = [d.icono].concat(d.iconos || []).map(function (nombre, k) {
+        var g = nodo(svg, 'g', {}, 'fill:none;stroke:var(--tone);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round');
+        g.innerHTML = window.csIcono(nombre);
+        return { g: g, es: function (s) { return (k ? s.ico === nombre : !s.ico) ? 1 : 0; }, trazos: [].map.call(g.querySelectorAll('path,circle,line,polyline,polygon,rect,ellipse'), function (e) { return { e: e, l: e.getTotalLength ? e.getTotalLength() : 60 }; }) };
+      });
       pinta = function (t) {
         var e = typeof d.entra === 'number' ? (t - d.entra) / 0.9 : 1, golpe = 0;
         ev.forEach(function (s) { if (s.t > 0 && t >= s.t) golpe = Math.max(golpe, 1 - (t - s.t) / 0.7); });
         golpe = Math.max(0, golpe);
         var s = R * 1.15 / 24 * (1 + 0.1 * golpe * golpe + 0.015 * Math.sin(t * 1.6));
-        pon(ico, { transform: 'translate(' + cx + ' ' + (cy + 4 * Math.sin(t * 1.2)).toFixed(2) + ') rotate(' + (3 * Math.sin(t * 0.8)).toFixed(2) + ') scale(' + s.toFixed(4) + ') translate(-12 -12)' });
-        trazos.forEach(function (q) { q.e.style.strokeDasharray = e >= 1 ? 'none' : (q.l * suave(e)).toFixed(2) + ' ' + (q.l + 1); q.e.style.opacity = e <= 0 ? 0 : 1; });
+        icos.forEach(function (i) {
+          var w = i.es(ev[0]) && ev.length < 2 ? 1 : valor(t, i.es), k = acota(2 * w - 1);  // nunca dos a la vez
+          pon(i.g, { transform: 'translate(' + cx + ' ' + (cy + 4 * Math.sin(t * 1.2)).toFixed(2) + ') rotate(' + (3 * Math.sin(t * 0.8) - 40 * (1 - k)).toFixed(2) + ') scale(' + (s * mezcla(0.55, 1, k)).toFixed(4) + ') translate(-12 -12)', opacity: k });
+          var h = Math.min(e, k);
+          i.trazos.forEach(function (q) { q.e.style.strokeDasharray = h >= 1 ? 'none' : (q.l * suave(h)).toFixed(2) + ' ' + (q.l + 1); q.e.style.opacity = h <= 0 ? 0 : 1; });
+        });
         ondas.forEach(function (o, i) { var f = (t * 0.22 + i / 3) % 1; pon(o, { r: R * (1 + 0.6 * f), opacity: acota(e) * (1 - f) * (0.3 + 0.5 * golpe) }); });
         pon(carril, { transform: 'rotate(' + (t * 7 % 360).toFixed(2) + ' ' + cx + ' ' + cy + ')', opacity: acota(e) });
         var parte = valor(t, function (x) { return x.on.length / Math.max(1, d.pasos); });

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import copy
 import re
 import tempfile
@@ -466,6 +467,50 @@ class PiezasTest(unittest.TestCase):
         self.assertEqual(por_pagina[2][-1][1], [0])  # el esquema vuelve como estaba
         nada = K.escena_frase("Explicación", "explica", "", [Part("Creció un 300 % en un año.", "leccion.cuerpo")])
         self.assertFalse(K.dibujar_porcentajes(nada))  # de cien puntos no se pueden encender trescientos
+
+    def _con_diccionario(self):
+        dic = {"palabras": {"cerebro": "lu-brain", "reloj": "lu-clock", "libro": "lu-book-open", "lugar": "lu-map-pin"}, "rotulos": {"trabajo": "lu-briefcase", "salud": "lu-heart-pulse"}, "salvo": [["en", "lugar"]]}
+        antes, K._palabras_cache = K._palabras_cache, dic
+        self.addCleanup(setattr, K, "_palabras_cache", antes)
+
+    def test_lo_que_la_voz_nombra_se_dibuja_en_su_palabra_y_luego_vuelve_el_esquema(self):
+        self._con_diccionario()
+        texto = "Esto abre la escena con una frase entera y bastante larga. Aquí el cerebro mira despacio el reloj, en lugar de seguir corriendo todo el día. Y esto otro la cierra con una frase igual de larga."
+        s = K.escena_frase("Explicación", "explica", "", [Part(texto, "leccion.cuerpo")], pagina=K.PAGINA_MIN)
+        s.view.update({"fig": {"title": "Un esquema", "pieces": [{"t": "A"}, {"t": "B"}], "patron": "contraste"}, "fig_on": [0], "fig_act": -1})
+        self.assertEqual(K.dibujar_lo_nombrado([s]), 1)
+        por_pagina = {}
+        for v in CF.estados(s):
+            por_pagina.setdefault(v["page"], []).append(v)
+        self.assertEqual([{v["fig"]["patron"] for v in x} for _, x in sorted(por_pagina.items())], [{"contraste"}, {"vineta"}, {"contraste"}])
+        self.assertEqual([p["t"] for p in por_pagina[1][0]["fig"]["pieces"]], ["cerebro", "reloj"])  # tal cual, y «en lugar de» no es un lugar
+        self.assertEqual((por_pagina[1][0]["fig_on"], por_pagina[1][-1]["fig_on"], por_pagina[2][-1]["fig_on"]), ([], [0, 1], [0]))
+        palabras = texto.split()
+        enciende = [b.at_word for b in s.beats if b.patch.get("fig_act", -1) >= 0 and b.patch.get("page") is None or b.at_word == palabras.index("reloj,")]
+        self.assertIn(palabras.index("reloj,"), enciende)  # en su palabra, no al empezar el grupo
+        ordenes = [b.at_word for b in s.beats]
+        self.assertEqual(ordenes, sorted(ordenes))
+
+    def test_el_emblema_se_transforma_en_lo_unico_que_se_nombra_y_las_preguntas_no_se_dibujan(self):
+        self._con_diccionario()
+        s = K.escena_frase("Matiz", "matiz", "", [Part("El cerebro no lo explica todo, y conviene decirlo aquí.", "leccion.cuerpo")])
+        self.assertEqual(K.dibujar_lo_nombrado([s]), 0)
+        vistas = CF.estados(s)
+        self.assertEqual(vistas[-1]["cosa"], "lu-brain")
+        self.assertEqual(CF.datos_escena("c-frase", vistas[-1])["ev"][0]["ico"], "lu-brain")
+        q = K.escena_frase("Pregunta", "pregunta", "", [Part("¿Qué hace el cerebro con un reloj y un libro?", "leccion.cuerpo")])
+        K.dibujar_lo_nombrado([q])
+        self.assertNotIn("cosas", q.view)
+        self.assertNotIn("fig", q.view)
+
+    def test_el_diccionario_espera_el_visto_bueno_y_solo_usa_iconos_que_existen(self):
+        datos = json.loads(K.ICONOS_PALABRAS.read_text(encoding="utf-8"))
+        self.assertLessEqual({*datos["palabras"].values(), *datos["rotulos"].values()}, set(K.ICONOS_VALIDOS))
+        self.assertTrue(all(p == p.lower() and len(p.split()) == 1 for p in datos["palabras"]))
+        self._con_diccionario()
+        lista = lambda *r: [p.get("icon") for p in K._con_iconos_de_rotulo([{"t": t} for t in r])]  # noqa: E731
+        self.assertEqual(lista("trabajo", "salud"), ["lu-briefcase", "lu-heart-pulse"])
+        self.assertEqual(lista("trabajo", "otra cosa"), [None, None])  # o todos, o ninguno
 
     def test_lo_destacado_se_apaga_cuando_la_voz_pasa_a_otra_cosa(self):
         piezas = [{"t": "Sesgo de confirmación"}, {"t": "Emoción a corto plazo"}, {"t": "Exceso de confianza"}]
