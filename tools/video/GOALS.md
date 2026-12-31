@@ -51,8 +51,8 @@ Matices de las cifras:
 0. **Goal 11, iconos.** Hecho: 474 iconos aprobados por el dueño el 31-dic-2026, para los esquemas de 53 libros. Los vídeos de
    esos libros hay que rehacerlos para que salgan. 13 rótulos se quedan con número a propósito: nombres propios (Aristóteles y Platón), las
    dos Nogales, los niveles de *Factfulness* y «Patéame».
-1. **Goal 1.** Volver a revisar las 207 piezas retenidas, si el dueño da el sí a lanzar revisores: 116 son de los primeros libros, cuyo informe no guardó el
-   texto revisado, y 91 tienen frases que cambiaron después, casi todas ideas clave nuevas. `revision --frases` las enumera.
+1. **Goal 1.** Volver a revisar las 209 piezas retenidas de 280 (31-dic, `revision`): 204 con texto cambiado o sin el texto que se
+   revisó, y 5 con algún hallazgo abierto. Solo si el dueño da el sí a lanzar revisores. `revision --frases` enumera las frases.
 2. **Goal 7.** Probar un lote de diez libros, cortándolo a mitad.
 3. **Hechos de los esquemas nuevos.** De las 12 piezas que estrenan esquema, 9 conservan la revisión vigente (sus textos son
    frases ya revisadas), 1 tiene una frase por revisar (The Righteous Mind, fondo-02) y 2 ya estaban retenidas por falta de
