@@ -24,7 +24,7 @@ duda, no se saca la pieza.
 | 11 | **La imagen cuenta, el texto apoya** | `medir_dibujo`: en los vídeos largos, palabras que se dicen con un esquema, una lista o una cifra dibujados a lo grande | 0 % (el 53 % iba con el esquema pequeño, a un lado) | 68 %; otro 28 % con el emblema del momento | 75 % |
 | 12 | **Nada se queda quieto** | segundos del vídeo con un dibujo en movimiento, según el propio render (*Drive* 02) | solo al cambiar de pieza, en el recorrido del esquema (8 % de las palabras) | 246 de 264 s (93 %) | 95 % |
 | 13 | **Engancha desde el primer segundo** | `medir_dibujo`: vídeos largos que abren con su esquema dibujándose mientras se dice la idea, y miniaturas con dibujo | 0 y 0 de 200 | 165 y 138 de 200 | 180 y 160 |
-| 14 | **Se dibuja lo que se nombra** | vídeos largos: veces que cambia el dibujo por cada 100 palabras; parte de la locución en tramos de más de 30 palabras sin que cambie; iconos distintos por vídeo | 4,3 · 68 % · 6 | 8,2 · 36 % · 17 (con el diccionario propuesto, a la espera del visto bueno) | 9 · 25 % · 15 |
+| 14 | **Se dibuja lo que se nombra** | vídeos largos: veces que cambia el dibujo por cada 100 palabras; parte de la locución en tramos de más de 30 palabras sin que cambie; iconos distintos por vídeo | 4,3 · 68 % · 6 | 8,2 · 36 % · 17 | 9 · 25 % · 15 |
 
 Matices de las cifras:
 
@@ -114,7 +114,7 @@ Matices de las cifras:
   faltaban 487 piezas de 65 libros, no las 2.229 que salían al contar cada aparición. Se eligen leyendo el texto de la pieza, sin repetir
   icono dentro de un mismo esquema, y sin mezclar iconos y números en él.
 - **31-dic-2026, ciclo 21.** El dueño pide más iconos, dibujos y dinamismo. Diccionario de palabras dibujables
-  (`iconos_palabras.json`, sin aprobar: no sale hasta que él lo diga; `--iconos-propuestos` lo enseña). Una página que nombra de dos a
+  (`iconos_palabras.json`, aprobado por él el mismo día). Una página que nombra de dos a
   cuatro cosas las dibuja una a una, con su palabra tal cual, y cada una se enciende justo cuando la voz la dice; si nombra una sola, el
   emblema se transforma en ella. El esquema no se tapa cuando se estrena ni cuando la voz nombra una pieza suya; las preguntas no se
   dibujan, para no dar la respuesta. Las listas y los ámbitos llevan icono si lo tienen todos sus rótulos. Las expresiones hechas

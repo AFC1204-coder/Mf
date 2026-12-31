@@ -1,6 +1,6 @@
 {
- "como_se_usa": "Qué icono dibuja cada palabra cuando la voz la dice (`palabras`: tal cual, en minúscula y con sus acentos) y cada rótulo de una lista o un ámbito (`rotulos`: entero). Solo palabras que nombran algo dibujable; las que dicen otra cosa en una expresión hecha se saltan en `salvo`. No sale en ningún vídeo hasta que una persona pone \"aprobado\": true; `--iconos-propuestos` lo enseña antes.",
- "aprobado": false,
+ "como_se_usa": "Qué icono dibuja cada palabra cuando la voz la dice (`palabras`: tal cual, en minúscula y con sus acentos) y cada rótulo de una lista o un ámbito (`rotulos`: entero). Solo palabras que nombran algo dibujable; las que dicen otra cosa en una expresión hecha se saltan en `salvo`. Aprobado por el dueño el 31-dic-2026.",
+ "aprobado": true,
  "salvo": [
   "en lugar",
   "en su lugar",
