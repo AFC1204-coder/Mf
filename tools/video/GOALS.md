@@ -141,3 +141,6 @@ Matices de las cifras:
   otra cosa. Ahora solo se queda en las páginas que nombran una de sus piezas (heredar la encendida no cuenta); en las demás se dibuja lo que
   se nombra, y el esquema vuelve. Cambios de dibujo por 100 palabras: 8,2 → 10,8. Siguiente: los tramos de más de 100 palabras que quedan son
   páginas sin nada del diccionario (*Confesiones* 10), y el rótulo de arriba cambia a la vez que el dibujo, quizá demasiado.
+  Otro que solo se vio mirando *Grit*: el rótulo largo de arriba se partía en dos y pisaba la barra de avance (3 páginas en 16:9 y 81 en
+  9:16 de 141). `unaLinea` lo junta y `revisar` ya lo detecta. Repaso final: 289 vídeos, 0 defectos, 0 saltos. Muestras: *Factfulness* 1,
+  *Grit* 1 y *El príncipe* 4 (vertical).
