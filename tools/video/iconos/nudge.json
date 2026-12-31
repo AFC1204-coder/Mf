@@ -9,7 +9,7 @@
       "esquema": "No existe el diseño neutral",
       "pieza": "Hay que colocar las opciones",
       "icono": "lu-utensils",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "3a1386d1-3769-4605-a4c7-c86f41cffd03",
@@ -17,7 +17,7 @@
       "esquema": "No existe el diseño neutral",
       "pieza": "Todo diseño tiene forma",
       "icono": "lu-shapes",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "3a1386d1-3769-4605-a4c7-c86f41cffd03",
@@ -25,7 +25,7 @@
       "esquema": "No existe el diseño neutral",
       "pieza": "Influir es inevitable",
       "icono": "lu-eye",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "3a1386d1-3769-4605-a4c7-c86f41cffd03",
@@ -33,7 +33,7 @@
       "esquema": "No existe el diseño neutral",
       "pieza": "La pregunta es cómo",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ab1e1db4-56f3-485b-8b0c-cb699200c059",
@@ -41,7 +41,7 @@
       "esquema": "Qué es un nudge y qué no",
       "pieza": "Es un nudge",
       "icono": "lu-signpost",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ab1e1db4-56f3-485b-8b0c-cb699200c059",
@@ -49,7 +49,7 @@
       "esquema": "Qué es un nudge y qué no",
       "pieza": "No es un nudge",
       "icono": "lu-ban",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6faac9f1-ab2e-47de-8315-cffa162a6f4a",
@@ -57,7 +57,7 @@
       "esquema": "Donación de órganos: defecto frente a pregunta",
       "pieza": "Consentimiento presunto",
       "icono": "lu-user-check",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6faac9f1-ab2e-47de-8315-cffa162a6f4a",
@@ -65,7 +65,7 @@
       "esquema": "Donación de órganos: defecto frente a pregunta",
       "pieza": "Preguntar activamente",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

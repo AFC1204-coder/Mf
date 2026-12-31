@@ -9,7 +9,7 @@
       "esquema": "Por qué no se puede ganar una discusión",
       "pieza": "Ganar humilla",
       "icono": "lu-heart-crack",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
@@ -17,7 +17,7 @@
       "esquema": "Por qué no se puede ganar una discusión",
       "pieza": "La confrontación activa defensas",
       "icono": "lu-shield",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
@@ -25,7 +25,7 @@
       "esquema": "Por qué no se puede ganar una discusión",
       "pieza": "En modo debate no busca la verdad",
       "icono": "lu-swords",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "b2c5371d-0377-4bfe-98cb-2bedbad0d69c",
@@ -33,7 +33,7 @@
       "esquema": "Por qué no se puede ganar una discusión",
       "pieza": "Cada argumento es munición",
       "icono": "lu-crosshair",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "27b4d270-b424-4148-b082-3db48567492f",
@@ -41,7 +41,7 @@
       "esquema": "La inercia del acuerdo",
       "pieza": "Impulso de coherencia",
       "icono": "lu-link",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "27b4d270-b424-4148-b082-3db48567492f",
@@ -49,7 +49,7 @@
       "esquema": "La inercia del acuerdo",
       "pieza": "Dice sí a lo menor",
       "icono": "lu-circle-check",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "27b4d270-b424-4148-b082-3db48567492f",
@@ -57,7 +57,7 @@
       "esquema": "La inercia del acuerdo",
       "pieza": "Su estado mental se orienta",
       "icono": "lu-compass",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "27b4d270-b424-4148-b082-3db48567492f",
@@ -65,7 +65,7 @@
       "esquema": "La inercia del acuerdo",
       "pieza": "Es más fácil que siga diciendo sí",
       "icono": "lu-thumbs-up",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "5bb6eeb0-7328-4418-b61f-e0e8cae0f220",
@@ -73,7 +73,7 @@
       "esquema": "Por qué el elogio abre la puerta",
       "pieza": "Se siente valorado",
       "icono": "lu-thumbs-up",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "5bb6eeb0-7328-4418-b61f-e0e8cae0f220",
@@ -81,7 +81,7 @@
       "esquema": "Por qué el elogio abre la puerta",
       "pieza": "Se siente criticado",
       "icono": "lu-shield",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

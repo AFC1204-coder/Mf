@@ -9,7 +9,7 @@
       "esquema": "Tres conversaciones, una pregunta",
       "pieza": "Práctica",
       "icono": "lu-wrench",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "7df837b4-2aea-469b-802b-e3e4190b9096",
@@ -17,7 +17,7 @@
       "esquema": "Tres conversaciones, una pregunta",
       "pieza": "Emocional",
       "icono": "lu-heart",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "7df837b4-2aea-469b-802b-e3e4190b9096",
@@ -25,7 +25,7 @@
       "esquema": "Tres conversaciones, una pregunta",
       "pieza": "Social",
       "icono": "lu-users",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "7df837b4-2aea-469b-802b-e3e4190b9096",
@@ -33,7 +33,7 @@
       "esquema": "Tres conversaciones, una pregunta",
       "pieza": "Pausa de diagnóstico",
       "icono": "lu-stethoscope",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f94180a6-f526-4e6d-8e2c-ff9046d39e17",
@@ -41,7 +41,7 @@
       "esquema": "El principio de coincidencia en tres movimientos",
       "pieza": "Observa",
       "icono": "lu-ear",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f94180a6-f526-4e6d-8e2c-ff9046d39e17",
@@ -49,7 +49,7 @@
       "esquema": "El principio de coincidencia en tres movimientos",
       "pieza": "Responde en su registro",
       "icono": "lu-messages-square",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f94180a6-f526-4e6d-8e2c-ff9046d39e17",
@@ -57,7 +57,7 @@
       "esquema": "El principio de coincidencia en tres movimientos",
       "pieza": "Propón el cambio",
       "icono": "lu-signpost",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "cfecc88b-8bf9-460d-89ff-b629e013835b",
@@ -65,7 +65,7 @@
       "esquema": "Bucle de comprensión",
       "pieza": "Pregunta",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "cfecc88b-8bf9-460d-89ff-b629e013835b",
@@ -73,7 +73,7 @@
       "esquema": "Bucle de comprensión",
       "pieza": "Resume",
       "icono": "lu-message-circle",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "cfecc88b-8bf9-460d-89ff-b629e013835b",
@@ -81,7 +81,7 @@
       "esquema": "Bucle de comprensión",
       "pieza": "Comprueba",
       "icono": "lu-circle-check",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

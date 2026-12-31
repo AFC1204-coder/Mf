@@ -193,7 +193,7 @@
       "esquema": "La dicotomía sistema/meta",
       "pieza": "Las metas",
       "icono": "lu-goal",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "149ffd37-1493-4b73-82af-5eec8cfdcfef",
@@ -201,7 +201,7 @@
       "esquema": "La dicotomía sistema/meta",
       "pieza": "Los sistemas",
       "icono": "lu-workflow",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

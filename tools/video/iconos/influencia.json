@@ -9,7 +9,7 @@
       "esquema": "Automaticidad y disparadores de la influencia",
       "pieza": "El experimento de la pava",
       "icono": "lu-bird",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
@@ -17,7 +17,7 @@
       "esquema": "Automaticidad y disparadores de la influencia",
       "pieza": "El estudio de Langer",
       "icono": "lu-flask-conical",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
@@ -25,7 +25,7 @@
       "esquema": "Automaticidad y disparadores de la influencia",
       "pieza": "Atajos cognitivos",
       "icono": "lu-zap",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "26d6d9e7-f6c2-43fe-baf8-91cecae8e168",
@@ -33,7 +33,7 @@
       "esquema": "Automaticidad y disparadores de la influencia",
       "pieza": "Manipular los disparadores",
       "icono": "lu-megaphone",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
@@ -41,7 +41,7 @@
       "esquema": "Reciprocidad: la deuda que obliga",
       "pieza": "Alguien te da algo",
       "icono": "lu-gift",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
@@ -49,7 +49,7 @@
       "esquema": "Reciprocidad: la deuda que obliga",
       "pieza": "Sientes una obligación psicológica",
       "icono": "lu-weight",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
@@ -57,7 +57,7 @@
       "esquema": "Reciprocidad: la deuda que obliga",
       "pieza": "Base de la cooperación humana",
       "icono": "lu-users",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2520a34c-306e-473f-ae58-bcda0d4e7def",
@@ -65,7 +65,7 @@
       "esquema": "Reciprocidad: la deuda que obliga",
       "pieza": "Se puede explotar",
       "icono": "lu-magnet",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6bf89ade-c9ed-498f-918f-5ea6df9ffb21",
@@ -73,7 +73,7 @@
       "esquema": "Los compromisos son más potentes",
       "pieza": "Escritos",
       "icono": "lu-pencil",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6bf89ade-c9ed-498f-918f-5ea6df9ffb21",
@@ -81,7 +81,7 @@
       "esquema": "Los compromisos son más potentes",
       "pieza": "Públicos",
       "icono": "lu-megaphone",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6bf89ade-c9ed-498f-918f-5ea6df9ffb21",
@@ -89,7 +89,7 @@
       "esquema": "Los compromisos son más potentes",
       "pieza": "Percibidos como voluntarios",
       "icono": "lu-hand",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

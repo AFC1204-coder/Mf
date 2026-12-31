@@ -9,7 +9,7 @@
       "esquema": "Control externo frente a autonomía",
       "pieza": "Control externo",
       "icono": "lu-lock",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6352780f-003a-4322-98da-e09ed9269fce",
@@ -17,7 +17,7 @@
       "esquema": "Control externo frente a autonomía",
       "pieza": "Autonomía",
       "icono": "lu-compass",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "392e9c97-dbe6-4f1a-a560-952baeb734b9",
@@ -25,7 +25,7 @@
       "esquema": "Maestría según Pink",
       "pieza": "Como estado psicológico",
       "icono": "lu-heart",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "392e9c97-dbe6-4f1a-a560-952baeb734b9",
@@ -33,7 +33,7 @@
       "esquema": "Maestría según Pink",
       "pieza": "Como habilidad técnica",
       "icono": "lu-wrench",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "03df1489-9997-408a-b8a7-d138b5870fdd",
@@ -41,7 +41,7 @@
       "esquema": "El efecto Sawyer",
       "pieza": "Alta motivación intrínseca",
       "icono": "lu-palette",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "03df1489-9997-408a-b8a7-d138b5870fdd",
@@ -49,7 +49,7 @@
       "esquema": "El efecto Sawyer",
       "pieza": "La promesa del premio",
       "icono": "lu-gift",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "03df1489-9997-408a-b8a7-d138b5870fdd",
@@ -57,7 +57,7 @@
       "esquema": "El efecto Sawyer",
       "pieza": "Menos interés espontáneo",
       "icono": "lu-trending-down",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

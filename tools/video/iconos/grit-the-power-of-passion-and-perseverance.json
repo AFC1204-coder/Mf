@@ -9,7 +9,7 @@
       "esquema": "Jerarquía de metas del grit",
       "pieza": "Meta final lejana",
       "icono": "lu-mountain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ef90632c-7b2b-4208-8acb-cee090590b47",
@@ -17,7 +17,7 @@
       "esquema": "Jerarquía de metas del grit",
       "pieza": "Objetivos concretos y cercanos",
       "icono": "lu-milestone",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ef90632c-7b2b-4208-8acb-cee090590b47",
@@ -25,7 +25,7 @@
       "esquema": "Jerarquía de metas del grit",
       "pieza": "Tareas de bajo nivel",
       "icono": "lu-list-checks",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
@@ -33,7 +33,7 @@
       "esquema": "Fuentes del grit que se refuerzan",
       "pieza": "Interés",
       "icono": "lu-sparkles",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
@@ -41,7 +41,7 @@
       "esquema": "Fuentes del grit que se refuerzan",
       "pieza": "Práctica",
       "icono": "lu-dumbbell",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
@@ -49,7 +49,7 @@
       "esquema": "Fuentes del grit que se refuerzan",
       "pieza": "Propósito",
       "icono": "lu-hand-heart",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "c3524e9d-edcf-4661-8649-13635ae74b68",
@@ -57,7 +57,7 @@
       "esquema": "Fuentes del grit que se refuerzan",
       "pieza": "Esperanza",
       "icono": "lu-sunrise",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2aa68b64-86dd-44d8-8052-f7b4679efc95",
@@ -65,7 +65,7 @@
       "esquema": "Crítica al grit y respuesta",
       "pieza": "Crítica de Credé y otros",
       "icono": "lu-chart-column",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2aa68b64-86dd-44d8-8052-f7b4679efc95",
@@ -73,7 +73,7 @@
       "esquema": "Crítica al grit y respuesta",
       "pieza": "Respuesta de Duckworth",
       "icono": "lu-message-circle",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

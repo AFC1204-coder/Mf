@@ -9,7 +9,7 @@
       "esquema": "La reputación en las 48 leyes",
       "pieza": "Idea común",
       "icono": "lu-users",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6f1ba5b1-7b96-4097-91a3-f5e6574e900e",
@@ -17,7 +17,7 @@
       "esquema": "La reputación en las 48 leyes",
       "pieza": "Para Greene",
       "icono": "lu-shield",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
@@ -25,7 +25,7 @@
       "esquema": "Leyes del engaño",
       "pieza": "Ocultar las intenciones",
       "icono": "lu-venetian-mask",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
@@ -33,7 +33,7 @@
       "esquema": "Leyes del engaño",
       "pieza": "Engaño selectivo",
       "icono": "lu-eye-off",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "01b7d35f-7664-46b8-87ed-46fd093c26cb",
@@ -41,7 +41,7 @@
       "esquema": "Leyes del engaño",
       "pieza": "Que otros revelen sus cartas",
       "icono": "lu-eye",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "12e55803-16e1-42a7-9d74-84bd63998425",
@@ -49,7 +49,7 @@
       "esquema": "Las leyes de la corte",
       "pieza": "Estructuras jerárquicas",
       "icono": "lu-pyramid",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "12e55803-16e1-42a7-9d74-84bd63998425",
@@ -57,7 +57,7 @@
       "esquema": "Las leyes de la corte",
       "pieza": "Oportunidad y riesgo",
       "icono": "lu-scale",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "12e55803-16e1-42a7-9d74-84bd63998425",
@@ -65,7 +65,7 @@
       "esquema": "Las leyes de la corte",
       "pieza": "Cualquier organización",
       "icono": "lu-building",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

@@ -9,7 +9,7 @@
       "esquema": "Lo frágil frente al desorden",
       "pieza": "Lo frágil",
       "icono": "lu-package",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1a21d94c-bd12-4a65-9177-0a47b9238b7d",
@@ -17,7 +17,7 @@
       "esquema": "Lo frágil frente al desorden",
       "pieza": "Lo que necesita",
       "icono": "lu-anchor",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "93d08a22-6c27-4165-8d09-8ca0e8505c27",
@@ -25,7 +25,7 @@
       "esquema": "Orden frente a desorden",
       "pieza": "Lo que busca nuestra mente",
       "icono": "lu-list-ordered",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "93d08a22-6c27-4165-8d09-8ca0e8505c27",
@@ -33,7 +33,7 @@
       "esquema": "Orden frente a desorden",
       "pieza": "Cómo funciona la realidad",
       "icono": "lu-waves-horizontal",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "8c22850b-77a2-46ae-b2a1-dcc5e08bad86",
@@ -41,7 +41,7 @@
       "esquema": "Mecánico frente a vivo",
       "pieza": "Sistema mecánico",
       "icono": "lu-settings",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "8c22850b-77a2-46ae-b2a1-dcc5e08bad86",
@@ -49,7 +49,7 @@
       "esquema": "Mecánico frente a vivo",
       "pieza": "Sistema vivo",
       "icono": "lu-leaf",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "58b8c949-5984-4edc-9839-3aef0eb0f4c4",
@@ -57,7 +57,7 @@
       "esquema": "Skin in the game",
       "pieza": "Con exposición",
       "icono": "lu-weight",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "58b8c949-5984-4edc-9839-3aef0eb0f4c4",
@@ -65,7 +65,7 @@
       "esquema": "Skin in the game",
       "pieza": "Sin exposición",
       "icono": "lu-umbrella",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

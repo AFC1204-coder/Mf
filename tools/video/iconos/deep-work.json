@@ -9,7 +9,7 @@
       "esquema": "Deep work frente a shallow work",
       "pieza": "Deep work",
       "icono": "lu-brain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "70a2dbfc-a0aa-4688-90d3-cd0e1387c761",
@@ -17,7 +17,7 @@
       "esquema": "Deep work frente a shallow work",
       "pieza": "Shallow work",
       "icono": "lu-mail",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "0bb98e4e-553e-489d-a19e-7293b6d8bed7",
@@ -25,7 +25,7 @@
       "esquema": "Por qué es raro el deep work",
       "pieza": "No es porque",
       "icono": "lu-circle-x",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "0bb98e4e-553e-489d-a19e-7293b6d8bed7",
@@ -33,7 +33,7 @@
       "esquema": "Por qué es raro el deep work",
       "pieza": "Es porque",
       "icono": "lu-building",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
@@ -41,7 +41,7 @@
       "esquema": "Dos capacidades premiadas",
       "pieza": "Dominar herramientas",
       "icono": "lu-wrench",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "01cd2089-f85c-45a8-ad81-37463bc1a1d4",
@@ -49,7 +49,7 @@
       "esquema": "Dos capacidades premiadas",
       "pieza": "Producir trabajo de élite",
       "icono": "lu-award",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

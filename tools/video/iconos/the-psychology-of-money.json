@@ -9,7 +9,7 @@
       "esquema": "Habilidad y suerte en Gates",
       "pieza": "Habilidad",
       "icono": "lu-dumbbell",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "3b6f775d-b7e2-47f7-a06c-83e771503067",
@@ -17,7 +17,7 @@
       "esquema": "Habilidad y suerte en Gates",
       "pieza": "Suerte",
       "icono": "lu-dices",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
@@ -25,7 +25,7 @@
       "esquema": "El mayor retorno del dinero",
       "pieza": "No es",
       "icono": "lu-shopping-cart",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "75c18230-7df5-4842-bac5-6ec73dd65f17",
@@ -33,7 +33,7 @@
       "esquema": "El mayor retorno del dinero",
       "pieza": "Sí es",
       "icono": "lu-sailboat",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4fc01613-6e70-42a4-b10e-d90ff8b21ebf",
@@ -41,7 +41,7 @@
       "esquema": "Ahorrar con y sin destino",
       "pieza": "Con objetivo definido",
       "icono": "lu-target",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4fc01613-6e70-42a4-b10e-d90ff8b21ebf",
@@ -49,7 +49,7 @@
       "esquema": "Ahorrar con y sin destino",
       "pieza": "Sin motivo específico",
       "icono": "lu-umbrella",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

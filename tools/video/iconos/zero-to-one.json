@@ -9,7 +9,7 @@
       "esquema": "Dos formas de progreso según Thiel",
       "pieza": "De uno a n",
       "icono": "lu-square-stack",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d21fb34f-3d92-4925-869d-3d2c8fb5d837",
@@ -17,7 +17,7 @@
       "esquema": "Dos formas de progreso según Thiel",
       "pieza": "De cero a uno",
       "icono": "lu-rocket",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "124d8f3f-4a4d-475f-8ae5-1b6e72b4adab",
@@ -25,7 +25,7 @@
       "esquema": "Las lecciones de la burbuja y sus contrarias",
       "pieza": "Lecciones aprendidas",
       "icono": "lu-clipboard-list",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "124d8f3f-4a4d-475f-8ae5-1b6e72b4adab",
@@ -33,7 +33,7 @@
       "esquema": "Las lecciones de la burbuja y sus contrarias",
       "pieza": "Las contrarias de Thiel",
       "icono": "lu-split",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "cce58ebb-87a4-4a6c-895e-4862521a2e15",
@@ -41,7 +41,7 @@
       "esquema": "Campana frente a ley de potencias",
       "pieza": "Reparto en campana",
       "icono": "lu-chart-column",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "cce58ebb-87a4-4a6c-895e-4862521a2e15",
@@ -49,7 +49,7 @@
       "esquema": "Campana frente a ley de potencias",
       "pieza": "Ley de potencias",
       "icono": "lu-trending-up",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

@@ -9,7 +9,7 @@
       "esquema": "De una columna polémica a un movimiento",
       "pieza": "Columna de 2008",
       "icono": "lu-newspaper",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "56ef730f-bdb1-4531-844d-d362624cf29e",
@@ -17,7 +17,7 @@
       "esquema": "De una columna polémica a un movimiento",
       "pieza": "Escándalo mediático",
       "icono": "lu-tv",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "56ef730f-bdb1-4531-844d-d362624cf29e",
@@ -25,7 +25,7 @@
       "esquema": "De una columna polémica a un movimiento",
       "pieza": "Blog y libro de 2009",
       "icono": "lu-book-open",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "56ef730f-bdb1-4531-844d-d362624cf29e",
@@ -33,7 +33,7 @@
       "esquema": "De una columna polémica a un movimiento",
       "pieza": "La tesis",
       "icono": "lu-triangle-exclamation-point",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "c52990fc-0a81-4ff9-87df-17f164f28d54",
@@ -41,7 +41,7 @@
       "esquema": "Lo que más asusta y lo cotidiano",
       "pieza": "Lo que más asusta",
       "icono": "lu-siren",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "c52990fc-0a81-4ff9-87df-17f164f28d54",
@@ -49,7 +49,7 @@
       "esquema": "Lo que más asusta y lo cotidiano",
       "pieza": "Lo cotidiano",
       "icono": "lu-house",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1c0d6768-15ac-4736-810a-6bc3d81e7006",
@@ -57,7 +57,7 @@
       "esquema": "Supervisión constante o autonomía gradual",
       "pieza": "Supervisión constante",
       "icono": "lu-eye",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1c0d6768-15ac-4736-810a-6bc3d81e7006",
@@ -65,7 +65,7 @@
       "esquema": "Supervisión constante o autonomía gradual",
       "pieza": "Autonomía gradual",
       "icono": "lu-footprints",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

@@ -9,7 +9,7 @@
       "esquema": "Hox: etiquetas de posición del cuerpo",
       "pieza": "Mutantes de Drosophila",
       "icono": "lu-bug",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
@@ -17,7 +17,7 @@
       "esquema": "Hox: etiquetas de posición del cuerpo",
       "pieza": "El homeobox, en 1984",
       "icono": "lu-dna",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
@@ -25,7 +25,7 @@
       "esquema": "Hox: etiquetas de posición del cuerpo",
       "pieza": "Orden y activación",
       "icono": "lu-list-ordered",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
@@ -33,7 +33,7 @@
       "esquema": "Hox: etiquetas de posición del cuerpo",
       "pieza": "Etiqueta de posición",
       "icono": "lu-map-pin",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "77c1530e-753f-49b1-8999-ff2bf7bce9c3",
@@ -41,7 +41,7 @@
       "esquema": "Hox: etiquetas de posición del cuerpo",
       "pieza": "Lectura nuestra",
       "icono": "lu-recycle",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d2d0b1e8-2dbe-4d91-8ef9-e53c186ee3d3",
@@ -49,7 +49,7 @@
       "esquema": "Pax6 y el ojo",
       "pieza": "Ojos ectópicos en patas, alas y antenas",
       "icono": "lu-eye",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d2d0b1e8-2dbe-4d91-8ef9-e53c186ee3d3",
@@ -57,7 +57,7 @@
       "esquema": "Pax6 y el ojo",
       "pieza": "Homólogo del Pax6 del ratón",
       "icono": "lu-dna",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d2d0b1e8-2dbe-4d91-8ef9-e53c186ee3d3",
@@ -65,7 +65,7 @@
       "esquema": "Pax6 y el ojo",
       "pieza": "Ojos de insecto y vertebrado distintos",
       "icono": "lu-bug",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d2d0b1e8-2dbe-4d91-8ef9-e53c186ee3d3",
@@ -73,7 +73,7 @@
       "esquema": "Pax6 y el ojo",
       "pieza": "Gen de control reclutado varias veces",
       "icono": "lu-repeat",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "35a572f8-749f-455b-82d8-ebdb28ad2993",
@@ -81,7 +81,7 @@
       "esquema": "Dos vías para cambiar la forma",
       "pieza": "Cambia el interruptor",
       "icono": "lu-sliders-horizontal",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "35a572f8-749f-455b-82d8-ebdb28ad2993",
@@ -89,7 +89,7 @@
       "esquema": "Dos vías para cambiar la forma",
       "pieza": "Cambia la proteína",
       "icono": "lu-atom",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

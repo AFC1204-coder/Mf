@@ -9,7 +9,7 @@
       "esquema": "Test de Rosling: personas frente a un chimpancé",
       "pieza": "Un chimpancé al azar",
       "icono": "lu-dices",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6c4501b2-be86-4eaf-bad6-4751f73457bd",
@@ -17,7 +17,7 @@
       "esquema": "Test de Rosling: personas frente a un chimpancé",
       "pieza": "Las personas",
       "icono": "lu-users",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "31889254-600c-4da0-9299-e979b9d0ef62",
@@ -57,7 +57,7 @@
       "esquema": "Negatividad y línea recta",
       "pieza": "Negatividad",
       "icono": "lu-cloud-rain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "56add7c9-abda-414f-bfcb-c57f96ed2a97",
@@ -65,7 +65,7 @@
       "esquema": "Negatividad y línea recta",
       "pieza": "Regla contra la negatividad",
       "icono": "lu-trending-up",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "56add7c9-abda-414f-bfcb-c57f96ed2a97",
@@ -73,7 +73,7 @@
       "esquema": "Negatividad y línea recta",
       "pieza": "Línea recta",
       "icono": "lu-ruler",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "56add7c9-abda-414f-bfcb-c57f96ed2a97",
@@ -81,7 +81,7 @@
       "esquema": "Negatividad y línea recta",
       "pieza": "Regla contra la línea recta",
       "icono": "lu-activity",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

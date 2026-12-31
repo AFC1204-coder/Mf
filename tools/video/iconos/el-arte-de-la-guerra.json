@@ -9,7 +9,7 @@
       "esquema": "Guerra larga frente a victoria rápida",
       "pieza": "Guerra prolongada",
       "icono": "lu-hourglass",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "95fc8934-e495-4b58-86d2-84d26c88cb43",
@@ -17,7 +17,7 @@
       "esquema": "Guerra larga frente a victoria rápida",
       "pieza": "Lo que busca el buen general",
       "icono": "lu-zap",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "16e2bc33-9336-4eb3-a4e8-74781a4db119",
@@ -25,7 +25,7 @@
       "esquema": "Lo que depende de uno y lo que no",
       "pieza": "Depende de uno mismo",
       "icono": "lu-shield",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "16e2bc33-9336-4eb3-a4e8-74781a4db119",
@@ -33,7 +33,7 @@
       "esquema": "Lo que depende de uno y lo que no",
       "pieza": "Depende del rival",
       "icono": "lu-door-open",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "a059f5da-3a4f-4c94-9afc-b828f7c2c992",
@@ -41,7 +41,7 @@
       "esquema": "Cheng y qi: fuerza directa e indirecta",
       "pieza": "Cheng: fuerza directa",
       "icono": "lu-sword",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "a059f5da-3a4f-4c94-9afc-b828f7c2c992",
@@ -49,7 +49,7 @@
       "esquema": "Cheng y qi: fuerza directa e indirecta",
       "pieza": "Qi: fuerza inesperada",
       "icono": "lu-zap",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

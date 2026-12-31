@@ -9,7 +9,7 @@
       "esquema": "La dicotomía de control",
       "pieza": "Depende de nosotros",
       "icono": "lu-brain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "152546c5-69d1-4097-8c6e-a444a537c5e1",
@@ -17,7 +17,7 @@
       "esquema": "La dicotomía de control",
       "pieza": "No depende de nosotros",
       "icono": "lu-wind",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "c1074a40-2d5d-4462-8680-ef6426180e3b",
@@ -25,7 +25,7 @@
       "esquema": "El presente es lo único real",
       "pieza": "Pasado y futuro",
       "icono": "lu-hourglass",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "c1074a40-2d5d-4462-8680-ef6426180e3b",
@@ -33,7 +33,7 @@
       "esquema": "El presente es lo único real",
       "pieza": "Presente",
       "icono": "lu-map-pin",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "74705a99-2d9d-445c-9604-787867ccd90b",
@@ -41,7 +41,7 @@
       "esquema": "Memento mori según Marco Aurelio",
       "pieza": "Lo que parece",
       "icono": "lu-siren",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "74705a99-2d9d-445c-9604-787867ccd90b",
@@ -49,7 +49,7 @@
       "esquema": "Memento mori según Marco Aurelio",
       "pieza": "Desde la finitud",
       "icono": "lu-hourglass",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

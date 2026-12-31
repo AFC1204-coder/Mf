@@ -9,7 +9,7 @@
       "esquema": "Heurísticas y sesgos",
       "pieza": "Pregunta de partida",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
@@ -17,7 +17,7 @@
       "esquema": "Heurísticas y sesgos",
       "pieza": "De los principios estadísticos correctos",
       "icono": "lu-chart-line",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
@@ -25,7 +25,7 @@
       "esquema": "Heurísticas y sesgos",
       "pieza": "Heurísticas",
       "icono": "lu-zap",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "74ce426a-2b83-417e-ae13-d9948eb613bf",
@@ -33,7 +33,7 @@
       "esquema": "Heurísticas y sesgos",
       "pieza": "Sesgos",
       "icono": "lu-triangle-exclamation-point",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
@@ -41,7 +41,7 @@
       "esquema": "Anclaje y facilidad cognitiva",
       "pieza": "Efecto de anclaje",
       "icono": "lu-anchor",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "002622a8-a23e-4a5b-8cae-1fd84901d20e",
@@ -49,7 +49,7 @@
       "esquema": "Anclaje y facilidad cognitiva",
       "pieza": "Facilidad cognitiva",
       "icono": "lu-feather",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
@@ -57,7 +57,7 @@
       "esquema": "La coherencia asociativa",
       "pieza": "Llega información disponible",
       "icono": "lu-puzzle",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
@@ -65,7 +65,7 @@
       "esquema": "La coherencia asociativa",
       "pieza": "El Sistema 1 la conecta",
       "icono": "lu-link",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
@@ -73,7 +73,7 @@
       "esquema": "La coherencia asociativa",
       "pieza": "Añade lo que falta",
       "icono": "lu-wand-sparkles",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "2019df69-eee0-4808-bb6e-e88f5917899a",
@@ -81,7 +81,7 @@
       "esquema": "La coherencia asociativa",
       "pieza": "Una historia que parece sólida",
       "icono": "lu-book-open",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
@@ -89,7 +89,7 @@
       "esquema": "Depleción del ego",
       "pieza": "Usas el Sistema 2 de forma sostenida",
       "icono": "lu-brain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
@@ -97,7 +97,7 @@
       "esquema": "Depleción del ego",
       "pieza": "Se agota un recurso cognitivo",
       "icono": "lu-battery-low",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
@@ -105,7 +105,7 @@
       "esquema": "Depleción del ego",
       "pieza": "Baja el rendimiento",
       "icono": "lu-trending-down",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6b7ec78f-f924-46d9-b6c5-cf7575cfa874",
@@ -113,7 +113,7 @@
       "esquema": "Depleción del ego",
       "pieza": "Gestionar la energía cognitiva",
       "icono": "lu-battery-full",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

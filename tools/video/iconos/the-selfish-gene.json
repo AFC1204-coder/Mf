@@ -9,7 +9,7 @@
       "esquema": "El gen como unidad de selección",
       "pieza": "Máquinas de supervivencia",
       "icono": "lu-bot",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "845aaef9-647b-413e-b9a5-f1b4181a61c3",
@@ -17,7 +17,7 @@
       "esquema": "El gen como unidad de selección",
       "pieza": "Replicador con éxito",
       "icono": "lu-dna",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "845aaef9-647b-413e-b9a5-f1b4181a61c3",
@@ -25,7 +25,7 @@
       "esquema": "El gen como unidad de selección",
       "pieza": "«Egoísta» es metáfora",
       "icono": "lu-quote",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "845aaef9-647b-413e-b9a5-f1b4181a61c3",
@@ -33,7 +33,7 @@
       "esquema": "El gen como unidad de selección",
       "pieza": "Dos planos (lectura nuestra)",
       "icono": "lu-layers",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "9accba07-c15a-4a1e-9f1d-8cb8789802c6",
@@ -41,7 +41,7 @@
       "esquema": "Los memes según Dawkins",
       "pieza": "Qué son",
       "icono": "lu-message-circle",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "9accba07-c15a-4a1e-9f1d-8cb8789802c6",
@@ -49,7 +49,7 @@
       "esquema": "Los memes según Dawkins",
       "pieza": "Cómo se propagan",
       "icono": "lu-network",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "9accba07-c15a-4a1e-9f1d-8cb8789802c6",
@@ -57,7 +57,7 @@
       "esquema": "Los memes según Dawkins",
       "pieza": "Pegadizo no es verdadero",
       "icono": "lu-magnet",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "9accba07-c15a-4a1e-9f1d-8cb8789802c6",
@@ -65,7 +65,7 @@
       "esquema": "Los memes según Dawkins",
       "pieza": "No siempre nos convienen",
       "icono": "lu-triangle-exclamation-point",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "9accba07-c15a-4a1e-9f1d-8cb8789802c6",
@@ -73,7 +73,7 @@
       "esquema": "Los memes según Dawkins",
       "pieza": "Críticas",
       "icono": "lu-zoom-in",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

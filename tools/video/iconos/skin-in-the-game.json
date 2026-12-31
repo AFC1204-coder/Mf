@@ -9,7 +9,7 @@
       "esquema": "El «Bob Rubin trade»",
       "pieza": "Quien decide",
       "icono": "lu-coins",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "9daa29b8-2f89-4377-a4cf-e4cffa9055e6",
@@ -17,7 +17,7 @@
       "esquema": "El «Bob Rubin trade»",
       "pieza": "Quien paga",
       "icono": "lu-receipt",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d3e062c3-32f4-454f-b826-69e059b145d0",
@@ -25,7 +25,7 @@
       "esquema": "El efecto Lindy",
       "pieza": "No perecedero",
       "icono": "lu-library",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d3e062c3-32f4-454f-b826-69e059b145d0",
@@ -33,7 +33,7 @@
       "esquema": "El efecto Lindy",
       "pieza": "Perecedero",
       "icono": "lu-heart-pulse",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ae631852-b02c-43c7-86d4-3ebf333b6f03",
@@ -41,7 +41,7 @@
       "esquema": "La minoría intransigente impone su regla",
       "pieza": "Dos reglas distintas",
       "icono": "lu-git-branch",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ae631852-b02c-43c7-86d4-3ebf333b6f03",
@@ -49,7 +49,7 @@
       "esquema": "La minoría intransigente impone su regla",
       "pieza": "Una sola línea sale más barata",
       "icono": "lu-coins",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ae631852-b02c-43c7-86d4-3ebf333b6f03",
@@ -57,7 +57,7 @@
       "esquema": "La minoría intransigente impone su regla",
       "pieza": "Su regla acaba siendo la de todos",
       "icono": "lu-users",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

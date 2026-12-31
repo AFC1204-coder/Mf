@@ -9,7 +9,7 @@
       "esquema": "Un campeón de memoria se hace",
       "pieza": "2005: Foer cubre el campeonato",
       "icono": "lu-newspaper",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "fbb4a888-87cc-41a2-890b-16bd1e2efb91",
@@ -17,7 +17,7 @@
       "esquema": "Un campeón de memoria se hace",
       "pieza": "Neuroimagen de campeones",
       "icono": "lu-brain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "fbb4a888-87cc-41a2-890b-16bd1e2efb91",
@@ -25,7 +25,7 @@
       "esquema": "Un campeón de memoria se hace",
       "pieza": "Cambia la estrategia, no el cerebro",
       "icono": "lu-route",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "fbb4a888-87cc-41a2-890b-16bd1e2efb91",
@@ -33,7 +33,7 @@
       "esquema": "Un campeón de memoria se hace",
       "pieza": "2006: Foer gana el campeonato",
       "icono": "lu-trophy",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d56cd921-1fdd-47f4-846a-bbfa0232ce73",
@@ -41,7 +41,7 @@
       "esquema": "El palacio de la memoria en cuatro piezas",
       "pieza": "Lugar conocido",
       "icono": "lu-house",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d56cd921-1fdd-47f4-846a-bbfa0232ce73",
@@ -49,7 +49,7 @@
       "esquema": "El palacio de la memoria en cuatro piezas",
       "pieza": "Imágenes vívidas y extravagantes",
       "icono": "lu-palette",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d56cd921-1fdd-47f4-846a-bbfa0232ce73",
@@ -57,7 +57,7 @@
       "esquema": "El palacio de la memoria en cuatro piezas",
       "pieza": "Persona, acción y objeto",
       "icono": "lu-drama",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d56cd921-1fdd-47f4-846a-bbfa0232ce73",
@@ -65,7 +65,7 @@
       "esquema": "El palacio de la memoria en cuatro piezas",
       "pieza": "Repetir el paseo",
       "icono": "lu-footprints",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "e3181f19-5a6e-47bc-8faa-32117fe34062",
@@ -73,7 +73,7 @@
       "esquema": "Practicar sin más o practicar deliberadamente",
       "pieza": "La meseta OK",
       "icono": "lu-bot",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "e3181f19-5a6e-47bc-8faa-32117fe34062",
@@ -81,7 +81,7 @@
       "esquema": "Practicar sin más o practicar deliberadamente",
       "pieza": "Práctica deliberada",
       "icono": "lu-target",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

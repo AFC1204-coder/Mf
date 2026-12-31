@@ -9,7 +9,7 @@
       "esquema": "Los dos pasos de la originalidad",
       "pieza": "Rechazar la opción por defecto",
       "icono": "lu-ban",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "e8128929-6db9-41c5-893b-04f5d5626078",
@@ -17,7 +17,7 @@
       "esquema": "Los dos pasos de la originalidad",
       "pieza": "Dudar de lo que parece inevitable",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "e8128929-6db9-41c5-893b-04f5d5626078",
@@ -25,7 +25,7 @@
       "esquema": "Los dos pasos de la originalidad",
       "pieza": "Explorar alternativas de verdad",
       "icono": "lu-signpost",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "e8128929-6db9-41c5-893b-04f5d5626078",
@@ -33,7 +33,7 @@
       "esquema": "Los dos pasos de la originalidad",
       "pieza": "Tratar los supuestos como hipótesis",
       "icono": "lu-flask-conical",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "84a923be-b282-42de-898b-ed9b6395d8a0",
@@ -41,7 +41,7 @@
       "esquema": "Audacia en la idea, prudencia en el resto",
       "pieza": "El mito",
       "icono": "lu-dices",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "84a923be-b282-42de-898b-ed9b6395d8a0",
@@ -49,7 +49,7 @@
       "esquema": "Audacia en la idea, prudencia en el resto",
       "pieza": "Cartera de riesgos",
       "icono": "lu-briefcase",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "003717de-2ede-4a77-888c-80c4fac0f949",
@@ -57,7 +57,7 @@
       "esquema": "Más ideas, más posibilidades",
       "pieza": "Producir mucho",
       "icono": "lu-factory",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "003717de-2ede-4a77-888c-80c4fac0f949",
@@ -65,7 +65,7 @@
       "esquema": "Más ideas, más posibilidades",
       "pieza": "Aumentan fracasos y aciertos",
       "icono": "lu-chart-line",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "003717de-2ede-4a77-888c-80c4fac0f949",
@@ -73,7 +73,7 @@
       "esquema": "Más ideas, más posibilidades",
       "pieza": "Nadie predice cuál perdurará",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "003717de-2ede-4a77-888c-80c4fac0f949",
@@ -81,7 +81,7 @@
       "esquema": "Más ideas, más posibilidades",
       "pieza": "El fracaso es parte del coste",
       "icono": "lu-receipt",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

@@ -9,7 +9,7 @@
       "esquema": "El sueño no es pasivo",
       "pieza": "Consolida memorias declarativas",
       "icono": "lu-brain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "97dacd71-b4b5-4cb3-84cd-8189790278ca",
@@ -17,7 +17,7 @@
       "esquema": "El sueño no es pasivo",
       "pieza": "Elimina residuos: beta-amiloide",
       "icono": "lu-droplet",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "97dacd71-b4b5-4cb3-84cd-8189790278ca",
@@ -25,7 +25,7 @@
       "esquema": "El sueño no es pasivo",
       "pieza": "Sincroniza oscilaciones entre regiones",
       "icono": "lu-activity",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "97dacd71-b4b5-4cb3-84cd-8189790278ca",
@@ -33,7 +33,7 @@
       "esquema": "El sueño no es pasivo",
       "pieza": "Recalibra la sensibilidad emocional",
       "icono": "lu-heart",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
@@ -41,7 +41,7 @@
       "esquema": "El ritmo circadiano",
       "pieza": "Expresión génica",
       "icono": "lu-dna",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
@@ -49,7 +49,7 @@
       "esquema": "El ritmo circadiano",
       "pieza": "Temperatura corporal",
       "icono": "lu-thermometer",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
@@ -57,7 +57,7 @@
       "esquema": "El ritmo circadiano",
       "pieza": "Secreción hormonal",
       "icono": "lu-droplet",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
@@ -65,7 +65,7 @@
       "esquema": "El ritmo circadiano",
       "pieza": "Función inmune",
       "icono": "lu-shield",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4b7785a8-f6d5-4d6c-ba7a-c5a8686bc947",
@@ -73,7 +73,7 @@
       "esquema": "El ritmo circadiano",
       "pieza": "Metabolismo y cognición",
       "icono": "lu-flame",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "227a60a3-6db8-4234-b74d-746700306fc8",
@@ -81,7 +81,7 @@
       "esquema": "Sueño y memoria",
       "pieza": "Durante el día",
       "icono": "lu-sun",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "227a60a3-6db8-4234-b74d-746700306fc8",
@@ -89,7 +89,7 @@
       "esquema": "Sueño y memoria",
       "pieza": "Sueño NREM",
       "icono": "lu-moon",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "227a60a3-6db8-4234-b74d-746700306fc8",
@@ -97,7 +97,7 @@
       "esquema": "Sueño y memoria",
       "pieza": "Ripples hipocampales",
       "icono": "lu-waves-horizontal",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "227a60a3-6db8-4234-b74d-746700306fc8",
@@ -105,7 +105,7 @@
       "esquema": "Sueño y memoria",
       "pieza": "Consolidación y selección",
       "icono": "lu-funnel",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
@@ -113,7 +113,7 @@
       "esquema": "Higiene del sueño según Walker",
       "pieza": "Regularidad",
       "icono": "lu-calendar",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
@@ -121,7 +121,7 @@
       "esquema": "Higiene del sueño según Walker",
       "pieza": "Hora de acostarse",
       "icono": "lu-bed",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
@@ -129,7 +129,7 @@
       "esquema": "Higiene del sueño según Walker",
       "pieza": "Temperatura",
       "icono": "lu-thermometer",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "012bc720-ccfc-4116-9b1b-7c36e4677a2b",
@@ -137,7 +137,7 @@
       "esquema": "Higiene del sueño según Walker",
       "pieza": "Habitación fría",
       "icono": "lu-snowflake",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

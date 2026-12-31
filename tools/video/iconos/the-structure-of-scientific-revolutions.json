@@ -9,7 +9,7 @@
       "esquema": "Qué es un paradigma",
       "pieza": "No es",
       "icono": "lu-circle-x",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "a853c9d0-b90a-4b59-8d6a-73bc19265e89",
@@ -17,7 +17,7 @@
       "esquema": "Qué es un paradigma",
       "pieza": "Es",
       "icono": "lu-circle-check",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1cc7a604-79f5-415f-bf40-6a1ea4de7a85",
@@ -25,7 +25,7 @@
       "esquema": "Ciencia normal",
       "pieza": "Idea común",
       "icono": "lu-lightbulb",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1cc7a604-79f5-415f-bf40-6a1ea4de7a85",
@@ -33,7 +33,7 @@
       "esquema": "Ciencia normal",
       "pieza": "Ciencia normal de Kuhn",
       "icono": "lu-puzzle",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0",
@@ -41,7 +41,7 @@
       "esquema": "Revolución científica",
       "pieza": "Descubrimiento normal",
       "icono": "lu-puzzle",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d886dbdb-2c26-43c1-b204-ce5c6a63a2f0",
@@ -49,7 +49,7 @@
       "esquema": "Revolución científica",
       "pieza": "Revolución",
       "icono": "lu-globe",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

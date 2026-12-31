@@ -9,7 +9,7 @@
       "esquema": "La hipótesis de la pasión",
       "pieza": "Descubre tu pasión",
       "icono": "lu-heart",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f71d5aaf-d449-4d1c-80fb-9bf7f55f8fe0",
@@ -17,7 +17,7 @@
       "esquema": "La hipótesis de la pasión",
       "pieza": "Busca un empleo que encaje",
       "icono": "lu-briefcase",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f71d5aaf-d449-4d1c-80fb-9bf7f55f8fe0",
@@ -25,7 +25,7 @@
       "esquema": "La hipótesis de la pasión",
       "pieza": "Según Newport, puede perjudicar",
       "icono": "lu-triangle-exclamation-point",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f71d5aaf-d449-4d1c-80fb-9bf7f55f8fe0",
@@ -33,7 +33,7 @@
       "esquema": "La hipótesis de la pasión",
       "pieza": "Cambia la pregunta",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "37782249-e415-43f5-8d84-dc23f27d34f1",
@@ -41,7 +41,7 @@
       "esquema": "Pasión o mentalidad de artesano",
       "pieza": "Mentalidad de la pasión",
       "icono": "lu-heart",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "37782249-e415-43f5-8d84-dc23f27d34f1",
@@ -49,7 +49,7 @@
       "esquema": "Pasión o mentalidad de artesano",
       "pieza": "Mentalidad de artesano",
       "icono": "lu-hammer",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4481651e-493c-48f1-88f5-c0360c89e6d2",
@@ -57,7 +57,7 @@
       "esquema": "El capital de carrera",
       "pieza": "Dominas habilidades valiosas",
       "icono": "lu-wrench",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4481651e-493c-48f1-88f5-c0360c89e6d2",
@@ -65,7 +65,7 @@
       "esquema": "El capital de carrera",
       "pieza": "Acumulas capital",
       "icono": "lu-piggy-bank",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4481651e-493c-48f1-88f5-c0360c89e6d2",
@@ -73,7 +73,7 @@
       "esquema": "El capital de carrera",
       "pieza": "Lo intercambias",
       "icono": "lu-hand-coins",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4481651e-493c-48f1-88f5-c0360c89e6d2",
@@ -81,7 +81,7 @@
       "esquema": "El capital de carrera",
       "pieza": "Obtienes un gran trabajo",
       "icono": "lu-trophy",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

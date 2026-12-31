@@ -9,7 +9,7 @@
       "esquema": "Un eslogan y su pasaje",
       "pieza": "Eslogan mal leído",
       "icono": "lu-quote",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "7a822b7f-56ad-4b39-8c6b-00ca6d17e5fb",
@@ -17,7 +17,7 @@
       "esquema": "Un eslogan y su pasaje",
       "pieza": "Pasaje de Marco Aurelio",
       "icono": "lu-scroll",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d3765c42-9fff-4eb3-8414-0a9847d17c2f",
@@ -25,7 +25,7 @@
       "esquema": "Hecho e historia añadida",
       "pieza": "El hecho",
       "icono": "lu-eye",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "d3765c42-9fff-4eb3-8414-0a9847d17c2f",
@@ -33,7 +33,7 @@
       "esquema": "Hecho e historia añadida",
       "pieza": "La historia",
       "icono": "lu-speech",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "fae9499d-f388-427e-849e-1910f0c20c91",
@@ -41,7 +41,7 @@
       "esquema": "Moverse, observar y corregir",
       "pieza": "Paso pequeño",
       "icono": "lu-footprints",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "fae9499d-f388-427e-849e-1910f0c20c91",
@@ -49,7 +49,7 @@
       "esquema": "Moverse, observar y corregir",
       "pieza": "Observar qué ocurre",
       "icono": "lu-eye",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "fae9499d-f388-427e-849e-1910f0c20c91",
@@ -57,7 +57,7 @@
       "esquema": "Moverse, observar y corregir",
       "pieza": "Corregir",
       "icono": "lu-sliders-horizontal",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

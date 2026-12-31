@@ -9,7 +9,7 @@
       "esquema": "Currículum frente a elogio fúnebre",
       "pieza": "Virtudes de currículum",
       "icono": "lu-briefcase",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1d97fe9d-8e9e-4223-8c7e-bcd65cafb72c",
@@ -17,7 +17,7 @@
       "esquema": "Currículum frente a elogio fúnebre",
       "pieza": "Virtudes de elogio fúnebre",
       "icono": "lu-hand-heart",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f2f1a0da-e022-4189-8cfc-e29842ce4b2f",
@@ -25,7 +25,7 @@
       "esquema": "Del realismo moral al Gran Yo",
       "pieza": "Realismo moral",
       "icono": "lu-sword",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f2f1a0da-e022-4189-8cfc-e29842ce4b2f",
@@ -33,7 +33,7 @@
       "esquema": "Del realismo moral al Gran Yo",
       "pieza": "Giro a la cultura del Gran Yo",
       "icono": "lu-crown",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f2f1a0da-e022-4189-8cfc-e29842ce4b2f",
@@ -41,7 +41,7 @@
       "esquema": "Del realismo moral al Gran Yo",
       "pieza": "Si el yo es bueno, no hay que combatirlo",
       "icono": "lu-thumbs-up",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f2f1a0da-e022-4189-8cfc-e29842ce4b2f",
@@ -49,7 +49,7 @@
       "esquema": "Del realismo moral al Gran Yo",
       "pieza": "Se imponen las virtudes de currículum",
       "icono": "lu-clipboard-list",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "f2f1a0da-e022-4189-8cfc-e29842ce4b2f",
@@ -57,7 +57,7 @@
       "esquema": "Del realismo moral al Gran Yo",
       "pieza": "Recuperar el realismo como contrapeso",
       "icono": "lu-scale",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "de35dc40-18df-4447-8933-c7be418cfa44",
@@ -65,7 +65,7 @@
       "esquema": "Carrera, vocación y Frances Perkins",
       "pieza": "Carrera: qué quiero de la vida",
       "icono": "lu-briefcase",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "de35dc40-18df-4447-8933-c7be418cfa44",
@@ -73,7 +73,7 @@
       "esquema": "Carrera, vocación y Frances Perkins",
       "pieza": "Vocación: qué me pide la vida",
       "icono": "lu-bell",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "de35dc40-18df-4447-8933-c7be418cfa44",
@@ -81,7 +81,7 @@
       "esquema": "Carrera, vocación y Frances Perkins",
       "pieza": "El incendio de la fábrica Triangle",
       "icono": "lu-flame",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "de35dc40-18df-4447-8933-c7be418cfa44",
@@ -89,7 +89,7 @@
       "esquema": "Carrera, vocación y Frances Perkins",
       "pieza": "Subordina el lucimiento a la tarea",
       "icono": "lu-hammer",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ad596b0b-f7e5-4ca1-8a25-04cafffdc811",
@@ -97,7 +97,7 @@
       "esquema": "La reserva de Randolph y Rustin",
       "pieza": "Reserva por miedo",
       "icono": "lu-lock",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "ad596b0b-f7e5-4ca1-8a25-04cafffdc811",
@@ -105,7 +105,7 @@
       "esquema": "La reserva de Randolph y Rustin",
       "pieza": "Reserva por convicción",
       "icono": "lu-anchor",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

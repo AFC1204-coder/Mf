@@ -9,7 +9,7 @@
       "esquema": "Placer y disfrute",
       "pieza": "El placer",
       "icono": "lu-apple",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "214fec01-5759-4384-b034-416970d48ee3",
@@ -17,7 +17,7 @@
       "esquema": "Placer y disfrute",
       "pieza": "El disfrute",
       "icono": "lu-sprout",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
@@ -25,7 +25,7 @@
       "esquema": "Flujo en las relaciones",
       "pieza": "Relaciones cómodas",
       "icono": "lu-house",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "7e57df3f-29ef-4194-a12d-4cf3402f2ef8",
@@ -33,7 +33,7 @@
       "esquema": "Flujo en las relaciones",
       "pieza": "Relaciones que desafían",
       "icono": "lu-mountain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
@@ -41,7 +41,7 @@
       "esquema": "Dónde nace el flujo",
       "pieza": "Intuición popular",
       "icono": "lu-dumbbell",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "022006e5-e952-4795-a90c-6dccc29dfa5d",
@@ -49,7 +49,7 @@
       "esquema": "Dónde nace el flujo",
       "pieza": "Actividades simbólicas",
       "icono": "lu-chess-knight",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

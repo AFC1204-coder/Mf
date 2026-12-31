@@ -9,7 +9,7 @@
       "esquema": "El problema de la inducción en Taleb",
       "pieza": "Aprendemos de la experiencia",
       "icono": "lu-eye",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
@@ -17,7 +17,7 @@
       "esquema": "El problema de la inducción en Taleb",
       "pieza": "Limitación filosófica fundamental",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
@@ -25,7 +25,7 @@
       "esquema": "El problema de la inducción en Taleb",
       "pieza": "Taleb lo convierte en herramienta",
       "icono": "lu-wrench",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4f493cbb-d0cd-430d-97ad-854aad56d07d",
@@ -33,7 +33,7 @@
       "esquema": "El problema de la inducción en Taleb",
       "pieza": "Cisnes negros embrionarios",
       "icono": "lu-bird",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "34db93ea-2c60-4d5a-88eb-e227a6394212",
@@ -41,7 +41,7 @@
       "esquema": "Sesgo de supervivencia",
       "pieza": "Lo visible",
       "icono": "lu-eye",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "34db93ea-2c60-4d5a-88eb-e227a6394212",
@@ -49,7 +49,7 @@
       "esquema": "Sesgo de supervivencia",
       "pieza": "Lo ignorado",
       "icono": "lu-eye-off",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

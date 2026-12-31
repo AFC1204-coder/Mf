@@ -9,7 +9,7 @@
       "esquema": "El sistema inmune psicológico",
       "pieza": "El sesgo",
       "icono": "lu-zoom-in",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "8fe69a92-c42d-4f24-9d8b-e0c7ec8d0ada",
@@ -17,7 +17,7 @@
       "esquema": "El sistema inmune psicológico",
       "pieza": "Profesores sin plaza fija",
       "icono": "lu-graduation-cap",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "8fe69a92-c42d-4f24-9d8b-e0c7ec8d0ada",
@@ -25,7 +25,7 @@
       "esquema": "El sistema inmune psicológico",
       "pieza": "Sistema inmune psicológico",
       "icono": "lu-shield",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "8fe69a92-c42d-4f24-9d8b-e0c7ec8d0ada",
@@ -33,7 +33,7 @@
       "esquema": "El sistema inmune psicológico",
       "pieza": "No lo vemos",
       "icono": "lu-eye-off",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "8fe69a92-c42d-4f24-9d8b-e0c7ec8d0ada",
@@ -41,7 +41,7 @@
       "esquema": "El sistema inmune psicológico",
       "pieza": "Irreversibilidad",
       "icono": "lu-lock",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "28251f8d-5cc2-411e-aad6-8fc76231ae89",
@@ -49,7 +49,7 @@
       "esquema": "Recordamos mal lo que vivimos",
       "pieza": "No es una grabación",
       "icono": "lu-puzzle",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "28251f8d-5cc2-411e-aad6-8fc76231ae89",
@@ -57,7 +57,7 @@
       "esquema": "Recordamos mal lo que vivimos",
       "pieza": "Pico y final",
       "icono": "lu-mountain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "28251f8d-5cc2-411e-aad6-8fc76231ae89",
@@ -65,7 +65,7 @@
       "esquema": "Recordamos mal lo que vivimos",
       "pieza": "Experimento",
       "icono": "lu-flask-conical",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "28251f8d-5cc2-411e-aad6-8fc76231ae89",
@@ -73,7 +73,7 @@
       "esquema": "Recordamos mal lo que vivimos",
       "pieza": "Lo extraordinario",
       "icono": "lu-star",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "28251f8d-5cc2-411e-aad6-8fc76231ae89",
@@ -81,7 +81,7 @@
       "esquema": "Recordamos mal lo que vivimos",
       "pieza": "Consecuencia",
       "icono": "lu-cloud",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "af0fe541-776d-4135-9015-44f2d3fcb83d",
@@ -89,7 +89,7 @@
       "esquema": "El remedio incómodo: preguntar a otros",
       "pieza": "Nuestra imaginación",
       "icono": "lu-cloud",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "af0fe541-776d-4135-9015-44f2d3fcb83d",
@@ -97,7 +97,7 @@
       "esquema": "El remedio incómodo: preguntar a otros",
       "pieza": "Experiencia de otros",
       "icono": "lu-message-circle",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

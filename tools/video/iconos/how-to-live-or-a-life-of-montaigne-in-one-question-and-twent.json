@@ -9,7 +9,7 @@
       "esquema": "Ensayarse a sí mismo sin maquillaje",
       "pieza": "La mente es un caballo desbocado",
       "icono": "lu-wind",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4b3f7503-117c-4bdc-8a24-00b6fc063a2f",
@@ -17,7 +17,7 @@
       "esquema": "Ensayarse a sí mismo sin maquillaje",
       "pieza": "El ensayo: prueba de juicio",
       "icono": "lu-pencil",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4b3f7503-117c-4bdc-8a24-00b6fc063a2f",
@@ -25,7 +25,7 @@
       "esquema": "Ensayarse a sí mismo sin maquillaje",
       "pieza": "Él mismo como materia",
       "icono": "lu-user",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "4b3f7503-117c-4bdc-8a24-00b6fc063a2f",
@@ -33,7 +33,7 @@
       "esquema": "Ensayarse a sí mismo sin maquillaje",
       "pieza": "Registra su inconstancia",
       "icono": "lu-notebook-pen",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6a3e6081-c5e3-477c-8b90-c4cc8d2d7b47",
@@ -41,7 +41,7 @@
       "esquema": "La trastienda: retiro sin romper con el mundo",
       "pieza": "Trastienda (torre)",
       "icono": "lu-castle",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "6a3e6081-c5e3-477c-8b90-c4cc8d2d7b47",
@@ -49,7 +49,7 @@
       "esquema": "La trastienda: retiro sin romper con el mundo",
       "pieza": "Tienda abierta",
       "icono": "lu-store",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "09c906fa-12fa-4bbd-8927-fe552f21dab2",
@@ -57,7 +57,7 @@
       "esquema": "Despertar del sueño de la costumbre",
       "pieza": "La costumbre",
       "icono": "lu-house",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "09c906fa-12fa-4bbd-8927-fe552f21dab2",
@@ -65,7 +65,7 @@
       "esquema": "Despertar del sueño de la costumbre",
       "pieza": "Mirar desde fuera",
       "icono": "lu-globe",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

@@ -9,7 +9,7 @@
       "esquema": "El tiempo según Agustín",
       "pieza": "La pregunta parece simple",
       "icono": "lu-question-mark",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
@@ -17,7 +17,7 @@
       "esquema": "El tiempo según Agustín",
       "pieza": "Si nadie me lo pregunta, lo sé",
       "icono": "lu-speech",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
@@ -25,7 +25,7 @@
       "esquema": "El tiempo según Agustín",
       "pieza": "Distensión del alma",
       "icono": "lu-brain",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "1a584b5c-2bc7-4d42-aa29-2e37d63290bc",
@@ -33,7 +33,7 @@
       "esquema": "El tiempo según Agustín",
       "pieza": "La reflexión más influyente",
       "icono": "lu-book-open",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
@@ -41,7 +41,7 @@
       "esquema": "La escena del jardín",
       "pieza": "Agustín llora en Milán",
       "icono": "lu-trees",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
@@ -49,7 +49,7 @@
       "esquema": "La escena del jardín",
       "pieza": "Una voz infantil repite",
       "icono": "lu-ear",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
@@ -57,7 +57,7 @@
       "esquema": "La escena del jardín",
       "pieza": "Abre al azar las epístolas",
       "icono": "lu-book-open",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "34b42853-d8be-4f65-b56d-88125a2dc3e3",
@@ -65,7 +65,7 @@
       "esquema": "La escena del jardín",
       "pieza": "Lo transforma al instante",
       "icono": "lu-sunrise",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "038c8b64-5ca7-4b0f-97ff-eec2a035fd56",
@@ -73,7 +73,7 @@
       "esquema": "Amar en orden: ordo amoris",
       "pieza": "Amor desordenado",
       "icono": "lu-heart-crack",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "038c8b64-5ca7-4b0f-97ff-eec2a035fd56",
@@ -81,7 +81,7 @@
       "esquema": "Amar en orden: ordo amoris",
       "pieza": "Amor ordenado",
       "icono": "lu-list-ordered",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
@@ -89,7 +89,7 @@
       "esquema": "Contar o transformarse",
       "pieza": "Contar la conversión",
       "icono": "lu-book-open",
-      "aprobado": false
+      "aprobado": true
     },
     {
       "leccion_id": "882ce586-8a15-4564-b1fc-3ffe8c461c16",
@@ -97,7 +97,7 @@
       "esquema": "Contar o transformarse",
       "pieza": "Confesar",
       "icono": "lu-speech",
-      "aprobado": false
+      "aprobado": true
     }
   ]
 }

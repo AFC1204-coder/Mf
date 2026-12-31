@@ -48,9 +48,9 @@ Matices de las cifras:
 
 ## Siguiente ciclo, por orden
 
-0. **Goal 11, iconos.** Propuestos 474 iconos para los esquemas de 53 libros (`iconos/<libro>.json`, `"aprobado": false`); falta que el
-   dueño los apruebe. 13 rótulos se quedan con número a propósito: nombres propios (Aristóteles y Platón), las dos Nogales, los niveles
-   de *Factfulness* y «Patéame». Cuando dé el sí: poner `true` en los aprobados y rehacer los vídeos de esos libros.
+0. **Goal 11, iconos.** Hecho: 474 iconos aprobados por el dueño el 31-dic-2026, para los esquemas de 53 libros. Los vídeos de
+   esos libros hay que rehacerlos para que salgan. 13 rótulos se quedan con número a propósito: nombres propios (Aristóteles y Platón), las
+   dos Nogales, los niveles de *Factfulness* y «Patéame».
 1. **Goal 1.** Volver a revisar las 207 piezas retenidas, si el dueño da el sí a lanzar revisores: 116 son de los primeros libros, cuyo informe no guardó el
    texto revisado, y 91 tienen frases que cambiaron después, casi todas ideas clave nuevas. `revision --frases` las enumera.
 2. **Goal 7.** Probar un lote de diez libros, cortándolo a mitad.
