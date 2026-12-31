@@ -52,13 +52,19 @@ def resumir(revisiones: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def paginas_de(p: K.Pieza, aspecto: str, motivo: int, rapida: bool = False) -> dict[str, int]:
-    """Los fotogramas distintos de una pieza y su miniatura, cada uno con el número de su escena (-1, la miniatura). `rapida`: de cada página de texto, solo cuando ya está entera."""
+    """Los fotogramas distintos de una pieza y su miniatura, cada uno con el número de su dibujo (el mismo mientras una escena enseña el mismo; -1, la miniatura). `rapida`: de cada página de texto, solo cuando ya está entera."""
     estados, docs = CF.pieza_pages(p, aspecto, motivo)
+    numeros: dict[str, int] = {}
+    dibujo = []  # cambiar de un dibujo a otro no es que un dibujo salte
+    for e in estados:
+        datos = CF.datos_escena(p.scenes[e.scene_index].kind, e.view) or {}
+        clave = json.dumps([e.scene_index, {k: v for k, v in datos.items() if k != "ev"}], ensure_ascii=False, sort_keys=True)
+        dibujo.append(numeros.setdefault(clave, len(numeros)))
     if rapida:
-        pares = [(d, estados[i].scene_index) for i, d in enumerate(docs) if p.scenes[estados[i].scene_index].kind != "c-frase" or i + 1 == len(docs)
+        pares = [(d, dibujo[i]) for i, d in enumerate(docs) if p.scenes[estados[i].scene_index].kind != "c-frase" or i + 1 == len(docs)
                 or (estados[i + 1].scene_index, estados[i + 1].view.get("page")) != (estados[i].scene_index, estados[i].view.get("page"))]
     else:
-        pares = [(d, e.scene_index) for d, e in zip(docs, estados)]
+        pares = list(zip(docs, dibujo))
     salida: dict[str, int] = {}
     for d, n in [*pares, (CF.portada_html(p, aspecto, motivo), -1)]:
         salida.setdefault(d, n)
@@ -66,7 +72,7 @@ def paginas_de(p: K.Pieza, aspecto: str, motivo: int, rapida: bool = False) -> d
 
 
 def saltos(escenas: list[int], revisiones: list[dict[str, Any]], minimo: int = 12) -> int:
-    """Cuántas veces el dibujo se mueve de sitio entre dos fotogramas seguidos de la misma escena.
+    """Cuántas veces el dibujo se mueve de sitio entre dos fotogramas seguidos con el mismo dibujo.
 
     Los que se filman (`dibujo`) se graban una vez por escena, siempre en el mismo recorte: un salto ahí se vería doble."""
     donde = lambda r: r["dibujo"] if r.get("dibujo") is not None else (r.get("reparto") or {}).get("esquema")  # noqa: E731

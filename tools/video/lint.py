@@ -217,7 +217,7 @@ def _formulas_permitidas(pieza, book: Book) -> set[str]:
 
 
 # Claves de las vistas que no llevan contenido (estructura, estilos, rótulos fijos que se comprueban aparte).
-_CLAVES_SIN_TEXTO = {"voz", "spec", "style", "mode", "patron", "icon", "tone", "words", "pos", "order", "foto", "ruta"}  # «foto» se comprueba aparte
+_CLAVES_SIN_TEXTO = {"voz", "spec", "style", "mode", "patron", "icon", "tone", "words", "pos", "order", "foto", "ruta", "cosa", "cosas"}  # «foto» se comprueba aparte
 _CLAVES_ROTULO = {"kicker", "brand", "lema", "cta", "recuerda_rotulo", "tag", "indice", "indice_rotulo"}
 
 
@@ -267,6 +267,8 @@ def _lint_lo_que_solo_se_ve(pieza, book: Book, src: dict[str, str]) -> list[Issu
         de_serie = {r for _, r in K.enumeracion(list(view.get("words") or []))} if (view.get("fig") or {}).get("patron") == "enumera" else set()
         if (view.get("fig") or {}).get("patron") == "porciento":  # la cifra, tal cual está en el texto de la escena
             de_serie = {c for c in [str(view["fig"]["pieces"][0]["t"])] if K._PORCIENTO.match(c) and any(c == w.strip("¿¡«\"“(.,;:!?»”)…") for par in zip(view["words"], [*view["words"][1:], ""]) for w in (par[0], " ".join(par)))}
+        if (view.get("fig") or {}).get("patron") == "vineta":  # lo que la voz nombra: palabras de esa misma escena
+            de_serie = {w.strip(K._BORDES) for w in view.get("words") or []}
         for clave, texto in _textos_de_vista(view):
             if clave == "t" and texto in de_serie:
                 continue
