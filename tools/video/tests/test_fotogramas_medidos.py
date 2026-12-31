@@ -68,6 +68,30 @@ class MedidasTest(unittest.TestCase):
         self.assertTrue(any(g.startswith(("recortado", "desbordado")) for g in medidas[rutas[-1]]["graves"]))
         self.assertTrue(any(g.startswith("partida") for g in medidas[sola]["graves"]), medidas[sola]["graves"])
 
+    def test_un_rotulo_largo_no_pisa_la_barra_de_avance(self):
+        try:
+            chrome = F.find_chrome()
+        except Exception:  # noqa: BLE001
+            self.skipTest("sin Chrome")
+        pieza = next(p for p in K.plan_libro(fixtures.libro()).piezas if p.tipo == "idea")
+        n = next(i for i, s in enumerate(pieza.scenes) if s.view.get("visual"))
+        largo = "Grit como pasión y perseverancia sostenidas hacia metas lejanas y difíciles"
+        for paso in [pieza.scenes[n].view, *(b.patch for b in pieza.scenes[n].beats)]:
+            paso.update({"kicker": largo, "tema": largo})
+            if (paso.get("fig") or {}).get("title"):
+                paso["fig"] = {**paso["fig"], "title": largo}
+        with tempfile.TemporaryDirectory() as tmp:
+            for asp, (w, h) in K.ASPECTOS.items():
+                estados, docs = CF.pieza_pages(pieza, asp)
+                doc = next(d for e, d in zip(estados, docs) if e.scene_index == n)
+                self.assertIn(largo, doc)
+                bien, mal = Path(tmp) / "bien.html", Path(tmp) / "mal.html"
+                bien.write_text(doc, encoding="utf-8")
+                mal.write_text(doc.replace("</head>", "<style>.cs-kicker{letter-spacing:.2em!important;text-transform:uppercase!important;align-items:center!important;line-height:1.6!important}</style></head>"), encoding="utf-8")
+                medidas = capture_pages(chrome, [(bien, None), (mal, None)], w, h)
+                self.assertEqual(medidas[bien]["graves"], [], asp)
+                self.assertTrue(any(g.startswith("recortado") for g in medidas[mal]["graves"]), asp)
+
     def test_un_rotulo_con_barra_se_parte_por_la_barra(self):
         self.assertEqual(CF._rotulo("Autoridad/Subversión"), "Autoridad/<wbr>Subversión")
         self.assertEqual(CF._rotulo("37 y/o <b>"), "37 y/o &lt;b&gt;")

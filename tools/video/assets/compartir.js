@@ -95,6 +95,17 @@
     return tocados > 0;
   }
 
+  /* El rótulo de una escena con dibujo tiene un alto fijo: en dos líneas pisaría la barra de avance. Se junta la letra;
+     si no basta, deja las mayúsculas; y si ni así, baja en vez de subir. Nunca se corta ni pasa del mínimo legible. */
+  function unaLinea(caja) {
+    if (!caja.closest('.con-esc, .con-hist')) return;
+    var txt = [].filter.call(caja.childNodes, function (n) { return n.nodeType === 3 || !n.classList || !n.classList.contains('cs-kic'); });
+    function lineas() { var r = document.createRange(); r.setStartBefore(txt[0]); r.setEndAfter(txt[txt.length - 1]); return r.getBoundingClientRect().height > parseFloat(getComputedStyle(caja).fontSize) * 1.9; }
+    var pasos = [['0.1em'], ['0.05em'], ['0.01em'], ['0.02em', 'none'], ['0', 'none']];
+    for (var k = 0; txt.length && k < pasos.length && lineas(); k++) { caja.style.letterSpacing = pasos[k][0]; caja.style.textTransform = pasos[k][1] || ''; }
+    if (txt.length && lineas()) { caja.style.alignItems = 'flex-start'; caja.style.lineHeight = '1.1'; }
+  }
+
   /* Encaja un escenario: la silueta cede altura antes que la letra; después, la letra, hasta el mínimo legible. */
   function encajar(esc) {
     // Con el contenido centrado, lo que sobra por arriba no cuenta en scrollHeight: se mide alineado arriba.
@@ -114,6 +125,7 @@
       while (p.scrollWidth > p.clientWidth && t > min) { t -= 1; p.style.fontSize = (t / padre) + 'em'; }
       p.style.overflowWrap = p.style.minWidth = '';
     });
+    [].forEach.call(esc.querySelectorAll('.cs-kicker, .cs-comp-t'), unaLinea);
     var sil = esc.querySelector('.cs-sil');
     var alto = sil ? sil.clientHeight : 0, minAlto = alto * 0.55;
     while (sil && esc.scrollHeight > esc.clientHeight + 1 && alto > minAlto) {
@@ -208,6 +220,8 @@
     }).filter(function (p) { return p.ve; });
     textos.forEach(function (x, i) {
       if (x.l < marco.left - 1 || x.r > marco.right + 1 || x.a < marco.top - 1 || x.b > marco.bottom + 1) anota('recortado', x.t);
+      var suyo = x.el.closest('.cs-stage'), arriba = suyo && suyo.getBoundingClientRect().top;
+      if (suyo && x.a < arriba - HOLGURA) anota('recortado', x.t);  // por encima está la barra de avance
       for (var caja = x.el.parentElement; caja && caja !== frame; caja = caja.parentElement) {
         if (caja.closest('.cs-foot') || getComputedStyle(caja).overflow === 'visible') continue;
         var c = caja.getBoundingClientRect();
