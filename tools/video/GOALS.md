@@ -27,6 +27,7 @@ duda, no se saca la pieza.
 | 14 | **Se dibuja lo que se nombra** | vídeos largos: veces que cambia el dibujo por cada 100 palabras; parte de la locución en tramos de más de 30 palabras sin que cambie; iconos distintos por vídeo | 4,3 · 68 % · 6 | 8,2 · 36 % · 17 | 9 · 25 % · 15 |
 | 15 | **Ningún vídeo repite siempre el mismo dibujo** | vídeos largos: formas distintas de dibujar por vídeo; parte de la locución con la más usada; transiciones distintas entre secciones | 4,5 · 26 % · 1 | 10,4 · 9 % · 5 | 10 · 10 % · 5 |
 | 16 | **Lo explica el dibujo, no el texto** | vídeos largos: palabras de la frase a la vista, de media y en el 95 % de los momentos; parte de la locución con el dibujo a todo el escenario | 11,3 · 20 · 0 % | 6,4 · 9 · 97 % | 6 · 9 · 95 % |
+| 17 | **Ningún dibujo se queda sin motivo** | palabras seguidas con el mismo dibujo, en el tramo más largo de cada vídeo (media); vídeos con un tramo de más de 100 | 155 · 77 % | 71 · 11 % | 60 · 5 % |
 
 Matices de las cifras:
 
@@ -136,3 +137,7 @@ Matices de las cifras:
   (`_stage_visual`). El emblema, que iba al lado del texto, va al centro y lleva debajo la palabra que dibuja. Una cifra se enseña en
   grande con lo que cuenta («200 rondas», `dato`). En el recorrido del esquema se ve una línea por pieza y el resto se oye. Las preguntas
   siguen en grande, porque hay que leerlas. La voz, los tiempos y los subtítulos (.srt), que llevan el texto entero, no cambian.
+  Al mirar la primera muestra (*Factfulness* 1) salió otro fallo: el mismo esquema seguía puesto minuto y medio aunque la voz hablase de
+  otra cosa. Ahora solo se queda en las páginas que nombran una de sus piezas (heredar la encendida no cuenta); en las demás se dibuja lo que
+  se nombra, y el esquema vuelve. Cambios de dibujo por 100 palabras: 8,2 → 10,8. Siguiente: los tramos de más de 100 palabras que quedan son
+  páginas sin nada del diccionario (*Confesiones* 10), y el rótulo de arriba cambia a la vez que el dibujo, quizá demasiado.
