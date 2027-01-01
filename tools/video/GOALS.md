@@ -144,3 +144,12 @@ Matices de las cifras:
   Otro que solo se vio mirando *Grit*: el rótulo largo de arriba se partía en dos y pisaba la barra de avance (3 páginas en 16:9 y 81 en
   9:16 de 141). `unaLinea` lo junta y `revisar` ya lo detecta. Repaso final: 289 vídeos, 0 defectos, 0 saltos. Muestras: *Factfulness* 1,
   *Grit* 1 y *El príncipe* 4 (vertical).
+- **1-ene-2027, ciclo 24.** «Se usan los dibujos de una forma redundante y a veces se muestra un dibujo con una palabra abajo a su lado que
+  no tiene relevancia ninguna para potenciar el argumento.» El fallo era de base: se dibujaba lo que la voz **nombra** («libro», «capítulo»,
+  «escribe»), no lo que **sostiene**. Ahora hay un guion de dibujos por lección (`guion_visual.py`, `guiones_visuales/<libro>.json`): cada
+  tramo dice qué relación enseña, con palabras literales que se comprueban, y una frase sin relación va sola, sin adorno. Dibujos nuevos:
+  `causa` (con `duda`, si no está probada), `medida` (tantos de tantos), `deriva` (errores repartidos o hacia un lado), `curvas` (se mantiene,
+  se rompe, se apaga, crece, vuelve a cero), `desvio`, `extremos` y `junta`. El rótulo de arriba ya no cambia con cada dibujo.
+  Hechos: *Factfulness* 1, *Grit* 1 y *El príncipe* 4. **Sin guion**, las palabras con icono solo salen si son parte de la idea y van al menos
+  dos, el emblema de adorno desaparece y casi todo queda en texto (59 % de la locución): `cli` avisa, y no conviene renderizar así.
+  Siguiente, si a Alejandro le gusta: escribir los guiones del resto de piezas.
