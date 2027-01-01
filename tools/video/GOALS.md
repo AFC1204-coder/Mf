@@ -155,7 +155,7 @@ Matices de las cifras:
   Siguiente, si a Alejandro le gusta: escribir los guiones del resto de piezas.
 - **1-ene-2027, ciclo 25.** El dueño elige «Empezar por 10 libros»: verlos antes de seguir con el resto. Guiones de las 34 lecciones largas de
   *Hábitos Atómicos*, *El hombre en busca de sentido*, *The Psychology of Money*, *The Lean Startup*, *El arte de la guerra*, *Meditaciones*,
-  *Why We Sleep*, *Antifragil*, *Thinking, Fast and Slow* y *Cómo Ganar Amigos*. Locución que va solo en texto: 59 % → 28 %. Para no escribir
+  *Why We Sleep*, *Antifragil*, *Thinking, Fast and Slow* y *Cómo Ganar Amigos*. Locución que va solo en texto: 59 % → 34 % (sin esperar más de ocho palabras con el dibujo vacío). Para no escribir
   el JSON a mano, `escribir_guion.py`: una línea por dibujo, y el programa encuentra dónde empieza. Dibujos nuevos: `cola` (la mayoría en nada y
   unos pocos con casi todo), barras de tanto por ciento en `medida`, `ciclo`, y cinco curvas (meseta, se dispara, campana, se agota y se
   recupera, crece poco). Las listas de cosas concretas llevan icono, o todas las piezas o ninguna. Leídos los 34 uno a uno, lo que había que

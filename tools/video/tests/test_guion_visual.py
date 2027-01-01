@@ -81,6 +81,12 @@ class EscribirGuionTest(unittest.TestCase):
         self.assertEqual(medida["desde"].split()[:2], ["De", "doce"])
         self.assertEqual(medida["piezas"][0], {"t": "acierta dos", "tono": "mal", "n": 2, "dicho": "dos", "de": 12, "de_dicho": "doce"})
 
+    def test_el_dibujo_no_espera_vacio_mas_de_unas_palabras(self):
+        palabras = ("Esto es una frase muy larga que da bastantes vueltas antes de llegar, a la causa y luego al efecto.").split()
+        escena = SimpleNamespace(section="Lección", view={"words": palabras, "pages": [(0, len(palabras))]})
+        primero, segundo = E.tramos([escena], ["c: la causa | al efecto"])
+        self.assertEqual((primero["dibujo"], segundo["dibujo"], segundo["desde"].split()[0]), ("frase", "causa", "a"))
+
     def test_lo_que_no_se_dice_o_no_en_ese_orden_es_un_error(self):
         for lineas in (["c: El amor | el cariño"], ["k: acierta dos | nadie sabe", "k: El amor | el temor"]):
             with self.assertRaises(G.GuionInvalido):

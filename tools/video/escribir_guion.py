@@ -22,6 +22,7 @@ from .guion_visual import CARPETA, SIN_GUION, GuionInvalido, _busca, _limpias
 
 LETRAS = {"c": "causa", "k": "contraste", "g": "giro", "v": "curvas", "m": "medida", "d": "deriva", "x": "extremos", "j": "junta",
           "e": "enumera", "n": "dato", "s": "desvio", "o": "ciclo", "q": "cola", "f": "frase", "D": "deja"}  # fmt: skip
+ESPERA = 8  # palabras que puede tardar en decirse la primera pieza
 FORMAS = {"b": "bifurcacion", "p": "balanza"}
 
 
@@ -39,6 +40,8 @@ def _pieza(texto: str) -> dict[str, Any]:
             p |= {clave: float(num) if "." in num else int(num), {"n": "dicho", "de": "de_dicho"}[clave]: dicho}
         elif o in ("x", "a", "ok", "mal", "mute"):
             p["tono"] = o
+        elif o == "duda":
+            p["duda"] = True
         else:
             p["va" if o in ("lado", "reparte") else "curva"] = o
     return p | ({"en": en} if en else {})
@@ -66,6 +69,8 @@ def tramos(escenas: list[Any], lineas: list[str]) -> list[dict[str, Any]]:
         ini = next(a for a, b in paginas if a <= primera < b)
         if k == e and ini < i:  # la página ya tenía dibujo: desde la cláusula
             ini = next((w for w in range(primera, i, -1) if palabras[w - 1][-1] in ",;:.—?)" or palabras[w - 1] in "—"), primera)
+        if primera - ini > ESPERA:  # se diría media frase con el dibujo vacío: hasta entonces, la frase
+            ini = next((w for w in range(primera, primera - 4, -1) if palabras[w - 1][-1] in ",;:.—?)" or palabras[w - 1] in "—"), primera - 1)
         tramo = {"desde": "", "dibujo": LETRAS[letra], "piezas": piezas} | ({"forma": FORMAS[forma]} if forma else {})
         sucesos.append((k, ini, ultima, tramo, sigue))
         e, i = k, ultima
@@ -78,6 +83,8 @@ def tramos(escenas: list[Any], lineas: list[str]) -> list[dict[str, Any]]:
             aqui = [x for x in sucesos if x[0] == k and a <= x[1] < b]
             previo = next((x for x in reversed(sucesos) if x[0] == k and x[1] < a), None)
             if aqui:
+                if min(x[1] for x in aqui) - a >= 3 and not (previo and (previo[2] > a or previo[4])) and antes != vacio:
+                    todos.append((k, a, {"desde": "", "dibujo": vacio}))
                 antes = aqui[-1][3]["dibujo"]
             elif previo and (previo[2] > a or previo[4]):  # el dibujo de antes aún tiene piezas aquí
                 continue
