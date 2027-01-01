@@ -9,6 +9,7 @@ from unittest import mock
 
 from tools.video import compartir as K
 from tools.video import compartir_frames as CF
+from tools.video import escribir_guion as E
 from tools.video import guion_visual as G
 from tools.video.compartir import Part
 
@@ -66,6 +67,43 @@ class GuionVisualTest(unittest.TestCase):
                     voz = G._limpias(" ".join(str(p.get(k) or "") for p in t.get("piezas") or [] for k in ("dicho", "de_dicho")))
                     with self.subTest(ruta.name, clave=clave, desde=t["desde"]):
                         G._comprueba(t, voz)
+
+
+class EscribirGuionTest(unittest.TestCase):
+    def _tramos(self, *lineas):
+        return E.tramos(_pieza().scenes, list(lineas))
+
+    def test_cada_dibujo_empieza_con_su_pagina_o_su_clausula_y_lo_demas_va_en_texto(self):
+        tramos = self._tramos("v: El amor se rompe /mal,rompe | el temor se sostiene /constante", "m: acierta dos /mal,n=2:dos,de=12:doce")
+        self.assertEqual([t["dibujo"] for t in tramos if t["dibujo"] != "frase"], ["curvas", "medida"])
+        self.assertEqual(tramos[0]["piezas"][0], {"t": "El amor se rompe", "tono": "mal", "curva": "rompe"})
+        medida = next(t for t in tramos if t["dibujo"] == "medida")
+        self.assertEqual(medida["desde"].split()[:2], ["De", "doce"])
+        self.assertEqual(medida["piezas"][0], {"t": "acierta dos", "tono": "mal", "n": 2, "dicho": "dos", "de": 12, "de_dicho": "doce"})
+
+    def test_lo_que_no_se_dice_o_no_en_ese_orden_es_un_error(self):
+        for lineas in (["c: El amor | el cariño"], ["k: acierta dos | nadie sabe", "k: El amor | el temor"]):
+            with self.assertRaises(G.GuionInvalido):
+                self._tramos(*lineas)
+
+    def test_opciones_de_una_pieza(self):
+        self.assertEqual(E._pieza("un reloj /ok,i=heart-pulse <<con un reloj"), {"t": "un reloj", "tono": "ok", "icon": "lu-heart-pulse", "en": "con un reloj"})
+        self.assertEqual(E._pieza("disponibilidad 24/7"), {"t": "disponibilidad 24/7", "tono": "x"})
+
+
+class SenalarTest(unittest.TestCase):
+    def test_en_un_contraste_lo_descartado_no_le_quita_el_sitio_a_lo_defendido(self):
+        piezas = [{"t": "proceso", "tono": "ok"}, {"t": "resultado", "tono": "mute"}]
+        self.assertEqual(G._manda({"dibujo": "contraste", "piezas": piezas}, [0, 1]), 0)
+        self.assertEqual(G._manda({"dibujo": "contraste", "piezas": piezas}, [1]), 1)
+        self.assertEqual(G._manda({"dibujo": "causa", "piezas": piezas}, [0, 1]), 1)
+        self.assertEqual(G._manda({"dibujo": "causa", "piezas": piezas}, []), -1)
+
+    def test_es_literal_perdona_lo_que_abre_pero_no_palabras_a_medias(self):
+        palabras = "¿Se rompe (frágil) o se adapta a los castigos?".split()
+        self.assertTrue(G.es_literal("Se rompe (frágil)", palabras))
+        self.assertFalse(G.es_literal("Se rompe frágil", palabras))
+        self.assertFalse(G.es_literal("los castigo", palabras))
 
 
 class SinRellenoTest(unittest.TestCase):

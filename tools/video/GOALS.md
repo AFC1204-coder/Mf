@@ -153,3 +153,12 @@ Matices de las cifras:
   Hechos: *Factfulness* 1, *Grit* 1 y *El príncipe* 4. **Sin guion**, las palabras con icono solo salen si son parte de la idea y van al menos
   dos, el emblema de adorno desaparece y casi todo queda en texto (59 % de la locución): `cli` avisa, y no conviene renderizar así.
   Siguiente, si a Alejandro le gusta: escribir los guiones del resto de piezas.
+- **1-ene-2027, ciclo 25.** El dueño elige «Empezar por 10 libros»: verlos antes de seguir con el resto. Guiones de las 34 lecciones largas de
+  *Hábitos Atómicos*, *El hombre en busca de sentido*, *The Psychology of Money*, *The Lean Startup*, *El arte de la guerra*, *Meditaciones*,
+  *Why We Sleep*, *Antifragil*, *Thinking, Fast and Slow* y *Cómo Ganar Amigos*. Locución que va solo en texto: 59 % → 28 %. Para no escribir
+  el JSON a mano, `escribir_guion.py`: una línea por dibujo, y el programa encuentra dónde empieza. Dibujos nuevos: `cola` (la mayoría en nada y
+  unos pocos con casi todo), barras de tanto por ciento en `medida`, `ciclo`, y cinco curvas (meseta, se dispara, campana, se agota y se
+  recupera, crece poco). Las listas de cosas concretas llevan icono, o todas las piezas o ninguna. Leídos los 34 uno a uno, lo que había que
+  corregir: «no en la mañana» salía resaltado (en un contraste, lo descartado ya no le quita el sitio a lo defendido); «no solo A» no es
+  tachar A; una flecha no vale para dos cosas que solo van juntas; y el visto bueno de «sino B» es una advertencia si B es malo.
+  Siguiente, si le gustan: las lecciones que quedan, con la misma herramienta.

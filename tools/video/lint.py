@@ -17,6 +17,7 @@ from pathlib import Path
 from . import text as T
 from .corpus import Book
 from .frames import _STAGES
+from .guion_visual import es_literal
 from .scriptwriter import Episode
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -270,7 +271,7 @@ def _lint_lo_que_solo_se_ve(pieza, book: Book, src: dict[str, str]) -> list[Issu
         if (view.get("fig") or {}).get("patron") == "vineta":  # lo que la voz nombra: palabras de esa misma escena
             de_serie = {w.strip(K._BORDES) for w in view.get("words") or []}
         if (view.get("fig") or {}).get("patron") == "giro" or (view.get("fig") or {}).get("guion"):  # las dos partes de «no es A, sino B», tal cual en esa escena
-            de_serie = {str(p["t"]) for p in view["fig"]["pieces"] if f" {p['t']}" in " " + " ".join(w.lstrip("«\"“(¿¡") for w in view.get("words") or [])}
+            de_serie = {str(p["t"]) for p in view["fig"]["pieces"] if es_literal(str(p["t"]), view.get("words") or [])}
         for clave, texto in _textos_de_vista(view):
             if clave == "t" and texto in de_serie:
                 continue

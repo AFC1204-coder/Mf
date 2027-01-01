@@ -19,10 +19,11 @@ from typing import Any
 CARPETA = Path(__file__).with_name("guiones_visuales")
 # dibujo → (piezas mínimas, máximas). «frase»: el texto solo. «deja»: lo que ya hubiera (el esquema de la lección, los autores).
 DIBUJOS = {
-    "causa": (2, 3), "medida": (2, 3), "deriva": (1, 2), "curvas": (1, 3), "desvio": (3, 3), "extremos": (2, 3), "junta": (3, 3),
-    "contraste": (2, 2), "giro": (2, 2), "enumera": (2, 5), "dato": (1, 1), "frase": (0, 0), "deja": (0, 0),
+    "causa": (2, 3), "medida": (1, 3), "deriva": (1, 2), "curvas": (1, 3), "desvio": (3, 3), "extremos": (2, 3), "junta": (3, 3),
+    "contraste": (2, 2), "giro": (2, 2), "enumera": (2, 5), "ciclo": (3, 4), "cola": (2, 2), "dato": (1, 1), "frase": (0, 0), "deja": (0, 0),
 }
-CURVAS = {"pico", "constante", "rompe", "sube", "cortes", "apaga", "dobla", "mitad"}
+CURVAS = {"pico", "constante", "rompe", "sube", "cortes", "apaga", "dobla", "mitad", "meseta", "poco", "dispara", "campana", "recupera"}
+SIN_GUION: set[str] = set()  # libros cuyo guion se está escribiendo: sus piezas, como si aún no lo tuvieran
 TONOS = {"x", "a", "ok", "mal", "mute"}
 _BORDES = "«»\"“”'(){}[]¿?¡!.,;:…—–"
 
@@ -40,10 +41,17 @@ def _busca(que: str, donde: list[str], desde: int = 0) -> int | None:
     return next((i for i in range(desde, len(donde) - len(q) + 1) if donde[i : i + len(q)] == q), None) if q else None
 
 
+def es_literal(texto: str, palabras: list[str]) -> bool:
+    """¿Está tal cual, palabras y signos? Solo se perdona lo que abre la primera («¿Se rompe (frágil)» → «Se rompe (frágil)»)."""
+    n = len(texto.split())
+    trozos = (" ".join(palabras[i : i + n]).lstrip("«\"“(¿¡—") for i in range(len(palabras) - n + 1))
+    return any(x.startswith(texto) and not x[len(texto) : len(texto) + 1].isalnum() for x in trozos)
+
+
 def de_pieza(libro: str, clave: str) -> list[dict[str, Any]]:
     """El guion de una pieza («fondo-01-…»), o [] si no tiene."""
     ruta = CARPETA / f"{libro}.json"
-    if not ruta.is_file():
+    if libro in SIN_GUION or not ruta.is_file():
         return []
     guiones = json.loads(ruta.read_text(encoding="utf-8"))
     return next((g for k, g in guiones.items() if clave == k or clave.startswith(k + "-")), [])
@@ -53,12 +61,21 @@ def _figura(tramo: dict[str, Any]) -> dict[str, Any] | None:
     if tramo["dibujo"] == "frase":
         return None
     piezas = [
-        {"t": p["t"], "tone": p.get("tono", "x"), **{k: p[k] for k in ("n", "de", "curva", "va", "duda") if k in p}} for p in tramo["piezas"]
+        {"t": p["t"], "tone": p.get("tono", "x"), **{k: p[k] for k in ("n", "de", "curva", "va", "duda", "icon") if k in p}} for p in tramo["piezas"]
     ]
     return {"patron": tramo["dibujo"], "pieces": piezas, "guion": True, "forma": tramo.get("forma", "")}
 
 
+def _manda(tramo: dict[str, Any], dichas: list[int]) -> int:
+    """La pieza que se señala: la última dicha. En un contraste, lo que se descarta (mudo) no le quita el sitio a lo que se defiende."""
+    if tramo["dibujo"] == "contraste" and len(dichas) > 1:
+        dichas = [j for j in dichas if tramo["piezas"][j].get("tono") != "mute"] or dichas
+    return dichas[-1] if dichas else -1
+
+
 def _comprueba(tramo: dict[str, Any], voz: list[str]) -> None:
+    from .compartir import ICONOS_VALIDOS
+
     dibujo, piezas = tramo.get("dibujo"), tramo.get("piezas") or []
     if dibujo not in DIBUJOS:
         raise GuionInvalido(f"dibujo desconocido: {dibujo!r}")
@@ -68,6 +85,8 @@ def _comprueba(tramo: dict[str, Any], voz: list[str]) -> None:
     for p in piezas:
         if p.get("tono", "x") not in TONOS:
             raise GuionInvalido(f"tono desconocido: {p}")
+        if p.get("icon") and p["icon"] not in ICONOS_VALIDOS or bool(p.get("icon")) != bool(piezas[0].get("icon")):
+            raise GuionInvalido(f"icono que no existe, o que no llevan todas: {p}")
         if dibujo == "curvas" and p.get("curva") not in CURVAS or dibujo == "deriva" and p.get("va") not in ("lado", "reparte"):
             raise GuionInvalido(f"falta cómo va la pieza: {p}")
         for n, dicho in (("n", "dicho"), ("de", "de_dicho")):
@@ -122,7 +141,7 @@ def aplicar(pieza: Any, libro: str) -> bool:
         for n, ini in aqui:
             fin = next((i for m, i in aqui if m > n), len(limpias))
             for j, p in enumerate(tramos[n].get("piezas") or []):
-                if f" {p['t']}" not in " " + " ".join(w.lstrip("«\"“(¿¡") for w in scene.view["words"]):
+                if not es_literal(p["t"], scene.view["words"]):
                     raise GuionInvalido(f"{pieza.key}: no es literal en su escena: {p['t']!r}")
                 i = _busca(p.get("en") or p["t"], limpias, ini)
                 if i is None or i >= fin:
@@ -158,7 +177,7 @@ def aplicar(pieza: Any, libro: str) -> bool:
                 continue
             fig = _figura(tramos[n])
             dichas = [j for i, m, j in sucesos if m == n and i <= pos]
-            paso.update({"fig": fig, "fig_on": sorted(set(dichas)), "fig_act": dichas[-1] if dichas else -1, "limpia": not fig})
+            paso.update({"fig": fig, "fig_on": sorted(set(dichas)), "fig_act": _manda(tramos[n], dichas), "limpia": not fig})
         if aqui:
             vigente = aqui[-1][0]
     return True
