@@ -754,14 +754,14 @@
       pinta = function (t) {
         piezas.forEach(function (q, j) {
           var k = despliega(j, t, 0.9), v = j ? acota(k * 2 - 0.8) : k, kf = j ? Math.min(k, despliega(j - 1, t, 0.9)) : 0, a = activo(j, t), s = mezcla(0.9, 1, rebota(v)) * mezcla(0.98, 1.02, a);
-          pon(q.g0, { transform: 'translate(' + q.x + ' ' + q.y + ') scale(' + s.toFixed(4) + ')', opacity: mezcla(0.16 * acota(entra(j, t)), 1, v) });
+          pon(q.g0, { transform: 'translate(' + q.x + ' ' + q.y + ') scale(' + s.toFixed(4) + ')', opacity: mezcla(0.5 * acota(entra(j, t)), 1, v) });
           q.caja.style.strokeDasharray = v > 0.1 ? 'none' : '12 14';
           coloca(q.lab, q.x, q.y, 0.5, 0.5, s, acota(v * 1.4));
           if (!j) return;
           var l = (hueco - 26) * acota(kf * 1.8), ini = alto ? q.y - h / 2 - hueco + 12 : q.x - w / 2 - hueco + 12;
           pon(q.palo, { d: alto ? 'M' + W / 2 + ' ' + ini + ' v' + l.toFixed(1) : 'M' + ini + ' ' + H / 2 + ' h' + l.toFixed(1) });
           pon(q.pta, { transform: alto ? 'translate(' + W / 2 + ' ' + (ini + l) + ') rotate(90)' : 'translate(' + (ini + l) + ' ' + H / 2 + ')' });
-          q.fl.style.opacity = acota(kf * 4) * (q.p.duda ? 0.6 + 0.3 * Math.sin(t * 2.6) : 1);
+          q.fl.style.opacity = kf < 0.004 ? 0 : acota(kf * 4) * (q.p.duda ? 0.6 + 0.3 * Math.sin(t * 2.6) : 1);
           if (q.p.duda) q.palo.style.strokeDasharray = '2 19';
         });
       };
@@ -807,7 +807,7 @@
       pinta = function (t) {
         piezas.forEach(function (q, j) {
           var k = despliega(j, t, 1.5);
-          q.g0.style.opacity = mezcla(0.22 * acota(entra(j, t)), 1, acota(k * 3)).toFixed(3);
+          q.g0.style.opacity = mezcla(0.5 * acota(entra(j, t)), 1, acota(k * 3)).toFixed(3);
           q.ptos.forEach(function (p) {
             var s = frena(k * 1.9 - p.r * 0.06);
             pon(p.e, { cx: p.x * s + 4 * Math.sin(t * 1.4 + p.r), cy: p.y, opacity: mezcla(0.5, 0.95, s) });
@@ -892,7 +892,8 @@
         var c = despliega(2, t, 1.1);
         piezas.forEach(function (q, j) {
           var k = despliega(j, t, 0.8), v = j < 2 ? k : acota(c * 2 - 1), s = mezcla(0.92, 1, rebota(v));
-          pon(q.g0, { transform: 'translate(' + q.x + ' ' + q.y + ') scale(' + s.toFixed(4) + ')', opacity: mezcla(0.16 * acota(entra(j, t)), 1, v) });
+          pon(q.g0, { transform: 'translate(' + q.x + ' ' + q.y + ') scale(' + s.toFixed(4) + ')', opacity: mezcla(0.5 * acota(entra(j, t)), 1, v) });
+          q.caja.style.strokeDasharray = v > 0.1 ? 'none' : '12 14';
           coloca(q.lab, q.x, q.y, 0.5, 0.5, s, acota(v * 1.4));
           if (j > 1) return;
           var l = Math.min(c * 1.6, 1) * q.L * (k > 0.5 ? 1 : 0), p = q.via.getPointAtLength(q.L * ((t * 0.35 + j * 0.5) % 1));
@@ -919,7 +920,7 @@
         pon(bola, { cx: p[0], cy: p[1] }); bola.style.opacity = acota(entra(0, t));
         piezas.forEach(function (q, j) {
           var k = despliega(j, t, 0.8), c = cx(j < 2 && n < 3 && !alto ? (j ? 0.78 : 0.22) : q.u);
-          q.z.style.opacity = mezcla(0.06, 0.55, k) + 0.3 * activo(j, t);
+          q.z.style.opacity = mezcla(0.2, 0.55, k) + 0.3 * activo(j, t);
           if (alto) coloca(q.lab, barra + gr * 0.85, c[1], 0, 0.5, 1, k); else coloca(q.lab, c[0], barra + gr * 0.8, 0.5, 0, 1, k);
         });
       };
