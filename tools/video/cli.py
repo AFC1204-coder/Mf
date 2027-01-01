@@ -33,6 +33,7 @@ from .frames import _assets_stamp
 from .lint import _textos_de_vista, has_errors, lint_episode
 from .renderer import merge_videos, render_episode
 from . import compartir as K
+from . import guion_visual as GV
 from . import seleccion as SEL
 from . import vigencia as V
 from .scriptwriter import FORMATS, SCRIPT_VERSION, Episode, book_series, export_script_markdown
@@ -420,6 +421,8 @@ def process_pieza(p: K.Pieza, book: Book, base: Path, args: argparse.Namespace, 
     )
     (p_dir / "publicacion.txt").write_text(K.texto_publicacion(p, info.duration_s), encoding="utf-8")
     avisos = [str(i) for i in issues]
+    if p.tipo == "fondo" and not GV.de_pieza(book.slug, p.key):
+        avisos.append("sin guion de dibujos (guiones_visuales/): casi todo irá en texto")
     if info.letra_min and info.letra_min < LETRA_MIN:
         avisos.append(f"hay texto de {info.letra_min:g} px (mínimo recomendado: {LETRA_MIN})")
     V.escribir_json(

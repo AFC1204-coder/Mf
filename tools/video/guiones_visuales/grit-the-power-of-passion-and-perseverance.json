@@ -1,0 +1,31 @@
+{
+ "fondo-01": [
+  {"desde": "Un ejemplo cotidiano", "dibujo": "desvio", "piezas": [{"t": "un encargo sale mal", "tono": "mal"}, {"t": "ajusta el método y continúa", "tono": "x"}, {"t": "llegar a ser buen traductor", "tono": "ok"}]},
+  {"desde": "Lo que mide la escala", "dibujo": "curvas", "piezas": [{"t": "esa estabilidad de fondo", "tono": "ok", "curva": "constante"}, {"t": "el entusiasmo del primer mes", "tono": "mute", "curva": "pico"}]},
+  {"desde": "Para Duckworth, el grit", "dibujo": "junta", "piezas": [{"t": "constancia de interés", "tono": "x"}, {"t": "constancia de esfuerzo", "tono": "x"}, {"t": "una meta final lejana", "tono": "ok"}]},
+  {"desde": "Duckworth define", "dibujo": "frase"},
+  {"desde": "La palabra pasión", "dibujo": "curvas", "piezas": [{"t": "una emoción intensa y pasajera", "tono": "mute", "curva": "pico"}, {"t": "la constancia de dirección", "tono": "ok", "curva": "constante"}]},
+  {"desde": "La perseverancia, por su parte", "dibujo": "enumera", "piezas": [{"t": "el aburrimiento", "tono": "x"}, {"t": "el fracaso", "tono": "x"}, {"t": "la duda", "tono": "x"}]},
+  {"desde": "Según el libro", "dibujo": "contraste", "piezas": [{"t": "persevera sin dirección", "tono": "mal"}, {"t": "abandona ante la primera dificultad", "tono": "mal"}]},
+  {"desde": "El concepto se apoya", "dibujo": "frase"},
+  {"desde": "Entre ellas estaban", "dibujo": "causa", "piezas": [{"t": "los aspirantes a cadete de West Point", "tono": "x"}, {"t": "el exigente programa de verano", "tono": "x"}, {"t": "las puntuaciones de grit predecían quién lo completaba", "tono": "ok"}]},
+  {"desde": "El resultado fue", "dibujo": "frase"},
+  {"desde": "lo que distingue a quienes", "dibujo": "junta", "piezas": [{"t": "el talento", "tono": "x"}, {"t": "una constancia que se mantiene en el tiempo", "tono": "x"}, {"t": "logran metas difíciles", "tono": "ok"}]},
+  {"desde": "El mecanismo que sugiere", "dibujo": "curvas", "piezas": [{"t": "sumando pasos pequeños durante mucho tiempo", "tono": "ok", "curva": "sube"}, {"t": "cada obstáculo obliga a empezar de cero", "tono": "mal", "curva": "cortes"}]},
+  {"desde": "Por eso insiste", "dibujo": "causa", "piezas": [{"t": "objetivos concretos y cercanos", "tono": "x"}, {"t": "una meta final que les da sentido", "tono": "ok"}]},
+  {"desde": "Cuando una tarea", "dibujo": "desvio", "piezas": [{"t": "una tarea de bajo nivel fracasa", "tono": "mal"}, {"t": "busca otra vía", "tono": "x"}, {"t": "la misma meta superior", "tono": "ok"}]},
+  {"desde": "Constancia de dirección:", "dibujo": "curvas", "piezas": [{"t": "un interés estable", "tono": "ok", "curva": "constante"}, {"t": "intensidad emocional", "tono": "mute", "curva": "pico"}]},
+  {"desde": "Entusiasmo, exploración", "dibujo": "frase"},
+  {"desde": "Esto conecta con Godin", "dibujo": "contraste", "piezas": [{"t": "cuándo conviene perseverar", "tono": "ok"}, {"t": "cuándo abandonar", "tono": "mute"}], "forma": "bifurcacion"},
+  {"desde": "que en So Good", "dibujo": "frase"},
+  {"desde": "Lectura nuestra: Godin", "dibujo": "contraste", "piezas": [{"t": "decidir bien qué merece persistencia", "tono": "ok"}, {"t": "la definición de grit", "tono": "x"}], "forma": "balanza", "luego": [["no resuelve", 0]]},
+  {"desde": "Nota de la biblioteca: la", "dibujo": "deriva", "piezas": [{"t": "las personas se valoran con sesgos distintos", "tono": "mute", "va": "reparte"}]},
+  {"desde": "Además, el estudio", "dibujo": "causa", "piezas": [{"t": "fomentar el grit", "tono": "x"}, {"t": "mejores resultados", "tono": "mute", "duda": true}]},
+  {"desde": "Una meta mal", "dibujo": "causa", "piezas": [{"t": "Una meta mal elegida", "tono": "x"}, {"t": "obstinación costosa", "tono": "mal"}]},
+  {"desde": "Escribe en una frase", "dibujo": "causa", "piezas": [{"t": "dos metas cercanas que dependan de ella", "tono": "x"}, {"t": "tu meta final", "tono": "ok"}]},
+  {"desde": "Cuando una falle", "dibujo": "desvio", "piezas": [{"t": "una falle", "tono": "mal"}, {"t": "cambiar el método o la meta cercana", "tono": "x"}, {"t": "sin tocar la final", "tono": "ok"}]},
+  {"desde": "Ejemplo: si querías", "dibujo": "contraste", "piezas": [{"t": "cambia el horario", "tono": "ok"}, {"t": "no el propósito", "tono": "mute"}]},
+  {"desde": "Mide la autopercepción", "dibujo": "deriva", "piezas": [{"t": "puede estar sesgada de maneras distintas", "tono": "mute", "va": "reparte"}]},
+  {"desde": "Medir solo perseverancia", "dibujo": "frase"}
+ ]
+}

@@ -1,0 +1,86 @@
+"""El guion de dibujos: la relación que enseña cada frase, siempre con sus palabras."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+from tools.video import compartir as K
+from tools.video import compartir_frames as CF
+from tools.video import guion_visual as G
+from tools.video.compartir import Part
+
+TEXTO = "El amor se rompe cuando deja de convenir, mientras que el temor se sostiene por el castigo. De doce casos, acierta dos y nadie sabe por qué."
+
+
+def _pieza():
+    s = K.escena_frase("Explicación", "explica", "", [Part(TEXTO, "leccion.cuerpo")])
+    return SimpleNamespace(key="fondo-01-x", scenes=[s])
+
+
+class GuionVisualTest(unittest.TestCase):
+    def _aplica(self, *tramos):
+        pieza = _pieza()
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(G, "CARPETA", Path(tmp)):
+            (Path(tmp) / "libro.json").write_text(json.dumps({"fondo-01": list(tramos)}), encoding="utf-8")
+            self.assertTrue(G.aplicar(pieza, "libro"))
+            self.assertFalse(G.aplicar(SimpleNamespace(key="fondo-010-y", scenes=[]), "libro"))  # «fondo-01» no es «fondo-010»
+        return pieza.scenes[0]
+
+    CURVAS = {"desde": "El amor", "dibujo": "curvas", "piezas": [{"t": "El amor se rompe", "tono": "mal", "curva": "rompe"}, {"t": "el temor se sostiene", "curva": "constante"}]}
+
+    def test_cada_pieza_sale_cuando_la_voz_la_dice_y_la_frase_sola_no_lleva_dibujo(self):
+        s = self._aplica(self.CURVAS, {"desde": "De doce casos", "dibujo": "frase"})
+        vistas = CF.estados(s)
+        self.assertEqual(vistas[0]["fig_on"], [0])
+        encendidas = [(len(v["fig_on"]), bool(v["fig"])) for v in vistas]
+        self.assertIn((2, True), encendidas)
+        self.assertEqual(encendidas, sorted(encendidas, key=lambda x: (not x[1], x[0])))  # primero una, luego las dos, luego nada
+        self.assertTrue(vistas[-1]["limpia"])
+        self.assertIsNone(CF.datos_escena("c-frase", vistas[-1]))
+        self.assertEqual(CF.datos_escena("c-frase", vistas[0])["pieces"][0]["curva"], "rompe")
+
+    def test_lo_que_no_esta_en_el_texto_es_un_error(self):
+        pieza = {"t": "acierta dos", "n": 2, "dicho": "dos", "de": 12, "de_dicho": "doce"}
+        otra = {"t": "nadie sabe por qué", "n": 1, "dicho": "nadie"}
+        self._aplica({"desde": "De doce", "dibujo": "medida", "piezas": [pieza, otra]})
+        malos = [
+            {"desde": "No está", "dibujo": "frase"},
+            {"desde": "El amor", "dibujo": "nube"},
+            {"desde": "El amor", "dibujo": "causa", "piezas": [{"t": "El amor"}]},
+            {"desde": "El amor", "dibujo": "causa", "piezas": [{"t": "El amor"}, {"t": "el cariño"}]},
+            {"desde": "De doce", "dibujo": "medida", "piezas": [{**pieza, "n": 3, "dicho": "tres"}, otra]},
+            {"desde": "De doce", "dibujo": "curvas", "piezas": [{"t": "acierta dos"}]},
+            {**self.CURVAS, "luego": [["jamás dicho", 0]]},
+        ]
+        for malo in malos:
+            with self.assertRaises(G.GuionInvalido, msg=str(malo)):
+                self._aplica(malo)
+
+    def test_los_guiones_guardados_son_validos(self):
+        for ruta in sorted(G.CARPETA.glob("*.json")):
+            for clave, tramos in json.loads(ruta.read_text(encoding="utf-8")).items():
+                for t in tramos:
+                    voz = G._limpias(" ".join(str(p.get(k) or "") for p in t.get("piezas") or [] for k in ("dicho", "de_dicho")))
+                    with self.subTest(ruta.name, clave=clave, desde=t["desde"]):
+                        G._comprueba(t, voz)
+
+
+class SinRellenoTest(unittest.TestCase):
+    def test_no_se_dibuja_un_objeto_que_no_es_parte_de_la_idea(self):
+        texto = "Un médico escribe un libro sobre la memoria y la atención de sus pacientes."
+        def escena():
+            return K.escena_frase("Explicación", "explica", "", [Part(texto, "leccion.cuerpo")])
+        s = escena()
+        K.dibujar_lo_nombrado([s], {"memoria", "atencion"})
+        dibujadas = {p["t"] for v in CF.estados(s) for p in (v.get("fig") or {}).get("pieces") or []}
+        self.assertLessEqual(dibujadas, {"memoria", "atención"})
+        s = escena()
+        K.dibujar_lo_nombrado([s], {"libro", "memoria"})  # «libro» habla de quien lo cuenta; y una cosa suelta no se dibuja
+        self.assertFalse(any(v.get("fig") or v.get("cosa") for v in CF.estados(s)))
+
+
+if __name__ == "__main__":
+    unittest.main()

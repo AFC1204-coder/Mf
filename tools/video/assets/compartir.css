@@ -660,3 +660,6 @@ body.cs.st-conexion { --tone: #9d8fe0; }
 .cs-frame .visual .cs-kin.cs-sub .w:not(.num) { color: var(--cs-ink); }
 .cs-frame .visual .cs-kin .w.num { font-size: 1em; }
 .visual .cs-ruta .esc, .ar-16x9 .visual .cs-ruta .esc { height: 560px; margin-bottom: 0; } .ar-9x16 .visual .cs-ruta .esc { height: 860px; } .ar-1x1 .visual .cs-ruta .esc { height: 500px; }
+.visual.limpia .cs-voz { flex: 1 1 auto; align-items: center; padding: 0 0 90px; }
+.cs-frame .visual.limpia .cs-voz .cs-kin { font-size: 70px; line-height: 1.2; } .ar-9x16.cs-frame .visual.limpia .cs-voz .cs-kin, .ar-1x1.cs-frame .visual.limpia .cs-voz .cs-kin { font-size: 72px; }
+.cs-frame.cs-frame .visual.limpia .cs-voz .cs-kin .w:not(.num):not(.off) { color: var(--cs-ink); opacity: 1; }

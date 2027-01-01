@@ -727,6 +727,205 @@
       };
     }
 
+    /* ══ Dibujos de una relación: lo que se ve es lo que la frase sostiene, no un objeto que nombra (ver `guion_visual.py`) ══ */
+
+    /* Cuánto se ha desplegado la pieza j desde que la voz la dijo: de 0 a 1 en `dura` segundos. En una imagen quieta, entera. */
+    function despliega(j, t, dura) {
+      var desde = null;
+      ev.forEach(function (s) { if (desde === null && (s.on.indexOf(j) >= 0 || s.act === j)) desde = s.t; });
+      return desde === null ? 0 : typeof d.entra === 'number' ? suave((t - Math.max(desde, d.entra)) / dura) : 1;
+    }
+    function tarjeta(q, w, h) {
+      q.g0 = nodo(svg, 'g', { 'class': q.tn });
+      q.caja = nodo(q.g0, 'rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 32 }, 'fill:color-mix(in srgb, var(--tn2) 12%, #111113);stroke:var(--tn2);stroke-width:5');
+    }
+    function punta(g) { return nodo(g, 'path', { d: 'M-22 -17 L0 0 L-22 17' }, 'fill:none;stroke:var(--tn2);stroke-width:9;stroke-linecap:round;stroke-linejoin:round'); }
+
+    /* ── causa: una cosa lleva a la siguiente. La flecha sale cuando la voz dice la consecuencia ── */
+    function causa() {
+      var hueco = alto ? 84 : 104, w = alto ? W - 20 : (W - hueco * (n - 1)) / n, h = alto ? Math.min(230, (H - hueco * (n - 1)) / n) : Math.min(H * 0.74, 340);
+      var y0 = alto ? (H - h * n - hueco * (n - 1)) / 2 : 0;
+      piezas.forEach(function (q, j) {
+        q.x = alto ? W / 2 : w / 2 + j * (w + hueco); q.y = alto ? y0 + h / 2 + j * (h + hueco) : H / 2;
+        tarjeta(q, w - 6, h - 6);
+        q.lab = rotulo(host, rot(q), w - 56, h - 44, 68, 'c ' + q.tn);
+        if (j) { q.fl = nodo(svg, 'g', { 'class': q.tn }); q.palo = nodo(q.fl, 'path', {}, 'fill:none;stroke:var(--tn2);stroke-width:9;stroke-linecap:round'); q.pta = punta(q.fl); }
+      });
+      pinta = function (t) {
+        piezas.forEach(function (q, j) {
+          var k = despliega(j, t, 0.9), v = j ? acota(k * 2 - 0.8) : k, kf = j ? Math.min(k, despliega(j - 1, t, 0.9)) : 0, a = activo(j, t), s = mezcla(0.9, 1, rebota(v)) * mezcla(0.98, 1.02, a);
+          pon(q.g0, { transform: 'translate(' + q.x + ' ' + q.y + ') scale(' + s.toFixed(4) + ')', opacity: mezcla(0.16 * acota(entra(j, t)), 1, v) });
+          q.caja.style.strokeDasharray = v > 0.1 ? 'none' : '12 14';
+          coloca(q.lab, q.x, q.y, 0.5, 0.5, s, acota(v * 1.4));
+          if (!j) return;
+          var l = (hueco - 26) * acota(kf * 1.8), ini = alto ? q.y - h / 2 - hueco + 12 : q.x - w / 2 - hueco + 12;
+          pon(q.palo, { d: alto ? 'M' + W / 2 + ' ' + ini + ' v' + l.toFixed(1) : 'M' + ini + ' ' + H / 2 + ' h' + l.toFixed(1) });
+          pon(q.pta, { transform: alto ? 'translate(' + W / 2 + ' ' + (ini + l) + ') rotate(90)' : 'translate(' + (ini + l) + ' ' + H / 2 + ')' });
+          q.fl.style.opacity = acota(kf * 4) * (q.p.duda ? 0.6 + 0.3 * Math.sin(t * 2.6) : 1);
+          if (q.p.duda) q.palo.style.strokeDasharray = '2 19';
+        });
+      };
+    }
+
+    /* ── medida: cantidades comparables, una fila por cada una: tantas bolas llenas de un total que la voz ha dicho ── */
+    function medida() {
+      var fila = H / n, lw = alto ? W : W * 0.36, x0 = alto ? 0 : lw + 40, total = d.pieces[0].de, paso = Math.min((W - x0) / total, alto ? fila * 0.34 : fila * 0.6), r = paso * 0.38;
+      piezas.forEach(function (q, j) {
+        q.lab = rotulo(host, rot(q), lw - 10, alto ? fila * 0.42 : fila * 0.8, 62, q.tn);
+        q.y = alto ? fila * j + fila * 0.72 : fila * (j + 0.5);
+        var g = nodo(svg, 'g', { 'class': q.tn }); q.bolas = []; q.vacias = [];
+        for (var k = 0; k < total; k++) {
+          q.vacias.push(nodo(g, 'circle', { cx: x0 + paso * (k + 0.5), cy: q.y, r: r }, 'fill:#141416;stroke:var(--cs-ink3);stroke-width:3'));
+          if (k < q.p.n) q.bolas.push(nodo(g, 'circle', { cx: x0 + paso * (k + 0.5), cy: q.y }, 'fill:var(--tn2)'));
+        }
+      });
+      pinta = function (t) {
+        piezas.forEach(function (q, j) {
+          var k = despliega(j, t, 1.2), a = activo(j, t);
+          q.vacias.forEach(function (c, i) { c.style.opacity = (mezcla(0.25, 0.8, k) * acota(entra(0, t) * 2 - i / total)).toFixed(3); });
+          q.bolas.forEach(function (c, i) { pon(c, { r: r * Math.max(0, rebota(k * (q.p.n + 1) - i) * (1 + 0.06 * a * Math.sin(t * 3 - i * 0.7))) }); });
+          coloca(q.lab, 0, alto ? q.y - paso * 0.5 - 12 : q.y, 0, alto ? 1 : 0.5, 1, acota(k * 3));
+        });
+      };
+    }
+
+    /* ── deriva: los mismos tiros, hacia dónde se van. «reparte»: a los dos lados del centro; «lado»: todos al mismo ── */
+    function deriva() {
+      var pw = alto ? W : (W - 50) / n, ph = alto ? (H - 30 * (n - 1)) / n : H, zona = ph * 0.6;
+      piezas.forEach(function (q, j) {
+        q.x = alto ? W / 2 : pw / 2 + j * (pw + 50); q.y = alto ? j * (ph + 30) : 0;
+        var g = nodo(svg, 'g', { 'class': q.tn, transform: 'translate(' + q.x + ' ' + q.y + ')' }); q.g0 = g;
+        nodo(g, 'path', { d: 'M0 8 V' + zona }, 'fill:none;stroke:var(--cs-ink2);stroke-width:4;stroke-dasharray:3 13;stroke-linecap:round');
+        q.ptos = [];
+        for (var k = 0; k < 14; k++) {
+          var lejos = 0.14 + 0.8 * ((k * 0.618 + (k % 3) * 0.11) % 1), signo = q.p.va === 'lado' ? 1 : k % 2 ? 1 : -1;
+          q.ptos.push({ e: nodo(g, 'circle', { r: 13 }, 'fill:var(--tn2)'), x: signo * lejos * pw * 0.44, y: 30 + (zona - 50) * (k + 0.5) / 14, r: k });
+        }
+        if (q.p.va === 'lado') { q.fl = nodo(g, 'g'); q.palo = nodo(q.fl, 'path', {}, 'fill:none;stroke:var(--tn2);stroke-width:8;stroke-linecap:round'); q.pta = punta(q.fl); }
+        q.lab = rotulo(host, rot(q), pw - 20, ph - zona - 40, 56, 'c ' + q.tn);
+      });
+      pinta = function (t) {
+        piezas.forEach(function (q, j) {
+          var k = despliega(j, t, 1.5);
+          q.g0.style.opacity = mezcla(0.22 * acota(entra(j, t)), 1, acota(k * 3)).toFixed(3);
+          q.ptos.forEach(function (p) {
+            var s = frena(k * 1.9 - p.r * 0.06);
+            pon(p.e, { cx: p.x * s + 4 * Math.sin(t * 1.4 + p.r), cy: p.y, opacity: mezcla(0.5, 0.95, s) });
+          });
+          if (q.fl) { var l = pw * 0.4 * acota(k * 2 - 0.9); pon(q.palo, { d: 'M10 ' + (zona + 12) + ' h' + l.toFixed(1) }); pon(q.pta, { transform: 'translate(' + (10 + l).toFixed(1) + ' ' + (zona + 12) + ')' }); q.fl.style.opacity = l > 4 ? 1 : 0; }
+          coloca(q.lab, q.x, q.y + zona + 36, 0.5, 0, 1, acota(k * 2));
+        });
+      };
+    }
+
+    /* ── curvas: cómo va cada cosa con el tiempo. «pico»: sube y se apaga; «constante»: se mantiene; «rompe»: aguanta y
+       cae de golpe; «sube»: crece a pasos cortos; «cortes»: vuelve a empezar de cero una y otra vez ── */
+    function curvas() {
+      var hueco = 34, fila = (H - hueco * (n - 1)) / n, lw = alto ? W : W * 0.34, cx = alto ? 10 : lw + 50, cw = W - cx - 30, lh = alto ? fila * 0.34 : 0;
+      var F = {
+        pico: function (x) { return 0.92 * Math.exp(-Math.pow((x - 0.16) / 0.11, 2)) + 0.04; },
+        constante: function (x) { return 0.62 + 0.03 * Math.sin(x * 19); },
+        rompe: function (x) { return x < 0.56 ? 0.72 + 0.025 * Math.sin(x * 21) : Math.max(0.04, 0.72 - 9 * (x - 0.56)); },
+        sube: function (x) { return 0.06 + 0.86 * (Math.floor(x * 9) + Math.pow(acota((x * 9 % 1) * 2.2), 2)) / 9.99; },
+        apaga: function (x) { return 0.05 + 0.82 * Math.exp(-4.2 * x); },
+        dobla: function (x) { return 0.32 + 0.56 * x; },
+        mitad: function (x) { return 0.86 - 0.46 * x; },
+        cortes: function (x) { var m = x * 4 % 1; return 0.06 + 0.5 * (m < 0.86 ? m : (1 - m) * 6); }
+      };
+      piezas.forEach(function (q, j) {
+        q.y = j * (fila + hueco); var g = nodo(svg, 'g', { 'class': q.tn }), base = q.y + fila - 14, h = fila - lh - 30, M = 120; q.g0 = g;
+        nodo(g, 'path', { d: 'M' + cx + ' ' + base + ' H' + (cx + cw) }, 'fill:none;stroke:var(--cs-ink3);stroke-width:3;opacity:.7');
+        q.en = function (x) { return [cx + cw * x, base - h * Math.min(1, F[q.p.curva](Math.min(x, 0.9999)))]; };
+        q.M = M; q.area = nodo(g, 'path', {}, 'fill:var(--tn2);opacity:.1'); q.linea = nodo(g, 'path', {}, 'fill:none;stroke:var(--tn2);stroke-width:10;stroke-linecap:round;stroke-linejoin:round');
+        q.bola = nodo(g, 'circle', { r: 17 }, 'fill:var(--tn2)'); q.base = base;
+        q.lab = rotulo(host, rot(q), lw - 10, alto ? lh - 6 : fila - 20, 60, q.tn);
+      });
+      pinta = function (t) {
+        piezas.forEach(function (q, j) {
+          var k = despliega(j, t, 2.4), p = [], N = Math.max(1, Math.round(q.M * k));
+          for (var i = 0; i <= N; i++) { var c = q.en(k * i / N); p.push(c[0].toFixed(1) + ' ' + c[1].toFixed(1)); }
+          var fin = q.en(k);
+          pon(q.linea, { d: 'M' + p.join(' L') }); pon(q.area, { d: 'M' + cx + ' ' + q.base + ' L' + p.join(' L') + ' L' + fin[0].toFixed(1) + ' ' + q.base + ' Z' });
+          pon(q.bola, { cx: fin[0], cy: fin[1], r: 15 + 4 * Math.sin(t * 3) * activo(j, t) });
+          q.linea.style.opacity = q.bola.style.opacity = k > 0.002 ? 1 : 0; q.g0.style.opacity = mezcla(0.35, 1, acota(k * 4)) * acota(entra(j, t) * 1.5);
+          coloca(q.lab, 0, alto ? q.y + lh / 2 : q.y + fila / 2, 0, 0.5, 1, acota(k * 5));
+        });
+      };
+    }
+
+    /* ── desvío: el camino recto se corta [0], se toma otro [1] y se llega al mismo sitio [2] ── */
+    function desvio() {
+      var A = piezas[0], B = piezas[1], C = piezas[2], P = alto
+        ? { a: [W * 0.3, H - 30], x: [W * 0.3, H * 0.56], m: [W * 0.3, 90], curva: 'M' + W * 0.3 + ' ' + H * 0.72 + ' C' + W * 0.72 + ' ' + H * 0.7 + ' ' + W * 0.72 + ' ' + H * 0.3 + ' ' + (W * 0.3 + 84) + ' 96' }
+        : { a: [30, H * 0.56], x: [W * 0.4, H * 0.56], m: [W - 190, H * 0.56], curva: 'M' + W * 0.25 + ' ' + H * 0.56 + ' C' + W * 0.34 + ' ' + H * 0.1 + ' ' + W * 0.6 + ' ' + H * 0.1 + ' ' + (W - 190 - 70) + ' ' + (H * 0.56 - 44) };
+      var resto = nodo(svg, 'path', { d: 'M' + P.x.join(' ') + ' L' + P.m.join(' ') }, 'fill:none;stroke:var(--cs-ink3);stroke-width:6;stroke-dasharray:4 20;stroke-linecap:round');
+      var recto = nodo(nodo(svg, 'g', { 'class': A.tn }), 'path', { d: 'M' + P.a.join(' ') + ' L' + P.x.join(' ') }, 'fill:none;stroke:var(--tn2);stroke-width:10;stroke-linecap:round');
+      var otro = nodo(nodo(svg, 'g', { 'class': B.tn }), 'path', { d: P.curva }, 'fill:none;stroke:var(--tn2);stroke-width:11;stroke-linecap:round');
+      var bola = nodo(nodo(svg, 'g', { 'class': B.tn }), 'circle', { r: 17 }, 'fill:var(--tn2)');
+      var corte = nodo(svg, 'g', { 'class': A.tn }); nodo(corte, 'circle', { r: 42 }, 'fill:#121214;stroke:var(--tn2);stroke-width:6'); nodo(corte, 'path', { d: 'M-15 -15 L15 15 M15 -15 L-15 15' }, 'stroke:var(--tn2);stroke-width:9;stroke-linecap:round');
+      var meta = nodo(svg, 'g', { 'class': C.tn }), aros = [66, 42, 17].map(function (r, i) { return nodo(meta, 'circle', { r: r }, i < 2 ? 'fill:#121214;stroke:var(--tn2);stroke-width:7' : 'fill:var(--tn2)'); });
+      var LR = recto.getTotalLength(), LO = otro.getTotalLength();
+      A.lab = rotulo(host, rot(A), alto ? W * 0.44 : W * 0.34, alto ? H * 0.2 : H * 0.3, 52, (alto ? '' : 'c ') + A.tn);
+      B.lab = rotulo(host, rot(B), alto ? W * 0.34 : W * 0.4, alto ? H * 0.25 : H * 0.17, 52, (alto ? '' : 'c ') + B.tn);
+      C.lab = rotulo(host, rot(C), alto ? W * 0.5 : 370, alto ? 150 : H * 0.28, 52, (alto ? '' : 'c ') + C.tn);
+      pinta = function (t) {
+        var a = despliega(0, t, 0.9), b = despliega(1, t, 1.8), c = despliega(2, t, 0.8), e = acota(entra(0, t));
+        recto.style.strokeDasharray = (LR * a).toFixed(1) + ' ' + (LR + 40); recto.style.opacity = a > 0.01 ? mezcla(1, 0.5, b) : 0; resto.style.opacity = 0.55 * e;
+        pon(corte, { transform: 'translate(' + P.x.join(' ') + ') scale(' + Math.max(0.001, rebota(acota(a * 2 - 1))).toFixed(4) + ')' });
+        var largo = LO * b, p = otro.getPointAtLength(largo);
+        otro.style.strokeDasharray = largo.toFixed(1) + ' ' + (LO + 40); otro.style.opacity = b > 0.01 ? 1 : 0; pon(bola, { cx: p.x, cy: p.y }); bola.style.opacity = b > 0.01 ? 1 : 0;
+        pon(meta, { transform: 'translate(' + P.m.join(' ') + ') scale(' + (mezcla(0.85, 1, c) * (1 + 0.03 * c * Math.sin(t * 2.4))).toFixed(4) + ')', opacity: mezcla(0.35, 1, c) * e });
+        if (alto) { coloca(A.lab, P.x[0] - 66, P.x[1], 1, 0.5, Math.min(1, (P.x[0] - 76) / +A.lab.dataset.w), acota(a * 2 - 1)); coloca(B.lab, W * 0.66, H * 0.5, 0, 0.5, 1, acota(b * 2)); coloca(C.lab, P.m[0] + 90, P.m[1] - 20, 0, 0.5, 1, c); }
+        else { coloca(A.lab, P.x[0], P.x[1] + 60, 0.5, 0, 1, acota(a * 2 - 1)); coloca(B.lab, W * 0.46, H * 0.19 - 14, 0.5, 1, 1, acota(b * 2)); coloca(C.lab, P.m[0], P.m[1] + 84, 0.5, 0, 1, c); }
+      };
+    }
+
+    /* ── junta: dos cosas que hacen falta a la vez [0] y [1] para una tercera [2] ── */
+    function junta() {
+      var w = alto ? W * 0.47 : W * 0.36, h = alto ? H * 0.3 : H * 0.42, C = alto ? [[w / 2, h / 2], [W - w / 2, h / 2], [W / 2, H - h / 2 - 10]] : [[w / 2, h / 2], [w / 2, H - h / 2], [W - w / 2 - 6, H / 2]];
+      piezas.forEach(function (q, j) {
+        q.x = C[j][0]; q.y = C[j][1];
+        if (j < 2) { q.via = nodo(nodo(svg, 'g', { 'class': q.tn }), 'path', { d: alto ? 'M' + q.x + ' ' + h + ' C' + q.x + ' ' + H * 0.5 + ' ' + W / 2 + ' ' + H * 0.42 + ' ' + W / 2 + ' ' + (H - h - 24) : 'M' + w + ' ' + q.y + ' C' + W * 0.52 + ' ' + q.y + ' ' + W * 0.46 + ' ' + H / 2 + ' ' + (W - w - 24) + ' ' + H / 2 }, 'fill:none;stroke:var(--tn2);stroke-width:9;stroke-linecap:round'); q.L = q.via.getTotalLength(); q.bola = nodo(q.via.parentNode, 'circle', { r: 11 }, 'fill:var(--tn2)'); }
+      });
+      piezas.forEach(function (q) { tarjeta(q, w - 8, h - 8); q.lab = rotulo(host, rot(q), w - 50, h - 40, 64, 'c ' + q.tn); });
+      pinta = function (t) {
+        var c = despliega(2, t, 1.1);
+        piezas.forEach(function (q, j) {
+          var k = despliega(j, t, 0.8), v = j < 2 ? k : acota(c * 2 - 1), s = mezcla(0.92, 1, rebota(v));
+          pon(q.g0, { transform: 'translate(' + q.x + ' ' + q.y + ') scale(' + s.toFixed(4) + ')', opacity: mezcla(0.16 * acota(entra(j, t)), 1, v) });
+          coloca(q.lab, q.x, q.y, 0.5, 0.5, s, acota(v * 1.4));
+          if (j > 1) return;
+          var l = Math.min(c * 1.6, 1) * q.L * (k > 0.5 ? 1 : 0), p = q.via.getPointAtLength(q.L * ((t * 0.35 + j * 0.5) % 1));
+          q.via.style.strokeDasharray = l.toFixed(1) + ' ' + (q.L + 30); q.via.style.opacity = l > 1 ? 0.85 : 0;
+          pon(q.bola, { cx: p.x, cy: p.y }); q.bola.style.opacity = c > 0.98 ? 0.95 : 0;
+        });
+      };
+    }
+
+    /* ── extremos: dos lados malos [0] y [1]; lo que se busca [2], si se dice, queda en medio ── */
+    function extremos() {
+      var largo = alto ? H : W, tr = alto ? W : H, barra = alto ? W * 0.16 : H * 0.34, gr = alto ? 74 : 84, zona = largo * 0.33;
+      function cx(u) { return alto ? [barra, u * largo] : [u * largo, barra]; }
+      function caja(u0, u1) { return alto ? { x: barra - gr / 2, y: u0 * largo, width: gr, height: (u1 - u0) * largo, rx: gr / 2 } : { x: u0 * largo, y: barra - gr / 2, width: (u1 - u0) * largo, height: gr, rx: gr / 2 }; }
+      nodo(svg, 'rect', caja(0, 1), 'fill:#151517;stroke:var(--cs-ink3);stroke-width:3');
+      piezas.forEach(function (q, j) {
+        q.u = [0.165, 0.835, 0.5][j];
+        q.z = nodo(nodo(svg, 'g', { 'class': q.tn }), 'rect', j < 2 ? caja(j ? 0.67 : 0, j ? 1 : 0.33) : caja(0.4, 0.6), 'fill:var(--tn2)');
+        q.lab = rotulo(host, rot(q), alto ? W - barra - gr : (n > 2 ? zona - 30 : largo * 0.42), alto ? zona - 30 : H - barra - gr - 20, 58, (alto ? '' : 'c ') + q.tn);
+      });
+      var bola = nodo(svg, 'circle', { r: gr * 0.34 }, 'fill:#f3f1ec;stroke:#0a0a0b;stroke-width:6');
+      pinta = function (t) {
+        var u = 0.5 + 0.335 * valor(t, function (e) { return e.act === 0 ? -1 : e.act === 1 ? 1 : 0; }) + 0.012 * Math.sin(t * 1.7), p = cx(u);
+        pon(bola, { cx: p[0], cy: p[1] }); bola.style.opacity = acota(entra(0, t));
+        piezas.forEach(function (q, j) {
+          var k = despliega(j, t, 0.8), c = cx(j < 2 && n < 3 && !alto ? (j ? 0.78 : 0.22) : q.u);
+          q.z.style.opacity = mezcla(0.06, 0.55, k) + 0.3 * activo(j, t);
+          if (alto) coloca(q.lab, barra + gr * 0.85, c[1], 0, 0.5, 1, k); else coloca(q.lab, c[0], barra + gr * 0.8, 0.5, 0, 1, k);
+        });
+      };
+    }
+    var RELACIONES = { causa: causa, medida: medida, deriva: deriva, curvas: curvas, desvio: desvio, extremos: extremos, junta: junta };
+
     var pt = d.patron;
     if (pt === 'ruta') { ruta(); return camara(pinta); }
     if (pt === 'porciento') { porciento(); return camara(pinta); }
@@ -734,6 +933,7 @@
     if (pt === 'emblema') { emblema(); return pinta; }
     var FORMAS = { balanza: balanza, bifurcacion: bifurcacion, escalera: escalera, engranajes: engranajes, cartas: cartas, trazo: trazo, panal: panal, secuencia: function () { secuencia(pt === 'cadena'); }, giro: giro };
     if (pt === 'giro') { giro(); return camara(pinta); }
+    if (RELACIONES[pt]) { RELACIONES[pt](); if (pt !== 'desvio') iguala(); pinta(typeof d.entra === 'number' ? 1e4 : 0); return camara(pinta); }
     if (alto && (d.forma === 'escalera' || d.forma === 'engranajes')) secuencia(true);  // en fila no caben sus rótulos
     else if (d.forma && FORMAS[d.forma]) FORMAS[d.forma]();
     else if (pt === 'contraste') campos();

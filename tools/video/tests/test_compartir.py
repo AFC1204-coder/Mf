@@ -367,7 +367,10 @@ class PiezasTest(unittest.TestCase):
         self.assertLessEqual(set(K.ICONOS), {"idea", "pregunta", "explica", "matiz", "practica", "caso", "respuesta", "credito", "pensar", "conexion", "nombres", "enumera", "ambitos", *K.PATRONES.values(), "silueta", "matriz", "espectro", "cifra", "iceberg", "ciclo", "radial", "cadena", "contraste"})
         p = self.plan.piezas[1]
         matiz = next(s for s in p.scenes if s.section == "Matiz")
-        self.assertEqual(CF.datos_escena("c-frase", CF.estados(matiz)[-1])["icono"], "escudo")
+        vista = CF.estados(matiz)[-1]
+        self.assertTrue(vista["limpia"])  # sin nada que dibujar, la frase sola: el icono solo marca el rótulo
+        self.assertIsNone(CF.datos_escena("c-frase", vista))
+        self.assertIn('data-icon="escudo"', CF._stage_frase(vista, "")[0])
         self.assertEqual([i for i in L.lint_pieza(p, self.libro) if i.level == "error"], [])
 
     def test_la_idea_anade_el_parrafo_del_caso_si_la_leccion_lo_marca(self):

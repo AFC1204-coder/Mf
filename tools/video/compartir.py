@@ -1581,11 +1581,20 @@ def _sin_pie_repetido(figura: list[Scene], lesson: Lesson) -> list[Scene]:
 def _base(book: Book, **kw: Any) -> Pieza:
     pieza = Pieza(book_id=book.id, book_title=book.titulo, book_author=book.autor, eje=book.eje, total=len(book.lessons), kind="pieza", number=0, **kw)
     _con_ruta(pieza.scenes)
-    dibujar_lo_nombrado(pieza.scenes)
+    from .guion_visual import aplicar
+
+    if not (pieza.tipo == "fondo" and aplicar(pieza, T.slugify(book.titulo))):  # con guion, se dibuja el argumento; sin él, lo que se nombra
+        dibujar_lo_nombrado(pieza.scenes, ideas_centrales(pieza.scenes))
     for s in pieza.scenes:
         # Lo explica el dibujo y el texto se queda en subtítulo. No en las preguntas, que hay que leer, ni sobre una foto.
         if s.kind == "c-frase" and s.view.get("style") != "pregunta" and not s.view.get("foto") and (ICONOS.get(str(s.view.get("style") or "")) or s.view.get("fig")):
             s.view["visual"] = True
+            # Sin nada que explicar con un dibujo, la frase sola: un emblema de adorno no ayuda a entender.
+            if not s.view.get("historia"):
+                fig = None
+                for paso in [s.view, *(b.patch for b in s.beats)]:
+                    fig = paso["fig"] if "fig" in paso else fig
+                    paso["limpia"] = not fig
     variar_formas(pieza.scenes, f"{pieza.book_id} {pieza.key}", vertical=pieza.format != "fondo")
     # Las imágenes que salen en la pieza se atribuyen también en la descripción, junto al crédito del libro.
     usadas = {str(s.view["foto"]["src"]) for s in pieza.scenes if isinstance(s.view.get("foto"), dict)}
@@ -2175,19 +2184,43 @@ def giro(palabras: list[str], a: int, b: int) -> list[tuple[int, str]]:
     return []
 
 
-def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
+# Palabras que hablan del texto o de quien lo cuenta, no de la idea: dibujar un libro porque se dice «el libro» no explica nada.
+NO_ES_ARGUMENTO = frozenset(
+    "libro libros capítulo capítulos artículo artículos página páginas autor autora autores lectura lector lectores pregunta preguntas pregúntate "
+    "respuesta respuestas estudio estudios investigación investigaciones investigador investigadores escribe escribir escribió escrito anota anotar "
+    "ejemplo ejemplos idea ideas dato datos periodistas texto textos nota notas biblioteca medir tiempo vez veces persona personas gente mundo "
+    "tema temas palabra palabras semana semanas día días año años mes meses hora horas mira piensa".split()
+)
+
+
+def ideas_centrales(scenes: list[Scene]) -> set[str]:
+    """Las raíces de lo que la lección defiende: su título, su idea, las piezas de su esquema y su respuesta."""
+    textos: list[str] = []
+    for s in scenes:
+        if s.section in ("Idea", "Respuesta"):
+            textos.append(s.narration)
+        textos += [str(s.view.get("tema") or ""), str((s.view.get("fig") or {}).get("title") or "")]
+        for p in [*(s.view.get("pieces") or []), *((s.view.get("fig") or {}).get("pieces") or [])]:
+            textos.append(str(p.get("t") or ""))
+    return {_raiz(w) for t in textos for w in _limpias(t.split())}
+
+
+def dibujar_lo_nombrado(scenes: list[Scene], centrales: set[str] | None = None) -> int:
     """Que el dibujo cuente lo que la voz nombra, con los iconos del diccionario y la palabra literal, en su palabra.
 
     - Una página que nombra varias cosas las dibuja una a una (`vineta`), en lugar del emblema o de un esquema del que esa
       página no nombra ninguna pieza. Al pasar de página vuelve lo que hubiera. El esquema se ve siempre al estrenarse.
     - Una que corrige algo («no es A, sino B») lo dibuja así (`giro`): A se tacha y entra B cuando la voz dice «sino».
     - Una que da una cifra la enseña en grande (`dato`), cuando la voz la dice.
-    - Si nombra una sola, el emblema del momento se transforma en ella; también si había un esquema del que esa página no
-      nombra nada, que vuelve en la siguiente: el mismo esquema quieto durante un minuto no explica nada nuevo.
+    - Con `centrales` (las ideas de la lección) solo cuenta lo que es parte de la idea, una vez por pieza, y una cosa suelta no
+      se dibuja: una palabra con su icono al lado no explica nada. Sin ellas, el emblema se transforma en lo que se nombra.
+    - Un esquema del que no se habla en dos páginas seguidas se retira hasta que se le vuelve a nombrar.
     Las preguntas no: un dibujo podría dar la respuesta. Devuelve cuántas viñetas ha puesto."""
     from .compartir_frames import dato_de_pagina
 
     puestas, vistos = 0, set()
+    dibujados: set[str] = set()
+    quieto = 0  # páginas seguidas con un esquema del que no se dice nada
     for scene in scenes:
         v = scene.view
         if scene.kind != "c-frase" or v.get("foto") or v.get("historia") or v.get("style") == "pregunta":
@@ -2221,7 +2254,9 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
                 estrena = marca not in vistos
                 vistos.add(marca)
                 if estrena or fig.get("patron") in ("enumera", "nombres", "porciento") or n in nombra:
+                    quieto = 0
                     continue
+                quieto += 1
             vuelta = giro(palabras, a, b)
             if vuelta:
                 vinetas[n] = [(i, t, "") for i, t in vuelta]
@@ -2236,14 +2271,21 @@ def dibujar_lo_nombrado(scenes: list[Scene]) -> int:
                 vinetas[n] = [(i, junto if cifra in junto and len(que) > 3 and que.isalpha() and que.islower() and que not in ("para", "como", "entre", "según", "sobre", "desde", "hasta", "sino", "cuando", "pero") else cifra, "")]
                 datos.add(n)
                 continue
-            cosas = cosas_nombradas(palabras, a, b)[: VINETA[1]]
+            cosas = cosas_nombradas(palabras, a, b)
+            if centrales is not None:
+                cosas = [c for c in cosas if c[1].lower() not in NO_ES_ARGUMENTO and _limpias([c[1]])[0] in centrales and c[2] not in dibujados]
+            cosas = cosas[: VINETA[1]]
             if len(cosas) >= VINETA[0]:
                 vinetas[n] = cosas
+                dibujados |= {c[2] for c in cosas}
+            elif centrales is not None:
+                if fig and quieto > 1:
+                    en_emblema.add(n)
             elif cosas and (not fig or ICONOS.get(str(v.get("style") or ""))):
                 sueltas.append(cosas[0])
                 if fig:
                     en_emblema.add(n)
-        if not vinetas and not sueltas:
+        if not vinetas and not sueltas and not en_emblema:
             continue
         puestas += len(vinetas)
         cosas_escena = list(dict.fromkeys(i for _, _, i in sueltas))
@@ -2337,7 +2379,7 @@ def variar_formas(scenes: list[Scene], semilla: str, vertical: bool = False) -> 
         estrenada: set[str] = set()
         for paso in [v, *(b.patch for b in scene.beats)]:
             fig = paso.get("fig")
-            if not fig:
+            if not fig or fig.get("guion"):
                 continue
             marca = json.dumps([fig.get("patron"), [p.get("t") for p in fig.get("pieces") or []]], ensure_ascii=False)
             f = forma(str(fig.get("patron")), len(fig.get("pieces") or []), marca, scene.section, marca not in estrenada)

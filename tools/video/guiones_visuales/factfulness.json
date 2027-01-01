@@ -1,0 +1,24 @@
+{
+ "fondo-01": [
+  {"desde": "Nuestra visión del mundo", "dibujo": "contraste", "piezas": [{"t": "Nuestra visión del mundo", "tono": "mal"}, {"t": "los datos", "tono": "ok"}]},
+  {"desde": "y no por falta", "dibujo": "giro", "piezas": [{"t": "falta de información", "tono": "mute"}, {"t": "instintos que la deforman", "tono": "x"}]},
+  {"desde": "Hans Rosling, médico", "dibujo": "frase"},
+  {"desde": "por datos básicos", "dibujo": "enumera", "piezas": [{"t": "pobreza extrema", "tono": "x"}, {"t": "escuela primaria", "tono": "x"}, {"t": "esperanza de vida", "tono": "x"}]},
+  {"desde": "Una de las preguntas más", "dibujo": "curvas", "piezas": [{"t": "casi se ha duplicado", "tono": "mute", "curva": "dobla"}, {"t": "se ha mantenido más o menos igual", "tono": "mute", "curva": "constante"}, {"t": "casi se ha reducido a la mitad", "tono": "ok", "curva": "mitad"}], "luego": [["La respuesta correcta es la última", 2]]},
+  {"desde": "Los resultados fueron", "dibujo": "medida", "piezas": [{"t": "la media de aciertos", "tono": "mal", "n": 2, "dicho": "dos", "de": 12, "de_dicho": "doce", "en": "la media de aciertos rondó"}, {"t": "un chimpancé eligiendo al azar", "tono": "mute", "n": 4, "dicho": "cuatro", "en": "las cuatro que obtendría"}]},
+  {"desde": "Los errores no eran aleatorios", "dibujo": "deriva", "piezas": [{"t": "un mundo más pobre, más enfermo y más peligroso que el real", "tono": "mal", "va": "lado", "en": "casi siempre iban"}]},
+  {"desde": "Según resúmenes", "dibujo": "dato", "piezas": [{"t": "doce mil personas", "tono": "x"}]},
+  {"desde": "Lectura nuestra: el argumento", "dibujo": "deriva", "piezas": [{"t": "fallos se reparten entre las dos opciones erróneas", "tono": "mute", "va": "reparte"}, {"t": "fallan hacia el mismo lado", "tono": "mal", "va": "lado"}]},
+  {"desde": "Un error sin dirección", "dibujo": "deriva", "piezas": [{"t": "Un error sin dirección sería simple ignorancia", "tono": "mute", "va": "reparte"}, {"t": "un error con dirección apunta a un sesgo", "tono": "mal", "va": "lado"}]},
+  {"desde": "Además, el test obliga", "dibujo": "causa", "piezas": [{"t": "comprometerse con una respuesta antes de ver el dato", "tono": "x"}, {"t": "hace más visible la sorpresa", "tono": "ok"}]},
+  {"desde": "Rosling concluye", "dibujo": "giro", "piezas": [{"t": "falta de información", "tono": "mute"}, {"t": "una forma de procesarla", "tono": "x"}]},
+  {"desde": "Tenemos instintos", "dibujo": "causa", "piezas": [{"t": "instintos que fueron útiles en otro tiempo", "tono": "x"}, {"t": "una visión dramática", "tono": "mal"}]},
+  {"desde": "Porque iban", "dibujo": "deriva", "piezas": [{"t": "un mundo más pobre y peligroso que el real", "tono": "mal", "va": "lado", "en": "Porque iban"}]},
+  {"desde": "Rosling lo atribuye", "dibujo": "frase"},
+  {"desde": "Kahneman (Thinking", "dibujo": "deja"},
+  {"desde": "Las preguntas del test fueron", "dibujo": "contraste", "piezas": [{"t": "temas donde ha habido progreso", "tono": "ok"}, {"t": "biodiversidad, deuda, ciertos indicadores ambientales", "tono": "mal"}]},
+  {"desde": "Haz el test", "dibujo": "causa", "piezas": [{"t": "Haz el test", "tono": "x"}, {"t": "compara tus respuestas con los datos", "tono": "x"}, {"t": "Anota hacia dónde te equivocaste", "tono": "ok"}]},
+  {"desde": "La gente acertaba", "dibujo": "medida", "piezas": [{"t": "La gente", "tono": "mal", "n": 2, "dicho": "dos", "de": 12, "de_dicho": "doce"}, {"t": "un chimpancé eligiendo al azar", "tono": "mute", "n": 4, "dicho": "cuatro"}]},
+  {"desde": "Los errores iban casi", "dibujo": "deriva", "piezas": [{"t": "un mundo más dramático", "tono": "mal", "va": "lado", "en": "Los errores iban"}]}
+ ]
+}

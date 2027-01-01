@@ -1,0 +1,30 @@
+{
+ "fondo-04": [
+  {"desde": "Si no se puede", "dibujo": "extremos", "piezas": [{"t": "amado", "tono": "mute"}, {"t": "odiado", "tono": "mal"}, {"t": "ser temido", "tono": "x"}]},
+  {"desde": "Maquiavelo plantea", "dibujo": "contraste", "piezas": [{"t": "amado", "tono": "mute"}, {"t": "temido", "tono": "x"}], "forma": "bifurcacion", "luego": [["considera más seguro", 1]]},
+  {"desde": "Su razón es", "dibujo": "enumera", "piezas": [{"t": "ingratos", "tono": "x"}, {"t": "volubles", "tono": "x"}, {"t": "codiciosos", "tono": "x"}]},
+  {"desde": "el amor se rompe", "dibujo": "curvas", "piezas": [{"t": "el amor se rompe cuando deja de convenir", "tono": "mal", "curva": "rompe"}, {"t": "el temor se sostiene por el miedo al castigo", "tono": "x", "curva": "constante"}]},
+  {"desde": "La pregunta está", "dibujo": "frase"},
+  {"desde": "Allí Maquiavelo", "dibujo": "causa", "piezas": [{"t": "una crueldad que lo hacía temible", "tono": "x"}, {"t": "se mantuvo unido en tierras extranjeras", "tono": "ok"}]},
+  {"desde": "Pero añade", "dibujo": "frase"},
+  {"desde": "El odio es peligroso", "dibujo": "causa", "piezas": [{"t": "El odio", "tono": "mal"}, {"t": "conspiraciones", "tono": "mal"}]},
+  {"desde": "los hombres olvidan", "dibujo": "curvas", "piezas": [{"t": "la muerte de su padre", "tono": "mute", "curva": "apaga"}, {"t": "la pérdida de su patrimonio", "tono": "mal", "curva": "constante"}]},
+  {"desde": "La lección es más", "dibujo": "frase"},
+  {"desde": "sino de evitar", "dibujo": "extremos", "piezas": [{"t": "la debilidad que invita a la traición", "tono": "mal"}, {"t": "el abuso que provoca odio", "tono": "mal"}]},
+  {"desde": "Otro peligro", "dibujo": "extremos", "piezas": [{"t": "odio", "tono": "mal"}, {"t": "desprecio", "tono": "mal", "en": "y desprecio son"}]},
+  {"desde": "El desprecio nace", "dibujo": "causa", "piezas": [{"t": "parecer voluble, frívolo o débil", "tono": "x"}, {"t": "El desprecio", "tono": "mal"}]},
+  {"desde": "En el capítulo XX", "dibujo": "causa", "piezas": [{"t": "no ser odiado por el pueblo", "tono": "x"}, {"t": "la mejor fortaleza", "tono": "ok"}]},
+  {"desde": "Lectura nuestra: la", "dibujo": "frase"},
+  {"desde": "Maquiavelo no dice", "dibujo": "contraste", "piezas": [{"t": "el temor sostenido por el castigo", "tono": "x"}, {"t": "una lealtad basada en la conveniencia del momento", "tono": "mute"}]},
+  {"desde": "Su argumento depende", "dibujo": "causa", "piezas": [{"t": "su premisa pesimista", "tono": "x"}, {"t": "la conclusión", "tono": "mute"}]},
+  {"desde": "Ser temido, pero", "dibujo": "frase"},
+  {"desde": "El temor se sostiene", "dibujo": "curvas", "piezas": [{"t": "El temor se sostiene por miedo al castigo", "tono": "x", "curva": "constante"}, {"t": "el amor, sólo mientras conviene", "tono": "mal", "curva": "rompe"}]},
+  {"desde": "Sun Tzu", "dibujo": "deja"},
+  {"desde": "La visión de la naturaleza", "dibujo": "frase"},
+  {"desde": "la investigación sobre", "dibujo": "causa", "piezas": [{"t": "la confianza", "tono": "x"}, {"t": "sostiene el poder", "tono": "ok"}]},
+  {"desde": "Si lideras", "dibujo": "frase"},
+  {"desde": "La debilidad y", "dibujo": "extremos", "piezas": [{"t": "La debilidad", "tono": "mal"}, {"t": "el abuso", "tono": "mal"}]},
+  {"desde": "No tocando", "dibujo": "frase"},
+  {"desde": "Los hombres olvidan antes la muerte del", "dibujo": "curvas", "piezas": [{"t": "la muerte del padre", "tono": "mute", "curva": "apaga"}, {"t": "la pérdida del patrimonio", "tono": "mal", "curva": "constante"}]}
+ ]
+}
