@@ -782,7 +782,7 @@
       pinta = function (t) {
         piezas.forEach(function (q, j) {
           var k = despliega(j, t, 1.2), a = activo(j, t);
-          q.vacias.forEach(function (c, i) { c.style.opacity = (mezcla(0.25, 0.8, k) * acota(entra(0, t) * 2 - i / total)).toFixed(3); });
+          q.vacias.forEach(function (c, i) { c.style.opacity = (mezcla(0.7, 0.9, k) * acota(entra(0, t) * 2 - i / total)).toFixed(3); });
           q.bolas.forEach(function (c, i) { pon(c, { r: r * Math.max(0, rebota(k * (q.p.n + 1) - i) * (1 + 0.06 * a * Math.sin(t * 3 - i * 0.7))) }); });
           coloca(q.lab, 0, alto ? q.y - paso * 0.5 - 12 : q.y, 0, alto ? 1 : 0.5, 1, acota(k * 3));
         });
@@ -834,7 +834,7 @@
       };
       piezas.forEach(function (q, j) {
         q.y = j * (fila + hueco); var g = nodo(svg, 'g', { 'class': q.tn }), base = q.y + fila - 14, h = fila - lh - 30, M = 120; q.g0 = g;
-        nodo(g, 'path', { d: 'M' + cx + ' ' + base + ' H' + (cx + cw) }, 'fill:none;stroke:var(--cs-ink3);stroke-width:3;opacity:.7');
+        nodo(g, 'path', { d: 'M' + cx + ' ' + base + ' H' + (cx + cw) }, 'fill:none;stroke:var(--cs-ink3);stroke-width:5;stroke-dasharray:3 14;stroke-linecap:round');
         q.en = function (x) { return [cx + cw * x, base - h * Math.min(1, F[q.p.curva](Math.min(x, 0.9999)))]; };
         q.M = M; q.area = nodo(g, 'path', {}, 'fill:var(--tn2);opacity:.1'); q.linea = nodo(g, 'path', {}, 'fill:none;stroke:var(--tn2);stroke-width:10;stroke-linecap:round;stroke-linejoin:round');
         q.bola = nodo(g, 'circle', { r: 17 }, 'fill:var(--tn2)'); q.base = base;
@@ -847,7 +847,7 @@
           var fin = q.en(k);
           pon(q.linea, { d: 'M' + p.join(' L') }); pon(q.area, { d: 'M' + cx + ' ' + q.base + ' L' + p.join(' L') + ' L' + fin[0].toFixed(1) + ' ' + q.base + ' Z' });
           pon(q.bola, { cx: fin[0], cy: fin[1], r: 15 + 4 * Math.sin(t * 3) * activo(j, t) });
-          q.linea.style.opacity = q.bola.style.opacity = k > 0.002 ? 1 : 0; q.g0.style.opacity = mezcla(0.35, 1, acota(k * 4)) * acota(entra(j, t) * 1.5);
+          q.linea.style.opacity = q.bola.style.opacity = k > 0.002 ? 1 : 0; q.g0.style.opacity = mezcla(0.8, 1, acota(k * 4)) * acota(entra(j, t) * 1.5);
           coloca(q.lab, 0, alto ? q.y + lh / 2 : q.y + fila / 2, 0, 0.5, 1, acota(k * 5));
         });
       };
