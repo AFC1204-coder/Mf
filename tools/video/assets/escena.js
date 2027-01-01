@@ -898,7 +898,7 @@
           if (j > 1) return;
           var l = Math.min(c * 1.6, 1) * q.L * (k > 0.5 ? 1 : 0), p = q.via.getPointAtLength(q.L * ((t * 0.35 + j * 0.5) % 1));
           q.via.style.strokeDasharray = l.toFixed(1) + ' ' + (q.L + 30); q.via.style.opacity = l > 1 ? 0.85 : 0;
-          pon(q.bola, { cx: p.x, cy: p.y }); q.bola.style.opacity = c > 0.98 ? 0.95 : 0;
+          pon(q.bola, { cx: p.x, cy: p.y }); q.bola.style.opacity = c > 0.98 && k > 0.98 ? 0.95 : 0;
         });
       };
     }
